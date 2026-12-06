@@ -8,6 +8,7 @@ Una maqueta interactiva del distrito financiero de Santiago de Chile entre el r�
 
 Formato: `V-N.AAAA.MM.DD.HH.mm`, en hora local de Santiago (24 h). El sello de la portada identifica la versión que está cargada.
 
+- **V-14.2026.12.06.05.32**: teleférico con cabinas redondeadas, vidrio panorámico, suspensión solidaria y cubierta curva en Canal San Carlos. [Captura 17:40](capturas/V-14.2026.12.06.05.32.jpg) · [Vista Cabinas](capturas/V-14.2026.12.06.05.32-cabinas.jpg)
 - **V-13.2026.12.06.05.04**: manzanas detrás del skyline, calles conectadas, patios arbolados y una transición más gradual desde los barrios hacia el terreno. [Captura 17:40](capturas/V-13.2026.12.06.05.04.jpg) · [Vista aérea, 12:00](capturas/V-13.2026.12.06.05.04-aerea.jpg)
 - **V-12.2026.12.06.04.32**: cordillera con contrafuertes, cumbres de distintas alturas, quebradas y nieve en laderas altas. [Captura 17:40](capturas/V-12.2026.12.06.04.32.jpg) · [Vista Cordillera, 15:54](capturas/V-12.2026.12.06.04.32-cordillera.jpg)
 - **V-11.2026.12.06.04.03**: cruces con semáforo peatonal, detención antes de la cebra y buses Red con carrocería y letrero revisados. [Captura 17:40](capturas/V-11.2026.12.06.04.03.jpg) · [Cruce peatonal](capturas/V-11.2026.12.06.04.03-cruce.jpg)
@@ -24,6 +25,9 @@ Formato: `V-N.AAAA.MM.DD.HH.mm`, en hora local de Santiago (24 h). El sello de l
 
 <details>
 <summary>Comparar capturas del skyline (17:40)</summary>
+
+**V-14.2026.12.06.05.32**  
+![Sanhattan al atardecer en la decimocuarta versión](capturas/V-14.2026.12.06.05.32.jpg)
 
 **V-13.2026.12.06.05.04**  
 ![Sanhattan al atardecer en la decimotercera versión](capturas/V-13.2026.12.06.05.04.jpg)
@@ -78,6 +82,10 @@ El asfalto, el césped y las veredas tienen un grano sutil que pierde detalle a 
 
 El horizonte tiene contrafuertes bajos y una línea posterior más ancha, con cumbres menos picudas y quebradas que separan las laderas. El blanco se reparte por altura y rugosidad; los flancos que se ven más empinados conservan roca visible. La vista **Cordillera** permite ver la separación de planos detrás de las torres. Es un relieve procedimental de referencia, no elevación topográfica ni posición exacta de cada cumbre. Cambiar el clima sigue controlando la nieve de la ciudad, no la de las cumbres distantes.
 
+### Cabinas del teleférico
+
+La vista **Cabinas** se acerca al tramo sobre Av. Andrés Bello. El marco claro, las superficies curvas y el acristalamiento oscuro se inspiran en el prototipo mostrado por el MOP. La cabina y su brazo de suspensión se mueven desde el punto de agarre al cable. En **Teleférico** se mantiene el encuadre general y se aprecia la cubierta arqueada de la estación. La separación se volvió a comprobar contra el volumen de los edificios en ambos sentidos; estos valores corresponden a la maqueta y no describen la obra construida.
+
 ### Barrios detrás del skyline
 
 En la vista **Aérea**, las calles del distrito continúan en manzanas de menor altura: edificios junto a las veredas, patios interiores, áreas verdes y más separación al alejarse de las torres. El pavimento y el terreno pierden contraste hacia el borde de la maqueta. Los lotes se comprueban contra las vías antes de construirlos. Las calles de fondo son interpretativas, no tienen nombres reales ni extienden las rutas simuladas.
@@ -95,6 +103,8 @@ Los vehículos frenan según la distancia al vehículo que va delante y al pare 
 A las 18:40 del reloj de la maqueta se puede ver la transición al azul; a las 22:00 la ribera queda más oscura. Los edificios tienen franjas de oficinas con luces de distintas temperaturas y la Gran Torre un remate frío. Los faroles de ribera y avenidas existentes iluminan el pavimento con más contraste. Los destellos del agua dependen de la cámara, la ondulación y las posiciones de dos filas de faroles, con huecos en los cruces: no es un espejo perfecto ni una simulación fotométrica. La geometría, los carriles y el teleférico no cambiaron.
 
 ### Referencias y pauta de iteración
+
+- [MOP: fotografía de la primera cabina del Teleférico Bicentenario](https://www.mop.gob.cl/mop-presenta-primera-cabina-para-pasajeros-del-teleferico-bicentenario/) (2025) e [informe de concesiones, fotos de Canal San Carlos](https://concesiones.mop.gob.cl/uploads/sites/4/2026/10/Informe-Ejecutivo_Teleferico-Bicentenario-agosto2026.pdf#page=4) (2026). Se contrastaron la forma y el color de la cabina y el perfil de la cubierta con fotografías, no el estado actual del servicio.
 
 - [Warko: vista elevada de Isidora Goyenechea](https://commons.wikimedia.org/wiki/File:Avenida_Isidora_Goyenechea,_Barrio_El_Golf.jpg) (2019) y [Hector Garcia: Sanhattan visto a distancia](https://commons.wikimedia.org/wiki/File:Cordillera_de_los_Andes,_junto_a_Sanhattan.jpg) (2012). Referencias para la transición del corredor de oficinas hacia manzanas de menor altura y arbolado. Las cuadras nuevas no calcan el trazado de estas fotos.
 
@@ -125,10 +135,10 @@ En cada iteración, toma primero una foto identificable y aproxima su punto de v
 ## Cómo explorar
 
 - Arrastra para orbitar; usa la rueda o pellizca para acercarte. Usa Shift + arrastre, clic derecho o dos dedos para desplazar.
-- Elige **Skyline**, **Aérea**, **Mapocho**, **Nivel calle**, **Cordillera** **Teleférico** o **Paseo ribereño**. **Cinemática** enlaza las vistas; vuelve a tomar control arrastrando.
+- Elige **Skyline**, **Aérea**, **Mapocho**, **Nivel calle**, **Cordillera**, **Teleférico**, **Cabinas** o **Paseo ribereño**. **Cinemática** enlaza las vistas; vuelve a tomar control arrastrando.
 - Cambia la hora para ver cómo evoluciona la luz y se encienden oficinas y vehículos. **Reloj en marcha** activa el avance automático. Ajusta bruma, tráfico, clima y calidad en **Controles**. **Nieve** es un escenario opcional: cae y se acumula por etapas en veredas, techos y asfalto; el tránsito deja franjas menos cubiertas. Al cambiar de clima, la cobertura baja gradualmente.
 - En **Fenómeno**, el **Eclipse solar** cambia temporalmente de cámara para mostrar el disco y la corona, con oscurecimiento gradual. **Sismo simulado** balancea estructuras de manera breve y leve desde su base, sin dañar edificios ni mover la cámara. Es un efecto visual, no un modelo estructural. Con movimiento reducido no hay balanceo.
-- **Pausa** detiene el tiempo de la simulación sin bloquear la cámara. **Capturar PNG** descarga la vista sin controles. Para un GIF animado, elige **Skyline**, **Aérea**, **Mapocho**, **Nivel calle**, **Cordillera** o **Teleférico**, abre **Controles** y pulsa **GIF de esta vista**. Captura un movimiento breve de cámara de unos seis segundos (480 × 270, 36 cuadros). No incluye la interfaz. Puedes cancelar la preparación y la vista previa queda disponible después. Puedes ocultar la interfaz, cambiar entre español e inglés o usar pantalla completa si el navegador la admite.
+- **Pausa** detiene el tiempo de la simulación sin bloquear la cámara. **Capturar PNG** descarga la vista sin controles. Para un GIF animado, elige cualquiera de las ocho vistas, abre **Controles** y pulsa **GIF de esta vista**. Captura un movimiento breve de cámara de unos seis segundos (480 × 270, 36 cuadros). No incluye la interfaz. Puedes cancelar la preparación y la vista previa queda disponible después. Puedes ocultar la interfaz, cambiar entre español e inglés o usar pantalla completa si el navegador la admite.
 - Teclado: **1–7** cambia de vista, **flechas** orbitan, **+ / −** acercan y alejan, **Espacio** pausa y **H** oculta la interfaz. Si el sistema pide movimiento reducido, la simulación empieza en pausa.
 
 ## Proyecto
