@@ -10,12 +10,13 @@ La cámara **Paradero Red** permite acercarse a un paradero de Av. Vitacura. Las
 
 Las ondas y la espuma del Mapocho se desplazan de oriente a poniente según el [trazado descrito por el Ministerio del Medio Ambiente](https://sistemahumedales.mma.gob.cl/HumedalesUrbanos/DetailsPublico/114). La velocidad es ilustrativa; la animación no representa caudales reales.
 
-![Sanhattan al atardecer: skyline desde la ribera](capturas/V-30.2026.12.06.12.54-skyline.jpg)
+![Sanhattan rediseñado: skyline desde la ribera](capturas/V-31.2026.12.06.14.28-sky.jpg)
 
 ## Versiones
 
 Formato: `V-N.AAAA.MM.DD.HH.mm`, en hora local de Santiago (24 h). El botón **Controles** está en la barra inferior, al lado del botón de recorrido **▶/Ⅱ**. El panel abre hacia arriba; la calidad, la versión y Más opciones están dentro de la tuerca **Exportar**.
 
+- **V-31.2026.12.06.14.28**: WTC orientado en diagonal en el sector Nueva Tajamar, Parque Titanium separado del Costanera, par de torres azules y referencia de Encomenderos. La vista Sector Tajamar muestra la estación Canal San Carlos entre el Costanera y el WTC. [Skyline](capturas/V-31.2026.12.06.14.28-sky.jpg) · [Sector Tajamar](capturas/V-31.2026.12.06.14.28-tajamar.jpg) · [Estación Tobalaba](capturas/V-31.2026.12.06.14.28-station.jpg)
 - **V-30.2026.12.06.12.54**: vehículos y peatones se dibujan según el encuadre y la distancia; se refinan las siluetas y reflejos de Gran Torre y Titanium y se detalla el paradero de Av. Vitacura. [Skyline 17:40](capturas/V-30.2026.12.06.12.54-skyline.jpg) · [Paradero Red](capturas/V-30.2026.12.06.12.54-vitacura.jpg)
 - **V-29.2026.12.06.11.27**: la corriente del Mapocho sigue el cauce de oriente a poniente; se corrigen las ondas y la espuma sin mover el río ni añadir audio. [Captura 17:40](capturas/V-29.2026.12.06.11.27.jpg) · [Detalle del Mapocho](capturas/V-29.2026.12.06.11.27-mapocho.jpg)
 - **V-28.2026.12.06.11.17**: menús completos sin desplazamiento interno, reloj a la vista, helicóptero en Titanium La Portada, aviones civiles, Luna y balizas rojas nocturnas. [Captura 17:40](capturas/V-28.2026.12.06.11.17.jpg) · [Noche](capturas/V-28.2026.12.06.11.17-noche.jpg) · [Helicóptero](capturas/V-28.2026.12.06.11.17-titanium.jpg)
@@ -135,6 +136,12 @@ El asfalto, el césped y las veredas tienen un grano sutil que pierde detalle a 
 ### Rendimiento gráfico
 
 El tránsito y los peatones siguen simulándose aunque no estén en cuadro. El renderizado agrupa y envía solo las instancias visibles, y reserva el detalle fino de ruedas, puertas y figuras para distancias próximas. El GIF usa su propia cámara y mantiene el detalle de lo que entra en su encuadre. En Chromium de prueba (1000 × 670, mismos encuadres, hora y calidad), se dibujaron alrededor de 19% menos triángulos en Skyline en calidad media, 16% menos en Nivel calle en calidad media y 24% menos en Tormenta en calidad baja frente a la V-29. Son conteos de renderizado, no mediciones de FPS en un teléfono.
+
+### Sector Tajamar, Vitacura y Encomenderos
+
+En **Vistas → Sector Tajamar** se ve el World Trade Center en diagonal y, entre él y el Costanera Center, la estación terminal **Tobalaba · Canal San Carlos**. Las tres torres de **Parque Titanium** quedan separadas más adelante, junto al Mapocho. La posición relativa sigue el [mapa del sector en OpenStreetMap](https://www.openstreetmap.org/#map=17/-33.4152/-70.6054); las calles y dimensiones de la maqueta siguen siendo interpretativas.
+
+Las dos torres azules son **Torre de la Costanera** y **Torre de Vitacura** (Av. Vitacura 2736), [diseñadas en conjunto por ASL Arquitectos](https://aslarquitectos.com/portfolio-item/torre-costanera/). También se distinguen el edificio CCU, el DoubleTree y el local de [Wendy’s de Encomenderos 300](https://www.wendys.cl/locales/) como referencias. La llegada del teleférico se contrastó con el [informe del MOP](https://concesiones.mop.gob.cl/uploads/sites/4/2026/10/Informe-Ejecutivo_Teleferico-Bicentenario-agosto2026.pdf#page=1). En la maqueta se elevó la pasarela para que no atraviese la cubierta de la estación. El trazado mostrado no es un plano de operación.
 
 ### Relieve detrás del skyline
 
