@@ -4,16 +4,19 @@
 
 Una maqueta interactiva del distrito financiero de Santiago de Chile entre el río Mapocho, el cerro San Cristóbal y la cordillera. La vista inicial parte al atardecer. Los hitos incluyen la Gran Torre Santiago, Titanium La Portada, Parque Titanium y el entorno de El Golf. La ubicación y los volúmenes son interpretativos: no es un plano topográfico ni una copia a escala de cada edificio.
 
-La cámara **Paradero Red** permite acercarse a un paradero de Av. Vitacura. Las micros se acercan a la vereda, abren las puertas y reanudan la marcha después del intercambio.
+La cámara **Paradero Red** permite acercarse a un paradero de Av. Vitacura. Las micros se acercan a la vereda y abren las puertas. La fila espera junto a la franja táctil; quienes siguen a pie pasan detrás del refugio. Una persona que baja de la micro camina hasta la cebra, espera su verde y cruza mientras los vehículos tienen el rojo. La cuadra incluye baldosas de distintos tamaños, accesos de vidrio y un plano ilustrativo de la red.
 
 **Escenas → Paisajes → Helicóptero en Titanium** encuadra la llegada, una breve parada y el despegue. La plataforma se inspira en el [helipuerto real de Titanium La Portada](https://aslarquitectos.com/portfolio-item/edificio-titanium-la-portada/); el aterrizaje y su trayectoria son una animación ficticia. Los aviones cruzan el cielo por intervalos; de noche aparecen la Luna y las balizas rojas. La Luna es ilustrativa, no una efeméride astronómica.
 
 Las ondas y la espuma del Mapocho se desplazan de oriente a poniente según el [trazado descrito por el Ministerio del Medio Ambiente](https://sistemahumedales.mma.gob.cl/HumedalesUrbanos/DetailsPublico/114). La velocidad es ilustrativa; la animación no representa caudales reales.
 
+![Sanhattan al atardecer: skyline desde la ribera](capturas/V-30.2026.12.06.12.54-skyline.jpg)
+
 ## Versiones
 
 Formato: `V-N.AAAA.MM.DD.HH.mm`, en hora local de Santiago (24 h). El botón **Controles** está en la barra inferior, al lado del botón de recorrido **▶/Ⅱ**. El panel abre hacia arriba; la calidad, la versión y Más opciones están dentro de la tuerca **Exportar**.
 
+- **V-30.2026.12.06.12.54**: vehículos y peatones se dibujan según el encuadre y la distancia; se refinan las siluetas y reflejos de Gran Torre y Titanium y se detalla el paradero de Av. Vitacura. [Skyline 17:40](capturas/V-30.2026.12.06.12.54-skyline.jpg) · [Paradero Red](capturas/V-30.2026.12.06.12.54-vitacura.jpg)
 - **V-29.2026.12.06.11.27**: la corriente del Mapocho sigue el cauce de oriente a poniente; se corrigen las ondas y la espuma sin mover el río ni añadir audio. [Captura 17:40](capturas/V-29.2026.12.06.11.27.jpg) · [Detalle del Mapocho](capturas/V-29.2026.12.06.11.27-mapocho.jpg)
 - **V-28.2026.12.06.11.17**: menús completos sin desplazamiento interno, reloj a la vista, helicóptero en Titanium La Portada, aviones civiles, Luna y balizas rojas nocturnas. [Captura 17:40](capturas/V-28.2026.12.06.11.17.jpg) · [Noche](capturas/V-28.2026.12.06.11.17-noche.jpg) · [Helicóptero](capturas/V-28.2026.12.06.11.17-titanium.jpg)
 - **V-27.2026.12.06.10.00**: se retira el sonido de la corriente del Mapocho; se conservan el tráfico, las sirenas y el clima. [Captura 17:40](capturas/V-27.2026.12.06.10.00.jpg)
@@ -128,6 +131,10 @@ La Gran Torre se modela como un obelisco de fachadas facetadas, según [sus arqu
 Cambios de trazado: las avenidas, veredas y cruces reservan un corredor que se contrasta con las huellas de edificios y zócalos. Las torres de Parque Titanium quedan en una manzana despejada para los buses; el tablero de la pasarela pasa por encima del tráfico. Las posiciones siguen siendo aproximadas, no datos de ingeniería.
 
 El asfalto, el césped y las veredas tienen un grano sutil que pierde detalle a distancia. Como referencia para las superficies y bordes se usó la [foto tomada desde el puente Padre Letelier](https://commons.wikimedia.org/wiki/File:Vista_Costanera_Center.jpg), manteniendo la lectura del cauce y el pavimento por separado.
+
+### Rendimiento gráfico
+
+El tránsito y los peatones siguen simulándose aunque no estén en cuadro. El renderizado agrupa y envía solo las instancias visibles, y reserva el detalle fino de ruedas, puertas y figuras para distancias próximas. El GIF usa su propia cámara y mantiene el detalle de lo que entra en su encuadre. En Chromium de prueba (1000 × 670, mismos encuadres, hora y calidad), se dibujaron alrededor de 19% menos triángulos en Skyline en calidad media, 16% menos en Nivel calle en calidad media y 24% menos en Tormenta en calidad baja frente a la V-29. Son conteos de renderizado, no mediciones de FPS en un teléfono.
 
 ### Relieve detrás del skyline
 
