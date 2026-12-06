@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="sanhattan-version" content="V-8.2026.12.06.02.35">
+<meta name="sanhattan-version" content="V-9.2026.12.06.03.06">
 <meta name="theme-color" content="#111d23">
 <meta name="description" content="Sanhattan en 3D: una maqueta interactiva de Santiago, el Mapocho y la cordillera de los Andes.">
-<title>Sanhattan · Santiago en 3D · V-8.2026.12.06.02.35</title>
+<title>Sanhattan · Santiago en 3D · V-9.2026.12.06.03.06</title>
 <style>
 :root{color-scheme:dark;--cream:#fcf3e8;--muted:#bfccd1;--glass:rgba(15,26,31,.87);--edge:rgba(229,239,243,.22);--accent:#ffd09b;font:14px/1.4 system-ui,sans-serif}*{box-sizing:border-box}body{margin:0;background:#1a262f;color:var(--cream);overflow:hidden}button,input,select{font:inherit}button,select{color:inherit;background:#1d2b31;border:1px solid var(--edge);border-radius:8px;cursor:pointer}button{padding:.53rem .73rem;min-height:35px}button:hover,select:hover{background:#30434b}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}select{padding:.4rem .5rem;max-width:100%}input[type=range]{width:100%;margin:.38rem 0 0;accent-color:var(--accent)}a{color:var(--accent)}canvas{width:100%;height:100%;display:block;touch-action:none}#viewport{position:fixed;inset:0;background:radial-gradient(ellipse at 64% 43%,#886e61,#252d3e 65%,#101922)}.brand,.panel,.views,.footer,.restore,.toast,.fallback{position:fixed;z-index:1}.brand{top:max(24px,env(safe-area-inset-top));left:max(32px,env(safe-area-inset-left));text-shadow:0 2px 24px #111b21,0 2px 3px #10191e}.micro{font-size:.68rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--accent)}h1{font-size:clamp(2.5rem,6.4vw,6.3rem);line-height:.91;letter-spacing:-.08em;margin:.28rem 0 .25rem;font-weight:750}.build-version{display:inline-block;font:650 .67rem/1.2 ui-monospace,monospace;letter-spacing:.04em;margin-left:.48rem;border:1px solid #f3dbc265;border-radius:4px;padding:.19rem .3rem;background:#14222ccc;color:#ffe1c5;vertical-align:.07em}.brand p{margin:.55rem 0;color:#fff3e8;font-size:clamp(.78rem,1.3vw,1rem);letter-spacing:.025em}.panel,.views,.footer,.restore,.toast,.fallback{border:1px solid var(--edge);box-shadow:0 7px 35px #070d174d;background:var(--glass);backdrop-filter:blur(14px);border-radius:14px}.panel{width:250px;right:max(20px,env(safe-area-inset-right));top:max(20px,env(safe-area-inset-top));max-height:calc(100dvh - 145px);overflow:auto}.panel summary{padding:12px 13px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;list-style:none;font-weight:650}.panel summary::-webkit-details-marker{display:none}.panel summary::after{content:"+";color:var(--accent)}.panel[open] summary::after{content:"−"}.panel .inner{border-top:1px solid var(--edge);padding:4px 13px 13px}.field{display:block;margin-top:9px}.split{display:flex;justify-content:space-between;gap:6px;align-items:center}.split output,.time,.fps{font:600 .78rem ui-monospace,monospace;color:var(--accent);font-variant-numeric:tabular-nums}.radio{display:grid;grid-template-columns:1fr 1fr;gap:7px}.radio label{display:grid;gap:4px;color:var(--muted);font-size:.82rem}.actions{display:flex;flex-wrap:wrap;gap:5px;margin-top:11px}.actions button{flex:auto;font-size:.8rem}.views{bottom:max(26px,env(safe-area-inset-bottom));left:50%;translate:-50% 0;display:flex;align-items:center;gap:6px;padding:6px;max-width:calc(100% - 22px);white-space:nowrap}.views button{background:transparent}.views button[aria-pressed=true]{background:#42382e}.views select{max-width:44vw}.footer{bottom:max(26px,env(safe-area-inset-bottom));left:max(25px,env(safe-area-inset-left));padding:.5rem .72rem;color:var(--muted);font-size:.73rem}.footer .fps{margin-left:.5rem;color:#d2e7eb}.restore{right:20px;top:20px;padding:9px 13px}.toast{bottom:85px;left:50%;translate:-50% 0;padding:8px 13px;text-align:center}.fallback{top:50%;left:50%;translate:-50% -50%;padding:1.5rem;width:min(25rem,90vw);text-align:center}.fallback strong{display:block;margin-bottom:.5rem}.label{position:fixed;z-index:0;pointer-events:none;font-size:.73rem;font-weight:600;padding:.3rem .48rem;border-radius:5px;background:#111c2bde;color:#fff3de;white-space:nowrap;border:1px solid #ffffff55;translate:-50% -100%}.label:after{content:"";position:absolute;left:50%;top:100%;height:var(--leader,13px);width:1px;background:#e8e6db99}.label[hidden],[hidden]{display:none!important}.mini{color:var(--muted);font-size:.74rem;margin:.65rem 0 0}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media(max-width:840px){.footer{display:none}}@media(max-width:620px){.brand{left:15px;top:max(16px,env(safe-area-inset-top))}.brand p{margin:.4rem 0}.panel{right:10px;top:103px;width:min(235px,calc(100vw - 20px));max-height:calc(100dvh - 184px)}.views{bottom:max(12px,env(safe-area-inset-bottom));font-size:.77rem}.views button{padding:.45rem .5rem}.label{font-size:.62rem}}@media(max-height:515px){.panel{top:10px;max-height:calc(100dvh - 75px)}.brand{top:10px;left:13px}h1{font-size:2.4rem}}
 </style>
@@ -14,7 +14,7 @@
 </head>
 <body>
 <div id="viewport" role="region" aria-label="Maqueta 3D de Santiago"></div>
-<header class="brand hud"><div class="micro" data-i="edition">Atlas urbano · 01</div><h1>SANHATTAN</h1><p>Santiago, Chile · 33.4° S, 70.6° W <span class="build-version">V-8.2026.12.06.02.35</span></p></header>
+<header class="brand hud"><div class="micro" data-i="edition">Atlas urbano · 01</div><h1>SANHATTAN</h1><p>Santiago, Chile · 33.4° S, 70.6° W <span class="build-version">V-9.2026.12.06.03.06</span></p></header>
 <details class="panel hud" id="settings"><summary data-i="settings">Controles</summary><div class="inner">
 <label class="field"><span class="split"><span data-i="hour">Hora local</span><output id="hourOut" for="hour">17:40</output></span><input id="hour" type="range" min="0" max="24" step="any" value="17.666667"></label>
 <label class="field"><span class="split"><span data-i="vehicles">Tráfico</span><output id="densityOut" for="density">65%</output></span><input id="density" type="range" min="0" max="100" value="65"></label>
@@ -102,7 +102,7 @@ fragmentShader:`varying vec3 vPos; uniform vec3 skyTop,skyLine,skyWarm,sunDir,mo
  eclipsedSky+=vec3(1.,.79,.50)*crescent*(1.-.61*cloudiness)*3.6;
  col=mix(col+normalGlow,eclipsedSky,eclipseActive);
  vec2 sa=floor(vec2(atan(d.z,d.x),asin(d.y))*370.);float stars=step(.993,hash(sa))*.38;
- col+=vec3(.48,.58,.8)*stars*night*smoothstep(.05,.33,h)*(1.-cloud)*(1.-smoothstep(.13,.96,cloudiness));
+ col+=vec3(.28,.36,.53)*stars*night*smoothstep(.05,.33,h)*(1.-cloud)*(1.-smoothstep(.13,.96,cloudiness));
  gl_FragColor=vec4(col,1.);
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
@@ -278,10 +278,13 @@ for(const side of [-1,1]){
  const shelf=x=>riverZ(x)+side*(riverHalf(x)+2.65);
  terrainStrips(-1870,1840,120,-1.9,x=>shelf(x)-.58,x=>shelf(x)+.58,mat.struct);
 }
+// Index two rows of actual river-side lamp coordinates, including gaps at bridges.
+const riverLanternData=new Float32Array(40*2*4);
+const riverLanterns=new T.DataTexture(riverLanternData,40,2,T.RGBAFormat,T.FloatType);
 const waterMat=new T.ShaderMaterial({
-uniforms:{sec,skyTop,skyLine,night,sunDir,wet,fogColor:{value:scene.fog.color},fogDensity:{value:scene.fog.density}},
+uniforms:{sec,skyTop,skyLine,night,sunDir,wet,riverLanterns:{value:riverLanterns},fogColor:{value:scene.fog.color},fogDensity:{value:scene.fog.density}},
 vertexShader:`varying vec3 wp;void main(){wp=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(wp,1.);}`,
-fragmentShader:`varying vec3 wp;uniform vec3 skyTop,skyLine,sunDir,fogColor;uniform float sec,night,wet,fogDensity;
+fragmentShader:`varying vec3 wp;uniform vec3 skyTop,skyLine,sunDir,fogColor;uniform float sec,night,wet,fogDensity;uniform sampler2D riverLanterns;
 float rZ(float x){return -78.+30.*sin((x+165.)/370.)+x*.045;}
 float rW(float x){return 25.+4.*cos(x/190.)+3.*sin(x/80.);}
 float wave(vec2 p){
@@ -296,15 +299,43 @@ vec3 sky=mix(skyLine,skyTop,clamp(reflect(-v,n).y,0.,1.));
 float zig=sin(wp.x*.018+a*.81+sin(wp.z*.057-sec*.25));
 float bank=abs(wp.z-rZ(wp.x))/rW(wp.x);
 vec3 silt=mix(vec3(.035,.071,.070),vec3(.10,.103,.078),.55+.45*zig);
-vec3 base=mix(silt,vec3(.010,.031,.044),night)*(1.-.32*smoothstep(.77,1.08,bank));
+vec3 base=mix(silt,vec3(.005,.009,.013),night)*(1.-.32*smoothstep(.77,1.08,bank));
 float gl=pow(max(dot(reflect(-sunDir,n),v),0.),34.);
 float rip=(.63+.37*sin(wp.x*.59+wp.z*.8-sec*3.4+a*.92))*(1.-smoothstep(190.,1090.,dist));
 float rougher=sin(wp.z*.77-wp.x*.29+sec*2.9+a*3.6)*sin(wp.x*.081+wp.z*.172-sec*.83);
 float breakers=smoothstep(.73,.99,rougher)*(.35+.65*sin(wp.z*.42+wp.x*.03)*sin(wp.z*.42+wp.x*.03));
 float foam=(smoothstep(.72,.97,sin(wp.x*.137-wp.z*.73-sec*1.5))*smoothstep(.89,1.,bank)+.58*breakers)*(1.-smoothstep(140.,660.,dist));
-float streak=pow(max(0.,cos((wp.x+wp.z*.49+a*39.)*.12)),10.)*night*fr;
-vec3 col=mix(base,sky*vec3(.64,.79,.88),fr*.41)+vec3(1.,.70,.39)*gl*(1.-night)*.54+a*.046+rip*.014+foam*.031;
-col+=vec3(.22,.145,.075)*streak*.42;
+vec3 reflectedLamp=vec3(0.);
+if(night>.04&&dist<870.){
+ // In a horizontal mirror, trace toward the virtual source below the water.
+ // Taking the short list near the back-projected x keeps the cost independent of lamp count.
+ float eye=max(.1,cameraPosition.y-wp.y);
+ for(int row=0;row<2;row++){
+  float h=row==0?12.36:6.72;
+  float sourceX=wp.x+(wp.x-cameraPosition.x)*h/eye;
+  float idx=floor((sourceX+(row==0?630.:718.))/(row==0?36.:39.)+.5);
+  for(int off=-1;off<=1;off++){
+   float slot=idx+float(off);
+   if(slot<0.||slot>39.)continue;
+   vec4 lamp=texture2D(riverLanterns,vec2((slot+.5)/40.,(float(row)+.5)*.5));
+   if(lamp.w<.5)continue;
+   float t=eye/(eye+lamp.y-wp.y);
+   vec2 center=mix(cameraPosition.xz,lamp.xz,t);
+   vec2 along=normalize(lamp.xz-cameraPosition.xz+vec2(.001));
+   vec2 delta=wp.xz-center;
+   float crossFlow=dot(delta,vec2(-along.y,along.x))+.65*a;
+   float rippleDistance=dot(delta,along);
+   float spread=1.+dist*.0015;
+   float gx=crossFlow/spread,gy=rippleDistance/(spread*5.5);
+   float shimmer=exp(-gx*gx-gy*gy);
+   float flash=smoothstep(-.35,.92,sin(rippleDistance*2.2+a*13.+sec*3.));
+   vec3 tint=row==0?vec3(1.,.51,.13):vec3(.46,.75,1.);
+   reflectedLamp+=tint*shimmer*flash*(row==0?.31:.28);
+  }
+ }
+}
+vec3 col=mix(base,sky*vec3(.64,.79,.88),fr*mix(.41,.17,night))+vec3(1.,.70,.39)*gl*(1.-night)*.54+(a*.046+rip*.014+foam*.031)*(1.-.69*night);
+col+=reflectedLamp*night*fr*(.85+.15*wet)*(1.-smoothstep(340.,870.,dist));
 col=mix(col,fogColor,1.-exp(-pow(dist*fogDensity,2.)));
 gl_FragColor=vec4(col,1.);
 #include <tonemapping_fragment>
@@ -356,12 +387,12 @@ land(675,5500,-5500,6100,136,205,andes,'andes');
 land(-2250,-370,150,1770,50,50,(x,z)=>hill(x,z,380,202,-970,655)+hill(x,z,255,111,-1390,760),'cerro');
 land(-2200,-645,-1600,-215,60,49,(x,z)=>hill(x,z,335,107,-1210,-510)+hill(x,z,240,63,-945,-390),'cerro');
 
-function glass(color,seed,rows,columns,tone=.74){
+function glass(color,seed,rows,columns,tone=.74,crown=0){
  const m=M(color,{metalness:.42,roughness:.44});
  m.onBeforeCompile=shader=>{
-  Object.assign(shader.uniforms,{uNight:night,uTwilight:skyLine,uWell:{value:seed},uRows:{value:rows},uCols:{value:columns},uTint:{value:new C(color)},uReflect:{value:tone}});
+  Object.assign(shader.uniforms,{uNight:night,uTwilight:skyLine,uWell:{value:seed},uRows:{value:rows},uCols:{value:columns},uTint:{value:new C(color)},uReflect:{value:tone},uCrown:{value:crown}});
   shader.vertexShader='varying vec2 vFacade; varying vec3 vFaPos;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvFacade=uv;vFaPos=(modelMatrix*vec4(position,1.)).xyz;');
-  shader.fragmentShader='varying vec2 vFacade; varying vec3 vFaPos; uniform float uNight,uWell,uRows,uCols,uReflect;uniform vec3 uTwilight,uTint; float rF(vec2 q){return fract(sin(dot(q,vec2(127.1,311.7))+uWell)*43758.5453);}\n'+shader.fragmentShader;
+  shader.fragmentShader='varying vec2 vFacade; varying vec3 vFaPos; uniform float uNight,uWell,uRows,uCols,uReflect,uCrown;uniform vec3 uTwilight,uTint; float rF(vec2 q){return fract(sin(dot(q,vec2(127.1,311.7))+uWell)*43758.5453);}\n'+shader.fragmentShader;
   shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
   vec2 cell=vFacade*vec2(uCols,uRows);vec2 part=fract(cell);vec2 cid=floor(cell);
   float aa=min(.44,fwidth(cell.x)),bb=min(.44,fwidth(cell.y));
@@ -376,9 +407,15 @@ function glass(color,seed,rows,columns,tone=.74){
   float az=pow(1.-max(0.,dot(normalize(vViewPosition),normal)),2.);
   float broad=clamp(.45+.24*sin(vFaPos.x*.008+vFacade.x*3.)+.25*cos(vFaPos.y*.023+vFaPos.z*.016),.08,1.);
   totalEmissiveRadiance+=mix(uTint,uTwilight,.75)*(1.-uNight*.84)*uReflect*(.21+.38*az)*broad*(1.-clamp(frame,0.,1.)*.8);
-  float office=step(.67,pane)*step(.06,part.x)*step(.12,part.y)*(1.-step(.73,part.y))*(1.-step(.86,part.x));
-  vec3 practical=mix(vec3(.94,.58,.25),vec3(.73,.87,1.),step(.82,pane));
-  totalEmissiveRadiance+=practical*mix(.055,office,farFade)*uNight*(.52+.48*pane);
+  float officeWing=rF(vec2(floor(cid.x*.25),cid.y));
+  float lateThreshold=mix(.42,.84,officeWing*.82+.08);
+  float office=step(lateThreshold,pane)*step(.06,part.x)*step(.12,part.y)*(1.-step(.73,part.y))*(1.-step(.86,part.x));
+  vec3 practical=mix(vec3(1.,.69,.37),vec3(.63,.82,1.),step(.53,officeWing));
+  totalEmissiveRadiance+=practical*mix(.045,office,farFade)*uNight*(.36+.68*pane);
+  float stripe=smoothstep(.09,.22,part.x)*(1.-smoothstep(.64,.89,part.x));
+  float litRow=smoothstep(282.65,283.4,vFaPos.y)*(1.-smoothstep(286.6,287.2,vFaPos.y));
+  totalEmissiveRadiance+=vec3(.51,.76,1.)*uCrown*uNight*litRow*(.21+.74*mix(.35,stripe,farFade));
+  
   `);
  };
  m.customProgramCacheKey=()=>'sanhattan-facade-v1';
@@ -425,7 +462,7 @@ box(mat.struct,19,19.8,38,23,1.7,17,gran,true);
 towerProfile(gran,[[17,52,49],[54,50.5,47.7],[121,47,44.8],[190,43.7,41.5],[244,41.1,38.9,1,0],[272,39.8,37.9,2,0],[288,37.6,35.7,3,0],[293,35.6,33.8,3,0]],glass('#49809c',44,60,17,1.44),mat.bright,.27);
 // The main rises almost continuously; its strip at the top is a shallow crown.
 for(const [y,w,d,x] of [[21,52.2,49.2,0],[120,47.1,44.9,0],[190,43.9,41.7,0],[244,41.2,39.0,1],[272,40.1,38.1,2]])towerProfile(gran,[[y-.14,w+.16,d+.16,x,0],[y+.16,w+.16,d+.16,x,0]],mat.struct,mat.struct,.27);
-towerProfile(gran,[[282.6,38.5,36.8,2.6,0],[287.2,37.8,36.0,2.9,0]],glass('#88b5c7',75,2,12,1.42),mat.struct,.27);
+towerProfile(gran,[[282.6,38.5,36.8,2.6,0],[287.2,37.8,36.0,2.9,0]],glass('#88b5c7',75,2,12,1.42,1.48),mat.struct,.27);
 const crownGlow=new T.MeshStandardMaterial({color:'#568b98',emissive:'#5d9dad',emissiveIntensity:.03,roughness:.4,metalness:.35});
 towerProfile(gran,[[293.05,35.6,33.8,3,0],[293.67,34.8,32.8,3,0]],crownGlow,crownGlow,.27);
 box(mat.struct,3,294,0,20,3.4,22,gran,true);
@@ -562,7 +599,11 @@ for(const [r,{half}] of roads.entries()){
   const xx=x+(side===1?8:0),zz=z(xx)+side*(half+4.7);
   if(crossing.some(q=>Math.abs(wing(q,zz)-xx)<11))continue;
   const hh=9+[.7,-.2,.2][r];
-  lampPosts.push([xx,hh/2,zz,.21,hh,.21]);lampArms.push([xx,hh,zz-side*1.8,.24,.24,3.8]);lampBulbs.push([xx,hh-.14,zz-side*3.4,.85,.17,1.3]);nightPools.push([xx,.128,zz-side*6.7,9.2,1,6]);
+  lampPosts.push([xx,hh/2,zz,.21,hh,.21]);lampArms.push([xx,hh,zz-side*1.8,.24,.24,3.8]);
+  const amber=r===0||((x+630)/36)%3!==1;
+  lampBulbs.push([xx,hh-.14,zz-side*3.4,.85,.17,1.3,0,amber?'#ffcf8b':'#c2deff']);
+  nightPools.push([xx,.128,zz-side*6.7,16.3,1,10.8,0,amber?'#ffc296':'#a5ceeb']);
+  if(r===0&&side===-1)riverLanternData.set([xx,hh-.14,zz-side*3.4,1],Math.round((x+630)/36)*4);
  }
 }
 for(const cx of crossing){
@@ -709,7 +750,8 @@ for(let x=-718;x<674;x+=39){
  const z=lowerPark(x,13.5);
  if(bridges.some(c=>Math.abs(x-wing(c,z))<16))continue;
  parkLights.push([x,2.0,z,.14,4,.14],[x,3.98,z+.36,.15,.15,.82]);
- lampBulbs.push([x,3.92,z+.69,.39,.135,.38]);nightPools.push([x,.116,z+.41,4.0,1,5.2]);
+ lampBulbs.push([x,3.92,z+.69,.39,.135,.38,0,'#c4e5ff']);nightPools.push([x,.116,z+.41,4.0,1,5.2,0,'#afd8fa']);
+ riverLanternData.set([x,3.92,z+.69,1],(40+Math.round((x+718)/39))*4);
  if(x%3)parkBenches.push([x,.55,lowerPark(x,8.45),1.96,.17,.43],[x,.91,lowerPark(x,8.13),1.95,.43,.10]);
 }
 const parkMarkings=[];
@@ -800,8 +842,32 @@ imesh(B,mat.metal,sideFurniture);imesh(B,mat.glassRoof,stopGlass);imesh(B,mat.st
 imesh(cylinder,mat.signal,stems);imesh(B,mat.signal,crossbars);
 const bulbMat=new T.MeshBasicMaterial({color:'#aea797',toneMapped:false});
 imesh(B,bulbMat,lampBulbs);
-const ppool=new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,uniforms:{night,wet},vertexShader:`varying vec2 st;void main(){st=uv;gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position.x,0.,position.y,1.);}`,fragmentShader:`varying vec2 st;uniform float night,wet;void main(){float d=length(st-.5)*2.;gl_FragColor=vec4(.96,.65,.33,pow(max(0.,1.-d),2.)*night*(.25+wet*.17));}`});
+riverLanterns.needsUpdate=true;
+const ppool=new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,uniforms:{night,wet},
+vertexShader:`varying vec2 st;varying vec3 glowTint;void main(){st=uv;glowTint=instanceColor;gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position.x,0.,position.y,1.);}`,
+fragmentShader:`varying vec2 st;varying vec3 glowTint;uniform float night,wet;void main(){float d=length(st-.5)*2.;gl_FragColor=vec4(glowTint,pow(max(0.,1.-d),2.)*night*(.57+wet*.17));
+#include <colorspace_fragment>
+}`});
 imesh(new T.PlaneGeometry(1,1),ppool,nightPools,{receive:false});
+
+// Optics for existing emitters, not extra scene lights. Depth testing hides each
+// halo behind buildings or trees, and projected size decreases with distance.
+const haloGeo=new T.BufferGeometry(), haloPos=[],haloTint=[];
+for(const s of lampBulbs){haloPos.push(s[0],s[1]-.13,s[2]);const c=new C(s[7]);haloTint.push(c.r,c.g,c.b);}
+haloGeo.setAttribute('position',new T.Float32BufferAttribute(haloPos,3));haloGeo.setAttribute('tint',new T.Float32BufferAttribute(haloTint,3));
+const haloSize={value:1};
+const haloMat=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,uniforms:{night,wet,haloSize,eclipseAmount},
+vertexShader:`attribute vec3 tint;varying vec3 lampTint;varying float attenuation;uniform float haloSize;void main(){
+ vec4 mv=modelViewMatrix*vec4(position,1.);float d=max(1.,-mv.z);lampTint=tint;attenuation=1.-smoothstep(420.,1820.,d);
+ gl_Position=projectionMatrix*mv;gl_PointSize=clamp(haloSize*6.5/d,3.4,31.);
+}`,
+fragmentShader:`varying vec3 lampTint;varying float attenuation;uniform float night,wet,eclipseAmount;void main(){
+ float r=length(gl_PointCoord-.5)*2.;float a=(.31*exp(-r*r*7.)+.71*exp(-r*r*44.))*(1.-smoothstep(.67,1.,r));
+ gl_FragColor=vec4(lampTint,a*attenuation*max(night,.55*eclipseAmount)*(.82+.18*wet));
+ #include <colorspace_fragment>
+}`});
+const lampHalos=new T.Points(haloGeo,haloMat);scene.add(lampHalos);
+lampHalos.onBeforeRender=(rr,ss,cc)=>{haloSize.value=rr.domElement.height*.5*cc.projectionMatrix.elements[5];};
 const redMat=new T.MeshBasicMaterial({color:'#9c2728'}), greenMat=new T.MeshBasicMaterial({color:'#3a8159'}), goldMat=new T.MeshBasicMaterial({color:'#b47736'});
 const signals=[];
 const signalGlass=new T.SphereGeometry(1,5,4);
@@ -1280,7 +1346,7 @@ function toggleFilm(on){
 }
 function togglePause(on){state.paused=on;el('pause').dataset.i=on?'play':'pause';press('pause',on);tr();}
 function clockText(t){const m=Math.round(t*60)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}
-const dayTop=new C('#6598bc'),dayLine=new C('#cbd8de'),evenTop=new C('#526e92'),evenLine=new C('#e7b392'),nightTop=new C('#121e34'),nightLine=new C('#435872'),warmSun=new C('#ed9b60'), whiteSun=new C('#fff0d9'), blueH=new C('#bdd7ff'),nightH=new C('#809dc1'), over=new C('#888f9c'), neutralSoil=new C('#c0aca0');
+const dayTop=new C('#6598bc'),dayLine=new C('#cbd8de'),evenTop=new C('#526e92'),evenLine=new C('#e7b392'),nightTop=new C('#0b1528'),nightLine=new C('#4b5466'),blueTwilight=new C('#295789'),blueHorizon=new C('#557e9a'),warmSun=new C('#ed9b60'), whiteSun=new C('#fff0d9'), blueH=new C('#bdd7ff'),nightH=new C('#809dc1'), over=new C('#888f9c'), neutralSoil=new C('#c0aca0');
 const refSunAt=16.75,moonAxis=new V(),moonUp=new V(0,1,0);
 const reducedEvent=matchMedia('(prefers-reduced-motion: reduce)');
 let eventLabel=null;
@@ -1332,6 +1398,8 @@ function applyAtmosphere(dt){
  const overcast=sm(.20,1,cloudiness.value);
  skyTop.value.copy(nightTop).lerp(dayTop,daylight).lerp(evenTop,warm*daylight*.64).lerp(over,overcast*daylight*.52);
  skyLine.value.copy(nightLine).lerp(dayLine,daylight).lerp(evenLine,warm*daylight*.79).lerp(over,overcast*.33);
+ const blueHour=sm(-.28,-.12,elevation)*(1.-sm(-.12,.13,elevation))*(1.-overcast*.70);
+ skyTop.value.lerp(blueTwilight,blueHour*.62);skyLine.value.lerp(blueHorizon,blueHour*.39);
  skyWarm.value.copy(warmSun).lerp(whiteSun,1-warm).multiplyScalar(.92-overcast*.65);
  sun.color.copy(whiteSun).lerp(warmSun,warm*.48).lerp(over,overcast*.55);
  sun.intensity=(.13+3.05*sm(-.10,.24,elevation))*(1-.76*overcast)*(1-.91*eclipseAmount.value);
@@ -1340,8 +1408,9 @@ function applyAtmosphere(dt){
  scene.fog.color.copy(skyLine.value).lerp(skyTop.value,.14).multiplyScalar(1-.53*eclipseAmount.value);
  scene.fog.density=.000175+.00041*state.haze**1.35+overcast*.00016;
  waterMat.uniforms.fogDensity.value=scene.fog.density;
- crownGlow.emissiveIntensity=.02+.51*night.value;
- bulbMat.color.set('#b7aa96').lerp(mixCol.set('#ffbd72'),night.value);
+ crownGlow.emissiveIntensity=.02+1.07*night.value;
+ lampHalos.visible=night.value>.02||eclipseAmount.value>.04;
+ bulbMat.color.set('#bcb7aa').lerp(mixCol.set('#ffffff'),Math.max(night.value,eclipseAmount.value*.52));
  headGlow.color.set('#c5c3b9').lerp(mixCol.set('#fff0bb'),night.value);
  rearGlow.color.set('#a65342').lerp(mixCol.set('#ff483d'),night.value);
  wetStripeMat.opacity=wet.value*(.12+.17*night.value);

@@ -8,6 +8,7 @@ Una maqueta interactiva del distrito financiero de Santiago de Chile entre el r�
 
 Formato: `V-N.AAAA.MM.DD.HH.mm`, en hora local de Santiago (24 h). El sello de la portada identifica la versión que está cargada.
 
+- **V-9.2026.12.06.03.06**: hora azul y noche con oficinas agrupadas, corona fría, faroles y reflejos ligados al cauce. [Captura 17:40](capturas/V-9.2026.12.06.03.06.jpg) · [Hora azul, 18:40](capturas/V-9.2026.12.06.03.06-hora-azul.jpg)
 - **V-8.2026.12.06.02.35**: paseo de ribera, ciclistas y peatones separados, cruces coordinados, agua menos uniforme y apoyo continuo bajo el punto de quiebre. [Captura](capturas/V-8.2026.12.06.02.35.jpg)
 - **V-7.2026.12.06.02.15**: descarga GIF por vista y superficies con detalle de pavimento. [Captura](capturas/V-7.2026.12.06.02.15.jpg)
 - **V-6.2026.12.06.02.12**: cables y cabinas con separación geométrica, eclipse solar y oscilación sísmica opcionales. [Captura](capturas/V-6.2026.12.06.02.12.jpg)
@@ -19,6 +20,9 @@ Formato: `V-N.AAAA.MM.DD.HH.mm`, en hora local de Santiago (24 h). El sello de l
 
 <details>
 <summary>Comparar capturas del skyline (17:40)</summary>
+
+**V-9.2026.12.06.03.06**  
+![Sanhattan al atardecer en la novena versión](capturas/V-9.2026.12.06.03.06.jpg)
 
 **V-8.2026.12.06.02.35**  
 ![Sanhattan, captura de la octava versión](capturas/V-8.2026.12.06.02.35.jpg)
@@ -54,7 +58,13 @@ Cambios de trazado: las avenidas, veredas y cruces reservan un corredor que se c
 
 El asfalto, el césped y las veredas tienen un grano sutil que pierde detalle a distancia. Como referencia para las superficies y bordes se usó la [foto tomada desde el puente Padre Letelier](https://commons.wikimedia.org/wiki/File:Vista_Costanera_Center.jpg), manteniendo la lectura del cauce y el pavimento por separado.
 
+### Noche y hora azul
+
+A las 18:40 del reloj de la maqueta se puede ver la transición al azul; a las 22:00 la ribera queda más oscura. Los edificios tienen franjas de oficinas con luces de distintas temperaturas y la Gran Torre un remate frío. Los faroles de ribera y avenidas existentes iluminan el pavimento con más contraste. Los destellos del agua dependen de la cámara, la ondulación y las posiciones de dos filas de faroles, con huecos en los cruces: no es un espejo perfecto ni una simulación fotométrica. La geometría, los carriles y el teleférico no cambiaron.
+
 ### Referencias y pauta de iteración
+
+- [Marco Nürnberger: hora azul en Santiago](https://commons.wikimedia.org/wiki/File:Blue_hour_in_Santiago_de_Chile.jpg) (2015), para el azul del cielo, el remate frío de la Gran Torre y las calles más cálidas. [Daniel Nussbaum: el Mapocho y Providencia de noche](https://commons.wikimedia.org/wiki/File:Santiago_de_Chile,_rio_Mapocho_y_Providencia_de_Noche_-_panoramio.jpg) (2012), para la diferencia entre el cauce oscuro y la iluminación de sus orillas. Las fotos son históricas y sirven como referencia visual, no como registro del alumbrado actual.
 
 - [Manuel Cañón P.: Mapocho y edificios de la Costanera](https://commons.wikimedia.org/wiki/File:Rio_Mapocho_y_edificios_de_La_Costanera_en_Santiago_-_panoramio.jpg) (2010), para textura del cauce y la baranda rojiza. El [plan de ciclovías Mapocho 42K](https://sustentable.vitacura.cl/wp-content/uploads/2021/03/MAPOCHO-42K.pdf) orienta la separación entre senda y ciclovía. Senderos, señales y mobiliario son interpretativos; no conforman un mapa de ruta. El paseo tiene ciclistas y gente caminando en bandas distintas y en los puentes ceden el paso al tráfico transversal.
 
