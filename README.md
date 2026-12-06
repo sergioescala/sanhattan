@@ -8,6 +8,7 @@ Una maqueta interactiva del distrito financiero de Santiago de Chile entre el r�
 
 Formato: `V-N.AAAA.MM.DD.HH.mm`, en hora local de Santiago (24 h). El sello de la portada identifica la versión que está cargada.
 
+- **V-16.2026.12.06.08.24**: ventanales oscuros de las micros Red, eclipse con Sol fijo, encuadres opcionales para los fenómenos, tormenta, audio urbano y controles reorganizados. [Captura 17:40](capturas/V-16.2026.12.06.08.24.jpg) · [Tormenta](capturas/V-16.2026.12.06.08.24-tormenta.jpg)
 - **V-15.2026.12.06.06.04**: laderas que descienden al valle sin bordes suspendidos y apoyos del teleférico nivelados con el terreno. [Captura 17:40](capturas/V-15.2026.12.06.06.04.jpg) · [Laderas desde Cabinas](capturas/V-15.2026.12.06.06.04-laderas.jpg)
 - **V-14.2026.12.06.05.32**: teleférico con cabinas redondeadas, vidrio panorámico, suspensión solidaria y cubierta curva en Canal San Carlos. [Captura 17:40](capturas/V-14.2026.12.06.05.32.jpg) · [Vista Cabinas](capturas/V-14.2026.12.06.05.32-cabinas.jpg)
 - **V-13.2026.12.06.05.04**: manzanas detrás del skyline, calles conectadas, patios arbolados y una transición más gradual desde los barrios hacia el terreno. [Captura 17:40](capturas/V-13.2026.12.06.05.04.jpg) · [Vista aérea, 12:00](capturas/V-13.2026.12.06.05.04-aerea.jpg)
@@ -26,6 +27,9 @@ Formato: `V-N.AAAA.MM.DD.HH.mm`, en hora local de Santiago (24 h). El sello de l
 
 <details>
 <summary>Comparar capturas del skyline (17:40)</summary>
+
+**V-16.2026.12.06.08.24**  
+![Sanhattan al atardecer en la decimosexta versión](capturas/V-16.2026.12.06.08.24.jpg)
 
 **V-15.2026.12.06.06.04**  
 ![Sanhattan al atardecer en la decimoquinta versión](capturas/V-15.2026.12.06.06.04.jpg)
@@ -85,6 +89,13 @@ El asfalto, el césped y las veredas tienen un grano sutil que pierde detalle a 
 ### Relieve detrás del skyline
 
 El horizonte tiene contrafuertes bajos y una línea posterior más ancha, con cumbres menos picudas y quebradas que separan las laderas. El blanco se reparte por altura y rugosidad; los flancos que se ven más empinados conservan roca visible. La vista **Cordillera** permite ver la separación de planos detrás de las torres. Es un relieve procedimental de referencia, no elevación topográfica ni posición exacta de cada cumbre. Cambiar el clima sigue controlando la nieve de la ciudad, no la de las cumbres distantes.
+
+### Escenas, controles y fenómenos
+
+- **Escenas** carga tres combinaciones de cámara, hora y clima: Atardecer en el Mapocho, Hora azul o Tormenta sobre Sanhattan. **Controles** deja a mano hora, clima y sonido. Los apartados plegables separan **Fenómenos**, **Tráfico y calidad** y **Capturas y más**.
+- En **Fenómenos**, la casilla **Vista mejorada** parte desactivada. Así, el eclipse y el sismo respetan el encuadre actual. Si se activa, el eclipse apunta la cámara al Sol sin cambiar su posición, y el sismo busca un encuadre con la Gran Torre y Titanium antes de iniciar la oscilación. Cuando el Sol está sobre el horizonte pero queda fuera de cuadro, **Ver el Sol** permite encuadrarlo manualmente.
+- **Clima** ofrece lluvia ligera, fuerte y tormenta eléctrica. **Sonido** está apagado al abrir; al activarlo, el ambiente urbano cambia con la altura de la cámara y la lluvia. La tormenta usa relámpagos aislados y truenos con un retardo aproximado por distancia. El modo de movimiento reducido desactiva los destellos y la oscilación sísmica. El GIF no lleva audio.
+- Las micros Red tienen ventanales oscuros de frente, atrás y en ambos costados, visibles en todos los niveles de calidad. Se contrastaron con la [fotografía de Carlos yo del C03 en Av. Vitacura](https://commons.wikimedia.org/wiki/File:Bus_C03_en_avenida_Vitacura,_Las_Condes,_Santiago_20231020.jpg).
 
 ### Laderas y apoyos
 
@@ -147,8 +158,8 @@ En cada iteración, toma primero una foto identificable y aproxima su punto de v
 - Arrastra para orbitar; usa la rueda o pellizca para acercarte. Usa Shift + arrastre, clic derecho o dos dedos para desplazar.
 - Elige **Skyline**, **Aérea**, **Mapocho**, **Nivel calle**, **Cordillera**, **Teleférico**, **Cabinas** o **Paseo ribereño**. **Cinemática** enlaza las vistas; vuelve a tomar control arrastrando.
 - Cambia la hora para ver cómo evoluciona la luz y se encienden oficinas y vehículos. **Reloj en marcha** activa el avance automático. Ajusta bruma, tráfico, clima y calidad en **Controles**. **Nieve** es un escenario opcional: cae y se acumula por etapas en veredas, techos y asfalto; el tránsito deja franjas menos cubiertas. Al cambiar de clima, la cobertura baja gradualmente.
-- En **Fenómeno**, el **Eclipse solar** cambia temporalmente de cámara para mostrar el disco y la corona, con oscurecimiento gradual. **Sismo simulado** balancea estructuras de manera breve y leve desde su base, sin dañar edificios ni mover la cámara. Es un efecto visual, no un modelo estructural. Con movimiento reducido no hay balanceo.
-- **Pausa** detiene el tiempo de la simulación sin bloquear la cámara. **Capturar PNG** descarga la vista sin controles. Para un GIF animado, elige cualquiera de las ocho vistas, abre **Controles** y pulsa **GIF de esta vista**. Captura un movimiento breve de cámara de unos seis segundos (480 × 270, 36 cuadros). No incluye la interfaz. Puedes cancelar la preparación y la vista previa queda disponible después. Puedes ocultar la interfaz, cambiar entre español e inglés o usar pantalla completa si el navegador la admite.
+- Los fenómenos son demostraciones visuales, no pronósticos ni modelos estructurales. El eclipse no aparece cuando el Sol está bajo el horizonte y el sismo no representa daños.
+- **Pausa** detiene el tiempo de la simulación sin bloquear la cámara. **Capturar PNG** descarga la vista sin controles. Para un GIF animado, elige cualquiera de las ocho vistas, abre **Controles → Capturas y más** y pulsa **GIF de esta vista**. Captura un movimiento breve de cámara de unos seis segundos (480 × 270, 36 cuadros). No incluye la interfaz. Puedes cancelar la preparación y la vista previa queda disponible después. Puedes ocultar la interfaz, cambiar entre español e inglés o usar pantalla completa si el navegador la admite.
 - Teclado: **1–7** cambia de vista, **flechas** orbitan, **+ / −** acercan y alejan, **Espacio** pausa y **H** oculta la interfaz. Si el sistema pide movimiento reducido, la simulación empieza en pausa.
 
 ## Proyecto
