@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="sanhattan-version" content="V-17.2026.12.06.08.35">
+<meta name="sanhattan-version" content="V-18.2026.12.06.08.43">
 <meta name="theme-color" content="#111d23">
 <meta name="description" content="Sanhattan en 3D: una maqueta interactiva de Santiago, el Mapocho y la cordillera de los Andes.">
-<title>Sanhattan · Santiago en 3D · V-17.2026.12.06.08.35</title>
+<title>Sanhattan · Santiago en 3D · V-18.2026.12.06.08.43</title>
 <style>
 :root{color-scheme:dark;--cream:#fcf3e8;--muted:#bfccd1;--glass:rgba(15,26,31,.87);--edge:rgba(229,239,243,.22);--accent:#ffd09b;font:14px/1.4 system-ui,sans-serif}*{box-sizing:border-box}body{margin:0;background:#1a262f;color:var(--cream);overflow:hidden}button,input,select{font:inherit}button,select{color:inherit;background:#1d2b31;border:1px solid var(--edge);border-radius:8px;cursor:pointer}button{padding:.53rem .73rem;min-height:35px}button:hover,select:hover{background:#30434b}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}select{padding:.4rem .5rem;max-width:100%}input[type=range]{width:100%;margin:.38rem 0 0;accent-color:var(--accent)}a{color:var(--accent)}canvas{width:100%;height:100%;display:block;touch-action:none}#viewport{position:fixed;inset:0;background:radial-gradient(ellipse at 64% 43%,#886e61,#252d3e 65%,#101922)}.brand,.panel,.views,.footer,.restore,.toast,.fallback{position:fixed;z-index:1}.brand{top:max(24px,env(safe-area-inset-top));left:max(32px,env(safe-area-inset-left));text-shadow:0 2px 24px #111b21,0 2px 3px #10191e}.micro{font-size:.68rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--accent)}h1{font-size:clamp(2.5rem,6.4vw,6.3rem);line-height:.91;letter-spacing:-.08em;margin:.28rem 0 .25rem;font-weight:750}.build-version{display:inline-block;font:650 .67rem/1.2 ui-monospace,monospace;letter-spacing:.04em;margin-left:.48rem;border:1px solid #f3dbc265;border-radius:4px;padding:.19rem .3rem;background:#14222ccc;color:#ffe1c5;vertical-align:.07em}.brand p{margin:.55rem 0;color:#fff3e8;font-size:clamp(.78rem,1.3vw,1rem);letter-spacing:.025em}.panel,.views,.footer,.restore,.toast,.fallback{border:1px solid var(--edge);box-shadow:0 7px 35px #070d174d;background:var(--glass);backdrop-filter:blur(14px);border-radius:14px}.panel{width:250px;right:max(20px,env(safe-area-inset-right));top:max(20px,env(safe-area-inset-top));max-height:calc(100dvh - 145px);overflow:auto}.panel summary{padding:12px 13px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;list-style:none;font-weight:650}.panel summary::-webkit-details-marker{display:none}.panel summary::after{content:"+";color:var(--accent)}.panel[open] summary::after{content:"−"}.panel .inner{border-top:1px solid var(--edge);padding:4px 13px 13px}.field{display:block;margin-top:9px}.split{display:flex;justify-content:space-between;gap:6px;align-items:center}.split output,.time,.fps{font:600 .78rem ui-monospace,monospace;color:var(--accent);font-variant-numeric:tabular-nums}.radio{display:grid;grid-template-columns:1fr 1fr;gap:7px}.radio label{display:grid;gap:4px;color:var(--muted);font-size:.82rem}.actions{display:flex;flex-wrap:wrap;gap:5px;margin-top:11px}.actions button{flex:auto;font-size:.8rem}.views{bottom:max(26px,env(safe-area-inset-bottom));left:50%;translate:-50% 0;display:flex;align-items:center;gap:6px;padding:6px;max-width:calc(100% - 22px);white-space:nowrap}.views button{background:transparent}.views button[aria-pressed=true]{background:#42382e}.views select{max-width:44vw}.footer{bottom:max(26px,env(safe-area-inset-bottom));left:max(25px,env(safe-area-inset-left));padding:.5rem .72rem;color:var(--muted);font-size:.73rem}.footer .fps{margin-left:.5rem;color:#d2e7eb}.restore{right:20px;top:20px;padding:9px 13px}.toast{bottom:85px;left:50%;translate:-50% 0;padding:8px 13px;text-align:center}.fallback{top:50%;left:50%;translate:-50% -50%;padding:1.5rem;width:min(25rem,90vw);text-align:center}.fallback strong{display:block;margin-bottom:.5rem}.label{position:fixed;z-index:0;pointer-events:none;font-size:.73rem;font-weight:600;padding:.3rem .48rem;border-radius:5px;background:#111c2bde;color:#fff3de;white-space:nowrap;border:1px solid #ffffff55;translate:-50% -100%}.label:after{content:"";position:absolute;left:50%;top:100%;height:var(--leader,13px);width:1px;background:#e8e6db99}.label[hidden],[hidden]{display:none!important}.mini{color:var(--muted);font-size:.74rem;margin:.65rem 0 0}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media(max-width:840px){.footer{display:none}}@media(max-width:620px){.brand{left:15px;top:max(16px,env(safe-area-inset-top))}.brand p{margin:.4rem 0}.panel{right:10px;top:103px;width:min(235px,calc(100vw - 20px));max-height:calc(100dvh - 184px)}.views{bottom:max(12px,env(safe-area-inset-bottom));font-size:.77rem}.views button{padding:.45rem .5rem}.label{font-size:.62rem}}@media(max-height:515px){.panel{top:10px;max-height:calc(100dvh - 75px)}.brand{top:10px;left:13px}h1{font-size:2.4rem}}
 
@@ -62,23 +62,44 @@ body:has(#scenesMenu[open]) .phenomenon-banner{visibility:hidden}
 .phenomenon-banner button{min-height:34px;background:var(--glass);font-size:.74rem}
 @media(max-width:620px){.brand .credit{font-size:.71rem}.phenomenon-banner{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 78px)}}
 @media(max-height:515px){.scene-menu>.list{max-height:64dvh}.phenomenon-banner{bottom:72px}}
+
+/* One heading row, with a compact trigger and its own independently scrolling panel. */
+.masthead{--edge-pad:32px;--gap:clamp(.6rem,1.6vw,1.5rem);--top-pad:24px;position:fixed;z-index:4;left:max(var(--edge-pad),env(safe-area-inset-left));top:max(var(--top-pad),env(safe-area-inset-top));max-width:calc(100vw - max(var(--edge-pad),env(safe-area-inset-left)) - max(var(--edge-pad),env(safe-area-inset-right)));display:grid;grid-template-columns:minmax(0,max-content) auto;gap:var(--gap);align-items:start}
+.masthead .brand{position:static;min-width:0}
+.masthead .brand h1{width:max-content}
+.masthead .panel{position:static;width:auto;max-height:none;overflow:visible;margin-top:clamp(.3rem,1.75vw,1.65rem);border-radius:10px;backdrop-filter:none}
+.masthead .panel > summary{min-height:40px;padding:9px 11px;gap:7px;font-size:.83rem;white-space:nowrap}
+.masthead .panel > summary::after{padding:0}
+.masthead .panel > .inner{position:absolute;z-index:1;right:0;top:calc(100% + 8px);width:min(286px,100%);max-height:calc(100dvh - 224px - env(safe-area-inset-bottom));overflow:auto;overscroll-behavior-y:contain;background:var(--glass);backdrop-filter:blur(14px);box-shadow:0 7px 35px #070d174d;border:1px solid var(--edge);border-radius:13px}
+@media(max-width:620px){
+ .masthead{--edge-pad:12px;--top-pad:15px;--gap:8px}
+ .masthead .brand h1{font-size:clamp(1.79rem,8.4vw,2.5rem)}
+ .masthead .panel{margin-top:2px}
+ .masthead .panel > summary{font-size:.79rem;padding:9px 9px}
+ .masthead .panel > .inner{max-height:calc(100dvh - 178px - env(safe-area-inset-bottom))}
+}
+@media(max-height:515px){
+ .masthead{--top-pad:10px;--edge-pad:12px}
+ .masthead .panel > .inner{max-height:calc(100dvh - 177px - env(safe-area-inset-bottom))}
+}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
 </head>
 <body>
 <div id="viewport" role="region" aria-label="Maqueta 3D de Santiago"></div>
-<header class="brand hud"><h1>SANHATTAN</h1><p>Santiago, Chile · 33.4° S, 70.6° W</p><p class="credit"><span data-i="credit">Hecho con ♥️ en Chile 🇨🇱 por</span> <a href="https://github.com/sergioescala" target="_blank" rel="noopener noreferrer">Sergio</a></p></header>
-<details class="panel hud" id="settings"><summary data-i="settings">Controles</summary><div class="inner">
+<div class="masthead hud"><header class="brand"><h1>SANHATTAN</h1><p>Santiago, Chile · 33.4° S, 70.6° W</p><p class="credit"><span data-i="credit">Hecho con ♥️ en Chile 🇨🇱 por</span> <a href="https://github.com/sergioescala" target="_blank" rel="noopener noreferrer">Sergio</a></p></header>
+<details class="panel" id="settings"><summary data-i="settings">Controles</summary><div class="inner">
 <div class="quick"><label class="field"><span class="split"><span data-i="hour">Hora local</span><output id="hourOut" for="hour">17:40</output></span><input id="hour" type="range" min="0" max="24" step="any" value="17.666667"></label><label class="field"><span data-i="weather">Clima</span><select id="weather"><option value="clear" data-i="clear">Despejado</option><option value="cloud" data-i="cloud">Nublado</option><option value="rain" data-i="rain">Lluvia ligera</option><option value="heavy" data-i="heavyRain">Lluvia fuerte</option><option value="storm" data-i="storm">Tormenta eléctrica</option><option value="snow" data-i="snow">Nieve</option></select></label><div id="snow-status" class="mini" hidden><span data-i="snowCover">Nieve acumulada</span>: <output id="snowOut" aria-live="off">0%</output></div><div class="quickTop"><button type="button" id="audio" aria-pressed="false" data-i="audioOff">Sonido: apagado</button></div></div>
 <details class="controlGroup" id="trafficGroup"><summary data-i="trafficMenu">Tráfico y calidad</summary><div class="body"><label class="field"><span class="split"><span data-i="vehicles">Tráfico</span><output id="densityOut" for="density">65%</output></span><input id="density" type="range" min="0" max="100" value="65"></label><label class="field"><span class="split"><span data-i="air">Bruma</span><output id="hazeOut" for="haze">28%</output></span><input id="haze" type="range" min="0" max="100" value="28"></label><label class="field"><span data-i="quality">Calidad</span><select id="quality"><option value="auto" data-i="auto">Adaptativa</option><option value="low" data-i="low">Baja</option><option value="med" data-i="med">Media</option><option value="high" data-i="high">Alta</option></select></label><div class="actions"><button id="labelsBtn" aria-pressed="true" data-i="labels">Rótulos</button><button id="cycle" aria-pressed="false" data-i="cycle">Reloj en marcha</button></div></div></details>
 <details class="controlGroup" id="exportsGroup"><summary data-i="exportsMenu">Capturas y más</summary><div class="body"><div class="actions"><button id="gif" data-i="gif">GIF de esta vista</button><button id="shot" data-i="shot">Capturar PNG</button><button id="full" data-i="full">Pantalla completa</button><button id="reset" data-i="reset">Restablecer</button><button id="hide" data-i="hide">Ocultar interfaz</button><button id="language" aria-label="Change language">EN</button></div><div id="gif-build" class="mini" role="status" hidden><span id="gif-status"></span> <button hidden id="gif-cancel" type="button" data-i="cancel">Cancelar</button></div><p class="mini" data-i="hint">Arrastra para orbitar. Rueda o pellizca para acercarte. Shift + arrastre para desplazar.</p></div></details>
-<div class="build-info"><span data-i="buildInfo">Versión</span><span class="build-version">V-17.2026.12.06.08.35</span></div>
-</div></details>
+<div class="build-info"><span data-i="buildInfo">Versión</span><span class="build-version">V-18.2026.12.06.08.43</span></div>
+</div></details></div>
 <div class="views hud">
 <label class="sr" for="view" data-i="view">Vista</label><select id="view"><option value="sky" data-i="sky">Skyline</option><option value="air" data-i="aerial">Aérea</option><option value="river" data-i="river">Mapocho</option><option value="street" data-i="street">Nivel calle</option><option value="andes" data-i="andes">Cordillera</option><option value="station" data-i="station">Teleférico</option><option value="cabincam" data-i="cabincam">Cabinas</option><option value="park" data-i="park">Paseo ribereño</option></select>
 <details class="scene-menu" id="scenesMenu"><summary data-i="scenes">Escenas</summary><div class="list">
 <div class="group-title" data-i="landscapes">Paisajes</div>
 <button type="button" data-scene="sunset" data-i="sunsetScene">Atardecer en el Mapocho</button>
+<button type="button" id="sunsetRun" data-i="sunsetRun">Atardecer acelerado</button>
 <button type="button" data-scene="blue" data-i="blueScene">Hora azul</button>
 <button type="button" data-scene="storm" data-i="stormScene">Tormenta sobre Sanhattan</button>
 <div class="group-title" data-i="phenomenaMenu">Fenómenos</div>
@@ -91,6 +112,7 @@ body:has(#scenesMenu[open]) .phenomenon-banner{visibility:hidden}
 </div>
 <div class="phenomenon-banner hud">
 <div id="phenomenon-status" class="mini" role="status" hidden></div>
+<div id="sunsetStatus" class="mini" role="status" hidden><span id="sunsetPhase"></span> <output id="sunsetClock" aria-live="off"></output></div>
 <button id="lookSun" type="button" hidden></button>
 <button id="stopEvent" type="button" data-i="endEvent" hidden>Terminar efecto</button>
 </div>
@@ -106,7 +128,8 @@ const translations={
 audioOn:['Sonido: activado','Sound: on'],audioOff:['Sonido: apagado','Sound: off'],audioUnavailable:['El audio no está disponible en este navegador','Audio is not available in this browser'],heavyRain:['Lluvia fuerte','Heavy rain'],storm:['Tormenta eléctrica','Thunderstorm'],
 phenomenaMenu:['Fenómenos','Phenomena'],trafficMenu:['Tráfico y calidad','Traffic and quality'],exportsMenu:['Capturas y más','Export and more'],
 enhancedView:['Vista mejorada','Enhanced view'],enhancedHint:['Encuadra el Sol o los edificios. Desactivada, mantiene tu vista.','Frames the Sun or buildings. Off keeps your current view.'],
-scenes:['Escenas','Scenes'],sunsetScene:['Atardecer en el Mapocho','Sunset on the Mapocho'],blueScene:['Hora azul','Blue hour'],stormScene:['Tormenta sobre Sanhattan','Storm over Sanhattan'],
+scenes:['Escenas','Scenes'],
+sunsetRun:['Atardecer acelerado','Sunset time-lapse'],sunsetGlow:['Atardecer · baja la luz','Sunset · daylight fades'],sunsetLights:['Atardecer · se enciende la ciudad','Sunset · the city lights up'],sunsetEnd:['Atardecer · la ciudad de noche','Sunset · the city at night'],endSunset:['Terminar atardecer','End sunset'],sunsetScene:['Atardecer en el Mapocho','Sunset on the Mapocho'],blueScene:['Hora azul','Blue hour'],stormScene:['Tormenta sobre Sanhattan','Storm over Sanhattan'],
 credit:['Hecho con ♥️ en Chile 🇨🇱 por','Made with ♥️ in Chile 🇨🇱 by'],buildInfo:['Versión','Version'],landscapes:['Paisajes','Landscapes'],endEvent:['Terminar efecto','End effect'],settings:['Controles','Controls'],hour:['Hora local','Local time'],vehicles:['Tráfico','Traffic'],air:['Bruma','Haze'],weather:['Clima','Weather'],clear:['Despejado','Clear'],cloud:['Nublado','Cloudy'],rain:['Lluvia ligera','Light rain'],snow:['Nieve','Snow'],snowCover:['Nieve acumulada','Snow cover'],phenomenon:['Fenómeno','Phenomenon'],none:['Ninguno','None'],eclipse:['Eclipse solar','Solar eclipse'],quake:['Sismo simulado','Earthquake simulation'],eclipseLook:['Ver el Sol','Look at the Sun'],eclipseBack:['Volver al encuadre','Return to previous view'],eclipseNight:['El Sol está bajo el horizonte','The Sun is below the horizon'],quakeFrame:['Sismo · buscando un encuadre fijo','Earthquake · finding a fixed view'],eclipseIn:['Eclipse · la Luna empieza a cubrir el Sol','Eclipse · the Moon begins to cover the Sun'],eclipseTotal:['Eclipse · máximo oscurecimiento','Eclipse · maximum obscuration'],eclipseOut:['Eclipse · vuelve la luz','Eclipse · daylight returns'],quakeIn:['Simulación · comienza la oscilación','Simulation · building sway begins'],quakeOut:['Simulación · la oscilación disminuye','Simulation · the sway settles'],reduced:['Movimiento reducido: sismo sin balanceo','Reduced motion: building sway disabled'],quality:['Calidad','Quality'],auto:['Adaptativa','Adaptive'],low:['Baja','Low'],med:['Media','Medium'],high:['Alta','High'],labels:['Rótulos','Labels'],cycle:['Reloj en marcha','Run clock'],shot:['Capturar PNG','Capture PNG'],gif:['GIF de esta vista','GIF of this view'],gifRendering:['Preparando GIF','Preparing GIF'],gifSaved:['GIF descargado','GIF downloaded'],gifError:['No se pudo exportar el GIF','Could not export GIF'],gifStopped:['Exportación cancelada','Export cancelled'],cancel:['Cancelar','Cancel'],full:['Pantalla completa','Fullscreen'],reset:['Restablecer','Reset'],hide:['Ocultar interfaz','Hide interface'],hint:['Arrastra para orbitar. Rueda o pellizca para acercarte. Shift + arrastre para desplazar.','Drag to orbit. Scroll or pinch to zoom. Shift + drag to pan.'],view:['Vista','View'],sky:['Skyline','Skyline'],aerial:['Aérea','Aerial'],river:['Mapocho','Mapocho River'],street:['Nivel calle','Street level'],andes:['Cordillera','Andes panorama'],station:['Teleférico','Cable car'],cabincam:['Cabinas','Gondolas'],park:['Paseo ribereño','Riverside walk'],film:['Cinemática','Cinematic'],pause:['Pausa','Pause'],play:['Reanudar','Resume'],model:['Maqueta interpretativa','Interpretive model'],restore:['Mostrar interfaz','Show interface'],loading:['Cargando Santiago…','Loading Santiago…'],unavailable:['No se pudo abrir la escena 3D','The 3D scene could not open'],cdn:['Verifica tu conexión a Internet y vuelve a cargar para descargar los módulos 3D.','Check your connection and reload to download the 3D modules.'],webgl:['Este navegador necesita WebGL 2 con aceleración gráfica activada. Prueba otro navegador o dispositivo.','This browser needs WebGL 2 with graphics acceleration. Try a different browser or device.'],captured:['PNG descargado.','PNG downloaded.'],nofull:['El navegador no permite pantalla completa aquí.','Fullscreen is unavailable here.'],lost:['El navegador perdió el contexto gráfico. Vuelve a cargar la página.','The graphics context was lost. Reload the page.'],loading_scene:['Preparando la escena 3D.','Preparing the 3D scene.']};
 let lang=0;
 function tr(){document.documentElement.lang=lang?'en':'es'; document.querySelectorAll('[data-i]').forEach(n=>{n.textContent=translations[n.dataset.i][lang]}); el('language').textContent=lang?'ES':'EN';el('language').setAttribute('aria-label',lang?'Cambiar a español':'Switch to English');}
@@ -2008,7 +2031,7 @@ const presets={
  station:{eye:[-79,52,-115],look:[29,33,72],fov:52},
  cabincam:{eye:cabinEye.toArray(),look:[cabinFocus.x,cabinFocus.y-2.25,cabinFocus.z],fov:55},
  park:{eye:[-257,1.86,walkTrack(-257)+.2],look:[-115,1.39,walkTrack(-115)+4.3],fov:62},
- quakeFrame:{eye:[63,5.3,-284],look:[45,101,64],fov:54}
+ quakeFrame:{eye:[33,19,505],look:[63,108,104],fov:58}
 };
 const fps=el('fps'), selected=el('view');
 const mobile=matchMedia('(max-width:620px)').matches;
@@ -2018,10 +2041,10 @@ let speedDt=0,smoothMS=19,perfSec=0,autoWarm=0,perfLast=0,fly=null,filmAt=0,film
 const route=['sky','river','park','station','street','air','andes','sky'];
 const projection=new V();
 function gotoView(key,instant=false){
- const d=presets[key]; if(!d)return;
+ const d=presets[key]; if(!d)return;sunsetFramed=false;
  if(key!=='quakeFrame'){if(state.phenomenon==='quake'&&quakeGuided)setPhenomenon('none');leaveSunView(false);quakeFramed=false;selected.value=key;}
  const pos=new V(...d.eye),target=new V(...d.look);let viewFov=d.fov;
- if(key==='quakeFrame'&&innerWidth/innerHeight<.98){pos.set(64,5.3,-379);target.set(65,89,64);viewFov=mix(91,54,sm(.46,.98,innerWidth/innerHeight));}
+ if(key==='quakeFrame'&&innerWidth/innerHeight<.98){pos.set(33,24,505);target.set(62,103,101);viewFov=mix(90,58,sm(.45,.98,innerWidth/innerHeight));}
  if(innerWidth/innerHeight<.98&&key!=='street'&&key!=='park'&&key!=='quakeFrame'){
   const portrait=1+(.98-innerWidth/innerHeight)*.6;
   const a=pos.clone().sub(target);a.x*=1.17*portrait;a.z*=1.29*portrait;a.y*=1.23*portrait;pos.copy(target).add(a);
@@ -2040,7 +2063,7 @@ function updateCamera(dt){
  }
  const firstPerson=selected.value==='street'||selected.value==='park'||selected.value==='cabincam';
  const poseLocked=state.phenomenon==='quake'&&quakeGuided&&!fly;
- ctr.maxPolarAngle=(sunBookmark?.965:quakeFramed?.66:firstPerson?.4999:.487)*PI;
+ ctr.maxPolarAngle=(sunBookmark||sunsetFramed?.965:quakeFramed?.66:firstPerson?.4999:.487)*PI;
  if(fly||!poseLocked)ctr.update();else camera.lookAt(ctr.target);
  skies.position.copy(camera.position);
 }
@@ -2079,19 +2102,89 @@ function leaveSunView(restore){
  camera.position.copy(saved.pos);ctr.target.copy(saved.target);
  camera.fov=saved.fov;camera.updateProjectionMatrix();ctr.update();
 }
+// Pick an eye on the sunward side of the district and aim between the
+// horizon and the existing Sun. The light direction and clock never change.
+function eclipseCityShot(){
+ const d=sunDir.value, heading=new V(d.x,0,d.z).normalize();
+ const across=new V(-heading.z,0,heading.x);
+ const portrait=innerWidth/innerHeight<.98;
+ const center=new V(47,41,104);
+ const anchor=center.clone().addScaledVector(heading,portrait?-840:-690);
+ anchor.y=(portrait?63:53)+36*(1-sm(.045,.24,d.y));
+ const along=Math.hypot(d.x,d.z), rise=d.y/Math.max(.001,along);
+ const offsets=portrait?[68,-68,132,-132,197,-197,260,-260]:[84,-84,145,-145,210,-210,270,-270];
+ function clearSky(o){
+  return !swayGroups.some(({g,height})=>{
+   const x=g.position.x-o.x,z=g.position.z-o.z;
+   const ahead=x*heading.x+z*heading.z;
+   const beside=Math.abs(x*across.x+z*across.z);
+   return ahead>0&&beside<52&&o.y+Math.max(0,ahead-40)*rise<height+12;
+  });
+ }
+ const options=offsets.map(shift=>anchor.clone().addScaledVector(across,shift));
+ const pos=options.find(clearSky)||options.at(-1);
+ const altitude=Math.asin(d.y);
+ const cityDirection=center.clone().sub(pos).normalize();
+ const target=cityDirection.lerp(d,.44).normalize().multiplyScalar(440).add(pos);
+ const fov=(portrait?54:47)+Math.max(0,altitude-.12)*(portrait?46:44);
+ return {pos,target,fov};
+}
 function aimSun(){
  if(state.phenomenon!=='eclipse'||sunBookmark||sunDir.value.y<=.016)return;
  sunBookmark={pos:camera.position.clone(),target:ctr.target.clone(),fov:camera.fov};
- const pos=camera.position.clone(),target=pos.clone().addScaledVector(sunDir.value,320);
- if(reducedEvent.matches){fly=null;ctr.target.copy(target);ctr.maxPolarAngle=.965*PI;ctr.update();}
- else fly={start:pos.clone(),from:ctr.target.clone(),pos,target,fov:camera.fov,wantFov:camera.fov,k:0,duration:.88};
+ const {pos,target,fov}=eclipseCityShot();
+ if(reducedEvent.matches){fly=null;camera.position.copy(pos);ctr.target.copy(target);camera.fov=fov;camera.updateProjectionMatrix();ctr.maxPolarAngle=.965*PI;ctr.update();}
+ else fly={start:camera.position.clone(),from:ctr.target.clone(),pos,target,fov:camera.fov,wantFov:fov,k:0,duration:.96};
  updateSunControl();
 }
 sunButton.addEventListener('click',()=>{if(sunBookmark){leaveSunView(true);updateSunControl();}else aimSun();});
 const reducedEvent=matchMedia('(prefers-reduced-motion: reduce)');
 let eventLabel=null;
+let sunsetPass=null,sunsetFramed=false;
+function syncSunsetStop(key){
+ const b=el('stopEvent');b.dataset.i=key;b.textContent=translations[key][lang];
+}
+function stopSunset(){
+ if(!sunsetPass)return;
+ sunsetPass=null;
+ const n=el('sunsetStatus');n.hidden=true;delete el('sunsetPhase').dataset.i;
+ syncSunsetStop('endEvent');el('stopEvent').hidden=state.phenomenon==='none';
+}
+function syncSunsetTime(h){
+ state.clock=h;el('hour').value=h;el('hourOut').value=clockText(h);
+}
+function beginSunset(){
+ setPhenomenon('none');toggleFilm(false);
+ state.running=false;press('cycle',false);
+ state.weather='clear';el('weather').value='clear';
+ syncSunsetTime(16.72);
+ sunsetPass={elapsed:0};
+ applyAtmosphere(1);
+ const {pos,target,fov}=eclipseCityShot();
+ selected.value='sky';sunsetFramed=true;quakeFramed=false;
+ if(reducedEvent.matches){
+  fly=null;camera.position.copy(pos);ctr.target.copy(target);
+  camera.fov=fov;camera.updateProjectionMatrix();ctr.maxPolarAngle=.965*PI;ctr.update();
+ }else fly={start:camera.position.clone(),from:ctr.target.clone(),pos,target,fov:camera.fov,wantFov:fov,k:0,duration:.96};
+ syncSunsetStop('endSunset');el('stopEvent').hidden=false;
+ sceneMenu.open=false;
+ if(innerWidth<700)el('settings').open=false;
+ sceneButton.focus({preventScroll:true});
+ updateSunset(0);
+}
+function updateSunset(dt){
+ if(!sunsetPass)return;
+ const t=(sunsetPass.elapsed+=dt),q=clamp(t/26,0,1);
+ syncSunsetTime(mix(16.72,19.34,q));
+ const label=q<.54?'sunsetGlow':q<1?'sunsetLights':'sunsetEnd';
+ const n=el('sunsetPhase');
+ if(n.dataset.i!==label){el('sunsetStatus').hidden=false;n.dataset.i=label;n.textContent=translations[label][lang];}
+ el('sunsetClock').value=clockText(state.clock);
+ if(t>=30)stopSunset();
+}
 function setPhenomenon(kind){
  if(!['none','eclipse','quake'].includes(kind))return;
+ stopSunset();
  const previous=state.phenomenon;
  if(previous==='eclipse'&&kind!=='eclipse')leaveSunView(true);
  if(previous==='quake'&&quakeGuided){fly=null;ctr.enabled=true;}
@@ -2259,6 +2352,7 @@ function draw(timestamp){
  }
  sec.value=state.real;
  updateStorm(state.real);mixCityAudio();
+ updateSunset(dt);
  progressPhenomenon(dt);
  applyAtmosphere(dt);
  if(simDt||speedDt===0){updateFleet(simDt,state.real,state.density,qualityDetail);updatePeople(state.real,qualityDetail);progressBikeWalk(simDt,state.real,qualityDetail);updateCable(state.real);
@@ -2287,7 +2381,7 @@ function draw(timestamp){
 }
 selected.addEventListener('change',()=>{const key=selected.value;if(state.phenomenon==='quake')setPhenomenon('none');leaveSunView(false);toggleFilm(false);gotoView(key)});
 ctr.addEventListener('start',()=>{fly=null;leaveSunView(false);if(state.cin)toggleFilm(false)});
-el('hour').addEventListener('input',e=>{state.clock=+e.target.value;el('hourOut').value=clockText(state.clock)});
+el('hour').addEventListener('input',e=>{stopSunset();state.clock=+e.target.value;el('hourOut').value=clockText(state.clock)});
 el('haze').addEventListener('input',e=>{state.haze=+e.target.value*.01;el('hazeOut').value=e.target.value+'%'});
 el('density').addEventListener('input',e=>{state.density=+e.target.value*.01;el('densityOut').value=e.target.value+'%';speedDt=0});
 el('phenomenon').addEventListener('change',e=>setPhenomenon(e.target.value));
@@ -2298,6 +2392,7 @@ document.addEventListener('visibilitychange',()=>{
  if(citySound)citySound.master.gain.setTargetAtTime(document.hidden||!soundWanted?0:.58,citySound.ctx.currentTime,.11);
 });
 const sceneMenu=el('scenesMenu'),sceneButton=sceneMenu.querySelector('summary');
+el('sunsetRun').addEventListener('click',beginSunset);
 for(const b of sceneMenu.querySelectorAll('button[data-event]'))b.addEventListener('click',()=>{
  setPhenomenon(b.dataset.event);
  sceneMenu.open=false;
@@ -2505,7 +2600,7 @@ document.addEventListener('keydown',e=>{
 window.addEventListener('resize',()=>{for(const l of labels){l.width=l.height=null;}resize();});
 document.addEventListener('visibilitychange',()=>{lastTs=0;smoothMS=19});
 
-if(innerWidth>=760&&innerHeight>=610)el('settings').open=true;
+// Open on demand so the title and scene stay uncluttered on every screen.
 resize();
 if(mobile){renderer.shadowMap.enabled=false;sun.castShadow=false;qualityDetail=0}
 gotoView('sky',true);

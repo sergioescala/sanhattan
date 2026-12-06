@@ -6,8 +6,9 @@ Una maqueta interactiva del distrito financiero de Santiago de Chile entre el r�
 
 ## Versiones
 
-Formato: `V-N.AAAA.MM.DD.HH.mm`, en hora local de Santiago (24 h). La versión cargada aparece al pie del panel **Controles**.
+Formato: `V-N.AAAA.MM.DD.HH.mm`, en hora local de Santiago (24 h). El botón **Controles** está al lado del título. El panel abre hacia abajo y muestra la versión cargada al pie.
 
+- **V-18.2026.12.06.08.43**: Controles junto al título, encuadres guiados más urbanos y atardecer acelerado. [Captura 17:40](capturas/V-18.2026.12.06.08.43.jpg) · [Controles abiertos](capturas/V-18.2026.12.06.08.43-controles.jpg) · [Eclipse](capturas/V-18.2026.12.06.08.43-eclipse.jpg) · [Atardecer acelerado](capturas/V-18.2026.12.06.08.43-atardecer.jpg)
 - **V-17.2026.12.06.08.35**: firma bajo el título, versión dentro de Controles y menú Escenas con paisajes y fenómenos separados. [Captura 17:40](capturas/V-17.2026.12.06.08.35.jpg) · [Menú Escenas](capturas/V-17.2026.12.06.08.35-escenas.jpg)
 - **V-16.2026.12.06.08.24**: ventanales oscuros de las micros Red, eclipse con Sol fijo, encuadres opcionales para los fenómenos, tormenta, audio urbano y controles reorganizados. [Captura 17:40](capturas/V-16.2026.12.06.08.24.jpg) · [Tormenta](capturas/V-16.2026.12.06.08.24-tormenta.jpg)
 - **V-15.2026.12.06.06.04**: laderas que descienden al valle sin bordes suspendidos y apoyos del teleférico nivelados con el terreno. [Captura 17:40](capturas/V-15.2026.12.06.06.04.jpg) · [Laderas desde Cabinas](capturas/V-15.2026.12.06.06.04-laderas.jpg)
@@ -28,6 +29,9 @@ Formato: `V-N.AAAA.MM.DD.HH.mm`, en hora local de Santiago (24 h). La versión c
 
 <details>
 <summary>Comparar capturas del skyline (17:40)</summary>
+
+**V-18.2026.12.06.08.43**  
+![Sanhattan al atardecer en la decimoctava versión](capturas/V-18.2026.12.06.08.43.jpg)
 
 **V-17.2026.12.06.08.35**  
 ![Sanhattan al atardecer en la decimoséptima versión](capturas/V-17.2026.12.06.08.35.jpg)
@@ -96,8 +100,8 @@ El horizonte tiene contrafuertes bajos y una línea posterior más ancha, con cu
 
 ### Escenas, controles y fenómenos
 
-- En **Escenas → Paisajes** están Atardecer en el Mapocho, Hora azul y Tormenta sobre Sanhattan. En **Escenas → Fenómenos** están Eclipse solar y Sismo simulado. **Controles** agrupa hora, clima, sonido, tráfico, calidad y capturas.
-- En **Escenas → Fenómenos**, la casilla **Vista mejorada** parte desactivada. Así, el eclipse y el sismo respetan el encuadre actual. Si se activa, el eclipse apunta la cámara al Sol sin cambiar su posición, y el sismo busca un encuadre con la Gran Torre y Titanium antes de iniciar la oscilación. Cuando el Sol está sobre el horizonte pero queda fuera de cuadro, **Ver el Sol** permite encuadrarlo manualmente. **Terminar efecto** vuelve al estado normal sin abrir el menú.
+- En **Escenas → Paisajes** están Atardecer en el Mapocho, **Atardecer acelerado**, Hora azul y Tormenta sobre Sanhattan. Atardecer acelerado avanza de las 16:43 a las 19:20 en unos 26 segundos y deja unos segundos para ver las luces encendidas. Se puede terminar antes o tomar control con el deslizador de hora. En **Escenas → Fenómenos** están Eclipse solar y Sismo simulado. **Controles** agrupa hora, clima, sonido, tráfico, calidad y capturas.
+- En **Escenas → Fenómenos**, la casilla **Vista mejorada** parte desactivada. Así, el eclipse y el sismo respetan el encuadre actual. Si se activa, el eclipse mantiene el Sol en su posición y encuadra también el distrito para mostrar cómo se oscurece. El sismo usa un corredor urbano con la Gran Torre y Titanium, con cámara fija durante la oscilación. Cuando el Sol está sobre el horizonte pero queda fuera de cuadro, **Ver el Sol** permite encuadrarlo manualmente. **Terminar efecto** vuelve al estado normal sin abrir el menú.
 - **Clima** ofrece lluvia ligera, fuerte y tormenta eléctrica. **Sonido** está apagado al abrir; al activarlo, el ambiente urbano cambia con la altura de la cámara y la lluvia. La tormenta usa relámpagos aislados y truenos con un retardo aproximado por distancia. El modo de movimiento reducido desactiva los destellos y la oscilación sísmica. El GIF no lleva audio.
 - Las micros Red tienen ventanales oscuros de frente, atrás y en ambos costados, visibles en todos los niveles de calidad. Se contrastaron con la [fotografía de Carlos yo del C03 en Av. Vitacura](https://commons.wikimedia.org/wiki/File:Bus_C03_en_avenida_Vitacura,_Las_Condes,_Santiago_20231020.jpg).
 
