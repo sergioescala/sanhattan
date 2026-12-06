@@ -8,6 +8,7 @@ Una maqueta interactiva del distrito financiero de Santiago de Chile entre el r�
 
 Formato: `V-N.AAAA.MM.DD.HH.mm`, en hora local de Santiago (24 h). El sello de la portada identifica la versión que está cargada.
 
+- **V-5.2026.12.06.02.05**: carriles despejados, MUT, Torre de la Industria y pasarela elevada con rótulos. [Captura](capturas/V-5.2026.12.06.02.05.jpg)
 - **V-4.2026.12.06.01.59**: World Trade Center Santiago, estación Canal San Carlos y cabinas animadas del Teleférico Bicentenario. [Captura](capturas/V-4.2026.12.06.01.59.jpg)
 - **V-3.2026.12.06.01.56**: perspectiva y torres contrastadas con fotos, peatones con paso animado, buses Red y nieve opcional acumulativa. [Captura](capturas/V-3.2026.12.06.01.56.jpg)
 - **V-2.2026.12.06.01.49**: perfiles y fachadas más variados, una ribera más detallada y nuevo relieve de la cordillera. [Captura](capturas/V-2.2026.12.06.01.49.jpg)
@@ -15,6 +16,9 @@ Formato: `V-N.AAAA.MM.DD.HH.mm`, en hora local de Santiago (24 h). El sello de l
 
 <details>
 <summary>Comparar capturas del skyline (17:40)</summary>
+
+**V-5.2026.12.06.02.05**  
+![Sanhattan, captura de la quinta versión](capturas/V-5.2026.12.06.02.05.jpg)
 
 **V-4.2026.12.06.01.59**  
 ![Sanhattan, captura de la cuarta versión](capturas/V-4.2026.12.06.01.59.jpg)
@@ -34,7 +38,13 @@ Formato: `V-N.AAAA.MM.DD.HH.mm`, en hora local de Santiago (24 h). El sello de l
 
 La Gran Torre se modela como un obelisco de fachadas facetadas, según [sus arquitectos](https://pcparch.com/work/gran-torre-santiago). Titanium La Portada tiene un perfil más redondeado y ancho, y las tres torres de [Parque Titanium](https://aslarquitectos.com/portfolio-item/parque-titanium/) comparten el zócalo verde. Las ubicaciones y proporciones del entorno siguen siendo aproximadas. No se usan fotos como texturas: las capturas del historial son renders de la escena. La estación Canal San Carlos y el tramo de teleférico visible cerca de Costanera se muestran como reconstrucción aproximada, no como indicación de servicio.
 
+Cambios de trazado: las avenidas, veredas y cruces reservan un corredor que se contrasta con las huellas de edificios y zócalos. Las torres de Parque Titanium quedan en una manzana despejada para los buses; el tablero de la pasarela pasa por encima del tráfico. Las posiciones siguen siendo aproximadas, no datos de ingeniería.
+
 ### Referencias y pauta de iteración
+
+- [MUT: Jardín del Mercado](https://mut.cl/es/el-jardin-del-mercado-el-corazon-verde-de-mut/) y [descripción del proyecto](https://premioaporteurbano.cl/index.php/proyectos/mercado-urbano-tobalaba-mut), para el mercado, sus cuatro volúmenes y su terraza plantada. [Foto exterior de Canal 13](https://www.13.cl/c/programas/espacio-13c/el-mercado-urbano-tobalaba-esta-pronto-a-inaugurarse-revisa-sus-secretos-en).
+- [Carlos yo: Torre de la Industria](https://commons.wikimedia.org/wiki/File:Torre_de_la_Industria.jpg), para el perfil escalonado y su remate piramidal.
+- [Antecedentes de la vialidad del Costanera, SEA](https://infofirma.sea.gob.cl/DocumentosSEA/MostrarDocumento?docId=c0%2F1f%2F5da70a3d2e12a883d9f18535862a5200d57b), para corredores peatonales elevados en el entorno del mall.
 
 - [World Trade Centers Association: WTC Santiago](https://www.wtca.org/locations/world-trade-center-santiago) y [fotografía de Rodrigo Fernández](https://commons.wikimedia.org/wiki/File:Edificio_World_Trade_Center_f00.jpg), para distinguir el pórtico claro, el paño de vidrio y el volumen central.
 - [MOP: plano y fotografías del Teleférico Bicentenario](https://concesiones.mop.gob.cl/uploads/sites/4/2026/10/Informe-Ejecutivo_Teleferico-Bicentenario-agosto2026.pdf), para la estación Canal San Carlos, los pilares y el cambio de dirección. Solo se ha recreado el tramo visible cerca del sector; no están modeladas todas las estaciones ni se usa esta animación para indicar el estado del servicio.
