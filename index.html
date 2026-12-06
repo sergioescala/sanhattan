@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="sanhattan-version" content="V-25.2026.12.06.09.34">
+<meta name="sanhattan-version" content="V-26.2026.12.06.09.37">
 <meta name="theme-color" content="#111d23">
 <meta name="description" content="Sanhattan en 3D: una maqueta interactiva de Santiago, el Mapocho y la cordillera de los Andes.">
-<title>Sanhattan · Santiago en 3D · V-25.2026.12.06.09.34</title>
+<title>Sanhattan · Santiago en 3D · V-26.2026.12.06.09.37</title>
 <style>
 :root{color-scheme:dark;--cream:#fcf3e8;--muted:#bfccd1;--glass:rgba(15,26,31,.87);--edge:rgba(229,239,243,.22);--accent:#ffd09b;font:14px/1.4 system-ui,sans-serif}*{box-sizing:border-box}body{margin:0;background:#1a262f;color:var(--cream);overflow:hidden}button,input,select{font:inherit}button,select{color:inherit;background:#1d2b31;border:1px solid var(--edge);border-radius:8px;cursor:pointer}button{padding:.53rem .73rem;min-height:35px}button:hover,select:hover{background:#30434b}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}select{padding:.4rem .5rem;max-width:100%}input[type=range]{width:100%;margin:.38rem 0 0;accent-color:var(--accent)}a{color:var(--accent)}canvas{width:100%;height:100%;display:block;touch-action:none}#viewport{position:fixed;inset:0;background:radial-gradient(ellipse at 64% 43%,#886e61,#252d3e 65%,#101922)}.brand,.panel,.views,.footer,.restore,.toast,.fallback{position:fixed;z-index:1}.brand{top:max(24px,env(safe-area-inset-top));left:max(32px,env(safe-area-inset-left));text-shadow:0 2px 24px #111b21,0 2px 3px #10191e}.micro{font-size:.68rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--accent)}h1{font-size:clamp(2.5rem,6.4vw,6.3rem);line-height:.91;letter-spacing:-.08em;margin:.28rem 0 .25rem;font-weight:750}.build-version{display:inline-block;font:650 .67rem/1.2 ui-monospace,monospace;letter-spacing:.04em;margin-left:.48rem;border:1px solid #f3dbc265;border-radius:4px;padding:.19rem .3rem;background:#14222ccc;color:#ffe1c5;vertical-align:.07em}.brand p{margin:.55rem 0;color:#fff3e8;font-size:clamp(.78rem,1.3vw,1rem);letter-spacing:.025em}.panel,.views,.footer,.restore,.toast,.fallback{border:1px solid var(--edge);box-shadow:0 7px 35px #070d174d;background:var(--glass);backdrop-filter:blur(14px);border-radius:14px}.panel{width:250px;right:max(20px,env(safe-area-inset-right));top:max(20px,env(safe-area-inset-top));max-height:calc(100dvh - 145px);overflow:auto}.panel summary{padding:12px 13px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;list-style:none;font-weight:650}.panel summary::-webkit-details-marker{display:none}.panel summary::after{content:"+";color:var(--accent)}.panel[open] summary::after{content:"−"}.panel .inner{border-top:1px solid var(--edge);padding:4px 13px 13px}.field{display:block;margin-top:9px}.split{display:flex;justify-content:space-between;gap:6px;align-items:center}.split output,.time,.fps{font:600 .78rem ui-monospace,monospace;color:var(--accent);font-variant-numeric:tabular-nums}.radio{display:grid;grid-template-columns:1fr 1fr;gap:7px}.radio label{display:grid;gap:4px;color:var(--muted);font-size:.82rem}.actions{display:flex;flex-wrap:wrap;gap:5px;margin-top:11px}.actions button{flex:auto;font-size:.8rem}.views{bottom:max(26px,env(safe-area-inset-bottom));left:50%;translate:-50% 0;display:flex;align-items:center;gap:6px;padding:6px;max-width:calc(100% - 22px);white-space:nowrap}.views button{background:transparent}.views button[aria-pressed=true]{background:#42382e}.views select{max-width:44vw}.footer{bottom:max(26px,env(safe-area-inset-bottom));left:max(25px,env(safe-area-inset-left));padding:.5rem .72rem;color:var(--muted);font-size:.73rem}.footer .fps{margin-left:.5rem;color:#d2e7eb}.restore{right:20px;top:20px;padding:9px 13px}.toast{bottom:85px;left:50%;translate:-50% 0;padding:8px 13px;text-align:center}.fallback{top:50%;left:50%;translate:-50% -50%;padding:1.5rem;width:min(25rem,90vw);text-align:center}.fallback strong{display:block;margin-bottom:.5rem}.label{position:fixed;z-index:0;pointer-events:none;font-size:.73rem;font-weight:600;padding:.3rem .48rem;border-radius:5px;background:#111c2bde;color:#fff3de;white-space:nowrap;border:1px solid #ffffff55;translate:-50% -100%}.label:after{content:"";position:absolute;left:50%;top:100%;height:var(--leader,13px);width:1px;background:#e8e6db99}.label[hidden],[hidden]{display:none!important}.mini{color:var(--muted);font-size:.74rem;margin:.65rem 0 0}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media(max-width:840px){.footer{display:none}}@media(max-width:620px){.brand{left:15px;top:max(16px,env(safe-area-inset-top))}.brand p{margin:.4rem 0}.panel{right:10px;top:103px;width:min(235px,calc(100vw - 20px));max-height:calc(100dvh - 184px)}.views{bottom:max(12px,env(safe-area-inset-bottom));font-size:.77rem}.views button{padding:.45rem .5rem}.label{font-size:.62rem}}@media(max-height:515px){.panel{top:10px;max-height:calc(100dvh - 75px)}.brand{top:10px;left:13px}h1{font-size:2.4rem}}
 
@@ -170,7 +170,7 @@ body:has(#exportGear[open]) .phenomenon-banner{visibility:hidden}
 <details id="exportGear" class="gear"><summary><span class="gear-mark" aria-hidden="true">⚙</span><span class="sr" data-i="exportMenu">Exportar</span></summary>
 <div class="gear-body"><div class="group-title" data-i="exportMenu">Exportar</div><div class="actions"><button id="gif" data-i="gif">GIF de esta vista</button><button id="shot" data-i="shot">Capturar PNG</button></div><div id="gif-build" class="mini" role="status" hidden><span id="gif-status"></span> <button hidden id="gif-cancel" type="button" data-i="cancel">Cancelar</button></div>
 <details class="controlGroup" id="exportsGroup"><summary data-i="exportsMenu">Más opciones</summary><div class="body"><label class="field"><span data-i="quality">Calidad</span><select id="quality"><option value="auto" data-i="auto">Adaptativa</option><option value="low" data-i="low">Baja</option><option value="med" data-i="med">Media</option><option value="high" data-i="high">Alta</option></select></label><div class="actions"><button id="pause" aria-pressed="false" data-i="pause">Pausar simulación</button><button id="full" data-i="full">Pantalla completa</button><button id="reset" data-i="reset">Restablecer</button><button id="hide" data-i="hide">Ocultar interfaz</button><button id="language" aria-label="Change language">EN</button></div><p class="mini" data-i="hint">Arrastra para orbitar. Rueda o pellizca para acercarte. Shift + arrastre para desplazar.</p></div></details>
-<div class="build-info"><span data-i="buildInfo">Versión</span><span class="build-version">V-25.2026.12.06.09.34</span></div></div>
+<div class="build-info"><span data-i="buildInfo">Versión</span><span class="build-version">V-26.2026.12.06.09.37</span></div></div>
 </details>
 </div>
 <div class="views hud">
@@ -183,9 +183,10 @@ body:has(#exportGear[open]) .phenomenon-banner{visibility:hidden}
 <button type="button" data-view="hd" data-i="santiagoHd" aria-pressed="false">Santiago HD</button>
 <button type="button" data-view="station" data-i="station" aria-pressed="false">Teleférico</button>
 <button type="button" data-view="cabincam" data-i="cabincam" aria-pressed="false">Cabinas</button>
+<button type="button" data-view="busstop" data-i="busstop" aria-pressed="false">Paradero Red</button>
 <button type="button" data-view="park" data-i="park" aria-pressed="false">Paseo ribereño</button>
 </div></details>
-<select id="view" hidden aria-hidden="true" tabindex="-1"><option value="sky" data-i="sky">Skyline</option><option value="air" data-i="aerial">Aérea</option><option value="river" data-i="river">Mapocho</option><option value="street" data-i="street">Nivel calle</option><option value="andes" data-i="andes">Cordillera</option><option value="hd" data-i="santiagoHd">Santiago HD</option><option value="station" data-i="station">Teleférico</option><option value="cabincam" data-i="cabincam">Cabinas</option><option value="park" data-i="park">Paseo ribereño</option></select>
+<select id="view" hidden aria-hidden="true" tabindex="-1"><option value="sky" data-i="sky">Skyline</option><option value="air" data-i="aerial">Aérea</option><option value="river" data-i="river">Mapocho</option><option value="street" data-i="street">Nivel calle</option><option value="andes" data-i="andes">Cordillera</option><option value="hd" data-i="santiagoHd">Santiago HD</option><option value="station" data-i="station">Teleférico</option><option value="cabincam" data-i="cabincam">Cabinas</option><option value="park" data-i="park">Paseo ribereño</option><option value="busstop" data-i="busstop">Paradero Red</option></select>
 <details class="scene-menu" id="scenesMenu"><summary data-i="scenes">Escenas</summary><div class="list">
 <div class="group-title" data-i="landscapes">Paisajes</div>
 <button type="button" data-scene="sunset" data-i="sunsetScene">Atardecer en el Mapocho</button>
@@ -234,7 +235,7 @@ audioOn:['Sonido: activado','Sound: on'],audioOff:['Sonido: apagado','Sound: off
 phenomenaMenu:['Fenómenos','Phenomena'],trafficMenu:['Tráfico y bruma','Traffic and haze'],exportsMenu:['Más opciones','More options'],exportMenu:['Exportar','Export'],
 scenes:['Escenas','Scenes'],santiagoHd:['Santiago HD','Santiago HD'],
 sunsetRun:['Atardecer acelerado','Sunset time-lapse'],sunsetGlow:['Atardecer · baja la luz','Sunset · daylight fades'],sunsetLights:['Atardecer · se enciende la ciudad','Sunset · the city lights up'],sunsetEnd:['Atardecer · la ciudad de noche','Sunset · the city at night'],endSunset:['Terminar atardecer','End sunset'],sunsetScene:['Atardecer en el Mapocho','Sunset on the Mapocho'],blueScene:['Hora azul','Blue hour'],stormScene:['Tormenta sobre Sanhattan','Storm over Sanhattan'],
-credit:['Hecho con ♥️ en Chile 🇨🇱 por','Made with ♥️ in Chile 🇨🇱 by'],buildInfo:['Versión','Version'],landscapes:['Paisajes','Landscapes'],endEvent:['Terminar efecto','End effect'],settings:['Controles','Controls'],hour:['Hora local','Local time'],vehicles:['Tráfico','Traffic'],air:['Bruma','Haze'],weather:['Clima','Weather'],clear:['Despejado','Clear'],cloud:['Nublado','Cloudy'],rain:['Lluvia ligera','Light rain'],snow:['Nieve','Snow'],snowCover:['Nieve acumulada','Snow cover'],phenomenon:['Fenómeno','Phenomenon'],none:['Ninguno','None'],eclipse:['Eclipse solar','Solar eclipse'],quake:['Sismo simulado','Earthquake simulation'],quake27f:['Sismo fuerte · 27F','Strong earthquake · 27F'],quake27fIn:['27F · sacudida fuerte (simulación)','27F · strong shaking (simulation)'],quake27fOut:['27F · disminuye el movimiento','27F · shaking subsides'],eclipseLook:['Ver el Sol','Look at the Sun'],eclipseBack:['Volver al encuadre','Return to previous view'],eclipseNight:['El Sol está bajo el horizonte','The Sun is below the horizon'],quakeFrame:['Sismo · buscando un encuadre fijo','Earthquake · finding a fixed view'],eclipseIn:['Eclipse · la Luna empieza a cubrir el Sol','Eclipse · the Moon begins to cover the Sun'],eclipseTotal:['Eclipse · máximo oscurecimiento','Eclipse · maximum obscuration'],eclipseOut:['Eclipse · vuelve la luz','Eclipse · daylight returns'],quakeIn:['Simulación · comienza la oscilación','Simulation · building sway begins'],quakeOut:['Simulación · la oscilación disminuye','Simulation · the sway settles'],reduced:['Movimiento reducido: sismo sin balanceo','Reduced motion: building sway disabled'],quality:['Calidad','Quality'],auto:['Adaptativa','Adaptive'],low:['Baja','Low'],med:['Media','Medium'],high:['Alta','High'],labels:['Rótulos','Labels'],cycle:['Reloj en marcha','Run clock'],shot:['Capturar PNG','Capture PNG'],gif:['GIF de esta vista','GIF of this view'],gifRendering:['Preparando GIF','Preparing GIF'],gifSaved:['GIF descargado','GIF downloaded'],gifError:['No se pudo exportar el GIF','Could not export GIF'],gifStopped:['Exportación cancelada','Export cancelled'],cancel:['Cancelar','Cancel'],full:['Pantalla completa','Fullscreen'],reset:['Restablecer','Reset'],hide:['Ocultar interfaz','Hide interface'],hint:['Arrastra para orbitar. Rueda o pellizca para acercarte. Shift + arrastre para desplazar.','Drag to orbit. Scroll or pinch to zoom. Shift + drag to pan.'],view:['Vista','View'],sky:['Skyline','Skyline'],aerial:['Aérea','Aerial'],river:['Mapocho','Mapocho River'],street:['Nivel calle','Street level'],andes:['Cordillera','Andes panorama'],station:['Teleférico','Cable car'],cabincam:['Cabinas','Gondolas'],park:['Paseo ribereño','Riverside walk'],filmStart:['Iniciar recorrido','Start tour'],filmStop:['Detener recorrido','Stop tour'],pause:['Pausar simulación','Pause simulation'],play:['Reanudar simulación','Resume simulation'],model:['Maqueta interpretativa','Interpretive model'],restore:['Mostrar interfaz','Show interface'],loading:['Cargando Santiago…','Loading Santiago…'],unavailable:['No se pudo abrir la escena 3D','The 3D scene could not open'],cdn:['Verifica tu conexión a Internet y vuelve a cargar para descargar los módulos 3D.','Check your connection and reload to download the 3D modules.'],webgl:['Este navegador necesita WebGL 2 con aceleración gráfica activada. Prueba otro navegador o dispositivo.','This browser needs WebGL 2 with graphics acceleration. Try a different browser or device.'],captured:['PNG descargado.','PNG downloaded.'],nofull:['El navegador no permite pantalla completa aquí.','Fullscreen is unavailable here.'],lost:['El navegador perdió el contexto gráfico. Vuelve a cargar la página.','The graphics context was lost. Reload the page.'],loading_scene:['Preparando la escena 3D.','Preparing the 3D scene.']};
+busstop:['Paradero Red','Red bus stop'],credit:['Hecho con ♥️ en Chile 🇨🇱 por','Made with ♥️ in Chile 🇨🇱 by'],buildInfo:['Versión','Version'],landscapes:['Paisajes','Landscapes'],endEvent:['Terminar efecto','End effect'],settings:['Controles','Controls'],hour:['Hora local','Local time'],vehicles:['Tráfico','Traffic'],air:['Bruma','Haze'],weather:['Clima','Weather'],clear:['Despejado','Clear'],cloud:['Nublado','Cloudy'],rain:['Lluvia ligera','Light rain'],snow:['Nieve','Snow'],snowCover:['Nieve acumulada','Snow cover'],phenomenon:['Fenómeno','Phenomenon'],none:['Ninguno','None'],eclipse:['Eclipse solar','Solar eclipse'],quake:['Sismo simulado','Earthquake simulation'],quake27f:['Sismo fuerte · 27F','Strong earthquake · 27F'],quake27fIn:['27F · sacudida fuerte (simulación)','27F · strong shaking (simulation)'],quake27fOut:['27F · disminuye el movimiento','27F · shaking subsides'],eclipseLook:['Ver el Sol','Look at the Sun'],eclipseBack:['Volver al encuadre','Return to previous view'],eclipseNight:['El Sol está bajo el horizonte','The Sun is below the horizon'],quakeFrame:['Sismo · buscando un encuadre fijo','Earthquake · finding a fixed view'],eclipseIn:['Eclipse · la Luna empieza a cubrir el Sol','Eclipse · the Moon begins to cover the Sun'],eclipseTotal:['Eclipse · máximo oscurecimiento','Eclipse · maximum obscuration'],eclipseOut:['Eclipse · vuelve la luz','Eclipse · daylight returns'],quakeIn:['Simulación · comienza la oscilación','Simulation · building sway begins'],quakeOut:['Simulación · la oscilación disminuye','Simulation · the sway settles'],reduced:['Movimiento reducido: sismo sin balanceo','Reduced motion: building sway disabled'],quality:['Calidad','Quality'],auto:['Adaptativa','Adaptive'],low:['Baja','Low'],med:['Media','Medium'],high:['Alta','High'],labels:['Rótulos','Labels'],cycle:['Reloj en marcha','Run clock'],shot:['Capturar PNG','Capture PNG'],gif:['GIF de esta vista','GIF of this view'],gifRendering:['Preparando GIF','Preparing GIF'],gifSaved:['GIF descargado','GIF downloaded'],gifError:['No se pudo exportar el GIF','Could not export GIF'],gifStopped:['Exportación cancelada','Export cancelled'],cancel:['Cancelar','Cancel'],full:['Pantalla completa','Fullscreen'],reset:['Restablecer','Reset'],hide:['Ocultar interfaz','Hide interface'],hint:['Arrastra para orbitar. Rueda o pellizca para acercarte. Shift + arrastre para desplazar.','Drag to orbit. Scroll or pinch to zoom. Shift + drag to pan.'],view:['Vista','View'],sky:['Skyline','Skyline'],aerial:['Aérea','Aerial'],river:['Mapocho','Mapocho River'],street:['Nivel calle','Street level'],andes:['Cordillera','Andes panorama'],station:['Teleférico','Cable car'],cabincam:['Cabinas','Gondolas'],park:['Paseo ribereño','Riverside walk'],filmStart:['Iniciar recorrido','Start tour'],filmStop:['Detener recorrido','Stop tour'],pause:['Pausar simulación','Pause simulation'],play:['Reanudar simulación','Resume simulation'],model:['Maqueta interpretativa','Interpretive model'],restore:['Mostrar interfaz','Show interface'],loading:['Cargando Santiago…','Loading Santiago…'],unavailable:['No se pudo abrir la escena 3D','The 3D scene could not open'],cdn:['Verifica tu conexión a Internet y vuelve a cargar para descargar los módulos 3D.','Check your connection and reload to download the 3D modules.'],webgl:['Este navegador necesita WebGL 2 con aceleración gráfica activada. Prueba otro navegador o dispositivo.','This browser needs WebGL 2 with graphics acceleration. Try a different browser or device.'],captured:['PNG descargado.','PNG downloaded.'],nofull:['El navegador no permite pantalla completa aquí.','Fullscreen is unavailable here.'],lost:['El navegador perdió el contexto gráfico. Vuelve a cargar la página.','The graphics context was lost. Reload the page.'],loading_scene:['Preparando la escena 3D.','Preparing the 3D scene.']};
 let lang=0;
 function tr(){document.documentElement.lang=lang?'en':'es'; document.querySelectorAll('[data-i]').forEach(n=>{n.textContent=translations[n.dataset.i][lang]}); el('language').textContent=lang?'ES':'EN';el('language').setAttribute('aria-label',lang?'Cambiar a español':'Switch to English');}
 function blocker(message){el('fallback').hidden=false;el('fallback').querySelector('strong').dataset.i='unavailable';tr();el('fallbackMsg').textContent=translations[message][lang];}
@@ -1706,7 +1707,7 @@ combineStatic();
 const bounds=[-1020,1040];
 const fleet=[], lanes=[];
 const responseSpecs={
- police:{color:'#255f43',stripe:'#e9efe9',width:1.92,len:4.65,height:1.23,voice:0},
+ police:{color:'#245838',stripe:'#edf0ea',width:1.92,len:4.65,height:1.23,voice:0},
  ambulance:{color:'#f4f1e4',stripe:'#cf302d',width:2.30,len:6.05,height:2.28,voice:1},
  fire:{color:'#c23b33',stripe:'#edcc5e',width:2.56,len:8.35,height:2.68,voice:2}
 };
@@ -1773,6 +1774,49 @@ const busBand=new T.InstancedMesh(B,M('#e8e9e5'),fleet.length);
 const hubs=new T.InstancedMesh(cylinder,M('#a6a7a3',{metalness:.56,roughness:.44}),busFleetCount());
 function busFleetCount(){return fleet.filter(v=>v.bus).length*4;}
 const busFleet=fleet.filter(v=>v.bus);
+const redStops=[];
+for(const L of lanes.filter(l=>!l.cross&&l.list.some(v=>v.bus))){
+ const x=L.dir>0?[-150,131,-85][L.ri]:[262,380,553][L.ri];
+ const curb=x=>roadZ(x,L.ri)+L.dir*roads[L.ri].half;
+ const post=curb(x)+L.dir*3.18, key=redStops.length;
+ L.stop={key,L,x,curb,post,active:null,served:0,lastServed:-Infinity};
+ redStops.push(L.stop);
+}
+const redMain=redStops.find(s=>s.L.ri===1&&s.L.dir===1);
+if(redMain){
+ const L=redMain.L, v=L.list.filter(v=>v.bus&&v.p<=redMain.x-30).sort((a,b)=>b.p-a.p)[0];
+ const clear=L.list.every(w=>w===v||Math.abs(w.p-(redMain.x-32))>(w.len+11.5)*.5+7);
+ if(v&&clear)v.p=redMain.x-32;
+}
+const shelterFrame=M('#38464b',{metalness:.47,roughness:.5}),shelterBack=M('#66858d',{metalness:.30,roughness:.39,transparent:true,opacity:.42,depthWrite:false});
+const platform=M('#adada1'),shelterSign=M('#c63b31'),shelterPale=M('#e8e8d5'),shelterBench=M('#846a58');
+const signCanvas=document.createElement('canvas');signCanvas.width=192;signCanvas.height=112;
+const sc=signCanvas.getContext('2d');sc.fillStyle='#f1eee0';sc.fillRect(0,0,192,112);sc.fillStyle='#bd352c';sc.fillRect(0,0,192,48);
+sc.font='700 29px system-ui';sc.fillStyle='#ffffff';sc.fillText('RED',13,34);sc.fillStyle='#253946';sc.font='700 23px system-ui';sc.fillText('PARADERO',13,82);
+const stopTexture=new T.CanvasTexture(signCanvas);stopTexture.colorSpace=T.SRGBColorSpace;
+const signPanel=new T.MeshBasicMaterial({map:stopTexture,side:T.DoubleSide});
+for(const a of redStops){
+ const {x,post,L}=a,d=L.dir;
+ box(platform,x,.223,a.curb(x)+d*.34,12.2,.24,.78);
+ for(const u of [-3.1,3.1])box(shelterFrame,x+u,1.36,post,.105,2.64,.105);
+ box(shelterBack,x,1.48,post,6.14,1.56,.062);
+ box(shelterFrame,x,2.72,post-d*.62,6.78,.13,1.57);
+ box(shelterSign,x,2.68,post-d*1.36,6.78,.22,.10);
+ box(shelterBench,x,.67,post-d*.35,3.40,.15,.40);
+ for(const u of [-1.4,1.4])box(shelterFrame,x+u,.42,post-d*.35,.11,.44,.13);
+ box(shelterFrame,x+d*4.3,1.55,a.curb(x)+d*2.23,.075,2.82,.075);
+ box(shelterPale,x+d*4.3,2.82,a.curb(x)+d*2.23,.72,.43,.08);
+ const board=mesh(new T.PlaneGeometry(.68,.4),signPanel,x+d*4.3,2.82,a.curb(x)+d*2.18);
+ if(d>0)board.rotation.y=PI;
+}
+const busDoors={opening:new T.InstancedMesh(B,M('#171e25',{roughness:.89}),busFleet.length*2),
+ leaves:new T.InstancedMesh(B,M('#242d34',{roughness:.54,metalness:.39}),busFleet.length*4),
+ sill:new T.InstancedMesh(B,M('#d6b744'),busFleet.length*2)};
+const busFigures={torsos:new T.InstancedMesh(B,M('#ffffff'),redStops.length*3),
+ heads:new T.InstancedMesh(icoLite,M('#c58b6e'),redStops.length*3),
+ legs:new T.InstancedMesh(B,M('#434552'),redStops.length*6)};
+for(let i=0;i<redStops.length*3;i++)busFigures.torsos.setColorAt(i,new C(['#345e7a','#d5a477','#9b5752','#546f61','#b18a63','#795f85'][i%6]));
+const dwellBus=8.8;
 // C03 on Av. Vitacura: continuous dark side glazing, black windscreen
 // between the red cap and skirt. Geometry sits outside the opaque shell.
 function redBusGlazing(){
@@ -1817,7 +1861,7 @@ redBusGlass.onBeforeCompile=sh=>{
 };
 const busWindows=new T.InstancedMesh(redBusGlazing(),redBusGlass,busFleet.length);
 const destCanvas=document.createElement('canvas');destCanvas.width=224;destCanvas.height=48;
-const destCtx=destCanvas.getContext('2d');destCtx.fillStyle='#201811';destCtx.fillRect(0,0,224,48);destCtx.font='700 32px ui-monospace,monospace';destCtx.fillStyle='#ffce7e';destCtx.textAlign='center';destCtx.textBaseline='middle';destCtx.fillText('RED · TOBALABA',112,24);
+const destCtx=destCanvas.getContext('2d');destCtx.fillStyle='#201811';destCtx.fillRect(0,0,224,48);destCtx.font='700 32px ui-monospace,monospace';destCtx.fillStyle='#ffce7e';destCtx.textAlign='center';destCtx.textBaseline='middle';destCtx.fillText('RED · TOBALABA',112,24,202);
 const destTex=new T.CanvasTexture(destCanvas);destTex.colorSpace=T.SRGBColorSpace;
 const busDisplay=new T.InstancedMesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:destTex,toneMapped:false}),busFleet.length);
 busFleet.forEach((v,i)=>v.detailIndex=i);
@@ -1895,7 +1939,7 @@ const bikeFrame=new T.InstancedMesh(B,M('#9ba7a7',{metalness:.41}),parkBikeN*3),
  bikeWheels=new T.InstancedMesh(new T.TorusGeometry(1,.086,6,13),mat.black,parkBikeN*2);
 const pathsMovables=[walkBodies,walkHeads,walkLegs,riderBodies,riderHeads,bikeFrame,bikeWheels];
 for(const [i,o] of [walkBodies,riderBodies].entries())for(let j=0;j<o.count;j++)o.setColorAt(j,new C(['#547280','#c08b58','#946668','#727b58','#cac2af','#6e7475'][(j*2+i)%6]));
-const movables=[...pathsMovables,carBody,cabins,trim,busBand,busWindows,busDisplay,responseStripe,responseCabs,responseRoof,responseMark,responseBumper,responseHardware,responseBeacon,headlights,taillights,tires,hubs,coats,heads,legs,arms];
+const movables=[...pathsMovables,...Object.values(busDoors),...Object.values(busFigures),carBody,cabins,trim,busBand,busWindows,busDisplay,responseStripe,responseCabs,responseRoof,responseMark,responseBumper,responseHardware,responseBeacon,headlights,taillights,tires,hubs,coats,heads,legs,arms];
 movables.forEach(o=>{o.frustumCulled=false;o.instanceMatrix.setUsage(T.DynamicDrawUsage);scene.add(o)});
 fleet.forEach((v,i)=>{carBody.setColorAt(i,new C(v.color));trim.setColorAt(i,new C(v.taxi?'#f0c146':v.bus?'#c63d29':v.color));});
 pendHeads.forEach((c,i)=>{coats.setColorAt(i,new C(c));arms.setColorAt(i*2,new C(c));arms.setColorAt(i*2+1,new C(c));});
@@ -1908,17 +1952,23 @@ function status(t,idx,r,direction){
  return q>=29&&q<45?2:q>=45&&q<48?1:0;
 }
 function updateFleet(dt,t,density,detail){
+ for(const stop of redStops)stop.active=null;
  for(const lane of lanes){
-  const {list,dir,start,end,ri,offset,cross,cx}=lane,len=end-start;
+  const {list,dir,start,end,ri,offset,cross,cx,stop}=lane,len=end-start;
   const active=list.filter(v=>v.threshold<=density).sort((a,b)=>dir*(a.p-b.p));
   for(let j=0;j<active.length;j++){
    const v=active[j],ahead=active[(j+1)%active.length];
    let gap=ahead===v?len:(((ahead.p-v.p)*dir+len)%len)-ahead.len*.5-v.len*.5;
    if(!cross){
-    if(v.bus){
-     const b=dir>0?[-150,97,-85][ri]:[262,380,512][ri];
-     const delta=(b-v.p)*dir;
-     if((t+v.i*6)%55<8&&delta>=-.1&&delta<gap)gap=Math.min(gap,delta+.95);
+    if(v.bus&&stop&&!v.stopServed){
+     const delta=(stop.x-v.p)*dir;
+     if(delta>=-.16&&delta<gap&&delta<.70&&v.vel<1.15){
+      v.p=stop.x;v.vel=0;
+      v.dwell=(v.dwell||0)+dt;
+      if(v.dwell<dwellBus){stop.active=v;continue;}
+      v.stopServed=true;v.dwell=0;stop.served++;stop.lastServed=t;
+     }
+     if(!v.stopServed&&delta>=0)gap=Math.min(gap,delta+.57);
     }
     for(const [i,q] of crossing.entries()){
      const stop=wing(q,roadZ(q,ri))-dir*13.65;
@@ -1940,11 +1990,16 @@ function updateFleet(dt,t,density,detail){
    const target=Math.min(v.cruise,comfortable,Math.max(0,(gap-.51)*1.35));
    v.vel=mix(v.vel,target,1-Math.exp(-dt*(target<v.vel?7.2:2.2)));
    const step=Math.min(v.vel*dt,Math.max(0,gap-.42));
+   const p0=v.p;
    v.p=start+((v.p+step*dir-start+len)%len);
+   if(v.bus&&(v.p-p0)*dir< -1){v.stopServed=false;v.dwell=0;}
   }
   for(const v of list){
    const i=v.i,p=v.p,show=v.threshold<=density;
-   const x=cross?wing(cx,p)+offset:p,z=cross?p:roadZ(p,ri)+offset;
+   const fromStop=v.bus&&stop?(stop.x-p)*dir:Infinity;
+   const dock=v.bus&&stop?(1-sm(1,26,Math.abs(fromStop))):0;
+   v.dock=dir*Math.max(0,roads[ri]?.half-Math.abs(offset)-v.width*.5-.23||0)*dock;
+   const x=cross?wing(cx,p)+offset:p,z=cross?p:roadZ(p,ri)+offset+v.dock;
    const h=v.response?responseSpecs[v.response].height:v.bus?2.96:v.bike?1.15:1.07,w=v.width,d=v.len;
    const grade=cross?.112:.09;
    const dz=cross?1:(roadZ(p+1,ri)-roadZ(p-1,ri))*.5;
@@ -1986,6 +2041,16 @@ function updateFleet(dt,t,density,detail){
    }
    if(v.bus){
     part(busWindows,v.detailIndex,0,grade,0,w,h,d);
+    const progress=sm(.07,.9,v.dwell||0)*(1-sm(7.65,8.6,v.dwell||0));
+    for(let j=0;j<2;j++){
+     const k=v.detailIndex*2+j,dz=d*(j===0?.330:-.173),doorX=-w*.507;
+     part(busDoors.opening,k,doorX,grade+1.44,dz,.038,2.02,1.18);
+     part(busDoors.sill,k,doorX-.09,grade+.45,dz,.19,.073,1.14);
+     for(let side=0;side<2;side++){
+      const u=side?1:-1;
+      part(busDoors.leaves,k*2+side,doorX-.032,grade+1.46,dz+u*(.29+progress*.54),.060,1.96,.55);
+     }
+    }
     part(busDisplay,v.detailIndex,0,grade+h*.864,d*.506,1.97,.30,1);
    }
 
@@ -2006,6 +2071,42 @@ function updateFleet(dt,t,density,detail){
  }
 }
 responseMark.instanceColor.needsUpdate=true;
+function updateStopPassengers(t){
+ for(const stop of redStops){
+  const {L,x,curb,key,active}=stop,d=L.dir,phase=active?.dwell||0;
+  const front=x+d*(active?.len||11.5)*.330,rear=x-d*(active?.len||11.5)*.173;
+  for(let j=0;j<3;j++){
+   const i=key*3+j;
+   const gettingOff=j===2;
+   const waitX=front-d*(j===0?.85:2.15),waitZ=curb(waitX)+d*(1.05+(j===1?.55:0));
+   let q=0,px=waitX,pz=waitZ,feet=.24,show=1,walking=false;
+   if(gettingOff){
+    q=clamp((phase-1.0)/2.7,0,1);show=phase>=1.0&&phase<7.8?1:0;walking=show>0;
+    px=rear-d*(2.15*sm(.40,1,q)+3.5*sm(3.7,7.6,phase));
+    pz=curb(rear)+d*mix(-.41,2.20,sm(0,.79,q));
+    feet=mix(.44,.24,sm(0,.29,q));
+   }else{
+    const start=3.30+(j===0?0:1.60);
+    q=clamp((phase-start)/1.74,0,1);show=q>=.995?0:1;walking=q>0&&q<1;
+    px=mix(waitX,front,sm(0,.62,q));pz=mix(waitZ,curb(front)-d*.48,sm(.10,1,q));
+    feet=mix(.24,.44,sm(.63,.94,q));
+    if(!active){
+     const elapsed=t-stop.lastServed-j*.6, incoming=sm(2.7,5.6,elapsed);
+     show=elapsed<2.7?0:1;walking=incoming>0&&incoming<1;
+     px-=d*3.1*(1-incoming);pz+=d*1.20*(1-incoming);
+    }
+   }
+   const stride=walking?Math.sin(t*11+i*1.3)*.11:0;
+   const y=feet+.02*Math.abs(stride), angle=gettingOff?(d>0?0:PI):(d>0?PI:0);
+   pose(busFigures.torsos,i,px,y+1.15,pz,.30*show,.53*show,.21*show,angle);
+   pose(busFigures.heads,i,px,y+1.57,pz,.113*show,.133*show,.10*show,angle);
+   for(let b=0;b<2;b++){
+    const sign=b?1:-1;
+    pose(busFigures.legs,i*2+b,px+sign*.076,y+.45,pz+sign*stride,.106*show,.74*show,.111*show,angle,sign*stride*2);
+   }
+  }
+ }
+}
 function progressBikeWalk(dt,t,detail){
  const span=cycleMax-cycleMin;
  const roadStops=bridges.map((x)=>({cx:x,i:crossing.indexOf(x)}));
@@ -2166,15 +2267,15 @@ function updateStorm(t){
 }
 let citySound=null,soundWanted=false;
 const soundForward=new V(),cityVolume=.65;
-function toneBus(ctx,master,freq,type='sine'){
+function toneBus(ctx,master,freq,type='sine',harmonic=1.5,harmonicGain=.14){
  const tone=ctx.createOscillator(),overtone=ctx.createOscillator(),soft=ctx.createGain(),gain=ctx.createGain();
  const filter=ctx.createBiquadFilter(),panNode=ctx.createStereoPanner?.();
- tone.type=type;tone.frequency.value=freq;overtone.type='sine';overtone.frequency.value=freq*1.5;
- soft.gain.value=.14;gain.gain.value=0;filter.type='lowpass';filter.frequency.value=1450;
+ tone.type=type;tone.frequency.value=freq;overtone.type='sine';overtone.frequency.value=freq*harmonic;
+ soft.gain.value=harmonicGain;gain.gain.value=0;filter.type='lowpass';filter.frequency.value=1450;
  tone.connect(filter);overtone.connect(soft);soft.connect(filter);filter.connect(gain);
  if(panNode){gain.connect(panNode);panNode.connect(master);}else gain.connect(master);
  tone.start();overtone.start();
- return {gain:gain.gain,hz:tone.frequency,high:overtone.frequency,pan:panNode?.pan,filter:filter.frequency};
+ return {gain:gain.gain,hz:tone.frequency,high:overtone.frequency,harmonic,pan:panNode?.pan,filter:filter.frequency};
 }
 function initCitySound(){
  const Audio=window.AudioContext||window.webkitAudioContext;
@@ -2199,7 +2300,7 @@ function initCitySound(){
  const rumble=layer('lowpass',145,.35),rolling=layer('bandpass',382,.7),
   wash=layer('highpass',920,.4),pass=layer('bandpass',240,.5,true),
   water=layer('bandpass',720,.38,true),ripples=layer('bandpass',1730,.54,true),
-  engine=toneBus(ctx,master,62,'triangle'),siren=toneBus(ctx,master,690,'triangle'),
+  engine=toneBus(ctx,master,94,'triangle',2.15,.36),siren=toneBus(ctx,master,690,'triangle'),
   horn=toneBus(ctx,master,385,'triangle'),alarm=toneBus(ctx,master,820,'sine');
  return {ctx,master,buf,rumble,rolling,wash,pass,water,ripples,engine,siren,horn,alarm,sirenType:null,nextMix:0};
 }
@@ -2231,12 +2332,12 @@ function mixCityAudio(){
  const pan=(node,x,z)=>node.pan?.setTargetAtTime(clamp((-soundForward.z*x+soundForward.x*z)/Math.max(14,Math.hypot(x,z)),-.88,.88),t,.105);
  const put=(node,g,hz,tau=.10)=>{
   node.gain.setTargetAtTime(g,t,tau);
-  if(hz!==undefined){node.hz.setTargetAtTime(hz,t,.045);node.high.setTargetAtTime(hz*1.5,t,.045);}
+  if(hz!==undefined){node.hz.setTargetAtTime(hz,t,.045);node.high.setTargetAtTime(hz*node.harmonic,t,.045);}
  };
  const close=1-sm(8,245,p.y);
  const roadDistance=Math.min(...roads.map((_,r)=>Math.abs(p.z-roadZ(p.x,r))));
- let best=null,nearest=105,bestEmergency=null,emDistance=250;
- const loc=v=>{const l=v.lane;return l.cross?[wing(l.cx,v.p)+l.offset,v.p]:[v.p,roadZ(v.p,l.ri)+l.offset];};
+ let best=null,nearest=140,bestEmergency=null,emDistance=250;
+ const loc=v=>{const l=v.lane;return l.cross?[wing(l.cx,v.p)+l.offset,v.p]:[v.p,roadZ(v.p,l.ri)+l.offset+(v.dock||0)];};
  if(!state.paused&&close>.03){
   for(const v of fleet){
    if(v.threshold>vehicles)continue;
@@ -2247,23 +2348,24 @@ function mixCityAudio(){
  }
  const approach=(obj,d)=>{if(!obj)return 0;const {v,dx,dz}=obj,l=v.lane;
   return -(dx*(l.cross?streetSlope:1)+dz*(l.cross?1:(roadZ(v.p+1,l.ri)-roadZ(v.p-1,l.ri))*.5))*l.dir*v.vel/Math.max(6,d);};
- const motion=best?sm(2,13,best.v.vel):0,near=best?(1-sm(4,103,nearest))*motion:0;
+ const motion=best?sm(1.5,10,best.v.vel):0,near=best?(1-sm(6,135,nearest))*motion:0;
  const heavy=best&&(best.v.bus||best.v.response==='fire'),speed=best?.v.vel||0;
  rumble.gain.setTargetAtTime(.026+vehicles*(.051+close*.073)*(state.paused?.42:1),t,.19);
- rolling.gain.setTargetAtTime((.014+close*.079*(1-sm(12,110,roadDistance)))*vehicles*(state.paused?.33:1),t,.20);
- rolling.filter.setTargetAtTime(315+115*close+45*Math.sin(sim*.73),t,.24);
+ rolling.gain.setTargetAtTime((.020+close*.135*(1-sm(14,150,roadDistance)))*vehicles*(state.paused?.33:1),t,.20);
+ rolling.filter.setTargetAtTime(375+200*close+50*Math.sin(sim*.73),t,.24);
  if(best){pan(pass,best.dx,best.dz);pan(engine,best.dx,best.dz);}
- pass.gain.setTargetAtTime((heavy?.21:.16)*near,t,.10);
- pass.filter.setTargetAtTime((heavy?200:280)+approach(best,nearest)*3.4+speed*15,t,.14);
- put(engine,(heavy?.032:.016)*near,(heavy?39:54)+speed*2.8+approach(best,nearest)*.68);
+ pass.gain.setTargetAtTime((heavy?.34:.28)*near,t,.10);
+ pass.filter.setTargetAtTime((heavy?270:375)+approach(best,nearest)*4.2+speed*17,t,.14);
+ put(engine,(heavy?.068:.050)*near,(heavy?64:80)+speed*3.2+approach(best,nearest)*.84);
+ engine.filter.setTargetAtTime(430+625*near,t,.17);
  // Closest wetted channel edge, not camera target or name of preset.
  const riverX=clamp(p.x,-2198,2198),rz=riverZ(riverX),half=riverHalf(riverX);
  const riverSource=clamp(p.z,rz-half+2,rz+half-2);
  const bank=Math.hypot(p.x-riverX,p.y+2.8,p.z-riverSource);
  const stream=(1-sm(4,112,bank))*(.90+.10*Math.sin(sim*1.33)+.065*Math.sin(sim*3.6));
  pan(water,riverX-p.x,riverSource-p.z);pan(ripples,riverX-p.x,riverSource-p.z);
- water.gain.setTargetAtTime(.24*stream,t,.24);ripples.gain.setTargetAtTime(.105*stream,t,.26);
- water.filter.setTargetAtTime(490+400*stream,t,.22);
+ water.gain.setTargetAtTime(.085*stream,t,.24);ripples.gain.setTargetAtTime(.033*stream,t,.26);
+ water.filter.setTargetAtTime(450+305*stream,t,.22);
  wash.gain.setTargetAtTime(rainLevel()*(.016+.054*close),t,.23);
  if(bestEmergency){
   const {v,dx,dz}=bestEmergency,kind=v.response;
@@ -2304,6 +2406,7 @@ const presets={
  air:{eye:[-367,803,-465],look:[118,42,132],fov:40},
  river:{eye:[-458,27,-274],look:[57,142,51],fov:49},
  street:{eye:[197,1.98,footCenter(197,1,1)],look:[-20,1.24,roadZ(-20,1)+3.2],fov:64},
+ busstop:{eye:[147,2.95,redMain.curb(147)+2.35],look:[126,1.38,redMain.curb(126)-.1],fov:58},
  andes:{eye:[-1100,480,-558],look:[470,155,440],fov:45},
  hd:{eye:[-660,244,-364],look:[278,154,303],fov:42},
  station:{eye:[-79,52,-115],look:[29,33,72],fov:52},
@@ -2335,12 +2438,12 @@ function gotoView(key,instant=false){
   const scale=Math.max(1,.80/aspect);
   viewFov=2*Math.atan(Math.tan(34.8*PI/360)*scale)*180/PI;
  }
- if(innerWidth/innerHeight<.98&&key!=='street'&&key!=='park'&&key!=='quakeFrame'){
+ if(innerWidth/innerHeight<.98&&key!=='street'&&key!=='busstop'&&key!=='park'&&key!=='quakeFrame'){
   const portrait=1+(.98-innerWidth/innerHeight)*.6;
   const a=pos.clone().sub(target);a.x*=1.17*portrait;a.z*=1.29*portrait;a.y*=1.23*portrait;pos.copy(target).add(a);
  }
 
- if(instant){ctr.maxPolarAngle=(key==='quakeFrame'?.66:key==='street'||key==='park'?.4999:.487)*PI;camera.position.copy(pos);ctr.target.copy(target);camera.fov=viewFov;camera.updateProjectionMatrix();ctr.update();fly=null;}
+ if(instant){ctr.maxPolarAngle=(key==='quakeFrame'?.66:key==='street'||key==='busstop'||key==='park'?.4999:.487)*PI;camera.position.copy(pos);ctr.target.copy(target);camera.fov=viewFov;camera.updateProjectionMatrix();ctr.update();fly=null;}
  else fly={start:camera.position.clone(),from:ctr.target.clone(),target,pos,fov:camera.fov,wantFov:viewFov,k:0,duration:state.cin?5.1:1.36};
 }
 function updateCamera(dt){
@@ -2351,7 +2454,7 @@ function updateCamera(dt){
  camera.fov=mix(fly.fov,fly.wantFov,q);camera.updateProjectionMatrix();
  if(fly.k>=1)fly=null;
  }
- const firstPerson=selected.value==='street'||selected.value==='park'||selected.value==='cabincam';
+ const firstPerson=selected.value==='street'||selected.value==='busstop'||selected.value==='park'||selected.value==='cabincam';
  const poseLocked=isQuake(state.phenomenon)&&quakeGuided&&!fly;
  ctr.maxPolarAngle=(sunBookmark||sunsetFramed?.965:quakeFramed?.66:firstPerson?.4999:.487)*PI;
  if(fly||!poseLocked)ctr.update();else camera.lookAt(ctr.target);
@@ -2401,7 +2504,7 @@ function leaveSunView(restore){
  if(!sunBookmark)return;
  const saved=sunBookmark;sunBookmark=null;
  if(!restore)return;
- fly=null;ctr.maxPolarAngle=(quakeFramed?.66:selected.value==='street'||selected.value==='park'||selected.value==='cabincam'?.4999:.487)*PI;
+ fly=null;ctr.maxPolarAngle=(quakeFramed?.66:selected.value==='street'||selected.value==='busstop'||selected.value==='park'||selected.value==='cabincam'?.4999:.487)*PI;
  camera.position.copy(saved.pos);ctr.target.copy(saved.target);
  camera.fov=saved.fov;camera.updateProjectionMatrix();ctr.update();
 }
@@ -2685,7 +2788,7 @@ function draw(timestamp){
  updateSunset(dt);
  progressPhenomenon(dt);
  applyAtmosphere(dt);
- if(simDt||speedDt===0||lastFleetDensity!==state.density){lastFleetDensity=state.density;updateFleet(simDt,state.real,state.density,qualityDetail);updatePeople(state.real,qualityDetail);progressBikeWalk(simDt,state.real,qualityDetail);updateCable(state.real);
+ if(simDt||speedDt===0||lastFleetDensity!==state.density){lastFleetDensity=state.density;updateFleet(simDt,state.real,state.density,qualityDetail);updateStopPassengers(state.real);updatePeople(state.real,qualityDetail);progressBikeWalk(simDt,state.real,qualityDetail);updateCable(state.real);
  movables.forEach(o=>o.instanceMatrix.needsUpdate=true);responseBeacon.instanceColor.needsUpdate=true;speedDt=1;}
  const signalKey=Math.floor(state.real*4);
  if(signalKey!==lastSignal){lastSignal=signalKey;
@@ -2977,7 +3080,7 @@ gotoView('sky',true);
 applyAtmosphere(1);
 togglePause(state.paused);
 el('fallback').hidden=true;
-if(new URLSearchParams(location.search).has('diagnostics'))Object.defineProperty(window,'sceneMetrics',{get:()=>({fps:reportedFPS,drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,hour:state.clock,quality:state.qualityActual,time:state.real,vehicles:fleet.filter(v=>v.threshold<=state.density).length,local:Array.from(camera.position),view:selected.value,haze:scene.fog.density,rain:rainFx.visible,rainStreaks:rainFx.visible?rainGeo.drawRange.count/2:0,stormFlash,stormStrikes:strikeCount,lastThunderDelay,audio:{on:soundWanted,state:citySound?.ctx.state||'idle',road:citySound?.rolling.gain.value||0,rain:citySound?.wash.gain.value||0,river:citySound?.water.gain.value||0,pass:citySound?.pass.gain.value||0,siren:citySound?.siren.gain.value||0,sirenType:citySound?.sirenType||null,master:citySound?.master.gain.value||0},response:responders.map(v=>({type:v.response,lane:lanes.indexOf(v.lane),p:v.p,active:!state.paused&&responseActive(v,state.real),visible:v.threshold<=state.density})),parkPedestrians:parkPedN,parkCyclists:parkBikeN,phenomenon:state.phenomenon,phenomenonTime:state.eventTime,eclipse:eclipseAmount.value,sway:state.sway,cable:cabinTotal,cableFootings:supportGrounds.length,pasarelaClearance:walkwayClear,lots:parcels.length,roadConflicts:()=>verifyRegisteredLots(),laneConflicts:()=>auditVehiclePaths(),suburbLots:suburbPlans.length,suburbRoads:suburbRoads.length,urbanFrontages:fronts.length,urbanFurniture:cityBenches.length+cityTreePits.length+cityBollards.length,snow:snowFx.visible,snowCover:snowCover.value,shadows:renderer.shadowMap.enabled})});
+if(new URLSearchParams(location.search).has('diagnostics'))Object.defineProperty(window,'sceneMetrics',{get:()=>({fps:reportedFPS,drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,hour:state.clock,quality:state.qualityActual,time:state.real,vehicles:fleet.filter(v=>v.threshold<=state.density).length,local:Array.from(camera.position),view:selected.value,haze:scene.fog.density,rain:rainFx.visible,rainStreaks:rainFx.visible?rainGeo.drawRange.count/2:0,stormFlash,stormStrikes:strikeCount,lastThunderDelay,audio:{on:soundWanted,state:citySound?.ctx.state||'idle',road:citySound?.rolling.gain.value||0,rain:citySound?.wash.gain.value||0,river:citySound?.water.gain.value||0,pass:citySound?.pass.gain.value||0,engine:citySound?.engine.gain.value||0,siren:citySound?.siren.gain.value||0,sirenType:citySound?.sirenType||null,master:citySound?.master.gain.value||0},response:responders.map(v=>({type:v.response,lane:lanes.indexOf(v.lane),p:v.p,active:!state.paused&&responseActive(v,state.real),visible:v.threshold<=state.density})),redStops:redStops.map(a=>({road:roadName[a.L.ri],x:a.x,dir:a.L.dir,phase:a.active?.dwell||0,shown:!!a.active,served:a.served,velocity:a.active?.vel||0,dock:a.active?.dock||0})),parkPedestrians:parkPedN,parkCyclists:parkBikeN,phenomenon:state.phenomenon,phenomenonTime:state.eventTime,eclipse:eclipseAmount.value,sway:state.sway,cable:cabinTotal,cableFootings:supportGrounds.length,pasarelaClearance:walkwayClear,lots:parcels.length,roadConflicts:()=>verifyRegisteredLots(),laneConflicts:()=>auditVehiclePaths(),suburbLots:suburbPlans.length,suburbRoads:suburbRoads.length,urbanFrontages:fronts.length,urbanFurniture:cityBenches.length+cityTreePits.length+cityBollards.length,snow:snowFx.visible,snowCover:snowCover.value,shadows:renderer.shadowMap.enabled})});
 requestAnimationFrame(draw);
 }
 </script>

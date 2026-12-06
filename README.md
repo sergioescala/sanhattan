@@ -4,10 +4,13 @@
 
 Una maqueta interactiva del distrito financiero de Santiago de Chile entre el río Mapocho, el cerro San Cristóbal y la cordillera. La vista inicial parte al atardecer. Los hitos incluyen la Gran Torre Santiago, Titanium La Portada, Parque Titanium y el entorno de El Golf. La ubicación y los volúmenes son interpretativos: no es un plano topográfico ni una copia a escala de cada edificio.
 
+La cámara **Paradero Red** permite acercarse a un paradero de Av. Vitacura. Las micros se acercan a la vereda, abren las puertas y reanudan la marcha después del intercambio.
+
 ## Versiones
 
 Formato: `V-N.AAAA.MM.DD.HH.mm`, en hora local de Santiago (24 h). El botón **Controles** está en la barra inferior, al lado del botón de recorrido **▶/Ⅱ**. El panel abre hacia arriba; la calidad, la versión y Más opciones están dentro de la tuerca **Exportar**.
 
+- **V-26.2026.12.06.09.37**: paraderos Red con refugios y puertas animadas; primero bajan pasajeros y luego suben los de la fila. Patrullas verde y blanco; audio del río más suave y motores más presentes. [Captura 17:40](capturas/V-26.2026.12.06.09.37.jpg) · [Paradero Red](capturas/V-26.2026.12.06.09.37-paradero.jpg)
 - **V-25.2026.12.06.09.34**: ambiente estéreo según la cámara: tráfico, bocinas, sirenas y agua del Mapocho. Patrullas, ambulancias y carros de Bomberos comparten los carriles. [Captura 17:40](capturas/V-25.2026.12.06.09.34.jpg) · [Ambulancia a nivel de calle](capturas/V-25.2026.12.06.09.34-emergencias.jpg)
 - **V-24.2026.12.06.09.15**: los ajustes del panel inferior quedan visibles al abrir Controles, sin submenús. [Captura 17:40](capturas/V-24.2026.12.06.09.15.jpg) · [Panel abierto](capturas/V-24.2026.12.06.09.15-controles.jpg)
 - **V-23.2026.12.06.09.14**: un botón para iniciar y detener el recorrido; la cámara se mueve desde el primer toque. [Captura 17:40](capturas/V-23.2026.12.06.09.14.jpg) · [Recorrido en marcha](capturas/V-23.2026.12.06.09.14-recorrido.jpg)
