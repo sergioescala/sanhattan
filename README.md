@@ -4,6 +4,13 @@
 
 Una maqueta interactiva del distrito financiero de Santiago de Chile entre el río Mapocho, el cerro San Cristóbal y la cordillera. La vista inicial parte al atardecer. Los hitos incluyen la Gran Torre Santiago, Titanium La Portada, Parque Titanium y el entorno de El Golf. La ubicación y los volúmenes son interpretativos: no es un plano topográfico ni una copia a escala de cada edificio.
 
+## Versiones
+
+Formato: `V-N.AAAA.MM.DD.HH.mm`, en hora local de Santiago (24 h). El sello de la portada identifica la versión que está cargada.
+
+- **V-2.2026.12.06.01.49**: perfiles y fachadas más variados, una ribera más detallada y nuevo relieve de la cordillera.
+- **V-1.2026.12.06.01.39**: primera escena interactiva.
+
 ## Detalles de la maqueta
 
 La Gran Torre tiene un perfil facetado inspirado en la [descripción de sus arquitectos](https://pcparch.com/work/gran-torre-santiago); las fachadas de oficinas y la corona del mirador cambian con la luz. El resto del barrio mezcla edificios escalonados, azoteas técnicas, balcones y techos inclinados. La ribera tiene taludes, veredas y una ciclovía estilizada; en el fondo, las quebradas y las manchas de nieve se generan con el relieve. Las ubicaciones y proporciones del entorno siguen siendo aproximadas.
