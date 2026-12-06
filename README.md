@@ -8,6 +8,7 @@ Una maqueta interactiva del distrito financiero de Santiago de Chile entre el r�
 
 Formato: `V-N.AAAA.MM.DD.HH.mm`, en hora local de Santiago (24 h). El sello de la portada identifica la versión que está cargada.
 
+- **V-11.2026.12.06.04.03**: cruces con semáforo peatonal, detención antes de la cebra y buses Red con carrocería y letrero revisados. [Captura 17:40](capturas/V-11.2026.12.06.04.03.jpg) · [Cruce peatonal](capturas/V-11.2026.12.06.04.03-cruce.jpg)
 - **V-10.2026.12.06.03.36**: El Golf a pie, con cámara a la altura de los ojos, frentes comerciales y residenciales, veredas y árboles más detallados. [Captura 17:40](capturas/V-10.2026.12.06.03.36.jpg) · [Vista de calle](capturas/V-10.2026.12.06.03.36-calle.jpg)
 - **V-9.2026.12.06.03.06**: hora azul y noche con oficinas agrupadas, corona fría, faroles y reflejos ligados al cauce. [Captura 17:40](capturas/V-9.2026.12.06.03.06.jpg) · [Hora azul, 18:40](capturas/V-9.2026.12.06.03.06-hora-azul.jpg)
 - **V-8.2026.12.06.02.35**: paseo de ribera, ciclistas y peatones separados, cruces coordinados, agua menos uniforme y apoyo continuo bajo el punto de quiebre. [Captura](capturas/V-8.2026.12.06.02.35.jpg)
@@ -21,6 +22,9 @@ Formato: `V-N.AAAA.MM.DD.HH.mm`, en hora local de Santiago (24 h). El sello de l
 
 <details>
 <summary>Comparar capturas del skyline (17:40)</summary>
+
+**V-11.2026.12.06.04.03**  
+![Sanhattan al atardecer en la undécima versión](capturas/V-11.2026.12.06.04.03.jpg)
 
 **V-10.2026.12.06.03.36**  
 ![Sanhattan al atardecer en la décima versión](capturas/V-10.2026.12.06.03.36.jpg)
@@ -62,6 +66,10 @@ Cambios de trazado: las avenidas, veredas y cruces reservan un corredor que se c
 
 El asfalto, el césped y las veredas tienen un grano sutil que pierde detalle a distancia. Como referencia para las superficies y bordes se usó la [foto tomada desde el puente Padre Letelier](https://commons.wikimedia.org/wiki/File:Vista_Costanera_Center.jpg), manteniendo la lectura del cauce y el pavimento por separado.
 
+### Movilidad a nivel calle
+
+Los vehículos frenan según la distancia al vehículo que va delante y al pare de cada cruce, midiendo el frente del vehículo. El paso peatonal tiene su propia señal roja y verde: la animación pasa de espera a caminar tras la fase de despeje. La cebra y las líneas de detención coinciden con el cruce simulado. Los buses tienen una franja blanca baja, carrocería roja, ruedas y letrero de destino inspirados en referencias de Santiago. Los ciclos, volúmenes y recorridos son ilustrativos; no están calibrados con datos reales de tráfico.
+
 ### A pie por El Golf
 
 **Nivel calle** ahora parte a unos 1,7 metros sobre la vereda y encuadra el corredor inspirado en El Golf a ras de suelo. En el tramo modelado de Vitacura se distinguen portales de vidrio, balcones corridos, rampas en cruces, pavimento táctil, alcorques y bancas. La cámara de **Paseo ribereño** también baja al nivel peatonal. Los accesos y cruces son una interpretación de la escena; no indican calles, comercios ni accesos reales.
@@ -71,6 +79,8 @@ El asfalto, el césped y las veredas tienen un grano sutil que pierde detalle a 
 A las 18:40 del reloj de la maqueta se puede ver la transición al azul; a las 22:00 la ribera queda más oscura. Los edificios tienen franjas de oficinas con luces de distintas temperaturas y la Gran Torre un remate frío. Los faroles de ribera y avenidas existentes iluminan el pavimento con más contraste. Los destellos del agua dependen de la cámara, la ondulación y las posiciones de dos filas de faroles, con huecos en los cruces: no es un espejo perfecto ni una simulación fotométrica. La geometría, los carriles y el teleférico no cambiaron.
 
 ### Referencias y pauta de iteración
+
+- [Carlos yo: bus C03 en avenida Vitacura](https://commons.wikimedia.org/wiki/File:Bus_C03_en_avenida_Vitacura,_Las_Condes,_Santiago_20231020.jpg) (2023), para el contraste de carrocería roja, faldón claro, ventanales oscuros y letrero ámbar. La vista de Isidora Goyenechea de Carlos Figueroa Rojas orienta el nivel de calle y la señalización del cruce.
 
 - [Carlos Figueroa Rojas: Isidora Goyenechea a nivel calle](https://commons.wikimedia.org/wiki/File:Avenida_Isidora_Goyenechea,_Las_Condes,_Santiago_20220619.jpg) (2022), para veredas amplias, semáforos, bancas y primer piso de edificios con balcones. [Warko: vista elevada hacia el poniente](https://commons.wikimedia.org/wiki/File:Avenida_Isidora_Goyenechea,_Barrio_El_Golf.jpg) (2019), para la mezcla de alturas, fachadas de vidrio y mampostería y arbolado continuo. La mejora aplica estos rasgos al corredor de la maqueta; no recrea literalmente esa avenida.
 
