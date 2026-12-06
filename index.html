@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="sanhattan-version" content="V-11.2026.12.06.04.03">
+<meta name="sanhattan-version" content="V-12.2026.12.06.04.32">
 <meta name="theme-color" content="#111d23">
 <meta name="description" content="Sanhattan en 3D: una maqueta interactiva de Santiago, el Mapocho y la cordillera de los Andes.">
-<title>Sanhattan · Santiago en 3D · V-11.2026.12.06.04.03</title>
+<title>Sanhattan · Santiago en 3D · V-12.2026.12.06.04.32</title>
 <style>
 :root{color-scheme:dark;--cream:#fcf3e8;--muted:#bfccd1;--glass:rgba(15,26,31,.87);--edge:rgba(229,239,243,.22);--accent:#ffd09b;font:14px/1.4 system-ui,sans-serif}*{box-sizing:border-box}body{margin:0;background:#1a262f;color:var(--cream);overflow:hidden}button,input,select{font:inherit}button,select{color:inherit;background:#1d2b31;border:1px solid var(--edge);border-radius:8px;cursor:pointer}button{padding:.53rem .73rem;min-height:35px}button:hover,select:hover{background:#30434b}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}select{padding:.4rem .5rem;max-width:100%}input[type=range]{width:100%;margin:.38rem 0 0;accent-color:var(--accent)}a{color:var(--accent)}canvas{width:100%;height:100%;display:block;touch-action:none}#viewport{position:fixed;inset:0;background:radial-gradient(ellipse at 64% 43%,#886e61,#252d3e 65%,#101922)}.brand,.panel,.views,.footer,.restore,.toast,.fallback{position:fixed;z-index:1}.brand{top:max(24px,env(safe-area-inset-top));left:max(32px,env(safe-area-inset-left));text-shadow:0 2px 24px #111b21,0 2px 3px #10191e}.micro{font-size:.68rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--accent)}h1{font-size:clamp(2.5rem,6.4vw,6.3rem);line-height:.91;letter-spacing:-.08em;margin:.28rem 0 .25rem;font-weight:750}.build-version{display:inline-block;font:650 .67rem/1.2 ui-monospace,monospace;letter-spacing:.04em;margin-left:.48rem;border:1px solid #f3dbc265;border-radius:4px;padding:.19rem .3rem;background:#14222ccc;color:#ffe1c5;vertical-align:.07em}.brand p{margin:.55rem 0;color:#fff3e8;font-size:clamp(.78rem,1.3vw,1rem);letter-spacing:.025em}.panel,.views,.footer,.restore,.toast,.fallback{border:1px solid var(--edge);box-shadow:0 7px 35px #070d174d;background:var(--glass);backdrop-filter:blur(14px);border-radius:14px}.panel{width:250px;right:max(20px,env(safe-area-inset-right));top:max(20px,env(safe-area-inset-top));max-height:calc(100dvh - 145px);overflow:auto}.panel summary{padding:12px 13px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;list-style:none;font-weight:650}.panel summary::-webkit-details-marker{display:none}.panel summary::after{content:"+";color:var(--accent)}.panel[open] summary::after{content:"−"}.panel .inner{border-top:1px solid var(--edge);padding:4px 13px 13px}.field{display:block;margin-top:9px}.split{display:flex;justify-content:space-between;gap:6px;align-items:center}.split output,.time,.fps{font:600 .78rem ui-monospace,monospace;color:var(--accent);font-variant-numeric:tabular-nums}.radio{display:grid;grid-template-columns:1fr 1fr;gap:7px}.radio label{display:grid;gap:4px;color:var(--muted);font-size:.82rem}.actions{display:flex;flex-wrap:wrap;gap:5px;margin-top:11px}.actions button{flex:auto;font-size:.8rem}.views{bottom:max(26px,env(safe-area-inset-bottom));left:50%;translate:-50% 0;display:flex;align-items:center;gap:6px;padding:6px;max-width:calc(100% - 22px);white-space:nowrap}.views button{background:transparent}.views button[aria-pressed=true]{background:#42382e}.views select{max-width:44vw}.footer{bottom:max(26px,env(safe-area-inset-bottom));left:max(25px,env(safe-area-inset-left));padding:.5rem .72rem;color:var(--muted);font-size:.73rem}.footer .fps{margin-left:.5rem;color:#d2e7eb}.restore{right:20px;top:20px;padding:9px 13px}.toast{bottom:85px;left:50%;translate:-50% 0;padding:8px 13px;text-align:center}.fallback{top:50%;left:50%;translate:-50% -50%;padding:1.5rem;width:min(25rem,90vw);text-align:center}.fallback strong{display:block;margin-bottom:.5rem}.label{position:fixed;z-index:0;pointer-events:none;font-size:.73rem;font-weight:600;padding:.3rem .48rem;border-radius:5px;background:#111c2bde;color:#fff3de;white-space:nowrap;border:1px solid #ffffff55;translate:-50% -100%}.label:after{content:"";position:absolute;left:50%;top:100%;height:var(--leader,13px);width:1px;background:#e8e6db99}.label[hidden],[hidden]{display:none!important}.mini{color:var(--muted);font-size:.74rem;margin:.65rem 0 0}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media(max-width:840px){.footer{display:none}}@media(max-width:620px){.brand{left:15px;top:max(16px,env(safe-area-inset-top))}.brand p{margin:.4rem 0}.panel{right:10px;top:103px;width:min(235px,calc(100vw - 20px));max-height:calc(100dvh - 184px)}.views{bottom:max(12px,env(safe-area-inset-bottom));font-size:.77rem}.views button{padding:.45rem .5rem}.label{font-size:.62rem}}@media(max-height:515px){.panel{top:10px;max-height:calc(100dvh - 75px)}.brand{top:10px;left:13px}h1{font-size:2.4rem}}
 </style>
@@ -14,7 +14,7 @@
 </head>
 <body>
 <div id="viewport" role="region" aria-label="Maqueta 3D de Santiago"></div>
-<header class="brand hud"><div class="micro" data-i="edition">Atlas urbano · 01</div><h1>SANHATTAN</h1><p>Santiago, Chile · 33.4° S, 70.6° W <span class="build-version">V-11.2026.12.06.04.03</span></p></header>
+<header class="brand hud"><div class="micro" data-i="edition">Atlas urbano · 01</div><h1>SANHATTAN</h1><p>Santiago, Chile · 33.4° S, 70.6° W <span class="build-version">V-12.2026.12.06.04.32</span></p></header>
 <details class="panel hud" id="settings"><summary data-i="settings">Controles</summary><div class="inner">
 <label class="field"><span class="split"><span data-i="hour">Hora local</span><output id="hourOut" for="hour">17:40</output></span><input id="hour" type="range" min="0" max="24" step="any" value="17.666667"></label>
 <label class="field"><span class="split"><span data-i="vehicles">Tráfico</span><output id="densityOut" for="density">65%</output></span><input id="density" type="range" min="0" max="100" value="65"></label>
@@ -345,45 +345,82 @@ terrainStrips(-2200,2200,125,-2.8,x=>riverZ(x)-riverHalf(x)-3,x=>riverZ(x)+river
 function noise(x,y){const a=Math.floor(x),b=Math.floor(y),u=sm(0,1,x-a),v=sm(0,1,y-b);const h=(i,j)=>{const r=Math.sin(i*127.1+j*311.7)*43758.5453;return r-Math.floor(r)};return mix(mix(h(a,b),h(a+1,b),u),mix(h(a,b+1),h(a+1,b+1),u),v)}
 const terrainMat=M('#ffffff',{vertexColors:true,roughness:1});
 const hill=(x,z,r,h,cx,cz=0)=>h*Math.exp(-((x-cx)**2+((z-cz)*.78)**2)/(r*r));
-function peak(x,z,cx,cz,height,wx,wz){
- const xx=(x-cx)/wx,zz=(z-cz)/wz,d=Math.sqrt(xx*xx+zz*zz), ridge=.76+.24*Math.sin(Math.atan2(zz,xx)*5+cx*.014);
- return Math.max(0,1-d*(1.03+noise(x*.004,z*.004)*.26))**1.19*height*ridge;
+// Sculpted ridgelines, inspired by the foothills and the distant Andean massif.
+// Not a DEM and not a scale map: clear foreground uses the existing scene coordinates.
+const reliefRows=[
+ {z:-6350,main:3410,h:835,front:1530,f:212,far:4320,r:920},
+ {z:-5100,main:3080,h:1010,front:1490,f:315,far:4010,r:1080},
+ {z:-4100,main:3210,h:1115,front:1440,f:350,far:4250,r:1240},
+ {z:-3060,main:2760,h:1070,front:1460,f:420,far:4010,r:1170},
+ {z:-2250,main:2780,h:1220,front:1400,f:385,far:3850,r:1240},
+ {z:-1420,main:2980,h:1105,front:1550,f:355,far:4110,r:1175},
+ {z:-510, main:2750,h:1055,front:1520,f:360,far:3700,r:1050},
+ {z:420,  main:2740,h:1190,front:1470,f:490,far:3790,r:1320},
+ {z:1300, main:2700,h:1320,front:1435,f:455,far:3980,r:1400},
+ {z:2120, main:2450,h:1190,front:1250,f:520,far:3790,r:1300},
+ {z:2950, main:2230,h:1000,front:1130,f:400,far:3400,r:1140},
+ {z:3780, main:1980,h:920, front:1075,f:375,far:3250,r:1120},
+ {z:4660, main:1840,h:995, front:1040,f:328,far:3070,r:1200},
+ {z:5550, main:1690,h:875, front:950, f:290,far:2860,r:1050},
+ {z:6900, main:1680,h:750, front:940, f:245,far:2830,r:915},
+ {z:8250, main:1630,h:680, front:890,f:195,far:2690,r:780},
+ {z:10000,main:1590,h:430, front:884,f:145,far:2540,r:550}
+];
+function ridgeProfile(z){
+ let i=0;while(i<reliefRows.length-2&&z>reliefRows[i+1].z)i++;
+ const a=reliefRows[i],b=reliefRows[i+1],t=clamp((z-a.z)/(b.z-a.z),0.,1.);
+ const aa=reliefRows[Math.max(0,i-1)],bb=reliefRows[Math.min(reliefRows.length-1,i+2)];
+ const h=(k)=>{const d=(b.z-a.z), m=(b[k]-aa[k])*d/(b.z-aa.z),n=(bb[k]-a[k])*d/(bb.z-a.z);
+   return (2*t**3-3*t*t+1)*a[k]+(t**3-2*t*t+t)*m+(-2*t**3+3*t*t)*b[k]+(t**3-t*t)*n;};
+ return [h('main'),h('h'),h('front'),h('f'),h('far'),h('r')];
 }
+const range=(x,center,left,right,shape)=>Math.exp(-(Math.abs((x-center)/(x<center?left:right))**shape));
 function andes(x,z){
- const row=sm(720,1800,x)*(1-sm(4450,5700,x));
- const f0=noise(x*.0027,z*.003+Math.sin(x*.0017)*1.4), f1=noise(x*.0082,z*.0091);
- const g1=1.-Math.abs(noise(x*.0012+f0*1.2,z*.0043+f1*.68)*2.-1.);
- const g2=1.-Math.abs(noise(x*.0052,z*.0091+f0*1.26)*2.-1.);
- const rough=(f0-.28)*270+(f1-.5)*103+(g1**3-.28)*153+(g2**3-.30)*66+(noise(x*.023,z*.019)-.5)*35;
- let y=row*(250+rough);
- const ps=[[2350,-3440,1070,990,1160],[2430,-2140,1430,950,1090],[2740,-1100,1580,1060,900],[2380,-290,1380,840,860],[2750,650,1540,970,930],[2800,1560,1710,1350,1080],[3130,2630,1500,1000,1270],[2870,3850,1490,1100,1340],[3150,5180,1370,1160,1430],[3910,400,1650,1240,1600],[3900,2610,1720,1400,1500]];
- for(const [a,b,h,w,d] of ps)y+=peak(x,z,a,b,h,w,d)*.76;
- y+=hill(x,z,370,130,1150,-590)+hill(x,z,500,160,1440,1280);
- const cut=34*Math.pow(Math.max(0,.4+Math.sin(z*.020+x*.011+rough*.014)),3.);
- return Math.max(0,y-cut*row);
-
+ const broad=noise(x*.00083,z*.00117), fine=noise(x*.0078+2.0,z*.0074), warp=(broad-.5)*260;
+ const [main,h,front,f,far,r]=ridgeProfile(z);
+ const pleat=1.-Math.abs(noise(x*.0020+fine*.24,z*.0042+x*.0010+broad*.59)*2.-1.);
+ const flank=noise(x*.0033,z*.0056+Math.sin(x*.0051)*.75)-.5;
+ const crest=range(x,main+warp,720,1100,1.64);
+ const fore=range(x,front+warp*.48,430,680,2.02);
+ const back=range(x,far+warp*.43,890,745,1.84);
+ const ravine=(pleat**3-.31)*87+(fine-.5)*51+flank*133;
+ const branch=Math.sin(z*.0107+x*.0023+broad*3.9);
+ const valley=Math.pow(.5+.5*branch,4.1);
+ const rib=Math.sin(z*.0061-x*.00185+fine*.72);
+ const trunk=Math.sin(z*.0037+x*.0019+broad*2.4);
+ const folds=48*rib+55*trunk+23*Math.sin(z*.019+x*.0053+fine*1.6);
+ const high=Math.max(0,h+ravine*1.2+folds-216*valley)*crest;
+ const shoulder=Math.max(0,f+ravine*.57+folds*.52-112*valley)*fore;
+ const distant=Math.max(0,r+ravine*.82+folds*.63-146*valley)*back;
+ const wide=(Math.max(high,shoulder,distant)**3+.30*(high**3+shoulder**3+distant**3))**(1/3);
+ const limit=sm(705,1240,x)*(1.-sm(4850,5550,x));
+ return Math.max(0,wide*limit);
 }
 function land(x0,x1,z0,z1,nx,nz,fn,type){
- const p=[],c=[],index=[],a=new C(),rock=new C(),white=new C('#e5e9ed'),warm=new C('#887f7c'),green=new C('#695f52');
+ const p=[],c=[],index=[],a=new C(),rock=new C(),white=new C('#eef0eb'),warm=new C('#8d7f73'),green=new C('#666955'),schist=new C('#6c7c8f');
  for(let j=0;j<=nz;j++)for(let i=0;i<=nx;i++){
  const x=mix(x0,x1,i/nx),z=mix(z0,z1,j/nz),y=fn(x,z);
- const f=noise(x*.016,z*.016),dx=fn(x+23,z)-y,dz=fn(x,z+23)-y,slope=Math.hypot(dx,dz)/23;
- a.copy(green).lerp(warm,sm(.2,.85,f)*.6);
+ const f=noise(x*.013,z*.012),dx=fn(x+30,z)-y,dz=fn(x,z+30)-y,slope=Math.hypot(dx,dz)/30;
+ a.copy(green).lerp(warm,sm(.22,.86,f)*.65);
  if(type==='andes'){
-  const seam=noise(x*.036+f*.5,z*.022), ridge=(dx-dz*.37)*.006;
-  rock.set('#6f7380').lerp(warm,.22+f*.57);a.lerp(rock,sm(40,420,y));
-  a.multiplyScalar(clamp(.89+(seam-.5)*.18+ridge*.57,.63,1.15));
-  const gullies=noise(x*.012+seam*.65,z*.018);
-  const threshold=780+178*(f-.5)+164*(gullies-.48)+slope*81;
-  const snow=sm(threshold,threshold+196,y);
-  a.lerp(white,snow*(.55+.36*seam));}
- else a.multiplyScalar(.72+f*.42);
- p.push(type==='andes'?x+535:x,y*(type==='andes'?.55:1)-.17,z);c.push(a.r,a.g,a.b);
+  const seam=noise(x*.012+f*.64,z*.032), ravine=noise(x*.0039,z*.017+x*.010);
+  const bare=sm(.36,.90,slope),far=sm(2100,4450,x), grade=sm(150,515,y);
+  rock.set('#666e73').lerp(warm,.29+f*.31).lerp(schist,far*.36);
+  a.lerp(rock,grade).multiplyScalar(clamp(.89+(seam-.5)*.15+.17*ravine+bare*.075,.76,1.14));
+  // Snow remains in gullies below adjacent exposed rock. Steep walls clear first.
+  const threshold=715+280*(ravine-.46)+111*(seam-.47)+bare*190+(z-900)*.011;
+  const melt=sm(threshold,threshold+170,y);
+  const striped=sm(.13,.58,ravine+f*.24-bare*.28);
+  a.lerp(white,melt*(.47+.53*striped)*(1.-.26*bare));
+  const channel=.5+.5*Math.sin(z*.0107+x*.0023+noise(x*.00083,z*.00117)*3.9);
+  a.multiplyScalar(.95-.19*channel**3+.085*sm(-.6,.62,-dx/30.));}
+ else a.multiplyScalar(.75+f*.37);
+ p.push(type==='andes'?x+490:x,y*(type==='andes'?.49:1)-.17,z);c.push(a.r,a.g,a.b);
  if(i&&j){const q=j*(nx+1)+i;index.push(q-nx-2,q-1,q-nx-1,q-1,q,q-nx-1)}
  }
  return mesh(geometry(p,null,index,c),terrainMat);
 }
-land(675,5500,-5500,6100,136,205,andes,'andes');
+const cordillera=land(690,5550,-6350,9600,136,205,andes,'andes');
 land(-2250,-370,150,1770,50,50,(x,z)=>hill(x,z,380,202,-970,655)+hill(x,z,255,111,-1390,760),'cerro');
 land(-2200,-645,-1600,-215,60,49,(x,z)=>hill(x,z,335,107,-1210,-510)+hill(x,z,240,63,-945,-390),'cerro');
 

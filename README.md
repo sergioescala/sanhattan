@@ -8,6 +8,7 @@ Una maqueta interactiva del distrito financiero de Santiago de Chile entre el r�
 
 Formato: `V-N.AAAA.MM.DD.HH.mm`, en hora local de Santiago (24 h). El sello de la portada identifica la versión que está cargada.
 
+- **V-12.2026.12.06.04.32**: cordillera con contrafuertes, cumbres de distintas alturas, quebradas y nieve en laderas altas. [Captura 17:40](capturas/V-12.2026.12.06.04.32.jpg) · [Vista Cordillera, 15:54](capturas/V-12.2026.12.06.04.32-cordillera.jpg)
 - **V-11.2026.12.06.04.03**: cruces con semáforo peatonal, detención antes de la cebra y buses Red con carrocería y letrero revisados. [Captura 17:40](capturas/V-11.2026.12.06.04.03.jpg) · [Cruce peatonal](capturas/V-11.2026.12.06.04.03-cruce.jpg)
 - **V-10.2026.12.06.03.36**: El Golf a pie, con cámara a la altura de los ojos, frentes comerciales y residenciales, veredas y árboles más detallados. [Captura 17:40](capturas/V-10.2026.12.06.03.36.jpg) · [Vista de calle](capturas/V-10.2026.12.06.03.36-calle.jpg)
 - **V-9.2026.12.06.03.06**: hora azul y noche con oficinas agrupadas, corona fría, faroles y reflejos ligados al cauce. [Captura 17:40](capturas/V-9.2026.12.06.03.06.jpg) · [Hora azul, 18:40](capturas/V-9.2026.12.06.03.06-hora-azul.jpg)
@@ -22,6 +23,9 @@ Formato: `V-N.AAAA.MM.DD.HH.mm`, en hora local de Santiago (24 h). El sello de l
 
 <details>
 <summary>Comparar capturas del skyline (17:40)</summary>
+
+**V-12.2026.12.06.04.32**  
+![Sanhattan al atardecer en la duodécima versión](capturas/V-12.2026.12.06.04.32.jpg)
 
 **V-11.2026.12.06.04.03**  
 ![Sanhattan al atardecer en la undécima versión](capturas/V-11.2026.12.06.04.03.jpg)
@@ -66,6 +70,10 @@ Cambios de trazado: las avenidas, veredas y cruces reservan un corredor que se c
 
 El asfalto, el césped y las veredas tienen un grano sutil que pierde detalle a distancia. Como referencia para las superficies y bordes se usó la [foto tomada desde el puente Padre Letelier](https://commons.wikimedia.org/wiki/File:Vista_Costanera_Center.jpg), manteniendo la lectura del cauce y el pavimento por separado.
 
+### Relieve detrás del skyline
+
+El horizonte tiene contrafuertes bajos y una línea posterior más ancha, con cumbres menos picudas y quebradas que separan las laderas. El blanco se reparte por altura y rugosidad; los flancos que se ven más empinados conservan roca visible. La vista **Cordillera** permite ver la separación de planos detrás de las torres. Es un relieve procedimental de referencia, no elevación topográfica ni posición exacta de cada cumbre. Cambiar el clima sigue controlando la nieve de la ciudad, no la de las cumbres distantes.
+
 ### Movilidad a nivel calle
 
 Los vehículos frenan según la distancia al vehículo que va delante y al pare de cada cruce, midiendo el frente del vehículo. El paso peatonal tiene su propia señal roja y verde: la animación pasa de espera a caminar tras la fase de despeje. La cebra y las líneas de detención coinciden con el cruce simulado. Los buses tienen una franja blanca baja, carrocería roja, ruedas y letrero de destino inspirados en referencias de Santiago. Los ciclos, volúmenes y recorridos son ilustrativos; no están calibrados con datos reales de tráfico.
@@ -79,6 +87,8 @@ Los vehículos frenan según la distancia al vehículo que va delante y al pare 
 A las 18:40 del reloj de la maqueta se puede ver la transición al azul; a las 22:00 la ribera queda más oscura. Los edificios tienen franjas de oficinas con luces de distintas temperaturas y la Gran Torre un remate frío. Los faroles de ribera y avenidas existentes iluminan el pavimento con más contraste. Los destellos del agua dependen de la cámara, la ondulación y las posiciones de dos filas de faroles, con huecos en los cruces: no es un espejo perfecto ni una simulación fotométrica. La geometría, los carriles y el teleférico no cambiaron.
 
 ### Referencias y pauta de iteración
+
+- [Hector Garcia: cordillera detrás de Sanhattan](https://commons.wikimedia.org/wiki/File:Cordillera_de_los_Andes,_junto_a_Sanhattan.jpg) (2012), para las capas de precordillera y la línea continua de cumbres detrás de las torres. [Vanevalverdes: Andes nevados desde la ciudad](https://commons.wikimedia.org/wiki/File:Cordillera_de_los_Andes_nevada.jpg) (2021), para la distribución de nieve y roca en quebradas. Son referencias visuales, no texturas incrustadas ni mediciones de relieve.
 
 - [Carlos yo: bus C03 en avenida Vitacura](https://commons.wikimedia.org/wiki/File:Bus_C03_en_avenida_Vitacura,_Las_Condes,_Santiago_20231020.jpg) (2023), para el contraste de carrocería roja, faldón claro, ventanales oscuros y letrero ámbar. La vista de Isidora Goyenechea de Carlos Figueroa Rojas orienta el nivel de calle y la señalización del cruce.
 
