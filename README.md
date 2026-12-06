@@ -8,15 +8,36 @@ Una maqueta interactiva del distrito financiero de Santiago de Chile entre el r�
 
 Formato: `V-N.AAAA.MM.DD.HH.mm`, en hora local de Santiago (24 h). El sello de la portada identifica la versión que está cargada.
 
-- **V-3.2026.12.06.01.56**: perspectiva y torres contrastadas con fotos, peatones con paso animado, buses Red y nieve opcional acumulativa.
-- **V-2.2026.12.06.01.49**: perfiles y fachadas más variados, una ribera más detallada y nuevo relieve de la cordillera.
-- **V-1.2026.12.06.01.39**: primera escena interactiva.
+- **V-4.2026.12.06.01.59**: World Trade Center Santiago, estación Canal San Carlos y cabinas animadas del Teleférico Bicentenario. [Captura](capturas/V-4.2026.12.06.01.59.jpg)
+- **V-3.2026.12.06.01.56**: perspectiva y torres contrastadas con fotos, peatones con paso animado, buses Red y nieve opcional acumulativa. [Captura](capturas/V-3.2026.12.06.01.56.jpg)
+- **V-2.2026.12.06.01.49**: perfiles y fachadas más variados, una ribera más detallada y nuevo relieve de la cordillera. [Captura](capturas/V-2.2026.12.06.01.49.jpg)
+- **V-1.2026.12.06.01.39**: primera escena interactiva. [Captura](capturas/V-1.2026.12.06.01.39.jpg)
+
+<details>
+<summary>Comparar capturas del skyline (17:40)</summary>
+
+**V-4.2026.12.06.01.59**  
+![Sanhattan, captura de la cuarta versión](capturas/V-4.2026.12.06.01.59.jpg)
+
+**V-3.2026.12.06.01.56**  
+![Sanhattan, captura de la tercera versión](capturas/V-3.2026.12.06.01.56.jpg)
+
+**V-2.2026.12.06.01.49**  
+![Sanhattan, captura de la segunda versión](capturas/V-2.2026.12.06.01.49.jpg)
+
+**V-1.2026.12.06.01.39**  
+![Sanhattan, captura de la primera versión](capturas/V-1.2026.12.06.01.39.jpg)
+
+</details>
 
 ## Detalles de la maqueta
 
-La Gran Torre se modela como un obelisco de fachadas facetadas, según [sus arquitectos](https://pcparch.com/work/gran-torre-santiago). Titanium La Portada tiene un perfil más redondeado y ancho, y las tres torres de [Parque Titanium](https://aslarquitectos.com/portfolio-item/parque-titanium/) comparten el zócalo verde. Las ubicaciones y proporciones del entorno siguen siendo aproximadas. No se usan fotos como texturas ni se añaden al sitio.
+La Gran Torre se modela como un obelisco de fachadas facetadas, según [sus arquitectos](https://pcparch.com/work/gran-torre-santiago). Titanium La Portada tiene un perfil más redondeado y ancho, y las tres torres de [Parque Titanium](https://aslarquitectos.com/portfolio-item/parque-titanium/) comparten el zócalo verde. Las ubicaciones y proporciones del entorno siguen siendo aproximadas. No se usan fotos como texturas: las capturas del historial son renders de la escena. La estación Canal San Carlos y el tramo de teleférico visible cerca de Costanera se muestran como reconstrucción aproximada, no como indicación de servicio.
 
 ### Referencias y pauta de iteración
+
+- [World Trade Centers Association: WTC Santiago](https://www.wtca.org/locations/world-trade-center-santiago) y [fotografía de Rodrigo Fernández](https://commons.wikimedia.org/wiki/File:Edificio_World_Trade_Center_f00.jpg), para distinguir el pórtico claro, el paño de vidrio y el volumen central.
+- [MOP: plano y fotografías del Teleférico Bicentenario](https://concesiones.mop.gob.cl/uploads/sites/4/2026/10/Informe-Ejecutivo_Teleferico-Bicentenario-agosto2026.pdf), para la estación Canal San Carlos, los pilares y el cambio de dirección. Solo se ha recreado el tramo visible cerca del sector; no están modeladas todas las estaciones ni se usa esta animación para indicar el estado del servicio.
 
 - [AlexVanHeusen: perfil desde cerro San Cristóbal](https://commons.wikimedia.org/wiki/File:Sanhattan_desde_el_Cerro_San_Crist%C3%B3bal,_Santiago_de_Chile.jpg), para la silueta, el horizonte y las alturas aparentes.
 - [WeHaKa: perspectiva desde Chacarillas](https://commons.wikimedia.org/wiki/File:Sanhattan_2013_a.jpg), para contrastar Gran Torre, Titanium y los volúmenes curvos del Parque Titanium. Es una foto histórica, con obras todavía en construcción.
@@ -28,10 +49,10 @@ En cada iteración, toma primero una foto identificable y aproxima su punto de v
 ## Cómo explorar
 
 - Arrastra para orbitar; usa la rueda o pellizca para acercarte. Usa Shift + arrastre, clic derecho o dos dedos para desplazar.
-- Elige **Skyline**, **Aérea**, **Mapocho**, **Nivel calle** o **Cordillera**. **Cinemática** enlaza las vistas; vuelve a tomar control arrastrando.
+- Elige **Skyline**, **Aérea**, **Mapocho**, **Nivel calle**, **Cordillera** o **Teleférico**. **Cinemática** enlaza las vistas; vuelve a tomar control arrastrando.
 - Cambia la hora para ver cómo evoluciona la luz y se encienden oficinas y vehículos. **Reloj en marcha** activa el avance automático. Ajusta bruma, tráfico, clima y calidad en **Controles**. **Nieve** es un escenario opcional: cae y se acumula por etapas en veredas, techos y asfalto; el tránsito deja franjas menos cubiertas. Al cambiar de clima, la cobertura baja gradualmente.
 - **Pausa** detiene el tiempo de la simulación sin bloquear la cámara. **Capturar PNG** descarga la vista sin controles. Puedes ocultar la interfaz, cambiar entre español e inglés o usar pantalla completa si el navegador la admite.
-- Teclado: **1–5** cambia de vista, **flechas** orbitan, **+ / −** acercan y alejan, **Espacio** pausa y **H** oculta la interfaz. Si el sistema pide movimiento reducido, la simulación empieza en pausa.
+- Teclado: **1–6** cambia de vista, **flechas** orbitan, **+ / −** acercan y alejan, **Espacio** pausa y **H** oculta la interfaz. Si el sistema pide movimiento reducido, la simulación empieza en pausa.
 
 ## Proyecto
 
