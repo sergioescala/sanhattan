@@ -8,6 +8,7 @@ Una maqueta interactiva del distrito financiero de Santiago de Chile entre el r�
 
 Formato: `V-N.AAAA.MM.DD.HH.mm`, en hora local de Santiago (24 h). El botón **Controles** está en la barra inferior, al lado del botón de recorrido **▶/Ⅱ**. El panel abre hacia arriba; la calidad, la versión y Más opciones están dentro de la tuerca **Exportar**.
 
+- **V-24.2026.12.06.09.15**: los ajustes del panel inferior quedan visibles al abrir Controles, sin submenús. [Captura 17:40](capturas/V-24.2026.12.06.09.15.jpg) · [Panel abierto](capturas/V-24.2026.12.06.09.15-controles.jpg)
 - **V-23.2026.12.06.09.14**: un botón para iniciar y detener el recorrido; la cámara se mueve desde el primer toque. [Captura 17:40](capturas/V-23.2026.12.06.09.14.jpg) · [Recorrido en marcha](capturas/V-23.2026.12.06.09.14-recorrido.jpg)
 - **V-22.2026.12.06.09.04**: ambos sismos se ven desde el Mapocho, con la Gran Torre, Titanium La Portada y las tres torres de Parque Titanium en cuadro. Controles se reorganiza: exportar y sonido arriba, clima en Escenas y ajustes junto a Pausa/Reanudar. [Captura 17:40](capturas/V-22.2026.12.06.09.04.jpg) · [Encuadre de sismo](capturas/V-22.2026.12.06.09.04-sismo.jpg)
 - **V-21.2026.12.06.08.57**: el selector de vistas usa el mismo menú que Escenas y marca la vista activa. [Captura 17:40](capturas/V-21.2026.12.06.08.57.jpg) · [Selector de vistas](capturas/V-21.2026.12.06.08.57-vistas.jpg)
@@ -34,6 +35,9 @@ Formato: `V-N.AAAA.MM.DD.HH.mm`, en hora local de Santiago (24 h). El botón **C
 
 <details>
 <summary>Comparar capturas del skyline (17:40)</summary>
+
+**V-24.2026.12.06.09.15**  
+![Sanhattan al atardecer en la vigésima cuarta versión](capturas/V-24.2026.12.06.09.15.jpg)
 
 **V-23.2026.12.06.09.14**  
 ![Sanhattan al atardecer en la vigésima tercera versión](capturas/V-23.2026.12.06.09.14.jpg)
@@ -120,7 +124,7 @@ El horizonte tiene contrafuertes bajos y una línea posterior más ancha, con cu
 
 ### Escenas, controles y fenómenos
 
-- En **Escenas → Paisajes** están Atardecer en el Mapocho, **Atardecer acelerado**, Hora azul, Tormenta sobre Sanhattan y **Santiago HD**. Atardecer acelerado avanza de las 16:43 a las 19:20 en unos 26 segundos y deja unos segundos para ver las luces encendidas. Los faroles aparecen por tramos y las ventanas por sectores y pisos, con diferentes horarios. El patrón se conserva al repetir o mover el reloj y se completa entrada la noche. Se puede terminar antes o tomar control con el deslizador de hora. En **Escenas → Fenómenos** están Eclipse solar, Sismo simulado y **Sismo fuerte · 27F**. **Controles** agrupa hora, tráfico y bruma. La tuerca **Exportar** también contiene calidad y Más opciones, además de la versión. **Escenas → Clima** cambia el ambiente; el parlante y la tuerca **Exportar** están arriba a la derecha.
+- En **Escenas → Paisajes** están Atardecer en el Mapocho, **Atardecer acelerado**, Hora azul, Tormenta sobre Sanhattan y **Santiago HD**. Atardecer acelerado avanza de las 16:43 a las 19:20 en unos 26 segundos y deja unos segundos para ver las luces encendidas. Los faroles aparecen por tramos y las ventanas por sectores y pisos, con diferentes horarios. El patrón se conserva al repetir o mover el reloj y se completa entrada la noche. Se puede terminar antes o tomar control con el deslizador de hora. En **Escenas → Fenómenos** están Eclipse solar, Sismo simulado y **Sismo fuerte · 27F**. **Controles** muestra juntos la hora, el tráfico, la bruma, los rótulos y el reloj, sin un segundo desplegable. La tuerca **Exportar** también contiene calidad y Más opciones, además de la versión. **Escenas → Clima** cambia el ambiente; el parlante y la tuerca **Exportar** están arriba a la derecha.
 - **Escenas → Fenómenos** encuadra automáticamente la ciudad. En el eclipse, si el Sol está sobre el horizonte, se muestra su disco sin moverlo y se ve la ciudad oscurecerse. En ambos sismos, la cámara empieza sobre el Mapocho: Titanium La Portada a la izquierda, las tres torres de Parque Titanium al centro y la Gran Torre a la derecha. Luego queda fija para mostrar el balanceo. Cuando el Sol está sobre el horizonte pero queda fuera de cuadro, **Ver el Sol** permite encuadrarlo manualmente. **Terminar efecto** vuelve al estado normal sin abrir el menú. Durante el eclipse los rótulos de edificios se ocultan y al terminar vuelven a su estado anterior.
 - **Clima** ofrece lluvia ligera, fuerte y tormenta eléctrica. **Sonido** está apagado al abrir; al activarlo, el ambiente urbano cambia con la altura de la cámara y la lluvia. La tormenta usa relámpagos aislados y truenos con un retardo aproximado por distancia. El modo de movimiento reducido desactiva los destellos y la oscilación sísmica. El GIF no lleva audio.
 - Las micros Red tienen ventanales oscuros de frente, atrás y en ambos costados, visibles en todos los niveles de calidad. Se contrastaron con la [fotografía de Carlos yo del C03 en Av. Vitacura](https://commons.wikimedia.org/wiki/File:Bus_C03_en_avenida_Vitacura,_Las_Condes,_Santiago_20231020.jpg).
