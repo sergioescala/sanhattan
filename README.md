@@ -8,6 +8,7 @@ Una maqueta interactiva del distrito financiero de Santiago de Chile entre el r�
 
 Formato: `V-N.AAAA.MM.DD.HH.mm`, en hora local de Santiago (24 h). El botón **Controles** está al lado del título. El panel abre hacia abajo y muestra la versión cargada al pie.
 
+- **V-19.2026.12.06.08.52**: modo **Sismo fuerte · 27F**, control separado del título y rótulos ocultos solo durante el eclipse. [Captura 17:40](capturas/V-19.2026.12.06.08.52.jpg) · [Sismo fuerte](capturas/V-19.2026.12.06.08.52-27f.jpg)
 - **V-18.2026.12.06.08.43**: Controles junto al título, encuadres guiados más urbanos y atardecer acelerado. [Captura 17:40](capturas/V-18.2026.12.06.08.43.jpg) · [Controles abiertos](capturas/V-18.2026.12.06.08.43-controles.jpg) · [Eclipse](capturas/V-18.2026.12.06.08.43-eclipse.jpg) · [Atardecer acelerado](capturas/V-18.2026.12.06.08.43-atardecer.jpg)
 - **V-17.2026.12.06.08.35**: firma bajo el título, versión dentro de Controles y menú Escenas con paisajes y fenómenos separados. [Captura 17:40](capturas/V-17.2026.12.06.08.35.jpg) · [Menú Escenas](capturas/V-17.2026.12.06.08.35-escenas.jpg)
 - **V-16.2026.12.06.08.24**: ventanales oscuros de las micros Red, eclipse con Sol fijo, encuadres opcionales para los fenómenos, tormenta, audio urbano y controles reorganizados. [Captura 17:40](capturas/V-16.2026.12.06.08.24.jpg) · [Tormenta](capturas/V-16.2026.12.06.08.24-tormenta.jpg)
@@ -29,6 +30,9 @@ Formato: `V-N.AAAA.MM.DD.HH.mm`, en hora local de Santiago (24 h). El botón **C
 
 <details>
 <summary>Comparar capturas del skyline (17:40)</summary>
+
+**V-19.2026.12.06.08.52**  
+![Sanhattan al atardecer en la decimonovena versión](capturas/V-19.2026.12.06.08.52.jpg)
 
 **V-18.2026.12.06.08.43**  
 ![Sanhattan al atardecer en la decimoctava versión](capturas/V-18.2026.12.06.08.43.jpg)
@@ -100,10 +104,14 @@ El horizonte tiene contrafuertes bajos y una línea posterior más ancha, con cu
 
 ### Escenas, controles y fenómenos
 
-- En **Escenas → Paisajes** están Atardecer en el Mapocho, **Atardecer acelerado**, Hora azul y Tormenta sobre Sanhattan. Atardecer acelerado avanza de las 16:43 a las 19:20 en unos 26 segundos y deja unos segundos para ver las luces encendidas. Se puede terminar antes o tomar control con el deslizador de hora. En **Escenas → Fenómenos** están Eclipse solar y Sismo simulado. **Controles** agrupa hora, clima, sonido, tráfico, calidad y capturas.
-- En **Escenas → Fenómenos**, la casilla **Vista mejorada** parte desactivada. Así, el eclipse y el sismo respetan el encuadre actual. Si se activa, el eclipse mantiene el Sol en su posición y encuadra también el distrito para mostrar cómo se oscurece. El sismo usa un corredor urbano con la Gran Torre y Titanium, con cámara fija durante la oscilación. Cuando el Sol está sobre el horizonte pero queda fuera de cuadro, **Ver el Sol** permite encuadrarlo manualmente. **Terminar efecto** vuelve al estado normal sin abrir el menú.
+- En **Escenas → Paisajes** están Atardecer en el Mapocho, **Atardecer acelerado**, Hora azul y Tormenta sobre Sanhattan. Atardecer acelerado avanza de las 16:43 a las 19:20 en unos 26 segundos y deja unos segundos para ver las luces encendidas. Se puede terminar antes o tomar control con el deslizador de hora. En **Escenas → Fenómenos** están Eclipse solar, Sismo simulado y **Sismo fuerte · 27F**. **Controles** agrupa hora, clima, sonido, tráfico, calidad y capturas.
+- En **Escenas → Fenómenos**, la casilla **Vista mejorada** parte desactivada. Así, el eclipse y el sismo respetan el encuadre actual. Si se activa, el eclipse mantiene el Sol en su posición y encuadra también el distrito para mostrar cómo se oscurece. El sismo usa un corredor urbano con la Gran Torre y Titanium, con cámara fija durante la oscilación. Cuando el Sol está sobre el horizonte pero queda fuera de cuadro, **Ver el Sol** permite encuadrarlo manualmente. **Terminar efecto** vuelve al estado normal sin abrir el menú. Durante el eclipse los rótulos de edificios se ocultan y al terminar vuelven a su estado anterior.
 - **Clima** ofrece lluvia ligera, fuerte y tormenta eléctrica. **Sonido** está apagado al abrir; al activarlo, el ambiente urbano cambia con la altura de la cámara y la lluvia. La tormenta usa relámpagos aislados y truenos con un retardo aproximado por distancia. El modo de movimiento reducido desactiva los destellos y la oscilación sísmica. El GIF no lleva audio.
 - Las micros Red tienen ventanales oscuros de frente, atrás y en ambos costados, visibles en todos los niveles de calidad. Se contrastaron con la [fotografía de Carlos yo del C03 en Av. Vitacura](https://commons.wikimedia.org/wiki/File:Bus_C03_en_avenida_Vitacura,_Las_Condes,_Santiago_20231020.jpg).
+
+### Sismo fuerte · 27F
+
+Modo visual de 23 segundos, inspirado en el [terremoto del Maule de 2010 (Centro Sismológico Nacional)](https://www.csn.uchile.cl/efemerides-sismicas-terremoto-del-maule-2010/). Frente al sismo suave, las torres oscilan más y durante más tiempo, con pulsos en dos direcciones que se atenúan de forma gradual. La cámara no se sacude; **Vista mejorada** encuadra la avenida antes de que empiece el movimiento. No reproduce la duración ni los registros reales, no modela daños y no simula cómo se comportaría un edificio real. Con movimiento reducido no hay balanceo.
 
 ### Laderas y apoyos
 

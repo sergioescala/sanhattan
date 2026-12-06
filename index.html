@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="sanhattan-version" content="V-18.2026.12.06.08.43">
+<meta name="sanhattan-version" content="V-19.2026.12.06.08.52">
 <meta name="theme-color" content="#111d23">
 <meta name="description" content="Sanhattan en 3D: una maqueta interactiva de Santiago, el Mapocho y la cordillera de los Andes.">
-<title>Sanhattan · Santiago en 3D · V-18.2026.12.06.08.43</title>
+<title>Sanhattan · Santiago en 3D · V-19.2026.12.06.08.52</title>
 <style>
 :root{color-scheme:dark;--cream:#fcf3e8;--muted:#bfccd1;--glass:rgba(15,26,31,.87);--edge:rgba(229,239,243,.22);--accent:#ffd09b;font:14px/1.4 system-ui,sans-serif}*{box-sizing:border-box}body{margin:0;background:#1a262f;color:var(--cream);overflow:hidden}button,input,select{font:inherit}button,select{color:inherit;background:#1d2b31;border:1px solid var(--edge);border-radius:8px;cursor:pointer}button{padding:.53rem .73rem;min-height:35px}button:hover,select:hover{background:#30434b}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}select{padding:.4rem .5rem;max-width:100%}input[type=range]{width:100%;margin:.38rem 0 0;accent-color:var(--accent)}a{color:var(--accent)}canvas{width:100%;height:100%;display:block;touch-action:none}#viewport{position:fixed;inset:0;background:radial-gradient(ellipse at 64% 43%,#886e61,#252d3e 65%,#101922)}.brand,.panel,.views,.footer,.restore,.toast,.fallback{position:fixed;z-index:1}.brand{top:max(24px,env(safe-area-inset-top));left:max(32px,env(safe-area-inset-left));text-shadow:0 2px 24px #111b21,0 2px 3px #10191e}.micro{font-size:.68rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--accent)}h1{font-size:clamp(2.5rem,6.4vw,6.3rem);line-height:.91;letter-spacing:-.08em;margin:.28rem 0 .25rem;font-weight:750}.build-version{display:inline-block;font:650 .67rem/1.2 ui-monospace,monospace;letter-spacing:.04em;margin-left:.48rem;border:1px solid #f3dbc265;border-radius:4px;padding:.19rem .3rem;background:#14222ccc;color:#ffe1c5;vertical-align:.07em}.brand p{margin:.55rem 0;color:#fff3e8;font-size:clamp(.78rem,1.3vw,1rem);letter-spacing:.025em}.panel,.views,.footer,.restore,.toast,.fallback{border:1px solid var(--edge);box-shadow:0 7px 35px #070d174d;background:var(--glass);backdrop-filter:blur(14px);border-radius:14px}.panel{width:250px;right:max(20px,env(safe-area-inset-right));top:max(20px,env(safe-area-inset-top));max-height:calc(100dvh - 145px);overflow:auto}.panel summary{padding:12px 13px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;list-style:none;font-weight:650}.panel summary::-webkit-details-marker{display:none}.panel summary::after{content:"+";color:var(--accent)}.panel[open] summary::after{content:"−"}.panel .inner{border-top:1px solid var(--edge);padding:4px 13px 13px}.field{display:block;margin-top:9px}.split{display:flex;justify-content:space-between;gap:6px;align-items:center}.split output,.time,.fps{font:600 .78rem ui-monospace,monospace;color:var(--accent);font-variant-numeric:tabular-nums}.radio{display:grid;grid-template-columns:1fr 1fr;gap:7px}.radio label{display:grid;gap:4px;color:var(--muted);font-size:.82rem}.actions{display:flex;flex-wrap:wrap;gap:5px;margin-top:11px}.actions button{flex:auto;font-size:.8rem}.views{bottom:max(26px,env(safe-area-inset-bottom));left:50%;translate:-50% 0;display:flex;align-items:center;gap:6px;padding:6px;max-width:calc(100% - 22px);white-space:nowrap}.views button{background:transparent}.views button[aria-pressed=true]{background:#42382e}.views select{max-width:44vw}.footer{bottom:max(26px,env(safe-area-inset-bottom));left:max(25px,env(safe-area-inset-left));padding:.5rem .72rem;color:var(--muted);font-size:.73rem}.footer .fps{margin-left:.5rem;color:#d2e7eb}.restore{right:20px;top:20px;padding:9px 13px}.toast{bottom:85px;left:50%;translate:-50% 0;padding:8px 13px;text-align:center}.fallback{top:50%;left:50%;translate:-50% -50%;padding:1.5rem;width:min(25rem,90vw);text-align:center}.fallback strong{display:block;margin-bottom:.5rem}.label{position:fixed;z-index:0;pointer-events:none;font-size:.73rem;font-weight:600;padding:.3rem .48rem;border-radius:5px;background:#111c2bde;color:#fff3de;white-space:nowrap;border:1px solid #ffffff55;translate:-50% -100%}.label:after{content:"";position:absolute;left:50%;top:100%;height:var(--leader,13px);width:1px;background:#e8e6db99}.label[hidden],[hidden]{display:none!important}.mini{color:var(--muted);font-size:.74rem;margin:.65rem 0 0}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media(max-width:840px){.footer{display:none}}@media(max-width:620px){.brand{left:15px;top:max(16px,env(safe-area-inset-top))}.brand p{margin:.4rem 0}.panel{right:10px;top:103px;width:min(235px,calc(100vw - 20px));max-height:calc(100dvh - 184px)}.views{bottom:max(12px,env(safe-area-inset-bottom));font-size:.77rem}.views button{padding:.45rem .5rem}.label{font-size:.62rem}}@media(max-height:515px){.panel{top:10px;max-height:calc(100dvh - 75px)}.brand{top:10px;left:13px}h1{font-size:2.4rem}}
 
@@ -64,7 +64,9 @@ body:has(#scenesMenu[open]) .phenomenon-banner{visibility:hidden}
 @media(max-height:515px){.scene-menu>.list{max-height:64dvh}.phenomenon-banner{bottom:72px}}
 
 /* One heading row, with a compact trigger and its own independently scrolling panel. */
-.masthead{--edge-pad:32px;--gap:clamp(.6rem,1.6vw,1.5rem);--top-pad:24px;position:fixed;z-index:4;left:max(var(--edge-pad),env(safe-area-inset-left));top:max(var(--top-pad),env(safe-area-inset-top));max-width:calc(100vw - max(var(--edge-pad),env(safe-area-inset-left)) - max(var(--edge-pad),env(safe-area-inset-right)));display:grid;grid-template-columns:minmax(0,max-content) auto;gap:var(--gap);align-items:start}
+.masthead{--edge-pad:32px;--gap:clamp(1.45rem,4vw,4rem);--top-pad:24px;position:fixed;z-index:4;left:max(var(--edge-pad),env(safe-area-inset-left));top:max(var(--top-pad),env(safe-area-inset-top));max-width:calc(100vw - max(var(--edge-pad),env(safe-area-inset-left)) - max(var(--edge-pad),env(safe-area-inset-right)));display:grid;grid-template-columns:minmax(0,max-content) auto;gap:var(--gap);align-items:start}
+.masthead{pointer-events:none}
+.masthead .panel,.masthead .brand a{pointer-events:auto}
 .masthead .brand{position:static;min-width:0}
 .masthead .brand h1{width:max-content}
 .masthead .panel{position:static;width:auto;max-height:none;overflow:visible;margin-top:clamp(.3rem,1.75vw,1.65rem);border-radius:10px;backdrop-filter:none}
@@ -72,7 +74,7 @@ body:has(#scenesMenu[open]) .phenomenon-banner{visibility:hidden}
 .masthead .panel > summary::after{padding:0}
 .masthead .panel > .inner{position:absolute;z-index:1;right:0;top:calc(100% + 8px);width:min(286px,100%);max-height:calc(100dvh - 224px - env(safe-area-inset-bottom));overflow:auto;overscroll-behavior-y:contain;background:var(--glass);backdrop-filter:blur(14px);box-shadow:0 7px 35px #070d174d;border:1px solid var(--edge);border-radius:13px}
 @media(max-width:620px){
- .masthead{--edge-pad:12px;--top-pad:15px;--gap:8px}
+ .masthead{--edge-pad:12px;--top-pad:15px;--gap:12px;right:max(var(--edge-pad),env(safe-area-inset-right));grid-template-columns:minmax(0,1fr) auto}
  .masthead .brand h1{font-size:clamp(1.79rem,8.4vw,2.5rem)}
  .masthead .panel{margin-top:2px}
  .masthead .panel > summary{font-size:.79rem;padding:9px 9px}
@@ -92,7 +94,7 @@ body:has(#scenesMenu[open]) .phenomenon-banner{visibility:hidden}
 <div class="quick"><label class="field"><span class="split"><span data-i="hour">Hora local</span><output id="hourOut" for="hour">17:40</output></span><input id="hour" type="range" min="0" max="24" step="any" value="17.666667"></label><label class="field"><span data-i="weather">Clima</span><select id="weather"><option value="clear" data-i="clear">Despejado</option><option value="cloud" data-i="cloud">Nublado</option><option value="rain" data-i="rain">Lluvia ligera</option><option value="heavy" data-i="heavyRain">Lluvia fuerte</option><option value="storm" data-i="storm">Tormenta eléctrica</option><option value="snow" data-i="snow">Nieve</option></select></label><div id="snow-status" class="mini" hidden><span data-i="snowCover">Nieve acumulada</span>: <output id="snowOut" aria-live="off">0%</output></div><div class="quickTop"><button type="button" id="audio" aria-pressed="false" data-i="audioOff">Sonido: apagado</button></div></div>
 <details class="controlGroup" id="trafficGroup"><summary data-i="trafficMenu">Tráfico y calidad</summary><div class="body"><label class="field"><span class="split"><span data-i="vehicles">Tráfico</span><output id="densityOut" for="density">65%</output></span><input id="density" type="range" min="0" max="100" value="65"></label><label class="field"><span class="split"><span data-i="air">Bruma</span><output id="hazeOut" for="haze">28%</output></span><input id="haze" type="range" min="0" max="100" value="28"></label><label class="field"><span data-i="quality">Calidad</span><select id="quality"><option value="auto" data-i="auto">Adaptativa</option><option value="low" data-i="low">Baja</option><option value="med" data-i="med">Media</option><option value="high" data-i="high">Alta</option></select></label><div class="actions"><button id="labelsBtn" aria-pressed="true" data-i="labels">Rótulos</button><button id="cycle" aria-pressed="false" data-i="cycle">Reloj en marcha</button></div></div></details>
 <details class="controlGroup" id="exportsGroup"><summary data-i="exportsMenu">Capturas y más</summary><div class="body"><div class="actions"><button id="gif" data-i="gif">GIF de esta vista</button><button id="shot" data-i="shot">Capturar PNG</button><button id="full" data-i="full">Pantalla completa</button><button id="reset" data-i="reset">Restablecer</button><button id="hide" data-i="hide">Ocultar interfaz</button><button id="language" aria-label="Change language">EN</button></div><div id="gif-build" class="mini" role="status" hidden><span id="gif-status"></span> <button hidden id="gif-cancel" type="button" data-i="cancel">Cancelar</button></div><p class="mini" data-i="hint">Arrastra para orbitar. Rueda o pellizca para acercarte. Shift + arrastre para desplazar.</p></div></details>
-<div class="build-info"><span data-i="buildInfo">Versión</span><span class="build-version">V-18.2026.12.06.08.43</span></div>
+<div class="build-info"><span data-i="buildInfo">Versión</span><span class="build-version">V-19.2026.12.06.08.52</span></div>
 </div></details></div>
 <div class="views hud">
 <label class="sr" for="view" data-i="view">Vista</label><select id="view"><option value="sky" data-i="sky">Skyline</option><option value="air" data-i="aerial">Aérea</option><option value="river" data-i="river">Mapocho</option><option value="street" data-i="street">Nivel calle</option><option value="andes" data-i="andes">Cordillera</option><option value="station" data-i="station">Teleférico</option><option value="cabincam" data-i="cabincam">Cabinas</option><option value="park" data-i="park">Paseo ribereño</option></select>
@@ -107,6 +109,7 @@ body:has(#scenesMenu[open]) .phenomenon-banner{visibility:hidden}
 <small id="enhancedHint" data-i="enhancedHint">Encuadra el Sol o los edificios. Desactivada, mantiene tu vista.</small>
 <button type="button" data-event="eclipse" data-i="eclipse" aria-pressed="false">Eclipse solar</button>
 <button type="button" data-event="quake" data-i="quake" aria-pressed="false">Sismo simulado</button>
+<button type="button" data-event="quake27f" data-i="quake27f" aria-pressed="false">Sismo fuerte · 27F</button>
 </div></details>
 <button id="film" aria-pressed="false" data-i="film">Cinemática</button><button id="pause" aria-pressed="false" data-i="pause">Pausa</button>
 </div>
@@ -116,7 +119,7 @@ body:has(#scenesMenu[open]) .phenomenon-banner{visibility:hidden}
 <button id="lookSun" type="button" hidden></button>
 <button id="stopEvent" type="button" data-i="endEvent" hidden>Terminar efecto</button>
 </div>
-<select id="phenomenon" hidden><option value="none" data-i="none">Ninguno</option><option value="eclipse" data-i="eclipse">Eclipse solar</option><option value="quake" data-i="quake">Sismo simulado</option></select>
+<select id="phenomenon" hidden><option value="none" data-i="none">Ninguno</option><option value="eclipse" data-i="eclipse">Eclipse solar</option><option value="quake" data-i="quake">Sismo simulado</option><option value="quake27f" data-i="quake27f">Sismo fuerte · 27F</option></select>
 <div class="footer hud"><span data-i="model">Maqueta interpretativa</span><span class="fps" id="fps">— FPS</span></div>
 <button class="restore" id="restore" data-i="restore" hidden>Mostrar interfaz</button>
 <div class="toast" id="toast" hidden role="status"></div>
@@ -130,7 +133,7 @@ phenomenaMenu:['Fenómenos','Phenomena'],trafficMenu:['Tráfico y calidad','Traf
 enhancedView:['Vista mejorada','Enhanced view'],enhancedHint:['Encuadra el Sol o los edificios. Desactivada, mantiene tu vista.','Frames the Sun or buildings. Off keeps your current view.'],
 scenes:['Escenas','Scenes'],
 sunsetRun:['Atardecer acelerado','Sunset time-lapse'],sunsetGlow:['Atardecer · baja la luz','Sunset · daylight fades'],sunsetLights:['Atardecer · se enciende la ciudad','Sunset · the city lights up'],sunsetEnd:['Atardecer · la ciudad de noche','Sunset · the city at night'],endSunset:['Terminar atardecer','End sunset'],sunsetScene:['Atardecer en el Mapocho','Sunset on the Mapocho'],blueScene:['Hora azul','Blue hour'],stormScene:['Tormenta sobre Sanhattan','Storm over Sanhattan'],
-credit:['Hecho con ♥️ en Chile 🇨🇱 por','Made with ♥️ in Chile 🇨🇱 by'],buildInfo:['Versión','Version'],landscapes:['Paisajes','Landscapes'],endEvent:['Terminar efecto','End effect'],settings:['Controles','Controls'],hour:['Hora local','Local time'],vehicles:['Tráfico','Traffic'],air:['Bruma','Haze'],weather:['Clima','Weather'],clear:['Despejado','Clear'],cloud:['Nublado','Cloudy'],rain:['Lluvia ligera','Light rain'],snow:['Nieve','Snow'],snowCover:['Nieve acumulada','Snow cover'],phenomenon:['Fenómeno','Phenomenon'],none:['Ninguno','None'],eclipse:['Eclipse solar','Solar eclipse'],quake:['Sismo simulado','Earthquake simulation'],eclipseLook:['Ver el Sol','Look at the Sun'],eclipseBack:['Volver al encuadre','Return to previous view'],eclipseNight:['El Sol está bajo el horizonte','The Sun is below the horizon'],quakeFrame:['Sismo · buscando un encuadre fijo','Earthquake · finding a fixed view'],eclipseIn:['Eclipse · la Luna empieza a cubrir el Sol','Eclipse · the Moon begins to cover the Sun'],eclipseTotal:['Eclipse · máximo oscurecimiento','Eclipse · maximum obscuration'],eclipseOut:['Eclipse · vuelve la luz','Eclipse · daylight returns'],quakeIn:['Simulación · comienza la oscilación','Simulation · building sway begins'],quakeOut:['Simulación · la oscilación disminuye','Simulation · the sway settles'],reduced:['Movimiento reducido: sismo sin balanceo','Reduced motion: building sway disabled'],quality:['Calidad','Quality'],auto:['Adaptativa','Adaptive'],low:['Baja','Low'],med:['Media','Medium'],high:['Alta','High'],labels:['Rótulos','Labels'],cycle:['Reloj en marcha','Run clock'],shot:['Capturar PNG','Capture PNG'],gif:['GIF de esta vista','GIF of this view'],gifRendering:['Preparando GIF','Preparing GIF'],gifSaved:['GIF descargado','GIF downloaded'],gifError:['No se pudo exportar el GIF','Could not export GIF'],gifStopped:['Exportación cancelada','Export cancelled'],cancel:['Cancelar','Cancel'],full:['Pantalla completa','Fullscreen'],reset:['Restablecer','Reset'],hide:['Ocultar interfaz','Hide interface'],hint:['Arrastra para orbitar. Rueda o pellizca para acercarte. Shift + arrastre para desplazar.','Drag to orbit. Scroll or pinch to zoom. Shift + drag to pan.'],view:['Vista','View'],sky:['Skyline','Skyline'],aerial:['Aérea','Aerial'],river:['Mapocho','Mapocho River'],street:['Nivel calle','Street level'],andes:['Cordillera','Andes panorama'],station:['Teleférico','Cable car'],cabincam:['Cabinas','Gondolas'],park:['Paseo ribereño','Riverside walk'],film:['Cinemática','Cinematic'],pause:['Pausa','Pause'],play:['Reanudar','Resume'],model:['Maqueta interpretativa','Interpretive model'],restore:['Mostrar interfaz','Show interface'],loading:['Cargando Santiago…','Loading Santiago…'],unavailable:['No se pudo abrir la escena 3D','The 3D scene could not open'],cdn:['Verifica tu conexión a Internet y vuelve a cargar para descargar los módulos 3D.','Check your connection and reload to download the 3D modules.'],webgl:['Este navegador necesita WebGL 2 con aceleración gráfica activada. Prueba otro navegador o dispositivo.','This browser needs WebGL 2 with graphics acceleration. Try a different browser or device.'],captured:['PNG descargado.','PNG downloaded.'],nofull:['El navegador no permite pantalla completa aquí.','Fullscreen is unavailable here.'],lost:['El navegador perdió el contexto gráfico. Vuelve a cargar la página.','The graphics context was lost. Reload the page.'],loading_scene:['Preparando la escena 3D.','Preparing the 3D scene.']};
+credit:['Hecho con ♥️ en Chile 🇨🇱 por','Made with ♥️ in Chile 🇨🇱 by'],buildInfo:['Versión','Version'],landscapes:['Paisajes','Landscapes'],endEvent:['Terminar efecto','End effect'],settings:['Controles','Controls'],hour:['Hora local','Local time'],vehicles:['Tráfico','Traffic'],air:['Bruma','Haze'],weather:['Clima','Weather'],clear:['Despejado','Clear'],cloud:['Nublado','Cloudy'],rain:['Lluvia ligera','Light rain'],snow:['Nieve','Snow'],snowCover:['Nieve acumulada','Snow cover'],phenomenon:['Fenómeno','Phenomenon'],none:['Ninguno','None'],eclipse:['Eclipse solar','Solar eclipse'],quake:['Sismo simulado','Earthquake simulation'],quake27f:['Sismo fuerte · 27F','Strong earthquake · 27F'],quake27fIn:['27F · sacudida fuerte (simulación)','27F · strong shaking (simulation)'],quake27fOut:['27F · disminuye el movimiento','27F · shaking subsides'],eclipseLook:['Ver el Sol','Look at the Sun'],eclipseBack:['Volver al encuadre','Return to previous view'],eclipseNight:['El Sol está bajo el horizonte','The Sun is below the horizon'],quakeFrame:['Sismo · buscando un encuadre fijo','Earthquake · finding a fixed view'],eclipseIn:['Eclipse · la Luna empieza a cubrir el Sol','Eclipse · the Moon begins to cover the Sun'],eclipseTotal:['Eclipse · máximo oscurecimiento','Eclipse · maximum obscuration'],eclipseOut:['Eclipse · vuelve la luz','Eclipse · daylight returns'],quakeIn:['Simulación · comienza la oscilación','Simulation · building sway begins'],quakeOut:['Simulación · la oscilación disminuye','Simulation · the sway settles'],reduced:['Movimiento reducido: sismo sin balanceo','Reduced motion: building sway disabled'],quality:['Calidad','Quality'],auto:['Adaptativa','Adaptive'],low:['Baja','Low'],med:['Media','Medium'],high:['Alta','High'],labels:['Rótulos','Labels'],cycle:['Reloj en marcha','Run clock'],shot:['Capturar PNG','Capture PNG'],gif:['GIF de esta vista','GIF of this view'],gifRendering:['Preparando GIF','Preparing GIF'],gifSaved:['GIF descargado','GIF downloaded'],gifError:['No se pudo exportar el GIF','Could not export GIF'],gifStopped:['Exportación cancelada','Export cancelled'],cancel:['Cancelar','Cancel'],full:['Pantalla completa','Fullscreen'],reset:['Restablecer','Reset'],hide:['Ocultar interfaz','Hide interface'],hint:['Arrastra para orbitar. Rueda o pellizca para acercarte. Shift + arrastre para desplazar.','Drag to orbit. Scroll or pinch to zoom. Shift + drag to pan.'],view:['Vista','View'],sky:['Skyline','Skyline'],aerial:['Aérea','Aerial'],river:['Mapocho','Mapocho River'],street:['Nivel calle','Street level'],andes:['Cordillera','Andes panorama'],station:['Teleférico','Cable car'],cabincam:['Cabinas','Gondolas'],park:['Paseo ribereño','Riverside walk'],film:['Cinemática','Cinematic'],pause:['Pausa','Pause'],play:['Reanudar','Resume'],model:['Maqueta interpretativa','Interpretive model'],restore:['Mostrar interfaz','Show interface'],loading:['Cargando Santiago…','Loading Santiago…'],unavailable:['No se pudo abrir la escena 3D','The 3D scene could not open'],cdn:['Verifica tu conexión a Internet y vuelve a cargar para descargar los módulos 3D.','Check your connection and reload to download the 3D modules.'],webgl:['Este navegador necesita WebGL 2 con aceleración gráfica activada. Prueba otro navegador o dispositivo.','This browser needs WebGL 2 with graphics acceleration. Try a different browser or device.'],captured:['PNG descargado.','PNG downloaded.'],nofull:['El navegador no permite pantalla completa aquí.','Fullscreen is unavailable here.'],lost:['El navegador perdió el contexto gráfico. Vuelve a cargar la página.','The graphics context was lost. Reload the page.'],loading_scene:['Preparando la escena 3D.','Preparing the 3D scene.']};
 let lang=0;
 function tr(){document.documentElement.lang=lang?'en':'es'; document.querySelectorAll('[data-i]').forEach(n=>{n.textContent=translations[n.dataset.i][lang]}); el('language').textContent=lang?'ES':'EN';el('language').setAttribute('aria-label',lang?'Cambiar a español':'Switch to English');}
 function blocker(message){el('fallback').hidden=false;el('fallback').querySelector('strong').dataset.i='unavailable';tr();el('fallbackMsg').textContent=translations[message][lang];}
@@ -2042,7 +2045,7 @@ const route=['sky','river','park','station','street','air','andes','sky'];
 const projection=new V();
 function gotoView(key,instant=false){
  const d=presets[key]; if(!d)return;sunsetFramed=false;
- if(key!=='quakeFrame'){if(state.phenomenon==='quake'&&quakeGuided)setPhenomenon('none');leaveSunView(false);quakeFramed=false;selected.value=key;}
+ if(key!=='quakeFrame'){if(isQuake(state.phenomenon)&&quakeGuided)setPhenomenon('none');leaveSunView(false);quakeFramed=false;selected.value=key;}
  const pos=new V(...d.eye),target=new V(...d.look);let viewFov=d.fov;
  if(key==='quakeFrame'&&innerWidth/innerHeight<.98){pos.set(33,24,505);target.set(62,103,101);viewFov=mix(90,58,sm(.45,.98,innerWidth/innerHeight));}
  if(innerWidth/innerHeight<.98&&key!=='street'&&key!=='park'&&key!=='quakeFrame'){
@@ -2062,7 +2065,7 @@ function updateCamera(dt){
  if(fly.k>=1)fly=null;
  }
  const firstPerson=selected.value==='street'||selected.value==='park'||selected.value==='cabincam';
- const poseLocked=state.phenomenon==='quake'&&quakeGuided&&!fly;
+ const poseLocked=isQuake(state.phenomenon)&&quakeGuided&&!fly;
  ctr.maxPolarAngle=(sunBookmark||sunsetFramed?.965:quakeFramed?.66:firstPerson?.4999:.487)*PI;
  if(fly||!poseLocked)ctr.update();else camera.lookAt(ctr.target);
  skies.position.copy(camera.position);
@@ -2139,6 +2142,11 @@ function aimSun(){
 }
 sunButton.addEventListener('click',()=>{if(sunBookmark){leaveSunView(true);updateSunControl();}else aimSun();});
 const reducedEvent=matchMedia('(prefers-reduced-motion: reduce)');
+const isQuake=kind=>kind==='quake'||kind==='quake27f';
+const quakeModes={
+ quake:{duration:12,decay:4.15,sustain:4.4,fall:11.8,rise:1.5,strength:1},
+ quake27f:{duration:23,decay:10.8,sustain:11.4,fall:22.8,rise:2.15,strength:2.12}
+};
 let eventLabel=null;
 let sunsetPass=null,sunsetFramed=false;
 function syncSunsetStop(key){
@@ -2183,13 +2191,14 @@ function updateSunset(dt){
  if(t>=30)stopSunset();
 }
 function setPhenomenon(kind){
- if(!['none','eclipse','quake'].includes(kind))return;
+ if(!['none','eclipse','quake','quake27f'].includes(kind))return;
  stopSunset();
  const previous=state.phenomenon;
  if(previous==='eclipse'&&kind!=='eclipse')leaveSunView(true);
- if(previous==='quake'&&quakeGuided){fly=null;ctr.enabled=true;}
+ if(isQuake(previous)&&quakeGuided){fly=null;ctr.enabled=true;}
  quakeGuided=false;
  state.phenomenon=kind;state.eventTime=0;
+ if(kind==='eclipse')for(const l of labels)l.el.hidden=true;
  el('phenomenon').value=kind;
  el('stopEvent').hidden=kind==='none';
  if(kind==='none'){const node=el('phenomenon-status');node.hidden=true;delete node.dataset.i;eventLabel=null;}
@@ -2198,35 +2207,45 @@ function setPhenomenon(kind){
   toggleFilm(false);
   // An explicitly triggered demonstration can run even if the city is paused.
   const guided=!!el('enhancedView')?.checked;
-  if(kind==='quake'&&guided){quakeGuided=quakeFramed=true;ctr.enabled=false;gotoView('quakeFrame',reducedEvent.matches);}
+  if(isQuake(kind)&&guided){quakeGuided=quakeFramed=true;ctr.enabled=false;gotoView('quakeFrame',reducedEvent.matches);}
   if(kind==='eclipse'&&guided)aimSun();
  }
  updateSunControl();
 }
 function progressPhenomenon(dt){
  const ph=state.phenomenon;
- if(ph==='eclipse'||(ph==='quake'&&(!quakeGuided||!fly)))state.eventTime+=dt;
+ if(ph==='eclipse'||(isQuake(ph)&&(!quakeGuided||!fly)))state.eventTime+=dt;
  const t=state.eventTime, q=clamp(t/23.5,0,1);
  if(ph==='eclipse'){
    const edge=sm(0,.07,q)*(1-sm(.92,1,q)),align=1-Math.abs(2*q-1);
    eclipseActive.value=sunDir.value.y>.016?edge:0;eclipseAmount.value=sunDir.value.y>.016?sm(.39,.994,align):0;
    sunCut.value=mix(-.042,.042,q);
  }else {eclipseAmount.value=eclipseActive.value=0;sunCut.value=0;}
- const shake=ph==='quake'&&!reducedEvent.matches?sm(.05,1.5,t)*(1-sm(4.15,11.8,t))*(.75+.25*Math.sin(t*1.41)**2):0;
+ const mode=quakeModes[ph], strong=ph==='quake27f';
+ const burst=strong ? .70+.30*Math.sin(t*.79+.28*Math.sin(t*.51))**2 : .75+.25*Math.sin(t*1.41)**2;
+ const shake=mode&&!reducedEvent.matches
+  ? sm(.05,mode.rise,t)*(1-sm(mode.decay,mode.fall,t))*burst*mode.strength : 0;
  if(shake||state.sway){
   for(const {g,height,id} of swayGroups){
    const w=mix(4.95,2.75,sm(55,260,height)),k=shake*mix(.0034,.0102,sm(60,270,height));
-   g.rotation.x=k*(Math.sin(t*w+id*.31)+Math.sin(t*w*.58+id)*.3);
-   g.rotation.z=k*(.70*Math.sin(t*w*.81+id*.53)+.22*Math.sin(t*w*1.65));
+   if(strong){
+    // A smooth shared lateral pulse plus each tower's damped visual response.
+    const common=t*2.65+.22*Math.sin(t*1.21),local=t*w+id*.31;
+    g.rotation.x=k*(.47*Math.sin(common)+.56*Math.sin(local)+.17*Math.sin(local*.62+id*.5));
+    g.rotation.z=k*(.52*Math.sin(common*.78+.9)+.49*Math.sin(local*.83+id*.19));
+   }else{
+    g.rotation.x=k*(Math.sin(t*w+id*.31)+Math.sin(t*w*.58+id)*.3);
+    g.rotation.z=k*(.70*Math.sin(t*w*.81+id*.53)+.22*Math.sin(t*w*1.65));
+   }
   }
  }
  state.sway=shake;
- const desc=ph==='eclipse'?(sunDir.value.y<=.016?'eclipseNight':q<.43?'eclipseIn':q<.58?'eclipseTotal':'eclipseOut'):ph==='quake'?(quakeGuided&&fly?'quakeFrame':reducedEvent.matches?'reduced':t<4.4?'quakeIn':'quakeOut'):null;
+ const desc=ph==='eclipse'?(sunDir.value.y<=.016?'eclipseNight':q<.43?'eclipseIn':q<.58?'eclipseTotal':'eclipseOut'):mode?(quakeGuided&&fly?'quakeFrame':reducedEvent.matches?'reduced':strong?(t<mode.sustain?'quake27fIn':'quake27fOut'):(t<mode.sustain?'quakeIn':'quakeOut')):null;
  if(desc!==eventLabel){
   eventLabel=desc;const node=el('phenomenon-status');node.hidden=!desc;
   if(desc){node.dataset.i=desc;node.textContent=translations[desc][lang];}else delete node.dataset.i;
  }
- if((ph==='eclipse'&&q===1)||(ph==='quake'&&t>=12))setPhenomenon('none');
+ if((ph==='eclipse'&&q===1)||(mode&&t>=mode.duration))setPhenomenon('none');
 }
 function applyAtmosphere(dt){
  const hour=state.clock;
@@ -2290,9 +2309,9 @@ function updateLabels(){
  const now=performance.now();
  if(now-labelClock<68)return;
  labelClock=now;
- const show=state.labels&&!state.hidden&&!state.cin;
+ const show=state.labels&&!state.hidden&&!state.cin&&state.phenomenon!=='eclipse';
  const taken=[];
- const blocked=['.brand','#settings','.views'].map(sel=>document.querySelector(sel).getBoundingClientRect());
+ const blocked=[...document.querySelectorAll('.brand,#settings,.views,#settings[open] > .inner')].map(node=>node.getBoundingClientRect());
  const collide=(a,b)=>a.left<b.right+3&&a.right>b.left-3&&a.top<b.bottom+3&&a.bottom>b.top-3;
  for(const l of labels){
   if(!show){l.el.hidden=true;continue;}
@@ -2379,7 +2398,7 @@ function draw(timestamp){
  }
  if(state.running&&!state.paused){el('hour').value=state.clock;el('hourOut').value=clockText(state.clock);}
 }
-selected.addEventListener('change',()=>{const key=selected.value;if(state.phenomenon==='quake')setPhenomenon('none');leaveSunView(false);toggleFilm(false);gotoView(key)});
+selected.addEventListener('change',()=>{const key=selected.value;if(isQuake(state.phenomenon))setPhenomenon('none');leaveSunView(false);toggleFilm(false);gotoView(key)});
 ctr.addEventListener('start',()=>{fly=null;leaveSunView(false);if(state.cin)toggleFilm(false)});
 el('hour').addEventListener('input',e=>{stopSunset();state.clock=+e.target.value;el('hourOut').value=clockText(state.clock)});
 el('haze').addEventListener('input',e=>{state.haze=+e.target.value*.01;el('hazeOut').value=e.target.value+'%'});
