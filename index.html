@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="sanhattan-version" content="V-5.2026.12.06.02.05">
+<meta name="sanhattan-version" content="V-6.2026.12.06.02.12">
 <meta name="theme-color" content="#111d23">
 <meta name="description" content="Sanhattan en 3D: una maqueta interactiva de Santiago, el Mapocho y la cordillera de los Andes.">
-<title>Sanhattan · Santiago en 3D · V-5.2026.12.06.02.05</title>
+<title>Sanhattan · Santiago en 3D · V-6.2026.12.06.02.12</title>
 <style>
 :root{color-scheme:dark;--cream:#fcf3e8;--muted:#bfccd1;--glass:rgba(15,26,31,.87);--edge:rgba(229,239,243,.22);--accent:#ffd09b;font:14px/1.4 system-ui,sans-serif}*{box-sizing:border-box}body{margin:0;background:#1a262f;color:var(--cream);overflow:hidden}button,input,select{font:inherit}button,select{color:inherit;background:#1d2b31;border:1px solid var(--edge);border-radius:8px;cursor:pointer}button{padding:.53rem .73rem;min-height:35px}button:hover,select:hover{background:#30434b}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}select{padding:.4rem .5rem;max-width:100%}input[type=range]{width:100%;margin:.38rem 0 0;accent-color:var(--accent)}a{color:var(--accent)}canvas{width:100%;height:100%;display:block;touch-action:none}#viewport{position:fixed;inset:0;background:radial-gradient(ellipse at 64% 43%,#886e61,#252d3e 65%,#101922)}.brand,.panel,.views,.footer,.restore,.toast,.fallback{position:fixed;z-index:1}.brand{top:max(24px,env(safe-area-inset-top));left:max(32px,env(safe-area-inset-left));text-shadow:0 2px 24px #111b21,0 2px 3px #10191e}.micro{font-size:.68rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--accent)}h1{font-size:clamp(2.5rem,6.4vw,6.3rem);line-height:.91;letter-spacing:-.08em;margin:.28rem 0 .25rem;font-weight:750}.build-version{display:inline-block;font:650 .67rem/1.2 ui-monospace,monospace;letter-spacing:.04em;margin-left:.48rem;border:1px solid #f3dbc265;border-radius:4px;padding:.19rem .3rem;background:#14222ccc;color:#ffe1c5;vertical-align:.07em}.brand p{margin:.55rem 0;color:#fff3e8;font-size:clamp(.78rem,1.3vw,1rem);letter-spacing:.025em}.panel,.views,.footer,.restore,.toast,.fallback{border:1px solid var(--edge);box-shadow:0 7px 35px #070d174d;background:var(--glass);backdrop-filter:blur(14px);border-radius:14px}.panel{width:250px;right:max(20px,env(safe-area-inset-right));top:max(20px,env(safe-area-inset-top));max-height:calc(100dvh - 145px);overflow:auto}.panel summary{padding:12px 13px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;list-style:none;font-weight:650}.panel summary::-webkit-details-marker{display:none}.panel summary::after{content:"+";color:var(--accent)}.panel[open] summary::after{content:"−"}.panel .inner{border-top:1px solid var(--edge);padding:4px 13px 13px}.field{display:block;margin-top:9px}.split{display:flex;justify-content:space-between;gap:6px;align-items:center}.split output,.time,.fps{font:600 .78rem ui-monospace,monospace;color:var(--accent);font-variant-numeric:tabular-nums}.radio{display:grid;grid-template-columns:1fr 1fr;gap:7px}.radio label{display:grid;gap:4px;color:var(--muted);font-size:.82rem}.actions{display:flex;flex-wrap:wrap;gap:5px;margin-top:11px}.actions button{flex:auto;font-size:.8rem}.views{bottom:max(26px,env(safe-area-inset-bottom));left:50%;translate:-50% 0;display:flex;align-items:center;gap:6px;padding:6px;max-width:calc(100% - 22px);white-space:nowrap}.views button{background:transparent}.views button[aria-pressed=true]{background:#42382e}.views select{max-width:44vw}.footer{bottom:max(26px,env(safe-area-inset-bottom));left:max(25px,env(safe-area-inset-left));padding:.5rem .72rem;color:var(--muted);font-size:.73rem}.footer .fps{margin-left:.5rem;color:#d2e7eb}.restore{right:20px;top:20px;padding:9px 13px}.toast{bottom:85px;left:50%;translate:-50% 0;padding:8px 13px;text-align:center}.fallback{top:50%;left:50%;translate:-50% -50%;padding:1.5rem;width:min(25rem,90vw);text-align:center}.fallback strong{display:block;margin-bottom:.5rem}.label{position:fixed;z-index:0;pointer-events:none;font-size:.73rem;font-weight:600;padding:.3rem .48rem;border-radius:5px;background:#111c2bde;color:#fff3de;white-space:nowrap;border:1px solid #ffffff55;translate:-50% -100%}.label:after{content:"";position:absolute;left:50%;top:100%;height:var(--leader,13px);width:1px;background:#e8e6db99}.label[hidden],[hidden]{display:none!important}.mini{color:var(--muted);font-size:.74rem;margin:.65rem 0 0}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media(max-width:840px){.footer{display:none}}@media(max-width:620px){.brand{left:15px;top:max(16px,env(safe-area-inset-top))}.brand p{margin:.4rem 0}.panel{right:10px;top:103px;width:min(235px,calc(100vw - 20px));max-height:calc(100dvh - 184px)}.views{bottom:max(12px,env(safe-area-inset-bottom));font-size:.77rem}.views button{padding:.45rem .5rem}.label{font-size:.62rem}}@media(max-height:515px){.panel{top:10px;max-height:calc(100dvh - 75px)}.brand{top:10px;left:13px}h1{font-size:2.4rem}}
 </style>
@@ -14,12 +14,14 @@
 </head>
 <body>
 <div id="viewport" role="region" aria-label="Maqueta 3D de Santiago"></div>
-<header class="brand hud"><div class="micro" data-i="edition">Atlas urbano · 01</div><h1>SANHATTAN</h1><p>Santiago, Chile · 33.4° S, 70.6° W <span class="build-version">V-5.2026.12.06.02.05</span></p></header>
+<header class="brand hud"><div class="micro" data-i="edition">Atlas urbano · 01</div><h1>SANHATTAN</h1><p>Santiago, Chile · 33.4° S, 70.6° W <span class="build-version">V-6.2026.12.06.02.12</span></p></header>
 <details class="panel hud" id="settings"><summary data-i="settings">Controles</summary><div class="inner">
 <label class="field"><span class="split"><span data-i="hour">Hora local</span><output id="hourOut" for="hour">17:40</output></span><input id="hour" type="range" min="0" max="24" step="any" value="17.666667"></label>
 <label class="field"><span class="split"><span data-i="vehicles">Tráfico</span><output id="densityOut" for="density">65%</output></span><input id="density" type="range" min="0" max="100" value="65"></label>
 <label class="field"><span class="split"><span data-i="air">Bruma</span><output id="hazeOut" for="haze">28%</output></span><input id="haze" type="range" min="0" max="100" value="28"></label>
 <div class="radio field"><label><span data-i="weather">Clima</span><select id="weather"><option value="clear" data-i="clear">Despejado</option><option value="cloud" data-i="cloud">Nublado</option><option value="rain" data-i="rain">Lluvia débil</option><option value="snow" data-i="snow">Nieve</option></select></label><label><span data-i="quality">Calidad</span><select id="quality"><option value="auto" data-i="auto">Adaptativa</option><option value="low" data-i="low">Baja</option><option value="med" data-i="med">Media</option><option value="high" data-i="high">Alta</option></select></label></div>
+<label class="field split phenomenon"><span data-i="phenomenon">Fenómeno</span><select id="phenomenon"><option value="none" data-i="none">Ninguno</option><option value="eclipse" data-i="eclipse">Eclipse solar</option><option value="quake" data-i="quake">Sismo simulado</option></select></label>
+<div id="phenomenon-status" class="mini" role="status" hidden></div>
 <div id="snow-status" class="mini" hidden><span data-i="snowCover">Nieve acumulada</span>: <output id="snowOut" aria-live="off">0%</output></div>
 <div class="actions"><button id="labelsBtn" aria-pressed="true" data-i="labels">Rótulos</button><button id="cycle" aria-pressed="false" data-i="cycle">Reloj en marcha</button><button id="shot" data-i="shot">Capturar PNG</button><button id="full" data-i="full">Pantalla completa</button><button id="reset" data-i="reset">Restablecer</button><button id="hide" data-i="hide">Ocultar interfaz</button><button id="language" aria-label="Change language">EN</button></div>
 <p class="mini" data-i="hint">Arrastra para orbitar. Rueda o pellizca para acercarte. Shift + arrastre para desplazar.</p>
@@ -36,7 +38,7 @@
 <script type="module">
 const el=id=>document.getElementById(id);
 const translations={
-edition:['Atlas urbano · 01','Urban atlas · 01'],settings:['Controles','Controls'],hour:['Hora local','Local time'],vehicles:['Tráfico','Traffic'],air:['Bruma','Haze'],weather:['Clima','Weather'],clear:['Despejado','Clear'],cloud:['Nublado','Cloudy'],rain:['Lluvia débil','Light rain'],snow:['Nieve','Snow'],snowCover:['Nieve acumulada','Snow cover'],quality:['Calidad','Quality'],auto:['Adaptativa','Adaptive'],low:['Baja','Low'],med:['Media','Medium'],high:['Alta','High'],labels:['Rótulos','Labels'],cycle:['Reloj en marcha','Run clock'],shot:['Capturar PNG','Capture PNG'],full:['Pantalla completa','Fullscreen'],reset:['Restablecer','Reset'],hide:['Ocultar interfaz','Hide interface'],hint:['Arrastra para orbitar. Rueda o pellizca para acercarte. Shift + arrastre para desplazar.','Drag to orbit. Scroll or pinch to zoom. Shift + drag to pan.'],view:['Vista','View'],sky:['Skyline','Skyline'],aerial:['Aérea','Aerial'],river:['Mapocho','Mapocho River'],street:['Nivel calle','Street level'],andes:['Cordillera','Andes panorama'],station:['Teleférico','Cable car'],film:['Cinemática','Cinematic'],pause:['Pausa','Pause'],play:['Reanudar','Resume'],model:['Maqueta interpretativa','Interpretive model'],restore:['Mostrar interfaz','Show interface'],loading:['Cargando Santiago…','Loading Santiago…'],unavailable:['No se pudo abrir la escena 3D','The 3D scene could not open'],cdn:['Verifica tu conexión a Internet y vuelve a cargar para descargar los módulos 3D.','Check your connection and reload to download the 3D modules.'],webgl:['Este navegador necesita WebGL 2 con aceleración gráfica activada. Prueba otro navegador o dispositivo.','This browser needs WebGL 2 with graphics acceleration. Try a different browser or device.'],captured:['PNG descargado.','PNG downloaded.'],nofull:['El navegador no permite pantalla completa aquí.','Fullscreen is unavailable here.'],lost:['El navegador perdió el contexto gráfico. Vuelve a cargar la página.','The graphics context was lost. Reload the page.'],loading_scene:['Preparando la escena 3D.','Preparing the 3D scene.']};
+edition:['Atlas urbano · 01','Urban atlas · 01'],settings:['Controles','Controls'],hour:['Hora local','Local time'],vehicles:['Tráfico','Traffic'],air:['Bruma','Haze'],weather:['Clima','Weather'],clear:['Despejado','Clear'],cloud:['Nublado','Cloudy'],rain:['Lluvia débil','Light rain'],snow:['Nieve','Snow'],snowCover:['Nieve acumulada','Snow cover'],phenomenon:['Fenómeno','Phenomenon'],none:['Ninguno','None'],eclipse:['Eclipse solar','Solar eclipse'],quake:['Sismo simulado','Earthquake simulation'],eclipseIn:['Eclipse · la Luna empieza a cubrir el Sol','Eclipse · the Moon begins to cover the Sun'],eclipseTotal:['Eclipse · máximo oscurecimiento','Eclipse · maximum obscuration'],eclipseOut:['Eclipse · vuelve la luz','Eclipse · daylight returns'],quakeIn:['Simulación · comienza la oscilación','Simulation · building sway begins'],quakeOut:['Simulación · la oscilación disminuye','Simulation · the sway settles'],reduced:['Movimiento reducido: sismo sin balanceo','Reduced motion: building sway disabled'],quality:['Calidad','Quality'],auto:['Adaptativa','Adaptive'],low:['Baja','Low'],med:['Media','Medium'],high:['Alta','High'],labels:['Rótulos','Labels'],cycle:['Reloj en marcha','Run clock'],shot:['Capturar PNG','Capture PNG'],full:['Pantalla completa','Fullscreen'],reset:['Restablecer','Reset'],hide:['Ocultar interfaz','Hide interface'],hint:['Arrastra para orbitar. Rueda o pellizca para acercarte. Shift + arrastre para desplazar.','Drag to orbit. Scroll or pinch to zoom. Shift + drag to pan.'],view:['Vista','View'],sky:['Skyline','Skyline'],aerial:['Aérea','Aerial'],river:['Mapocho','Mapocho River'],street:['Nivel calle','Street level'],andes:['Cordillera','Andes panorama'],station:['Teleférico','Cable car'],film:['Cinemática','Cinematic'],pause:['Pausa','Pause'],play:['Reanudar','Resume'],model:['Maqueta interpretativa','Interpretive model'],restore:['Mostrar interfaz','Show interface'],loading:['Cargando Santiago…','Loading Santiago…'],unavailable:['No se pudo abrir la escena 3D','The 3D scene could not open'],cdn:['Verifica tu conexión a Internet y vuelve a cargar para descargar los módulos 3D.','Check your connection and reload to download the 3D modules.'],webgl:['Este navegador necesita WebGL 2 con aceleración gráfica activada. Prueba otro navegador o dispositivo.','This browser needs WebGL 2 with graphics acceleration. Try a different browser or device.'],captured:['PNG descargado.','PNG downloaded.'],nofull:['El navegador no permite pantalla completa aquí.','Fullscreen is unavailable here.'],lost:['El navegador perdió el contexto gráfico. Vuelve a cargar la página.','The graphics context was lost. Reload the page.'],loading_scene:['Preparando la escena 3D.','Preparing the 3D scene.']};
 let lang=0;
 function tr(){document.documentElement.lang=lang?'en':'es'; document.querySelectorAll('[data-i]').forEach(n=>{n.textContent=translations[n.dataset.i][lang]}); el('language').textContent=lang?'ES':'EN';el('language').setAttribute('aria-label',lang?'Cambiar a español':'Switch to English');}
 function blocker(message){el('fallback').hidden=false;el('fallback').querySelector('strong').dataset.i='unavailable';tr();el('fallbackMsg').textContent=translations[message][lang];}
@@ -66,12 +68,12 @@ const skyHem=new T.HemisphereLight(0xc1defa,0xb09c86,2.0);scene.add(skyHem);
 const sun=new T.DirectionalLight(0xffdfbb,2.65);sun.castShadow=true;
 Object.assign(sun.shadow.camera,{left:-560,right:560,top:490,bottom:-570,near:10,far:2300});sun.shadow.mapSize.set(1024,1024);sun.shadow.normalBias=.45;sun.shadow.bias=-.00028;sun.shadow.radius=2;
 sun.target.position.set(35,0,118);scene.add(sun,sun.target);
-const snowCover={value:0}, snowfall={value:0}, night={value:0}, wet={value:0}, skyTop={value:new C()}, skyLine={value:new C()}, skyWarm={value:new C()}, sunDir={value:new V(-.7,.16,-.45).normalize()}, cloudiness={value:.15}, sec={value:0};
+const eclipseAmount={value:0},eclipseActive={value:0},sunCut={value:0},moonDir={value:new V(0,1,0)},snowCover={value:0}, snowfall={value:0}, night={value:0}, wet={value:0}, skyTop={value:new C()}, skyLine={value:new C()}, skyWarm={value:new C()}, sunDir={value:new V(-.7,.16,-.45).normalize()}, cloudiness={value:.15}, sec={value:0};
 const skyMat=new T.ShaderMaterial({
 side:T.BackSide,depthWrite:false,fog:false,
-uniforms:{skyTop,skyLine,skyWarm,sunDir,cloudiness,sec,night},
+uniforms:{skyTop,skyLine,skyWarm,sunDir,cloudiness,sec,night,eclipseAmount,eclipseActive,moonDir},
 vertexShader:`varying vec3 vPos; void main(){vPos=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-fragmentShader:`varying vec3 vPos; uniform vec3 skyTop,skyLine,skyWarm,sunDir;uniform float sec,cloudiness,night;
+fragmentShader:`varying vec3 vPos; uniform vec3 skyTop,skyLine,skyWarm,sunDir,moonDir;uniform float sec,cloudiness,night,eclipseAmount,eclipseActive;
  float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
  float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}
  float fb(vec2 p){return .55*n(p)+.25*n(p*2.04)+.13*n(p*4.23)+.065*n(p*8.53);}
@@ -84,7 +86,21 @@ fragmentShader:`varying vec3 vPos; uniform vec3 skyTop,skyLine,skyWarm,sunDir;un
  float cloud= smoothstep(.50-cloudiness*.25,.80-cloudiness*.24,fb(vec2(p.x*.74,p.y*1.15)))*smoothstep(.022,.22,h);
  vec3 cloudTone=mix(vec3(.81,.86,.96),vec3(.95,.73,.63),anti*.32);
  col=mix(col,mix(cloudTone,skyLine,.42)*mix(1.,.29,night),cloud*(.18+.68*cloudiness));
- col+=vec3(1.,.74,.41)*smoothstep(.99952,.99982,sd)*(1.-night)*(1.-.8*cloudiness)*2.;
+ vec3 normalGlow=vec3(1.,.74,.41)*smoothstep(.99952,.99982,sd)*(1.-night)*(1.-.8*cloudiness)*2.;
+ float dSun=length(d-sunDir),dMoon=length(d-moonDir),radius=.0127;
+ float aa=max(.0009,.55*fwidth(dSun));
+ float disk=1.-smoothstep(radius-aa,radius+aa,dSun);
+ float occl=1.-smoothstep(radius*1.015-aa,radius*1.015+aa,dMoon);
+ float crescent=disk*(1.-occl);
+ float corona=exp(-abs(dSun-radius)*155.)*(.24+.27*pow(max(0.,sin(atan(d.x-sunDir.x,d.y-sunDir.y)*7.)),7.));
+ float halo=exp(-dSun*42.);
+ float twilight=pow(eclipseAmount,2.1)*smoothstep(.015,.31,h);
+ vec3 eclipsedSky=mix(col*(1.-.54*eclipseAmount),vec3(.016,.029,.059),twilight*.81);
+ eclipsedSky+=vec3(.62,.77,1.)*(corona*.9+halo*.18)*pow(eclipseAmount,3.);
+ eclipsedSky+=vec3(.22,.084,.042)*eclipseAmount*exp(-h*22.);
+ eclipsedSky=mix(eclipsedSky,vec3(.005,.008,.016),occl*pow(eclipseAmount,2.5));
+ eclipsedSky+=vec3(1.,.79,.50)*crescent*(1.-.61*cloudiness)*3.6;
+ col=mix(col+normalGlow,eclipsedSky,eclipseActive);
  vec2 sa=floor(vec2(atan(d.z,d.x),asin(d.y))*370.);float stars=step(.993,hash(sa))*.38;
  col+=vec3(.48,.58,.8)*stars*night*smoothstep(.05,.33,h)*(1.-cloud)*(1.-smoothstep(.13,.96,cloudiness));
  gl_FragColor=vec4(col,1.);
@@ -205,6 +221,19 @@ function verifyRegisteredLots(){
  return parcels.map(p=>scanLot(p,1.45)).filter(Boolean);
 }
 
+const cableBend=[-162,56,-113,.5], stationAnchor=[-26,12,65,0], endCable=[-1021,159,-965,39];
+// Supports on each side of the deflection house are collinear in plan.
+const trackPier=(a,b,f,y,ground=0)=>[mix(a[0],b[0],f),y,mix(a[2],b[2],f),ground];
+const lineFrom=[stationAnchor,trackPier(stationAnchor,cableBend,.105,24.5),
+ trackPier(stationAnchor,cableBend,.34,49),cableBend,
+ trackPier(cableBend,endCable,.124,57),trackPier(cableBend,endCable,.22,64),
+ trackPier(cableBend,endCable,.37,74),trackPier(cableBend,endCable,.53,94),
+ trackPier(cableBend,endCable,.68,125,10),trackPier(cableBend,endCable,.843,151,27),endCable];
+for(let i=1;i<lineFrom.length-1;i++){
+ if(i===3)continue;
+ const [x,,z]=lineFrom[i],lot=footprint(x,z,4.4,4.4,0,'Pilar del teleférico '+i);
+ reserve(lot);
+}
 function terrainStrips(x0,x1,slices,y,lower,upper,ma){const pp=[],uv=[],ii=[];for(let i=0;i<=slices;i++){const x=mix(x0,x1,i/slices);pp.push(x,y,lower(x),x,y,upper(x));uv.push(x*.01,0,x*.01,1);const j=i*2;if(i)ii.push(j-2,j-1,j,j-1,j+1,j)}return mesh(geometry(pp,uv,ii),ma);}
 terrainStrips(-2300,2280,108,-.12,x=>riverZ(x)+riverHalf(x)+2,()=>1480,mat.sand);
 terrainStrips(-2300,2280,108,-.12,()=>-1320,x=>riverZ(x)-riverHalf(x)-2,mat.grass);
@@ -354,8 +383,9 @@ function towerProfile(parent,levels,ma,roofMat,bevel=0,round=false){
 }
 function group(x,z,y=0,angle=0){const g=new T.Group();g.position.set(x,y,z);g.rotation.y=angle;scene.add(g);return g}
 function band(g,ma,y,w,d,ox=0,oz=0,h=.64){box(ma,ox,y,oz,w,h,d,g)}
+const swayGroups=[];function flexible(g,height){swayGroups.push({g,height,id:swayGroups.length});return g}
 const landmarks=[], label=(name,x,y,z,preset)=>landmarks.push({name,at:new V(x,y,z),preset});
-const gran=group(-104,47,0,.075);gran.scale.set(1,1,.84);
+const gran=flexible(group(-104,47,0,.075),300);gran.scale.set(1,1,.84);
 reserve(footprint(-106,59,117,86,.075,'Gran Torre y Costanera Center'));
 const podiumGlass=glass('#5d7781',39,3,25,.73);
 towerProfile(gran,[[.3,104,96,-3,15],[3.6,113,99,-4,15],[13.6,113,99,-4,15],[15.1,105,92,-1,15]],podiumGlass,mat.roof,.18);
@@ -378,7 +408,7 @@ for(let k=0;k<4;k++){box(mat.bright,3+(k-1.5)*4,296.4,0,.9,4,18,gran);box(mat.st
 box(mat.bright,5,299.2,-4,.54,4.8,.54,gran);
 const warn=new T.MeshBasicMaterial({color:'#ec735d'});mesh(ico,warn,5,302,-4,.6,.6,.6,gran);
 label('Gran Torre Santiago',-104,315,47,'sky');
-const titanium=group(234,77,0,-.083);
+const titanium=flexible(group(234,77,0,-.083),194);
 reserve(footprint(234,82,76,61,-.083,'Titanium La Portada'));
 const blueT=glass('#4a778e',72,49,14,1.2), silverT=glass('#74939f',185,44,8,.86);
 box(mat.concrete,-5,2.6,5,71,5.2,58,titanium,true);
@@ -397,14 +427,14 @@ const parkCenter=group(92,58,0,.018);
 reserve(footprint(92,58,125,39,.018,'Parque Titanium y zócalo'));
 towerProfile(parkCenter,[[.25,125,39],[5.5,125,39],[6.2,122,38]],glass('#6d7e7e',78,2,22,.79),mat.grass,.21,true);
 for(let i=0;i<3;i++){
- const x=51+i*41,z=56+i*1.2,h=93+i*.67,g=group(x,z,6,.019+i*.016);
+ const x=51+i*41,z=56+i*1.2,h=93+i*.67,g=flexible(group(x,z,6,.019+i*.016),94);
  towerProfile(g,[[0,38,33],[17,39,34],[h-4,38,34],[h,36,32]],parkT,mat.struct,.61,true);
  for(const y of [7.5,48,89])
   towerProfile(g,[[y-.16,39.0,34.5],[y+.1,39.0,34.5]],mat.bright,mat.bright,.61,true);
  box(mat.struct,1,h+1.4,1,15,2.8,15,g,true);
 }
 label('Parque Titanium',94,114,58,'air');
-const wtc=group(90,105,0,.03);wtc.scale.set(1,1,.65);
+const wtc=flexible(group(90,105,0,.03),67);wtc.scale.set(1,1,.65);
 reserve(footprint(93,106,111,30,.03,'World Trade Center Santiago'));
 const wtcStone=M('#c2bec3'),wtcShadow=M('#837e81'),wtcGlass=glass('#4b7786',188,18,22,1.38),wtcMirror=glass('#405c62',92,11,24,1.75),wtcSide=glass('#547589',992,20,5,1.19);
 addSnow(wtcStone,false,.82);
@@ -425,7 +455,7 @@ for(const y of [50.4,54.5,58.6]){
 for(const x of [-22,23])box(wtcShadow,x,67.9,5,20,2.3,19,wtc,true);
 label('World Trade Center Santiago',90,81,105,'station');
 label('Costanera Center',-126,28,53,'station');
-const mut=group(83,215,0,.055);
+const mut=flexible(group(83,215,0,.055),75);
 reserve(footprint(83,215,100,53.2,.055,'Mercado Urbano Tobalaba'));
 const mutBase=glass('#616764',128,5,31,.64),mutOffice=glass('#526d7d',134,21,12,1.12),mutSteel=M('#777874'), plantersMut=M('#5f7350'),mutAmber=M('#82816e');
 addSnow(mutSteel);addSnow(plantersMut,false,.61);
@@ -449,7 +479,7 @@ const mutSignTexture=new T.CanvasTexture(mutSignCanvas);mutSignTexture.colorSpac
 const mutSign=mesh(new T.PlaneGeometry(29,2.1),new T.MeshBasicMaterial({map:mutSignTexture,toneMapped:false}),-25,10.3,-26.01,1,1,1,mut);mutSign.rotation.y=PI;
 label('MUT · Mercado Urbano Tobalaba',83,87,215,'street');
 
-const industrial=group(212,221,0,-.085);
+const industrial=flexible(group(212,221,0,-.085),123);
 reserve(footprint(212,221,34,36,-.085,'Torre de la Industria'));
 const industryGlass=glass('#477688',198,26,10,1.24);
 towerProfile(industrial,[[1,33.2,35],[7.2,30,32],[72,30,30],[73,26,28,.9,0],[91,26,28,.9,0],[92,22,25,1.6,0],[106,22,25,1.6,0]],industryGlass,mat.struct,.055);
@@ -460,7 +490,7 @@ const villaGlasses=['#587984','#6c8491','#4f6c7d','#8a9a99','#7c8588'].map((c,i)
 function office(x,z,w,d,h,i,angle=0){
  const plot=planLot('office '+i,x,z,w+5.5,d+6.5,angle,34);
  if(!plot)return null;
- const g=group(plot.x,plot.z,0,angle),base=5+rand()*3,top=h-3.5;
+ const g=flexible(group(plot.x,plot.z,0,angle),h),base=5+rand()*3,top=h-3.5;
  box(i%3?mat.concrete:mat.bright,0,base*.5,0,w+4,base,d+5,g,true);
  const cut=i%3===1?.25:i%3===0?.36:.09;
  const variant=i%5;
@@ -721,16 +751,15 @@ signalBatch.computeBoundingSphere();scene.add(signalBatch);
 // Only the segment visible in this scale model is reconstructed. No service status is implied.
 const cableSteel=M('#626e74',{metalness:.32,roughness:.64}),cableDark=M('#303b42',{metalness:.26,roughness:.52}), shelter=M('#a6b0ad',{metalness:.39,roughness:.52}), stationCurtain=glass('#465e6d',35,3,12,.71);
 const stationRoof=M('#59676e',{metalness:.53,roughness:.47});addSnow(stationRoof,false,.9);
-const lineFrom=[[-25,12,88,0],[-38,40,39,0],[-122,52,-13,0],[-206,56,-58,.5],[-280,50,-143,0],[-380,61,-267,0],[-509,65,-406,0],[-634,93,-544,0],[-758,125,-676,10],[-885,153,-824,27],[-1021,159,-965,39]];
 const lightM=new T.MeshBasicMaterial({color:'#ffe5bc',toneMapped:false});
 function brace(m,a,b,w,d=w,parent=scene){
  const aa=new V(...a),bb=new V(...b),mid=aa.clone().lerp(bb,.5);
  const beam=box(m,mid.x,mid.y,mid.z,w,aa.distanceTo(bb),d,parent,true);
  beam.quaternion.setFromUnitVectors(new V(0,1,0),bb.sub(aa).normalize());return beam;
 }
-const shell=group(-25,88,0,Math.atan2(13,49));
-reserve(footprint(-20.7,100.4,27,29.8,.260,'Acceso Canal San Carlos'));
-box(mat.concrete,0,1.45,13,26,2.9,29,shell,true);
+const shell=group(stationAnchor[0],stationAnchor[2],0,Math.atan2(stationAnchor[0]-cableBend[0],stationAnchor[2]-cableBend[2]));
+reserve(footprint(-22.4,72.6,24.5,28.5,.652,'Acceso Canal San Carlos'));
+box(mat.concrete,-2.1,1.45,8.6,23.6,2.9,27.2,shell,true);
 box(mat.bright,-7,5.1,12,9,7.8,13,shell,true);
 box(stationCurtain,-7,5.2,4.8,8.3,6.1,.35,shell);
 box(mat.bright,-7,9.1,12,10,.55,14,shell,true);
@@ -779,7 +808,7 @@ box(stationRoof,0,far[1]+1.5,0,22,2.7,45,second,true);
 box(stationCurtain,-10.1,far[1]-2.2,0,.3,4.5,43,second,true);
 for(const x of [-7,7])for(const z of [-13,13])
  box(cableSteel,x,(far[1]+far[3])/2,z,1.1,far[1]-far[3],1.1,second,true);
-label('Canal San Carlos · Tobalaba',-25,24,88,'station');
+label('Canal San Carlos · Tobalaba', -26,24,65,'station');
 const wireMaterial=new T.MeshBasicMaterial({color:'#333a3f',fog:true});
 const wirePaths=[[],[]];
 for(let i=0;i<lineFrom.length-1;i++){
@@ -853,19 +882,24 @@ box(plantersMut,4,.18,9,1.5,.35,17,plazag,true);
 label('Pasarela Costanera',-1,17.4,84,'station');
 
 function combineStatic(){
- const bins=new Map();
+ const bins=new Map(), rooted=new Set(swayGroups.map(s=>s.g));
  scene.updateMatrixWorld(true);
  const exclude=new Set([redMat,greenMat,goldMat]);
  scene.traverse(o=>{
  if(!o.isMesh||o.isInstancedMesh||(o.geometry!==B&&o.geometry!==cylinder&&o.geometry!==signalGlass)||exclude.has(o.material))return;
  const e=o.matrixWorld.elements;
- const key=[o.geometry.id,o.material.id,+o.castShadow,Math.floor(e[12]/280),Math.floor(e[14]/280)].join(':');
- if(!bins.has(key))bins.set(key,[]);bins.get(key).push(o);
+ let owner=o.parent;while(owner&&owner!==scene&&!rooted.has(owner))owner=owner.parent;owner=owner||scene;
+ const key=[o.geometry.id,o.material.id,+o.castShadow,owner.id,Math.floor(e[12]/280),Math.floor(e[14]/280)].join(':');
+ if(!bins.has(key))bins.set(key,{owner,a:[]});
+ bins.get(key).a.push(o);
  });
- for(const a of bins.values()){
+ const inverse=new T.Matrix4(),local=new T.Matrix4();
+ for(const {owner,a} of bins.values()){
   if(a.length<3)continue;const f=a[0];
   const inst=new T.InstancedMesh(f.geometry,f.material,a.length);inst.castShadow=f.castShadow;inst.receiveShadow=true;
-  a.forEach((o,i)=>{inst.setMatrixAt(i,o.matrixWorld);o.removeFromParent()});inst.computeBoundingSphere();scene.add(inst);
+  inverse.copy(owner.matrixWorld).invert();
+  a.forEach((o,i)=>{local.multiplyMatrices(inverse,o.matrixWorld);inst.setMatrixAt(i,local);o.removeFromParent();});
+  inst.computeBoundingSphere();owner.add(inst);
  }
 }
 combineStatic();
@@ -1064,23 +1098,25 @@ const presets={
  river:{eye:[-363,21,-207],look:[70,97,33],fov:47},
  street:{eye:[-14,2.1,124],look:[147,18,149],fov:64},
  andes:{eye:[-1100,480,-558],look:[470,155,440],fov:45},
- station:{eye:[-79,52,-115],look:[29,33,72],fov:52}
+ station:{eye:[-79,52,-115],look:[29,33,72],fov:52},
+ eclipse:{eye:[778,148,830],look:[47,225,73],fov:45}
 };
 const fps=el('fps'), selected=el('view');
 const mobile=matchMedia('(max-width:620px)').matches;
 const labels=landmarks.map(l=>{const n=document.createElement('span');n.className='label hud';n.textContent=l.name;n.hidden=true;document.body.append(n);return {...l,el:n}});
-const state={clock:17+40/60,weather:'clear',haze:.28,density:.65,quality:'auto',qualityActual:mobile?0:1,labels:true,running:false,paused:matchMedia('(prefers-reduced-motion: reduce)').matches,hidden:false,cin:false,real:0};
+const state={clock:17+40/60,weather:'clear',haze:.28,density:.65,quality:'auto',qualityActual:mobile?0:1,labels:true,running:false,phenomenon:'none',eventTime:0,sway:0,paused:matchMedia('(prefers-reduced-motion: reduce)').matches,hidden:false,cin:false,real:0};
 let speedDt=0,smoothMS=19,perfSec=0,autoWarm=0,perfLast=0,fly=null,filmAt=0,filmIndex=0,qualityDetail=1,reportedFPS=0,lastTs=0,lastSignal=-1,toastTimer=0;
 const route=['sky','river','station','street','air','andes','sky'];
 const projection=new V();
 function gotoView(key,instant=false){
  const d=presets[key]; if(!d)return;
- selected.value=key;
+ if(key!=='eclipse')selected.value=key;
  const pos=new V(...d.eye),target=new V(...d.look);
  if(innerWidth/innerHeight<.98&&key!=='street'){
   const portrait=1+(.98-innerWidth/innerHeight)*.6;
   const a=pos.clone().sub(target);a.x*=1.17*portrait;a.z*=1.29*portrait;a.y*=1.23*portrait;pos.copy(target).add(a);
  }
+ if(key==='eclipse'&&innerWidth/innerHeight<.85){target.x+=30;target.z-=20;}
  if(instant){camera.position.copy(pos);ctr.target.copy(target);camera.fov=d.fov;camera.updateProjectionMatrix();ctr.update();fly=null;}
  else fly={start:camera.position.clone(),from:ctr.target.clone(),target,pos,fov:camera.fov,wantFov:d.fov,k:0,duration:state.cin?5.1:1.36};
 }
@@ -1107,11 +1143,49 @@ function toggleFilm(on){
 function togglePause(on){state.paused=on;el('pause').dataset.i=on?'play':'pause';press('pause',on);tr();}
 function clockText(t){const m=Math.round(t*60)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}
 const dayTop=new C('#6598bc'),dayLine=new C('#cbd8de'),evenTop=new C('#526e92'),evenLine=new C('#e7b392'),nightTop=new C('#121e34'),nightLine=new C('#435872'),warmSun=new C('#ed9b60'), whiteSun=new C('#fff0d9'), blueH=new C('#bdd7ff'),nightH=new C('#809dc1'), over=new C('#888f9c'), neutralSoil=new C('#c0aca0');
+const refSunAt=16.75,moonAxis=new V(),moonUp=new V(0,1,0);
+const reducedEvent=matchMedia('(prefers-reduced-motion: reduce)');
+let eventLabel=null;
+function setPhenomenon(kind){
+ if(!['none','eclipse','quake'].includes(kind))return;
+ state.phenomenon=kind;state.eventTime=0;
+ el('phenomenon').value=kind;
+ if(kind!=='none'){toggleFilm(false);if(kind==='eclipse')gotoView('eclipse');}
+}
+function progressPhenomenon(dt){
+ const ph=state.phenomenon;
+ if(ph!=='none'&&!state.paused)state.eventTime+=dt;
+ const t=state.eventTime, q=clamp(t/23.5,0,1);
+ if(ph==='eclipse'){
+   const edge=sm(0,.07,q)*(1-sm(.92,1,q)),align=1-Math.abs(2*q-1);
+   eclipseActive.value=edge;eclipseAmount.value=sm(.39,.994,align);
+   sunCut.value=mix(-.042,.042,q);
+ }else {eclipseAmount.value=eclipseActive.value=0;sunCut.value=0;}
+ const shake=ph==='quake'&&!reducedEvent.matches?sm(.05,1.5,t)*(1-sm(4.15,11.8,t))*(.75+.25*Math.sin(t*1.41)**2):0;
+ if(shake||state.sway){
+  for(const {g,height,id} of swayGroups){
+   const w=mix(4.95,2.75,sm(55,260,height)),k=shake*mix(.0034,.0102,sm(60,270,height));
+   g.rotation.x=k*(Math.sin(t*w+id*.31)+Math.sin(t*w*.58+id)*.3);
+   g.rotation.z=k*(.70*Math.sin(t*w*.81+id*.53)+.22*Math.sin(t*w*1.65));
+  }
+ }
+ state.sway=shake;
+ const desc=ph==='eclipse'?(q<.43?'eclipseIn':q<.58?'eclipseTotal':'eclipseOut'):ph==='quake'?(reducedEvent.matches?'reduced':t<4.4?'quakeIn':'quakeOut'):null;
+ if(desc!==eventLabel){
+  eventLabel=desc;const node=el('phenomenon-status');node.hidden=!desc;
+  if(desc){node.dataset.i=desc;node.textContent=translations[desc][lang];}else delete node.dataset.i;
+ }
+ if((ph==='eclipse'&&q===1)||(ph==='quake'&&t>=12))setPhenomenon('none');
+}
 function applyAtmosphere(dt){
- const a=(state.clock-6.2)/24*TAU;
- const elevation=Math.sin(a), phi=(state.clock-12)*.15;
+ const override=eclipseActive.value*sm(0,1.4,state.eventTime);
+ const hour=mix(state.clock,refSunAt,override);
+ const a=(hour-6.2)/24*TAU;
+ const elevation=Math.sin(a), phi=(hour-12)*.15;
  sunDir.value.set(-Math.sin(phi)*.86,elevation*.82,-.47-Math.cos(phi)*.34).normalize();
  sun.position.copy(sun.target.position).addScaledVector(sunDir.value,1030);
+ moonAxis.crossVectors(sunDir.value,moonUp).normalize();
+ moonDir.value.copy(sunDir.value).addScaledVector(moonAxis,sunCut.value).normalize();
  const daylight=sm(-.20,.22,elevation), warm=1-sm(.03,.62,elevation);
  night.value=1-sm(-.19,.13,elevation);wet.value=mix(wet.value,state.weather==='rain'?1:0,1-Math.exp(-dt*4.7));
  const wantCloud=state.weather==='rain'?1:state.weather==='snow'?.95:state.weather==='cloud'?.75:.19;
@@ -1122,10 +1196,10 @@ function applyAtmosphere(dt){
  skyLine.value.copy(nightLine).lerp(dayLine,daylight).lerp(evenLine,warm*daylight*.79).lerp(over,overcast*.33);
  skyWarm.value.copy(warmSun).lerp(whiteSun,1-warm).multiplyScalar(.92-overcast*.65);
  sun.color.copy(whiteSun).lerp(warmSun,warm*.48).lerp(over,overcast*.55);
- sun.intensity=(.13+3.05*sm(-.10,.24,elevation))*(1-.76*overcast);
+ sun.intensity=(.13+3.05*sm(-.10,.24,elevation))*(1-.76*overcast)*(1-.91*eclipseAmount.value);
  skyHem.color.copy(nightH).lerp(blueH,daylight*.94);skyHem.groundColor.copy(neutralSoil).lerp(nightTop,night.value*.71);
- skyHem.intensity=1.00+daylight*1.00;
- scene.fog.color.copy(skyLine.value).lerp(skyTop.value,.14);
+ skyHem.intensity=(1.00+daylight*1.00)*(1-.58*eclipseAmount.value);
+ scene.fog.color.copy(skyLine.value).lerp(skyTop.value,.14).multiplyScalar(1-.53*eclipseAmount.value);
  scene.fog.density=.000175+.00041*state.haze**1.35+overcast*.00016;
  waterMat.uniforms.fogDensity.value=scene.fog.density;
  crownGlow.emissiveIntensity=.02+.51*night.value;
@@ -1213,6 +1287,7 @@ function draw(timestamp){
   }
  }
  sec.value=state.real;
+ progressPhenomenon(dt);
  applyAtmosphere(dt);
  if(simDt||speedDt===0){updateFleet(simDt,state.real,state.density,qualityDetail);updatePeople(state.real,qualityDetail);updateCable(state.real);
  movables.forEach(o=>o.instanceMatrix.needsUpdate=true);speedDt=1;}
@@ -1243,6 +1318,7 @@ ctr.addEventListener('start',()=>{fly=null;if(state.cin)toggleFilm(false)});
 el('hour').addEventListener('input',e=>{state.clock=+e.target.value;el('hourOut').value=clockText(state.clock)});
 el('haze').addEventListener('input',e=>{state.haze=+e.target.value*.01;el('hazeOut').value=e.target.value+'%'});
 el('density').addEventListener('input',e=>{state.density=+e.target.value*.01;el('densityOut').value=e.target.value+'%';speedDt=0});
+el('phenomenon').addEventListener('change',e=>setPhenomenon(e.target.value));
 el('weather').addEventListener('change',e=>state.weather=e.target.value);
 el('quality').addEventListener('change',e=>{state.quality=e.target.value;renderQuality(({low:0,med:1,high:2,auto:mobile?0:1})[state.quality]);autoWarm=0;});
 el('labelsBtn').addEventListener('click',()=>{state.labels=!state.labels;press('labelsBtn',state.labels)});
@@ -1260,7 +1336,7 @@ el('shot').addEventListener('click',()=>{
  a.href=u;a.download='sanhattan-'+clockText(state.clock).replace(':','')+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(u),5000);showToast('captured');},'image/png');
 });
 function reset(){
- toggleFilm(false);togglePause(matchMedia('(prefers-reduced-motion: reduce)').matches);setHidden(false);
+ setPhenomenon('none');toggleFilm(false);togglePause(matchMedia('(prefers-reduced-motion: reduce)').matches);setHidden(false);
  snowCover.value=0;snowfall.value=0;state.clock=17+40/60;state.density=.65;state.haze=.28;state.weather='clear';state.running=false;state.labels=true;state.quality='auto';autoWarm=0;
  el('hour').value=state.clock;el('hourOut').value=clockText(state.clock);el('density').value=65;el('densityOut').value='65%';el('haze').value=28;el('hazeOut').value='28%';
  el('weather').value='clear';el('quality').value='auto';press('labelsBtn',true);press('cycle',false);renderQuality(mobile?0:1);gotoView('sky',false);speedDt=0;
@@ -1292,7 +1368,7 @@ gotoView('sky',true);
 applyAtmosphere(1);
 togglePause(state.paused);
 el('fallback').hidden=true;
-if(new URLSearchParams(location.search).has('diagnostics'))Object.defineProperty(window,'sceneMetrics',{get:()=>({fps:reportedFPS,drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,hour:state.clock,quality:state.qualityActual,time:state.real,vehicles:fleet.filter(v=>v.threshold<=state.density).length,local:Array.from(camera.position),view:selected.value,haze:scene.fog.density,rain:rainFx.visible,cable:cabinTotal,pasarelaClearance:walkwayClear,lots:parcels.length,roadConflicts:()=>verifyRegisteredLots(),laneConflicts:()=>auditVehiclePaths(),snow:snowFx.visible,snowCover:snowCover.value,shadows:renderer.shadowMap.enabled})});
+if(new URLSearchParams(location.search).has('diagnostics'))Object.defineProperty(window,'sceneMetrics',{get:()=>({fps:reportedFPS,drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,hour:state.clock,quality:state.qualityActual,time:state.real,vehicles:fleet.filter(v=>v.threshold<=state.density).length,local:Array.from(camera.position),view:selected.value,haze:scene.fog.density,rain:rainFx.visible,phenomenon:state.phenomenon,phenomenonTime:state.eventTime,eclipse:eclipseAmount.value,sway:state.sway,cable:cabinTotal,pasarelaClearance:walkwayClear,lots:parcels.length,roadConflicts:()=>verifyRegisteredLots(),laneConflicts:()=>auditVehiclePaths(),snow:snowFx.visible,snowCover:snowCover.value,shadows:renderer.shadowMap.enabled})});
 requestAnimationFrame(draw);
 }
 </script>

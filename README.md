@@ -8,6 +8,7 @@ Una maqueta interactiva del distrito financiero de Santiago de Chile entre el r�
 
 Formato: `V-N.AAAA.MM.DD.HH.mm`, en hora local de Santiago (24 h). El sello de la portada identifica la versión que está cargada.
 
+- **V-6.2026.12.06.02.12**: cables y cabinas con separación geométrica, eclipse solar y oscilación sísmica opcionales. [Captura](capturas/V-6.2026.12.06.02.12.jpg)
 - **V-5.2026.12.06.02.05**: carriles despejados, MUT, Torre de la Industria y pasarela elevada con rótulos. [Captura](capturas/V-5.2026.12.06.02.05.jpg)
 - **V-4.2026.12.06.01.59**: World Trade Center Santiago, estación Canal San Carlos y cabinas animadas del Teleférico Bicentenario. [Captura](capturas/V-4.2026.12.06.01.59.jpg)
 - **V-3.2026.12.06.01.56**: perspectiva y torres contrastadas con fotos, peatones con paso animado, buses Red y nieve opcional acumulativa. [Captura](capturas/V-3.2026.12.06.01.56.jpg)
@@ -16,6 +17,9 @@ Formato: `V-N.AAAA.MM.DD.HH.mm`, en hora local de Santiago (24 h). El sello de l
 
 <details>
 <summary>Comparar capturas del skyline (17:40)</summary>
+
+**V-6.2026.12.06.02.12**  
+![Sanhattan, captura de la sexta versión](capturas/V-6.2026.12.06.02.12.jpg)
 
 **V-5.2026.12.06.02.05**  
 ![Sanhattan, captura de la quinta versión](capturas/V-5.2026.12.06.02.05.jpg)
@@ -47,7 +51,7 @@ Cambios de trazado: las avenidas, veredas y cruces reservan un corredor que se c
 - [Antecedentes de la vialidad del Costanera, SEA](https://infofirma.sea.gob.cl/DocumentosSEA/MostrarDocumento?docId=c0%2F1f%2F5da70a3d2e12a883d9f18535862a5200d57b), para corredores peatonales elevados en el entorno del mall.
 
 - [World Trade Centers Association: WTC Santiago](https://www.wtca.org/locations/world-trade-center-santiago) y [fotografía de Rodrigo Fernández](https://commons.wikimedia.org/wiki/File:Edificio_World_Trade_Center_f00.jpg), para distinguir el pórtico claro, el paño de vidrio y el volumen central.
-- [MOP: plano y fotografías del Teleférico Bicentenario](https://concesiones.mop.gob.cl/uploads/sites/4/2026/10/Informe-Ejecutivo_Teleferico-Bicentenario-agosto2026.pdf), para la estación Canal San Carlos, los pilares y el cambio de dirección. Solo se ha recreado el tramo visible cerca del sector; no están modeladas todas las estaciones ni se usa esta animación para indicar el estado del servicio.
+- [MOP: plano y fotografías del Teleférico Bicentenario](https://concesiones.mop.gob.cl/uploads/sites/4/2026/10/Informe-Ejecutivo_Teleferico-Bicentenario-agosto2026.pdf), para la estación Canal San Carlos, los pilares y el cambio de dirección. Solo se ha recreado el tramo visible cerca del sector; no están modeladas todas las estaciones ni se usa esta animación para indicar el estado del servicio. Entre la estación y el punto de quiebre, y desde ahí hacia el cerro, los apoyos se alinean en planta. Se comprobó la separación en 3D con una envolvente de cable y cabina contra los modelos de edificios; no es una certificación ni reproduce el trazado real a escala exacta.
 
 - [AlexVanHeusen: perfil desde cerro San Cristóbal](https://commons.wikimedia.org/wiki/File:Sanhattan_desde_el_Cerro_San_Crist%C3%B3bal,_Santiago_de_Chile.jpg), para la silueta, el horizonte y las alturas aparentes.
 - [WeHaKa: perspectiva desde Chacarillas](https://commons.wikimedia.org/wiki/File:Sanhattan_2013_a.jpg), para contrastar Gran Torre, Titanium y los volúmenes curvos del Parque Titanium. Es una foto histórica, con obras todavía en construcción.
@@ -61,6 +65,7 @@ En cada iteración, toma primero una foto identificable y aproxima su punto de v
 - Arrastra para orbitar; usa la rueda o pellizca para acercarte. Usa Shift + arrastre, clic derecho o dos dedos para desplazar.
 - Elige **Skyline**, **Aérea**, **Mapocho**, **Nivel calle**, **Cordillera** o **Teleférico**. **Cinemática** enlaza las vistas; vuelve a tomar control arrastrando.
 - Cambia la hora para ver cómo evoluciona la luz y se encienden oficinas y vehículos. **Reloj en marcha** activa el avance automático. Ajusta bruma, tráfico, clima y calidad en **Controles**. **Nieve** es un escenario opcional: cae y se acumula por etapas en veredas, techos y asfalto; el tránsito deja franjas menos cubiertas. Al cambiar de clima, la cobertura baja gradualmente.
+- En **Fenómeno**, el **Eclipse solar** cambia temporalmente de cámara para mostrar el disco y la corona, con oscurecimiento gradual. **Sismo simulado** balancea estructuras de manera breve y leve desde su base, sin dañar edificios ni mover la cámara. Es un efecto visual, no un modelo estructural. Con movimiento reducido no hay balanceo.
 - **Pausa** detiene el tiempo de la simulación sin bloquear la cámara. **Capturar PNG** descarga la vista sin controles. Puedes ocultar la interfaz, cambiar entre español e inglés o usar pantalla completa si el navegador la admite.
 - Teclado: **1–6** cambia de vista, **flechas** orbitan, **+ / −** acercan y alejan, **Espacio** pausa y **H** oculta la interfaz. Si el sistema pide movimiento reducido, la simulación empieza en pausa.
 
