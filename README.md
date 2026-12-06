@@ -8,6 +8,7 @@ Una maqueta interactiva del distrito financiero de Santiago de Chile entre el r�
 
 Formato: `V-N.AAAA.MM.DD.HH.mm`, en hora local de Santiago (24 h). El botón **Controles** está al lado del título. El panel abre hacia abajo y muestra la versión cargada al pie.
 
+- **V-21.2026.12.06.08.57**: el selector de vistas usa el mismo menú que Escenas y marca la vista activa. [Captura 17:40](capturas/V-21.2026.12.06.08.57.jpg) · [Selector de vistas](capturas/V-21.2026.12.06.08.57-vistas.jpg)
 - **V-20.2026.12.06.08.55**: luces que se encienden por etapas, encuadres automáticos y la vista Santiago HD tras la lluvia. [Captura 17:40](capturas/V-20.2026.12.06.08.55.jpg) · [Luces a medio encender](capturas/V-20.2026.12.06.08.55-anochecer.jpg) · [Santiago HD](capturas/V-20.2026.12.06.08.55-santiago-hd.jpg)
 - **V-19.2026.12.06.08.52**: modo **Sismo fuerte · 27F**, control separado del título y rótulos ocultos solo durante el eclipse. [Captura 17:40](capturas/V-19.2026.12.06.08.52.jpg) · [Sismo fuerte](capturas/V-19.2026.12.06.08.52-27f.jpg)
 - **V-18.2026.12.06.08.43**: Controles junto al título, encuadres guiados más urbanos y atardecer acelerado. [Captura 17:40](capturas/V-18.2026.12.06.08.43.jpg) · [Controles abiertos](capturas/V-18.2026.12.06.08.43-controles.jpg) · [Eclipse](capturas/V-18.2026.12.06.08.43-eclipse.jpg) · [Atardecer acelerado](capturas/V-18.2026.12.06.08.43-atardecer.jpg)
@@ -31,6 +32,9 @@ Formato: `V-N.AAAA.MM.DD.HH.mm`, en hora local de Santiago (24 h). El botón **C
 
 <details>
 <summary>Comparar capturas del skyline (17:40)</summary>
+
+**V-21.2026.12.06.08.57**  
+![Sanhattan al atardecer en la vigésima primera versión](capturas/V-21.2026.12.06.08.57.jpg)
 
 **V-20.2026.12.06.08.55**  
 ![Sanhattan al atardecer en la vigésima versión](capturas/V-20.2026.12.06.08.55.jpg)
@@ -180,7 +184,7 @@ En cada iteración, toma primero una foto identificable y aproxima su punto de v
 ## Cómo explorar
 
 - Arrastra para orbitar; usa la rueda o pellizca para acercarte. Usa Shift + arrastre, clic derecho o dos dedos para desplazar.
-- Elige **Skyline**, **Aérea**, **Mapocho**, **Nivel calle**, **Cordillera**, **Teleférico**, **Cabinas** o **Paseo ribereño**. **Cinemática** enlaza las vistas; vuelve a tomar control arrastrando.
+- Pulsa la vista actual (por ejemplo, **Skyline**) para abrir el menú de vistas junto a **Escenas**. Elige **Skyline**, **Aérea**, **Mapocho**, **Nivel calle**, **Cordillera**, **Teleférico**, **Cabinas** o **Paseo ribereño**. **Cinemática** enlaza las vistas; vuelve a tomar control arrastrando.
 - Cambia la hora para ver cómo evoluciona la luz y se encienden oficinas y vehículos. **Reloj en marcha** activa el avance automático. Ajusta bruma, tráfico, clima y calidad en **Controles**. **Nieve** es un escenario opcional: cae y se acumula por etapas en veredas, techos y asfalto; el tránsito deja franjas menos cubiertas. Al cambiar de clima, la cobertura baja gradualmente.
 - Los fenómenos son demostraciones visuales, no pronósticos ni modelos estructurales. El eclipse no aparece cuando el Sol está bajo el horizonte y el sismo no representa daños.
 - **Pausa** detiene el tiempo de la simulación sin bloquear la cámara. **Capturar PNG** descarga la vista sin controles. Para un GIF animado, elige cualquiera de las nueve vistas, abre **Controles → Capturas y más** y pulsa **GIF de esta vista**. Captura un movimiento breve de cámara de unos seis segundos (480 × 270, 36 cuadros). No incluye la interfaz. Puedes cancelar la preparación y la vista previa queda disponible después. Puedes ocultar la interfaz, cambiar entre español e inglés o usar pantalla completa si el navegador la admite.

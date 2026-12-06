@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="sanhattan-version" content="V-20.2026.12.06.08.55">
+<meta name="sanhattan-version" content="V-21.2026.12.06.08.57">
 <meta name="theme-color" content="#111d23">
 <meta name="description" content="Sanhattan en 3D: una maqueta interactiva de Santiago, el Mapocho y la cordillera de los Andes.">
-<title>Sanhattan · Santiago en 3D · V-20.2026.12.06.08.55</title>
+<title>Sanhattan · Santiago en 3D · V-21.2026.12.06.08.57</title>
 <style>
 :root{color-scheme:dark;--cream:#fcf3e8;--muted:#bfccd1;--glass:rgba(15,26,31,.87);--edge:rgba(229,239,243,.22);--accent:#ffd09b;font:14px/1.4 system-ui,sans-serif}*{box-sizing:border-box}body{margin:0;background:#1a262f;color:var(--cream);overflow:hidden}button,input,select{font:inherit}button,select{color:inherit;background:#1d2b31;border:1px solid var(--edge);border-radius:8px;cursor:pointer}button{padding:.53rem .73rem;min-height:35px}button:hover,select:hover{background:#30434b}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}select{padding:.4rem .5rem;max-width:100%}input[type=range]{width:100%;margin:.38rem 0 0;accent-color:var(--accent)}a{color:var(--accent)}canvas{width:100%;height:100%;display:block;touch-action:none}#viewport{position:fixed;inset:0;background:radial-gradient(ellipse at 64% 43%,#886e61,#252d3e 65%,#101922)}.brand,.panel,.views,.footer,.restore,.toast,.fallback{position:fixed;z-index:1}.brand{top:max(24px,env(safe-area-inset-top));left:max(32px,env(safe-area-inset-left));text-shadow:0 2px 24px #111b21,0 2px 3px #10191e}.micro{font-size:.68rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--accent)}h1{font-size:clamp(2.5rem,6.4vw,6.3rem);line-height:.91;letter-spacing:-.08em;margin:.28rem 0 .25rem;font-weight:750}.build-version{display:inline-block;font:650 .67rem/1.2 ui-monospace,monospace;letter-spacing:.04em;margin-left:.48rem;border:1px solid #f3dbc265;border-radius:4px;padding:.19rem .3rem;background:#14222ccc;color:#ffe1c5;vertical-align:.07em}.brand p{margin:.55rem 0;color:#fff3e8;font-size:clamp(.78rem,1.3vw,1rem);letter-spacing:.025em}.panel,.views,.footer,.restore,.toast,.fallback{border:1px solid var(--edge);box-shadow:0 7px 35px #070d174d;background:var(--glass);backdrop-filter:blur(14px);border-radius:14px}.panel{width:250px;right:max(20px,env(safe-area-inset-right));top:max(20px,env(safe-area-inset-top));max-height:calc(100dvh - 145px);overflow:auto}.panel summary{padding:12px 13px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;list-style:none;font-weight:650}.panel summary::-webkit-details-marker{display:none}.panel summary::after{content:"+";color:var(--accent)}.panel[open] summary::after{content:"−"}.panel .inner{border-top:1px solid var(--edge);padding:4px 13px 13px}.field{display:block;margin-top:9px}.split{display:flex;justify-content:space-between;gap:6px;align-items:center}.split output,.time,.fps{font:600 .78rem ui-monospace,monospace;color:var(--accent);font-variant-numeric:tabular-nums}.radio{display:grid;grid-template-columns:1fr 1fr;gap:7px}.radio label{display:grid;gap:4px;color:var(--muted);font-size:.82rem}.actions{display:flex;flex-wrap:wrap;gap:5px;margin-top:11px}.actions button{flex:auto;font-size:.8rem}.views{bottom:max(26px,env(safe-area-inset-bottom));left:50%;translate:-50% 0;display:flex;align-items:center;gap:6px;padding:6px;max-width:calc(100% - 22px);white-space:nowrap}.views button{background:transparent}.views button[aria-pressed=true]{background:#42382e}.views select{max-width:44vw}.footer{bottom:max(26px,env(safe-area-inset-bottom));left:max(25px,env(safe-area-inset-left));padding:.5rem .72rem;color:var(--muted);font-size:.73rem}.footer .fps{margin-left:.5rem;color:#d2e7eb}.restore{right:20px;top:20px;padding:9px 13px}.toast{bottom:85px;left:50%;translate:-50% 0;padding:8px 13px;text-align:center}.fallback{top:50%;left:50%;translate:-50% -50%;padding:1.5rem;width:min(25rem,90vw);text-align:center}.fallback strong{display:block;margin-bottom:.5rem}.label{position:fixed;z-index:0;pointer-events:none;font-size:.73rem;font-weight:600;padding:.3rem .48rem;border-radius:5px;background:#111c2bde;color:#fff3de;white-space:nowrap;border:1px solid #ffffff55;translate:-50% -100%}.label:after{content:"";position:absolute;left:50%;top:100%;height:var(--leader,13px);width:1px;background:#e8e6db99}.label[hidden],[hidden]{display:none!important}.mini{color:var(--muted);font-size:.74rem;margin:.65rem 0 0}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media(max-width:840px){.footer{display:none}}@media(max-width:620px){.brand{left:15px;top:max(16px,env(safe-area-inset-top))}.brand p{margin:.4rem 0}.panel{right:10px;top:103px;width:min(235px,calc(100vw - 20px));max-height:calc(100dvh - 184px)}.views{bottom:max(12px,env(safe-area-inset-bottom));font-size:.77rem}.views button{padding:.45rem .5rem}.label{font-size:.62rem}}@media(max-height:515px){.panel{top:10px;max-height:calc(100dvh - 75px)}.brand{top:10px;left:13px}h1{font-size:2.4rem}}
 
@@ -84,6 +84,19 @@ body:has(#scenesMenu[open]) .phenomenon-banner{visibility:hidden}
  .masthead{--top-pad:10px;--edge-pad:12px}
  .masthead .panel > .inner{max-height:calc(100dvh - 177px - env(safe-area-inset-bottom))}
 }
+
+.view-menu{min-width:0}
+.view-menu > summary{color:var(--cream);min-width:0}
+.view-menu #viewTitle{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.view-menu>.list{left:0;transform:none;width:min(242px,78vw);max-height:min(62dvh,390px)}
+.view-menu .list button[aria-pressed=true]{border-color:var(--accent);background:#42382e}
+.view-menu .list button[aria-pressed=true]::after{content:"✓";float:right;margin-left:8px}
+@media(max-width:620px){
+ .view-menu #viewTitle{max-width:29vw}
+}
+@media(max-width:350px){
+ .view-menu #viewTitle{max-width:25vw}
+}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
 </head>
@@ -94,10 +107,21 @@ body:has(#scenesMenu[open]) .phenomenon-banner{visibility:hidden}
 <div class="quick"><label class="field"><span class="split"><span data-i="hour">Hora local</span><output id="hourOut" for="hour">17:40</output></span><input id="hour" type="range" min="0" max="24" step="any" value="17.666667"></label><label class="field"><span data-i="weather">Clima</span><select id="weather"><option value="clear" data-i="clear">Despejado</option><option value="cloud" data-i="cloud">Nublado</option><option value="rain" data-i="rain">Lluvia ligera</option><option value="heavy" data-i="heavyRain">Lluvia fuerte</option><option value="storm" data-i="storm">Tormenta eléctrica</option><option value="snow" data-i="snow">Nieve</option></select></label><div id="snow-status" class="mini" hidden><span data-i="snowCover">Nieve acumulada</span>: <output id="snowOut" aria-live="off">0%</output></div><div class="quickTop"><button type="button" id="audio" aria-pressed="false" data-i="audioOff">Sonido: apagado</button></div></div>
 <details class="controlGroup" id="trafficGroup"><summary data-i="trafficMenu">Tráfico y calidad</summary><div class="body"><label class="field"><span class="split"><span data-i="vehicles">Tráfico</span><output id="densityOut" for="density">65%</output></span><input id="density" type="range" min="0" max="100" value="65"></label><label class="field"><span class="split"><span data-i="air">Bruma</span><output id="hazeOut" for="haze">28%</output></span><input id="haze" type="range" min="0" max="100" value="28"></label><label class="field"><span data-i="quality">Calidad</span><select id="quality"><option value="auto" data-i="auto">Adaptativa</option><option value="low" data-i="low">Baja</option><option value="med" data-i="med">Media</option><option value="high" data-i="high">Alta</option></select></label><div class="actions"><button id="labelsBtn" aria-pressed="true" data-i="labels">Rótulos</button><button id="cycle" aria-pressed="false" data-i="cycle">Reloj en marcha</button></div></div></details>
 <details class="controlGroup" id="exportsGroup"><summary data-i="exportsMenu">Capturas y más</summary><div class="body"><div class="actions"><button id="gif" data-i="gif">GIF de esta vista</button><button id="shot" data-i="shot">Capturar PNG</button><button id="full" data-i="full">Pantalla completa</button><button id="reset" data-i="reset">Restablecer</button><button id="hide" data-i="hide">Ocultar interfaz</button><button id="language" aria-label="Change language">EN</button></div><div id="gif-build" class="mini" role="status" hidden><span id="gif-status"></span> <button hidden id="gif-cancel" type="button" data-i="cancel">Cancelar</button></div><p class="mini" data-i="hint">Arrastra para orbitar. Rueda o pellizca para acercarte. Shift + arrastre para desplazar.</p></div></details>
-<div class="build-info"><span data-i="buildInfo">Versión</span><span class="build-version">V-20.2026.12.06.08.55</span></div>
+<div class="build-info"><span data-i="buildInfo">Versión</span><span class="build-version">V-21.2026.12.06.08.57</span></div>
 </div></details></div>
 <div class="views hud">
-<label class="sr" for="view" data-i="view">Vista</label><select id="view"><option value="sky" data-i="sky">Skyline</option><option value="air" data-i="aerial">Aérea</option><option value="river" data-i="river">Mapocho</option><option value="street" data-i="street">Nivel calle</option><option value="andes" data-i="andes">Cordillera</option><option value="hd" data-i="santiagoHd">Santiago HD</option><option value="station" data-i="station">Teleférico</option><option value="cabincam" data-i="cabincam">Cabinas</option><option value="park" data-i="park">Paseo ribereño</option></select>
+<details class="scene-menu view-menu" id="viewMenu"><summary><span class="sr" data-i="view">Vista</span><span id="viewTitle" data-i="sky">Skyline</span></summary><div class="list">
+<button type="button" data-view="sky" data-i="sky" aria-pressed="true">Skyline</button>
+<button type="button" data-view="air" data-i="aerial" aria-pressed="false">Aérea</button>
+<button type="button" data-view="river" data-i="river" aria-pressed="false">Mapocho</button>
+<button type="button" data-view="street" data-i="street" aria-pressed="false">Nivel calle</button>
+<button type="button" data-view="andes" data-i="andes" aria-pressed="false">Cordillera</button>
+<button type="button" data-view="hd" data-i="santiagoHd" aria-pressed="false">Santiago HD</button>
+<button type="button" data-view="station" data-i="station" aria-pressed="false">Teleférico</button>
+<button type="button" data-view="cabincam" data-i="cabincam" aria-pressed="false">Cabinas</button>
+<button type="button" data-view="park" data-i="park" aria-pressed="false">Paseo ribereño</button>
+</div></details>
+<select id="view" hidden aria-hidden="true" tabindex="-1"><option value="sky" data-i="sky">Skyline</option><option value="air" data-i="aerial">Aérea</option><option value="river" data-i="river">Mapocho</option><option value="street" data-i="street">Nivel calle</option><option value="andes" data-i="andes">Cordillera</option><option value="hd" data-i="santiagoHd">Santiago HD</option><option value="station" data-i="station">Teleférico</option><option value="cabincam" data-i="cabincam">Cabinas</option><option value="park" data-i="park">Paseo ribereño</option></select>
 <details class="scene-menu" id="scenesMenu"><summary data-i="scenes">Escenas</summary><div class="list">
 <div class="group-title" data-i="landscapes">Paisajes</div>
 <button type="button" data-scene="sunset" data-i="sunsetScene">Atardecer en el Mapocho</button>
@@ -2080,7 +2104,7 @@ function setSantiagoHd(){
 }
 function gotoView(key,instant=false){
  const d=presets[key]; if(!d)return;sunsetFramed=false;if(key==='hd')setSantiagoHd();
- if(key!=='quakeFrame'){if(isQuake(state.phenomenon)&&quakeGuided)setPhenomenon('none');leaveSunView(false);quakeFramed=false;selected.value=key;}
+ if(key!=='quakeFrame'){if(isQuake(state.phenomenon)&&quakeGuided)setPhenomenon('none');leaveSunView(false);quakeFramed=false;selected.value=key;syncViewMenu();}
  const pos=new V(...d.eye),target=new V(...d.look);let viewFov=d.fov;
  if(key==='quakeFrame'&&innerWidth/innerHeight<.98){pos.set(33,24,505);target.set(62,103,101);viewFov=mix(90,58,sm(.45,.98,innerWidth/innerHeight));}
  if(innerWidth/innerHeight<.98&&key!=='street'&&key!=='park'&&key!=='quakeFrame'){
@@ -2204,7 +2228,7 @@ function beginSunset(){
  sunsetPass={elapsed:0};
  applyAtmosphere(1);
  const {pos,target,fov}=eclipseCityShot();
- selected.value='sky';sunsetFramed=true;quakeFramed=false;
+ selected.value='sky';syncViewMenu();sunsetFramed=true;quakeFramed=false;
  if(reducedEvent.matches){
   fly=null;camera.position.copy(pos);ctr.target.copy(target);
   camera.fov=fov;camera.updateProjectionMatrix();ctr.maxPolarAngle=.965*PI;ctr.update();
@@ -2445,6 +2469,22 @@ document.addEventListener('visibilitychange',()=>{
  if(citySound)citySound.master.gain.setTargetAtTime(document.hidden||!soundWanted?0:.58,citySound.ctx.currentTime,.11);
 });
 const sceneMenu=el('scenesMenu'),sceneButton=sceneMenu.querySelector('summary');
+const viewMenu=el('viewMenu'),viewSummary=viewMenu.querySelector('summary');
+function syncViewMenu(){
+ const key=selected.selectedOptions[0]?.dataset.i, n=el('viewTitle');
+ if(key){n.dataset.i=key;n.textContent=translations[key][lang];}
+ for(const b of viewMenu.querySelectorAll('button[data-view]'))b.setAttribute('aria-pressed',String(b.dataset.view===selected.value));
+}
+for(const b of viewMenu.querySelectorAll('button[data-view]'))b.addEventListener('click',()=>{
+ selected.value=b.dataset.view;selected.dispatchEvent(new Event('change',{bubbles:true}));
+ viewMenu.open=false;
+ viewSummary.focus({preventScroll:true});
+});
+viewMenu.addEventListener('toggle',()=>{if(viewMenu.open){sceneMenu.open=false;if(innerWidth<700)el('settings').open=false;}});
+sceneMenu.addEventListener('toggle',()=>{if(sceneMenu.open)viewMenu.open=false;});
+document.addEventListener('pointerdown',e=>{if(viewMenu.open&&!viewMenu.contains(e.target))viewMenu.open=false;});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&viewMenu.open){viewMenu.open=false;viewSummary.focus({preventScroll:true});e.preventDefault();}});
+
 el('sunsetRun').addEventListener('click',beginSunset);
 for(const b of sceneMenu.querySelectorAll('button[data-event]'))b.addEventListener('click',()=>{
  setPhenomenon(b.dataset.event);
@@ -2636,7 +2676,7 @@ function reset(){
 }
 el('reset').addEventListener('click',reset);
 document.addEventListener('keydown',e=>{
- if(e.target.matches('input,select,button')||e.metaKey||e.ctrlKey||e.altKey)return;
+ if(e.target.matches('input,select,button,summary,a')||e.metaKey||e.ctrlKey||e.altKey)return;
  if(e.key==='Escape'&&state.hidden){setHidden(false);return;}
  if(e.key===' '){e.preventDefault();togglePause(!state.paused);}
  if(e.key.toLowerCase()==='h')setHidden(!state.hidden);
