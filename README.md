@@ -8,6 +8,7 @@ Una maqueta interactiva del distrito financiero de Santiago de Chile entre el r�
 
 Formato: `V-N.AAAA.MM.DD.HH.mm`, en hora local de Santiago (24 h). El sello de la portada identifica la versión que está cargada.
 
+- **V-8.2026.12.06.02.35**: paseo de ribera, ciclistas y peatones separados, cruces coordinados, agua menos uniforme y apoyo continuo bajo el punto de quiebre. [Captura](capturas/V-8.2026.12.06.02.35.jpg)
 - **V-7.2026.12.06.02.15**: descarga GIF por vista y superficies con detalle de pavimento. [Captura](capturas/V-7.2026.12.06.02.15.jpg)
 - **V-6.2026.12.06.02.12**: cables y cabinas con separación geométrica, eclipse solar y oscilación sísmica opcionales. [Captura](capturas/V-6.2026.12.06.02.12.jpg)
 - **V-5.2026.12.06.02.05**: carriles despejados, MUT, Torre de la Industria y pasarela elevada con rótulos. [Captura](capturas/V-5.2026.12.06.02.05.jpg)
@@ -18,6 +19,9 @@ Formato: `V-N.AAAA.MM.DD.HH.mm`, en hora local de Santiago (24 h). El sello de l
 
 <details>
 <summary>Comparar capturas del skyline (17:40)</summary>
+
+**V-8.2026.12.06.02.35**  
+![Sanhattan, captura de la octava versión](capturas/V-8.2026.12.06.02.35.jpg)
 
 **V-7.2026.12.06.02.15**  
 ![Sanhattan, captura de la séptima versión](capturas/V-7.2026.12.06.02.15.jpg)
@@ -52,6 +56,8 @@ El asfalto, el césped y las veredas tienen un grano sutil que pierde detalle a 
 
 ### Referencias y pauta de iteración
 
+- [Manuel Cañón P.: Mapocho y edificios de la Costanera](https://commons.wikimedia.org/wiki/File:Rio_Mapocho_y_edificios_de_La_Costanera_en_Santiago_-_panoramio.jpg) (2010), para textura del cauce y la baranda rojiza. El [plan de ciclovías Mapocho 42K](https://sustentable.vitacura.cl/wp-content/uploads/2021/03/MAPOCHO-42K.pdf) orienta la separación entre senda y ciclovía. Senderos, señales y mobiliario son interpretativos; no conforman un mapa de ruta. El paseo tiene ciclistas y gente caminando en bandas distintas y en los puentes ceden el paso al tráfico transversal.
+
 - [MUT: Jardín del Mercado](https://mut.cl/es/el-jardin-del-mercado-el-corazon-verde-de-mut/) y [descripción del proyecto](https://premioaporteurbano.cl/index.php/proyectos/mercado-urbano-tobalaba-mut), para el mercado, sus cuatro volúmenes y su terraza plantada. [Foto exterior de Canal 13](https://www.13.cl/c/programas/espacio-13c/el-mercado-urbano-tobalaba-esta-pronto-a-inaugurarse-revisa-sus-secretos-en).
 - [Carlos yo: Torre de la Industria](https://commons.wikimedia.org/wiki/File:Torre_de_la_Industria.jpg), para el perfil escalonado y su remate piramidal.
 - [Antecedentes de la vialidad del Costanera, SEA](https://infofirma.sea.gob.cl/DocumentosSEA/MostrarDocumento?docId=c0%2F1f%2F5da70a3d2e12a883d9f18535862a5200d57b), para corredores peatonales elevados en el entorno del mall.
@@ -69,11 +75,11 @@ En cada iteración, toma primero una foto identificable y aproxima su punto de v
 ## Cómo explorar
 
 - Arrastra para orbitar; usa la rueda o pellizca para acercarte. Usa Shift + arrastre, clic derecho o dos dedos para desplazar.
-- Elige **Skyline**, **Aérea**, **Mapocho**, **Nivel calle**, **Cordillera** o **Teleférico**. **Cinemática** enlaza las vistas; vuelve a tomar control arrastrando.
+- Elige **Skyline**, **Aérea**, **Mapocho**, **Nivel calle**, **Cordillera** **Teleférico** o **Paseo ribereño**. **Cinemática** enlaza las vistas; vuelve a tomar control arrastrando.
 - Cambia la hora para ver cómo evoluciona la luz y se encienden oficinas y vehículos. **Reloj en marcha** activa el avance automático. Ajusta bruma, tráfico, clima y calidad en **Controles**. **Nieve** es un escenario opcional: cae y se acumula por etapas en veredas, techos y asfalto; el tránsito deja franjas menos cubiertas. Al cambiar de clima, la cobertura baja gradualmente.
 - En **Fenómeno**, el **Eclipse solar** cambia temporalmente de cámara para mostrar el disco y la corona, con oscurecimiento gradual. **Sismo simulado** balancea estructuras de manera breve y leve desde su base, sin dañar edificios ni mover la cámara. Es un efecto visual, no un modelo estructural. Con movimiento reducido no hay balanceo.
 - **Pausa** detiene el tiempo de la simulación sin bloquear la cámara. **Capturar PNG** descarga la vista sin controles. Para un GIF animado, elige **Skyline**, **Aérea**, **Mapocho**, **Nivel calle**, **Cordillera** o **Teleférico**, abre **Controles** y pulsa **GIF de esta vista**. Captura un movimiento breve de cámara de unos seis segundos (480 × 270, 36 cuadros). No incluye la interfaz. Puedes cancelar la preparación y la vista previa queda disponible después. Puedes ocultar la interfaz, cambiar entre español e inglés o usar pantalla completa si el navegador la admite.
-- Teclado: **1–6** cambia de vista, **flechas** orbitan, **+ / −** acercan y alejan, **Espacio** pausa y **H** oculta la interfaz. Si el sistema pide movimiento reducido, la simulación empieza en pausa.
+- Teclado: **1–7** cambia de vista, **flechas** orbitan, **+ / −** acercan y alejan, **Espacio** pausa y **H** oculta la interfaz. Si el sistema pide movimiento reducido, la simulación empieza en pausa.
 
 ## Proyecto
 
