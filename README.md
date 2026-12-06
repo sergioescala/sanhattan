@@ -8,6 +8,7 @@ Una maqueta interactiva del distrito financiero de Santiago de Chile entre el r�
 
 Formato: `V-N.AAAA.MM.DD.HH.mm`, en hora local de Santiago (24 h). El sello de la portada identifica la versión que está cargada.
 
+- **V-13.2026.12.06.05.04**: manzanas detrás del skyline, calles conectadas, patios arbolados y una transición más gradual desde los barrios hacia el terreno. [Captura 17:40](capturas/V-13.2026.12.06.05.04.jpg) · [Vista aérea, 12:00](capturas/V-13.2026.12.06.05.04-aerea.jpg)
 - **V-12.2026.12.06.04.32**: cordillera con contrafuertes, cumbres de distintas alturas, quebradas y nieve en laderas altas. [Captura 17:40](capturas/V-12.2026.12.06.04.32.jpg) · [Vista Cordillera, 15:54](capturas/V-12.2026.12.06.04.32-cordillera.jpg)
 - **V-11.2026.12.06.04.03**: cruces con semáforo peatonal, detención antes de la cebra y buses Red con carrocería y letrero revisados. [Captura 17:40](capturas/V-11.2026.12.06.04.03.jpg) · [Cruce peatonal](capturas/V-11.2026.12.06.04.03-cruce.jpg)
 - **V-10.2026.12.06.03.36**: El Golf a pie, con cámara a la altura de los ojos, frentes comerciales y residenciales, veredas y árboles más detallados. [Captura 17:40](capturas/V-10.2026.12.06.03.36.jpg) · [Vista de calle](capturas/V-10.2026.12.06.03.36-calle.jpg)
@@ -23,6 +24,9 @@ Formato: `V-N.AAAA.MM.DD.HH.mm`, en hora local de Santiago (24 h). El sello de l
 
 <details>
 <summary>Comparar capturas del skyline (17:40)</summary>
+
+**V-13.2026.12.06.05.04**  
+![Sanhattan al atardecer en la decimotercera versión](capturas/V-13.2026.12.06.05.04.jpg)
 
 **V-12.2026.12.06.04.32**  
 ![Sanhattan al atardecer en la duodécima versión](capturas/V-12.2026.12.06.04.32.jpg)
@@ -74,6 +78,10 @@ El asfalto, el césped y las veredas tienen un grano sutil que pierde detalle a 
 
 El horizonte tiene contrafuertes bajos y una línea posterior más ancha, con cumbres menos picudas y quebradas que separan las laderas. El blanco se reparte por altura y rugosidad; los flancos que se ven más empinados conservan roca visible. La vista **Cordillera** permite ver la separación de planos detrás de las torres. Es un relieve procedimental de referencia, no elevación topográfica ni posición exacta de cada cumbre. Cambiar el clima sigue controlando la nieve de la ciudad, no la de las cumbres distantes.
 
+### Barrios detrás del skyline
+
+En la vista **Aérea**, las calles del distrito continúan en manzanas de menor altura: edificios junto a las veredas, patios interiores, áreas verdes y más separación al alejarse de las torres. El pavimento y el terreno pierden contraste hacia el borde de la maqueta. Los lotes se comprueban contra las vías antes de construirlos. Las calles de fondo son interpretativas, no tienen nombres reales ni extienden las rutas simuladas.
+
 ### Movilidad a nivel calle
 
 Los vehículos frenan según la distancia al vehículo que va delante y al pare de cada cruce, midiendo el frente del vehículo. El paso peatonal tiene su propia señal roja y verde: la animación pasa de espera a caminar tras la fase de despeje. La cebra y las líneas de detención coinciden con el cruce simulado. Los buses tienen una franja blanca baja, carrocería roja, ruedas y letrero de destino inspirados en referencias de Santiago. Los ciclos, volúmenes y recorridos son ilustrativos; no están calibrados con datos reales de tráfico.
@@ -87,6 +95,8 @@ Los vehículos frenan según la distancia al vehículo que va delante y al pare 
 A las 18:40 del reloj de la maqueta se puede ver la transición al azul; a las 22:00 la ribera queda más oscura. Los edificios tienen franjas de oficinas con luces de distintas temperaturas y la Gran Torre un remate frío. Los faroles de ribera y avenidas existentes iluminan el pavimento con más contraste. Los destellos del agua dependen de la cámara, la ondulación y las posiciones de dos filas de faroles, con huecos en los cruces: no es un espejo perfecto ni una simulación fotométrica. La geometría, los carriles y el teleférico no cambiaron.
 
 ### Referencias y pauta de iteración
+
+- [Warko: vista elevada de Isidora Goyenechea](https://commons.wikimedia.org/wiki/File:Avenida_Isidora_Goyenechea,_Barrio_El_Golf.jpg) (2019) y [Hector Garcia: Sanhattan visto a distancia](https://commons.wikimedia.org/wiki/File:Cordillera_de_los_Andes,_junto_a_Sanhattan.jpg) (2012). Referencias para la transición del corredor de oficinas hacia manzanas de menor altura y arbolado. Las cuadras nuevas no calcan el trazado de estas fotos.
 
 - [Hector Garcia: cordillera detrás de Sanhattan](https://commons.wikimedia.org/wiki/File:Cordillera_de_los_Andes,_junto_a_Sanhattan.jpg) (2012), para las capas de precordillera y la línea continua de cumbres detrás de las torres. [Vanevalverdes: Andes nevados desde la ciudad](https://commons.wikimedia.org/wiki/File:Cordillera_de_los_Andes_nevada.jpg) (2021), para la distribución de nieve y roca en quebradas. Son referencias visuales, no texturas incrustadas ni mediciones de relieve.
 

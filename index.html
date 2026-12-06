@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="sanhattan-version" content="V-12.2026.12.06.04.32">
+<meta name="sanhattan-version" content="V-13.2026.12.06.05.04">
 <meta name="theme-color" content="#111d23">
 <meta name="description" content="Sanhattan en 3D: una maqueta interactiva de Santiago, el Mapocho y la cordillera de los Andes.">
-<title>Sanhattan · Santiago en 3D · V-12.2026.12.06.04.32</title>
+<title>Sanhattan · Santiago en 3D · V-13.2026.12.06.05.04</title>
 <style>
 :root{color-scheme:dark;--cream:#fcf3e8;--muted:#bfccd1;--glass:rgba(15,26,31,.87);--edge:rgba(229,239,243,.22);--accent:#ffd09b;font:14px/1.4 system-ui,sans-serif}*{box-sizing:border-box}body{margin:0;background:#1a262f;color:var(--cream);overflow:hidden}button,input,select{font:inherit}button,select{color:inherit;background:#1d2b31;border:1px solid var(--edge);border-radius:8px;cursor:pointer}button{padding:.53rem .73rem;min-height:35px}button:hover,select:hover{background:#30434b}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}select{padding:.4rem .5rem;max-width:100%}input[type=range]{width:100%;margin:.38rem 0 0;accent-color:var(--accent)}a{color:var(--accent)}canvas{width:100%;height:100%;display:block;touch-action:none}#viewport{position:fixed;inset:0;background:radial-gradient(ellipse at 64% 43%,#886e61,#252d3e 65%,#101922)}.brand,.panel,.views,.footer,.restore,.toast,.fallback{position:fixed;z-index:1}.brand{top:max(24px,env(safe-area-inset-top));left:max(32px,env(safe-area-inset-left));text-shadow:0 2px 24px #111b21,0 2px 3px #10191e}.micro{font-size:.68rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--accent)}h1{font-size:clamp(2.5rem,6.4vw,6.3rem);line-height:.91;letter-spacing:-.08em;margin:.28rem 0 .25rem;font-weight:750}.build-version{display:inline-block;font:650 .67rem/1.2 ui-monospace,monospace;letter-spacing:.04em;margin-left:.48rem;border:1px solid #f3dbc265;border-radius:4px;padding:.19rem .3rem;background:#14222ccc;color:#ffe1c5;vertical-align:.07em}.brand p{margin:.55rem 0;color:#fff3e8;font-size:clamp(.78rem,1.3vw,1rem);letter-spacing:.025em}.panel,.views,.footer,.restore,.toast,.fallback{border:1px solid var(--edge);box-shadow:0 7px 35px #070d174d;background:var(--glass);backdrop-filter:blur(14px);border-radius:14px}.panel{width:250px;right:max(20px,env(safe-area-inset-right));top:max(20px,env(safe-area-inset-top));max-height:calc(100dvh - 145px);overflow:auto}.panel summary{padding:12px 13px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;list-style:none;font-weight:650}.panel summary::-webkit-details-marker{display:none}.panel summary::after{content:"+";color:var(--accent)}.panel[open] summary::after{content:"−"}.panel .inner{border-top:1px solid var(--edge);padding:4px 13px 13px}.field{display:block;margin-top:9px}.split{display:flex;justify-content:space-between;gap:6px;align-items:center}.split output,.time,.fps{font:600 .78rem ui-monospace,monospace;color:var(--accent);font-variant-numeric:tabular-nums}.radio{display:grid;grid-template-columns:1fr 1fr;gap:7px}.radio label{display:grid;gap:4px;color:var(--muted);font-size:.82rem}.actions{display:flex;flex-wrap:wrap;gap:5px;margin-top:11px}.actions button{flex:auto;font-size:.8rem}.views{bottom:max(26px,env(safe-area-inset-bottom));left:50%;translate:-50% 0;display:flex;align-items:center;gap:6px;padding:6px;max-width:calc(100% - 22px);white-space:nowrap}.views button{background:transparent}.views button[aria-pressed=true]{background:#42382e}.views select{max-width:44vw}.footer{bottom:max(26px,env(safe-area-inset-bottom));left:max(25px,env(safe-area-inset-left));padding:.5rem .72rem;color:var(--muted);font-size:.73rem}.footer .fps{margin-left:.5rem;color:#d2e7eb}.restore{right:20px;top:20px;padding:9px 13px}.toast{bottom:85px;left:50%;translate:-50% 0;padding:8px 13px;text-align:center}.fallback{top:50%;left:50%;translate:-50% -50%;padding:1.5rem;width:min(25rem,90vw);text-align:center}.fallback strong{display:block;margin-bottom:.5rem}.label{position:fixed;z-index:0;pointer-events:none;font-size:.73rem;font-weight:600;padding:.3rem .48rem;border-radius:5px;background:#111c2bde;color:#fff3de;white-space:nowrap;border:1px solid #ffffff55;translate:-50% -100%}.label:after{content:"";position:absolute;left:50%;top:100%;height:var(--leader,13px);width:1px;background:#e8e6db99}.label[hidden],[hidden]{display:none!important}.mini{color:var(--muted);font-size:.74rem;margin:.65rem 0 0}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media(max-width:840px){.footer{display:none}}@media(max-width:620px){.brand{left:15px;top:max(16px,env(safe-area-inset-top))}.brand p{margin:.4rem 0}.panel{right:10px;top:103px;width:min(235px,calc(100vw - 20px));max-height:calc(100dvh - 184px)}.views{bottom:max(12px,env(safe-area-inset-bottom));font-size:.77rem}.views button{padding:.45rem .5rem}.label{font-size:.62rem}}@media(max-height:515px){.panel{top:10px;max-height:calc(100dvh - 75px)}.brand{top:10px;left:13px}h1{font-size:2.4rem}}
 </style>
@@ -14,7 +14,7 @@
 </head>
 <body>
 <div id="viewport" role="region" aria-label="Maqueta 3D de Santiago"></div>
-<header class="brand hud"><div class="micro" data-i="edition">Atlas urbano · 01</div><h1>SANHATTAN</h1><p>Santiago, Chile · 33.4° S, 70.6° W <span class="build-version">V-12.2026.12.06.04.32</span></p></header>
+<header class="brand hud"><div class="micro" data-i="edition">Atlas urbano · 01</div><h1>SANHATTAN</h1><p>Santiago, Chile · 33.4° S, 70.6° W <span class="build-version">V-13.2026.12.06.05.04</span></p></header>
 <details class="panel hud" id="settings"><summary data-i="settings">Controles</summary><div class="inner">
 <label class="field"><span class="split"><span data-i="hour">Hora local</span><output id="hourOut" for="hour">17:40</output></span><input id="hour" type="range" min="0" max="24" step="any" value="17.666667"></label>
 <label class="field"><span class="split"><span data-i="vehicles">Tráfico</span><output id="densityOut" for="density">65%</output></span><input id="density" type="range" min="0" max="100" value="65"></label>
@@ -183,6 +183,18 @@ const crossing=[-570,-375,-218,11,173,298,488,658];
 const bridges=[-570,-218,173,488];
 const wing=(x,z)=>x+(z-120)*.055;
 const streetSlope=.055;
+// Interpretive southern neighborhoods. Run new collectors from the end of
+// existing streets, following the same grid shear rather than painting over it.
+const outerColumns=[...crossing.filter(x=>x>=-375),809,954,1065];
+const outerRows=[515,627,756,864,987,1117,1249,1378,1461];
+const outerLimits=[-350,1157,511,1465];
+function outerUse(x,z){
+ const [a,b,c,d]=outerLimits;
+ if(x<a||x>b||z<c||z>d)return '';
+ if(outerRows.some((row,i)=>Math.abs(z-row)<(i===0?4.05:7.45)))return 'colector de barrio';
+ if(outerColumns.some(col=>Math.abs(x-wing(col,z))<7.65))return 'calle de barrio';
+ return '';
+}
 
 // One corridor definition is used both to lay out buildings and to audit the roads.
 const parcels=[], landBuffer=.9, alleyBuffer=10.8;
@@ -196,7 +208,7 @@ function landUseAt(x,z){
   if(z<streetLimits(cx)[0]-1.0||z>512)continue;
   if(Math.abs(x-wing(cx,z))<alleyBuffer)return 'crossing '+cx;
  }
- return '';
+ return outerUse(x,z);
 }
 function footprint(x,z,w,d,angle=0,tag='') {return {x,z,w,d,angle,tag,ca:Math.cos(angle),sa:Math.sin(angle),radius:Math.hypot(w,d)/2};}
 function atLot(q,u,v){
@@ -258,7 +270,19 @@ for(let i=1;i<lineFrom.length-1;i++){
  reserve(lot);
 }
 function terrainStrips(x0,x1,slices,y,lower,upper,ma){const pp=[],uv=[],ii=[];for(let i=0;i<=slices;i++){const x=mix(x0,x1,i/slices);pp.push(x,y,lower(x),x,y,upper(x));uv.push(x*.01,0,x*.01,1);const j=i*2;if(i)ii.push(j-2,j-1,j,j-1,j+1,j)}return mesh(geometry(pp,uv,ii),ma);}
-terrainStrips(-2300,2280,108,-.12,x=>riverZ(x)+riverHalf(x)+2,()=>1480,mat.sand);
+const valleyGround=mat.sand.clone();
+valleyGround.onBeforeCompile=shader=>{
+ const edge=new C('#777966');
+ shader.uniforms.valleyEdge={value:edge};
+ shader.vertexShader='varying vec2 vValley;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvValley=position.xz;');
+ shader.fragmentShader='varying vec2 vValley;uniform vec3 valleyEdge;\n'+shader.fragmentShader.replace('#include <color_fragment>',`
+ #include <color_fragment>
+ float fadeX=max(1.-smoothstep(-2295.,-1780.,vValley.x),smoothstep(1450.,2275.,vValley.x));
+ float fadeZ=smoothstep(1230.,1477.,vValley.y);
+ diffuseColor.rgb=mix(diffuseColor.rgb,valleyEdge,max(fadeX,fadeZ));
+ `);
+};
+terrainStrips(-2300,2280,108,-.12,x=>riverZ(x)+riverHalf(x)+2,()=>1480,valleyGround);
 terrainStrips(-2300,2280,108,-.12,()=>-1320,x=>riverZ(x)-riverHalf(x)-2,mat.grass);
 for(const side of [-1,1]){
  const pos=[],uv=[],ix=[];
@@ -868,6 +892,7 @@ for(let x=-1460;x<1500;x+=30){
  }
  if((xx>-216&&xx<505&&zz>-10&&zz<244)||rand()<.21)continue;
  if((xx < -425&&zz>338&&zz<1510)|| (xx<-700&&zz<-335))continue;
+ if(zz>507&&xx>=outerLimits[0]-12&&xx<outerLimits[1]+12)continue;
  const far=Math.abs(xx)>665||zz<-355||zz>450;
  const h=5+rand()**1.55*(openPark?8:far?26:46),w=12+rand()*13,d=13+rand()*12;
  const angle=-.042+(rand()-.5)*.058;
@@ -978,6 +1003,87 @@ blockMat.onBeforeCompile=shader=>{
  `);
 };
 const cityNeutral=M('#ffffff');addSnow(cityNeutral,false,.91);
+// Lots, courtyards and their routes share the same boundary data. These roads
+// visibly connect but are decorative: the simulated fleet keeps its own lanes.
+const suburbRoads=[],suburbPads=[],suburbWalls=[],suburbRoofs=[],suburbLeaf=[],suburbTrunks=[],suburbYards=[],suburbPlans=[];
+const subR=rng(51384893), subAngle=Math.atan(streetSlope);
+const [outerA,outerB,outerC,outerD]=outerLimits;
+const placeStrip=(out,x,z,y,w,d,a,c)=>out.push([x,y,z,w,.12,d,a,c]);
+for(const [i,z] of outerRows.entries()){
+ const a=i===0?leftOfGrid(z):outerA,b=outerB;
+ placeStrip(suburbRoads,(a+b)/2,z,.065,b-a,i===0?8:9.7,0,i%3===1?'#747775':'#777875');
+ const cuts=[a,...outerColumns.map(cx=>wing(cx,z)).filter(x=>x>a+8&&x<b-8).flatMap(x=>[x-6.2,x+6.2]),b];
+ for(let j=0;j+1<cuts.length;j+=2) if(cuts[j+1]-cuts[j]>1)
+  for(const side of [-1,1])if(z+side*5.82>outerC)
+   placeStrip(suburbPads,(cuts[j]+cuts[j+1])/2,z+side*5.82,.129,cuts[j+1]-cuts[j],2.30,0,'#b7b0a3');
+}
+function leftOfGrid(z){return Math.min(outerA,wing(outerColumns[0],z)-6);}
+for(const [i,col] of outerColumns.entries()){
+ const a=i>=7?outerRows[1]-3:outerC,b=outerD,m=(a+b)/2;
+ placeStrip(suburbRoads,wing(col,m),m,.03,i<7?10:8.3,(b-a)*Math.hypot(1,streetSlope),subAngle,'#737673');
+ for(let j=0;j<outerRows.length-1;j++){
+  const lo=outerRows[j]+5.1,hi=outerRows[j+1]-5.1,z=(lo+hi)/2;
+  if(lo<a)continue;
+  for(const side of [-1,1])if(wing(col,z)+side*6.0>=outerA)
+   placeStrip(suburbPads,wing(col,z)+side*6,z,.128,2.3,(hi-lo)*Math.hypot(1,streetSlope),subAngle,'#b9b4a6');
+ }
+}
+const subWall=['#d4c4ac','#b2aa9a','#baa899','#b7b6ad','#c4b59d','#a8adb0','#af9b86','#b8b7a9','#968980'];
+const subRoof=['#886752','#8a7f6c','#9a7760','#88867c','#8a7368','#a88768','#8e7d71'];
+const subLeaf=['#657657','#6c7656','#78815f','#5b6951','#81866a'];
+const nearHills = (x,z)=>x< -365 || (x>1135&&z>930);
+function addSubBlock(q,h,form){
+ const {x,z,w:qw,d:qd}=q,w=qw-2,d=qd-2;
+ const c=subWall[Math.floor(subR()*subWall.length)],r=subRoof[Math.floor(subR()*subRoof.length)];
+ const h0=form>.68&&h>16 ? h*.67:h;
+ placeOn(suburbWalls,x,h0/2,z,w,h0,d,subAngle,c);
+ if(h0<h){
+  placeOn(suburbWalls,x,h0+(h-h0)/2,z,w*.81,h-h0,d*.73,subAngle,c,-w*.037,d*.03);
+  placeOn(suburbRoofs,x,h+.25,z,w*.50,.5,d*.46,subAngle,r);
+ }else if(h<12&&form<.52){
+  placeOn(suburbRoofs,x,h+.24,z,w*1.045,.48,d*1.045,subAngle,r);
+  placeOn(suburbRoofs,x,h+.87,z,w*.80,1.1,d*.84,subAngle,r);
+ }else{
+  placeOn(suburbRoofs,x,h+.23,z,w*1.02,.46,d*1.02,subAngle,r);
+  if(h>11&&form<.68)placeOn(suburbRoofs,x,h+.86,z,w*.22,1.35,d*.27,subAngle,r,w*.26,-d*.15);
+ }
+}
+for(let j=0;j<outerRows.length-1;j++)for(let i=0;i<outerColumns.length;i++){
+ const south=outerRows[j]+8.8,north=outerRows[j+1]-8.8,z0=(south+north)/2;
+ const lo=Math.max(outerA+4,wing(outerColumns[i],z0)+8.4),hi=i+1<outerColumns.length?wing(outerColumns[i+1],z0)-8.4:outerB-5;
+ if(hi-lo<23)continue;
+ const lawn=(i*7+j*5)%17===0, rich=.44+noise(i*.56,j*.72)*.65;
+ const subC=(i+j)%4===2?'#a29d85':(i+j)%3===1?'#ada58f':'#b1a58f';
+ placeOn(suburbYards,(lo+hi)/2,.018,z0,hi-lo,.14,north-south,subAngle,lawn?'#778363':subC);
+ // Two street-facing rows, with an open interior for planted courts.
+ for(const side of [-1,1]){
+  const n=Math.floor((hi-lo)/24),stride=(hi-lo)/n;
+  for(let k=0;k<n;k++){
+   const u=lo+(k+.5)*stride,v=z0+side*((north-south)/2-13.2);
+   const x=u+(v-z0)*streetSlope,z=v+(subR()-.5)*2.2;
+   if(lawn||(j>5&&subR()<.14+j*.036)||nearHills(x,z))continue;
+   const w=stride*(.56+subR()*.28),d=14+subR()*7;
+   const form=subR(), t=sm(660,1435,z), local=1-sm(720,1050,Math.abs(x-120));
+   const h=4.9+subR()**1.44*(9+local*(14-7*t)*rich)+(form>.87?7*local:0);
+   const q=planLot('manzana de fondo',x,z,w+2,d+2,subAngle,0);
+   if(q){suburbPlans.push(q);addSubBlock(q,h,form);}
+  }
+ }
+ for(let k=0;k<Math.floor((hi-lo)/13);k++){
+  const x=mix(lo+7,hi-7,subR()),z=z0+(subR()-.5)*(lawn?(north-south)*.7:18);
+  const width=2.15+subR()*2.5, h=2.9+subR()*3.1;
+  if(nearHills(x,z)||outerUse(x,z)||suburbPlans.some(q=>insideLot(q,x,z,width*.75)))continue;
+  placeOn(suburbTrunks,x,h*.31,z,.24,h*.62,.24,0,'#766655');
+  placeOn(suburbLeaf,x,h*.74,z,width,h*.63,width*.94,subR()*TAU,subLeaf[Math.floor(subR()*subLeaf.length)]);
+ }
+}
+imesh(B,M('#ffffff',{roughness:.95}),suburbRoads);
+imesh(B,M('#ffffff'),suburbPads);
+batchBins(suburbYards,B,M('#ffffff'),725);
+batchBins(suburbWalls,B,blockMat,540);
+batchBins(suburbRoofs,B,cityNeutral,660);
+batchBins(suburbTrunks,B,M('#ffffff'),800);
+batchBins(suburbLeaf,icoLite,M('#ffffff',{roughness:.93}),660);
 batchBins(distant,B,M('#dddddd'),470);batchBins(blocks,B,blockMat,325,true);
 batchBins(roofs,roofGeo,cityNeutral,500,true);batchBins(decor,B,cityNeutral,350,true);
 batchBins(hardscape,B,cityNeutral,520);batchBins(plantbeds,B,cityNeutral,490);
@@ -1957,7 +2063,7 @@ gotoView('sky',true);
 applyAtmosphere(1);
 togglePause(state.paused);
 el('fallback').hidden=true;
-if(new URLSearchParams(location.search).has('diagnostics'))Object.defineProperty(window,'sceneMetrics',{get:()=>({fps:reportedFPS,drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,hour:state.clock,quality:state.qualityActual,time:state.real,vehicles:fleet.filter(v=>v.threshold<=state.density).length,local:Array.from(camera.position),view:selected.value,haze:scene.fog.density,rain:rainFx.visible,parkPedestrians:parkPedN,parkCyclists:parkBikeN,phenomenon:state.phenomenon,phenomenonTime:state.eventTime,eclipse:eclipseAmount.value,sway:state.sway,cable:cabinTotal,pasarelaClearance:walkwayClear,lots:parcels.length,roadConflicts:()=>verifyRegisteredLots(),laneConflicts:()=>auditVehiclePaths(),urbanFrontages:fronts.length,urbanFurniture:cityBenches.length+cityTreePits.length+cityBollards.length,snow:snowFx.visible,snowCover:snowCover.value,shadows:renderer.shadowMap.enabled})});
+if(new URLSearchParams(location.search).has('diagnostics'))Object.defineProperty(window,'sceneMetrics',{get:()=>({fps:reportedFPS,drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,hour:state.clock,quality:state.qualityActual,time:state.real,vehicles:fleet.filter(v=>v.threshold<=state.density).length,local:Array.from(camera.position),view:selected.value,haze:scene.fog.density,rain:rainFx.visible,parkPedestrians:parkPedN,parkCyclists:parkBikeN,phenomenon:state.phenomenon,phenomenonTime:state.eventTime,eclipse:eclipseAmount.value,sway:state.sway,cable:cabinTotal,pasarelaClearance:walkwayClear,lots:parcels.length,roadConflicts:()=>verifyRegisteredLots(),laneConflicts:()=>auditVehiclePaths(),suburbLots:suburbPlans.length,suburbRoads:suburbRoads.length,urbanFrontages:fronts.length,urbanFurniture:cityBenches.length+cityTreePits.length+cityBollards.length,snow:snowFx.visible,snowCover:snowCover.value,shadows:renderer.shadowMap.enabled})});
 requestAnimationFrame(draw);
 }
 </script>
