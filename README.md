@@ -8,10 +8,13 @@ La cámara **Paradero Red** permite acercarse a un paradero de Av. Vitacura. Las
 
 **Escenas → Paisajes → Helicóptero en Titanium** encuadra la llegada, una breve parada y el despegue. La plataforma se inspira en el [helipuerto real de Titanium La Portada](https://aslarquitectos.com/portfolio-item/edificio-titanium-la-portada/); el aterrizaje y su trayectoria son una animación ficticia. Los aviones cruzan el cielo por intervalos; de noche aparecen la Luna y las balizas rojas. La Luna es ilustrativa, no una efeméride astronómica.
 
+Las ondas y la espuma del Mapocho se desplazan de oriente a poniente según el [trazado descrito por el Ministerio del Medio Ambiente](https://sistemahumedales.mma.gob.cl/HumedalesUrbanos/DetailsPublico/114). La velocidad es ilustrativa; la animación no representa caudales reales.
+
 ## Versiones
 
 Formato: `V-N.AAAA.MM.DD.HH.mm`, en hora local de Santiago (24 h). El botón **Controles** está en la barra inferior, al lado del botón de recorrido **▶/Ⅱ**. El panel abre hacia arriba; la calidad, la versión y Más opciones están dentro de la tuerca **Exportar**.
 
+- **V-29.2026.12.06.11.27**: la corriente del Mapocho sigue el cauce de oriente a poniente; se corrigen las ondas y la espuma sin mover el río ni añadir audio. [Captura 17:40](capturas/V-29.2026.12.06.11.27.jpg) · [Detalle del Mapocho](capturas/V-29.2026.12.06.11.27-mapocho.jpg)
 - **V-28.2026.12.06.11.17**: menús completos sin desplazamiento interno, reloj a la vista, helicóptero en Titanium La Portada, aviones civiles, Luna y balizas rojas nocturnas. [Captura 17:40](capturas/V-28.2026.12.06.11.17.jpg) · [Noche](capturas/V-28.2026.12.06.11.17-noche.jpg) · [Helicóptero](capturas/V-28.2026.12.06.11.17-titanium.jpg)
 - **V-27.2026.12.06.10.00**: se retira el sonido de la corriente del Mapocho; se conservan el tráfico, las sirenas y el clima. [Captura 17:40](capturas/V-27.2026.12.06.10.00.jpg)
 - **V-26.2026.12.06.09.37**: paraderos Red con refugios y puertas animadas; primero bajan pasajeros y luego suben los de la fila. Patrullas verde y blanco; audio del río más suave y motores más presentes. [Captura 17:40](capturas/V-26.2026.12.06.09.37.jpg) · [Paradero Red](capturas/V-26.2026.12.06.09.37-paradero.jpg)
