@@ -8,6 +8,7 @@ Una maqueta interactiva del distrito financiero de Santiago de Chile entre el r�
 
 Formato: `V-N.AAAA.MM.DD.HH.mm`, en hora local de Santiago (24 h). El sello de la portada identifica la versión que está cargada.
 
+- **V-7.2026.12.06.02.15**: descarga GIF por vista y superficies con detalle de pavimento. [Captura](capturas/V-7.2026.12.06.02.15.jpg)
 - **V-6.2026.12.06.02.12**: cables y cabinas con separación geométrica, eclipse solar y oscilación sísmica opcionales. [Captura](capturas/V-6.2026.12.06.02.12.jpg)
 - **V-5.2026.12.06.02.05**: carriles despejados, MUT, Torre de la Industria y pasarela elevada con rótulos. [Captura](capturas/V-5.2026.12.06.02.05.jpg)
 - **V-4.2026.12.06.01.59**: World Trade Center Santiago, estación Canal San Carlos y cabinas animadas del Teleférico Bicentenario. [Captura](capturas/V-4.2026.12.06.01.59.jpg)
@@ -17,6 +18,9 @@ Formato: `V-N.AAAA.MM.DD.HH.mm`, en hora local de Santiago (24 h). El sello de l
 
 <details>
 <summary>Comparar capturas del skyline (17:40)</summary>
+
+**V-7.2026.12.06.02.15**  
+![Sanhattan, captura de la séptima versión](capturas/V-7.2026.12.06.02.15.jpg)
 
 **V-6.2026.12.06.02.12**  
 ![Sanhattan, captura de la sexta versión](capturas/V-6.2026.12.06.02.12.jpg)
@@ -44,6 +48,8 @@ La Gran Torre se modela como un obelisco de fachadas facetadas, según [sus arqu
 
 Cambios de trazado: las avenidas, veredas y cruces reservan un corredor que se contrasta con las huellas de edificios y zócalos. Las torres de Parque Titanium quedan en una manzana despejada para los buses; el tablero de la pasarela pasa por encima del tráfico. Las posiciones siguen siendo aproximadas, no datos de ingeniería.
 
+El asfalto, el césped y las veredas tienen un grano sutil que pierde detalle a distancia. Como referencia para las superficies y bordes se usó la [foto tomada desde el puente Padre Letelier](https://commons.wikimedia.org/wiki/File:Vista_Costanera_Center.jpg), manteniendo la lectura del cauce y el pavimento por separado.
+
 ### Referencias y pauta de iteración
 
 - [MUT: Jardín del Mercado](https://mut.cl/es/el-jardin-del-mercado-el-corazon-verde-de-mut/) y [descripción del proyecto](https://premioaporteurbano.cl/index.php/proyectos/mercado-urbano-tobalaba-mut), para el mercado, sus cuatro volúmenes y su terraza plantada. [Foto exterior de Canal 13](https://www.13.cl/c/programas/espacio-13c/el-mercado-urbano-tobalaba-esta-pronto-a-inaugurarse-revisa-sus-secretos-en).
@@ -66,7 +72,7 @@ En cada iteración, toma primero una foto identificable y aproxima su punto de v
 - Elige **Skyline**, **Aérea**, **Mapocho**, **Nivel calle**, **Cordillera** o **Teleférico**. **Cinemática** enlaza las vistas; vuelve a tomar control arrastrando.
 - Cambia la hora para ver cómo evoluciona la luz y se encienden oficinas y vehículos. **Reloj en marcha** activa el avance automático. Ajusta bruma, tráfico, clima y calidad en **Controles**. **Nieve** es un escenario opcional: cae y se acumula por etapas en veredas, techos y asfalto; el tránsito deja franjas menos cubiertas. Al cambiar de clima, la cobertura baja gradualmente.
 - En **Fenómeno**, el **Eclipse solar** cambia temporalmente de cámara para mostrar el disco y la corona, con oscurecimiento gradual. **Sismo simulado** balancea estructuras de manera breve y leve desde su base, sin dañar edificios ni mover la cámara. Es un efecto visual, no un modelo estructural. Con movimiento reducido no hay balanceo.
-- **Pausa** detiene el tiempo de la simulación sin bloquear la cámara. **Capturar PNG** descarga la vista sin controles. Puedes ocultar la interfaz, cambiar entre español e inglés o usar pantalla completa si el navegador la admite.
+- **Pausa** detiene el tiempo de la simulación sin bloquear la cámara. **Capturar PNG** descarga la vista sin controles. Para un GIF animado, elige **Skyline**, **Aérea**, **Mapocho**, **Nivel calle**, **Cordillera** o **Teleférico**, abre **Controles** y pulsa **GIF de esta vista**. Captura un movimiento breve de cámara de unos seis segundos (480 × 270, 36 cuadros). No incluye la interfaz. Puedes cancelar la preparación y la vista previa queda disponible después. Puedes ocultar la interfaz, cambiar entre español e inglés o usar pantalla completa si el navegador la admite.
 - Teclado: **1–6** cambia de vista, **flechas** orbitan, **+ / −** acercan y alejan, **Espacio** pausa y **H** oculta la interfaz. Si el sistema pide movimiento reducido, la simulación empieza en pausa.
 
 ## Proyecto

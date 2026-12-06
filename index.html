@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="sanhattan-version" content="V-6.2026.12.06.02.12">
+<meta name="sanhattan-version" content="V-7.2026.12.06.02.15">
 <meta name="theme-color" content="#111d23">
 <meta name="description" content="Sanhattan en 3D: una maqueta interactiva de Santiago, el Mapocho y la cordillera de los Andes.">
-<title>Sanhattan · Santiago en 3D · V-6.2026.12.06.02.12</title>
+<title>Sanhattan · Santiago en 3D · V-7.2026.12.06.02.15</title>
 <style>
 :root{color-scheme:dark;--cream:#fcf3e8;--muted:#bfccd1;--glass:rgba(15,26,31,.87);--edge:rgba(229,239,243,.22);--accent:#ffd09b;font:14px/1.4 system-ui,sans-serif}*{box-sizing:border-box}body{margin:0;background:#1a262f;color:var(--cream);overflow:hidden}button,input,select{font:inherit}button,select{color:inherit;background:#1d2b31;border:1px solid var(--edge);border-radius:8px;cursor:pointer}button{padding:.53rem .73rem;min-height:35px}button:hover,select:hover{background:#30434b}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}select{padding:.4rem .5rem;max-width:100%}input[type=range]{width:100%;margin:.38rem 0 0;accent-color:var(--accent)}a{color:var(--accent)}canvas{width:100%;height:100%;display:block;touch-action:none}#viewport{position:fixed;inset:0;background:radial-gradient(ellipse at 64% 43%,#886e61,#252d3e 65%,#101922)}.brand,.panel,.views,.footer,.restore,.toast,.fallback{position:fixed;z-index:1}.brand{top:max(24px,env(safe-area-inset-top));left:max(32px,env(safe-area-inset-left));text-shadow:0 2px 24px #111b21,0 2px 3px #10191e}.micro{font-size:.68rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--accent)}h1{font-size:clamp(2.5rem,6.4vw,6.3rem);line-height:.91;letter-spacing:-.08em;margin:.28rem 0 .25rem;font-weight:750}.build-version{display:inline-block;font:650 .67rem/1.2 ui-monospace,monospace;letter-spacing:.04em;margin-left:.48rem;border:1px solid #f3dbc265;border-radius:4px;padding:.19rem .3rem;background:#14222ccc;color:#ffe1c5;vertical-align:.07em}.brand p{margin:.55rem 0;color:#fff3e8;font-size:clamp(.78rem,1.3vw,1rem);letter-spacing:.025em}.panel,.views,.footer,.restore,.toast,.fallback{border:1px solid var(--edge);box-shadow:0 7px 35px #070d174d;background:var(--glass);backdrop-filter:blur(14px);border-radius:14px}.panel{width:250px;right:max(20px,env(safe-area-inset-right));top:max(20px,env(safe-area-inset-top));max-height:calc(100dvh - 145px);overflow:auto}.panel summary{padding:12px 13px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;list-style:none;font-weight:650}.panel summary::-webkit-details-marker{display:none}.panel summary::after{content:"+";color:var(--accent)}.panel[open] summary::after{content:"−"}.panel .inner{border-top:1px solid var(--edge);padding:4px 13px 13px}.field{display:block;margin-top:9px}.split{display:flex;justify-content:space-between;gap:6px;align-items:center}.split output,.time,.fps{font:600 .78rem ui-monospace,monospace;color:var(--accent);font-variant-numeric:tabular-nums}.radio{display:grid;grid-template-columns:1fr 1fr;gap:7px}.radio label{display:grid;gap:4px;color:var(--muted);font-size:.82rem}.actions{display:flex;flex-wrap:wrap;gap:5px;margin-top:11px}.actions button{flex:auto;font-size:.8rem}.views{bottom:max(26px,env(safe-area-inset-bottom));left:50%;translate:-50% 0;display:flex;align-items:center;gap:6px;padding:6px;max-width:calc(100% - 22px);white-space:nowrap}.views button{background:transparent}.views button[aria-pressed=true]{background:#42382e}.views select{max-width:44vw}.footer{bottom:max(26px,env(safe-area-inset-bottom));left:max(25px,env(safe-area-inset-left));padding:.5rem .72rem;color:var(--muted);font-size:.73rem}.footer .fps{margin-left:.5rem;color:#d2e7eb}.restore{right:20px;top:20px;padding:9px 13px}.toast{bottom:85px;left:50%;translate:-50% 0;padding:8px 13px;text-align:center}.fallback{top:50%;left:50%;translate:-50% -50%;padding:1.5rem;width:min(25rem,90vw);text-align:center}.fallback strong{display:block;margin-bottom:.5rem}.label{position:fixed;z-index:0;pointer-events:none;font-size:.73rem;font-weight:600;padding:.3rem .48rem;border-radius:5px;background:#111c2bde;color:#fff3de;white-space:nowrap;border:1px solid #ffffff55;translate:-50% -100%}.label:after{content:"";position:absolute;left:50%;top:100%;height:var(--leader,13px);width:1px;background:#e8e6db99}.label[hidden],[hidden]{display:none!important}.mini{color:var(--muted);font-size:.74rem;margin:.65rem 0 0}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media(max-width:840px){.footer{display:none}}@media(max-width:620px){.brand{left:15px;top:max(16px,env(safe-area-inset-top))}.brand p{margin:.4rem 0}.panel{right:10px;top:103px;width:min(235px,calc(100vw - 20px));max-height:calc(100dvh - 184px)}.views{bottom:max(12px,env(safe-area-inset-bottom));font-size:.77rem}.views button{padding:.45rem .5rem}.label{font-size:.62rem}}@media(max-height:515px){.panel{top:10px;max-height:calc(100dvh - 75px)}.brand{top:10px;left:13px}h1{font-size:2.4rem}}
 </style>
@@ -14,7 +14,7 @@
 </head>
 <body>
 <div id="viewport" role="region" aria-label="Maqueta 3D de Santiago"></div>
-<header class="brand hud"><div class="micro" data-i="edition">Atlas urbano · 01</div><h1>SANHATTAN</h1><p>Santiago, Chile · 33.4° S, 70.6° W <span class="build-version">V-6.2026.12.06.02.12</span></p></header>
+<header class="brand hud"><div class="micro" data-i="edition">Atlas urbano · 01</div><h1>SANHATTAN</h1><p>Santiago, Chile · 33.4° S, 70.6° W <span class="build-version">V-7.2026.12.06.02.15</span></p></header>
 <details class="panel hud" id="settings"><summary data-i="settings">Controles</summary><div class="inner">
 <label class="field"><span class="split"><span data-i="hour">Hora local</span><output id="hourOut" for="hour">17:40</output></span><input id="hour" type="range" min="0" max="24" step="any" value="17.666667"></label>
 <label class="field"><span class="split"><span data-i="vehicles">Tráfico</span><output id="densityOut" for="density">65%</output></span><input id="density" type="range" min="0" max="100" value="65"></label>
@@ -23,8 +23,8 @@
 <label class="field split phenomenon"><span data-i="phenomenon">Fenómeno</span><select id="phenomenon"><option value="none" data-i="none">Ninguno</option><option value="eclipse" data-i="eclipse">Eclipse solar</option><option value="quake" data-i="quake">Sismo simulado</option></select></label>
 <div id="phenomenon-status" class="mini" role="status" hidden></div>
 <div id="snow-status" class="mini" hidden><span data-i="snowCover">Nieve acumulada</span>: <output id="snowOut" aria-live="off">0%</output></div>
-<div class="actions"><button id="labelsBtn" aria-pressed="true" data-i="labels">Rótulos</button><button id="cycle" aria-pressed="false" data-i="cycle">Reloj en marcha</button><button id="shot" data-i="shot">Capturar PNG</button><button id="full" data-i="full">Pantalla completa</button><button id="reset" data-i="reset">Restablecer</button><button id="hide" data-i="hide">Ocultar interfaz</button><button id="language" aria-label="Change language">EN</button></div>
-<p class="mini" data-i="hint">Arrastra para orbitar. Rueda o pellizca para acercarte. Shift + arrastre para desplazar.</p>
+<div class="actions"><button id="labelsBtn" aria-pressed="true" data-i="labels">Rótulos</button><button id="cycle" aria-pressed="false" data-i="cycle">Reloj en marcha</button><button id="shot" data-i="shot">Capturar PNG</button><button id="gif" data-i="gif">GIF de esta vista</button><button id="full" data-i="full">Pantalla completa</button><button id="reset" data-i="reset">Restablecer</button><button id="hide" data-i="hide">Ocultar interfaz</button><button id="language" aria-label="Change language">EN</button></div>
+<div id="gif-build" class="mini" role="status" hidden><span id="gif-status"></span> <button hidden id="gif-cancel" type="button" data-i="cancel">Cancelar</button></div><p class="mini" data-i="hint">Arrastra para orbitar. Rueda o pellizca para acercarte. Shift + arrastre para desplazar.</p>
 </div></details>
 <div class="views hud">
 <label class="sr" for="view" data-i="view">Vista</label><select id="view"><option value="sky" data-i="sky">Skyline</option><option value="air" data-i="aerial">Aérea</option><option value="river" data-i="river">Mapocho</option><option value="street" data-i="street">Nivel calle</option><option value="andes" data-i="andes">Cordillera</option><option value="station" data-i="station">Teleférico</option></select>
@@ -38,7 +38,7 @@
 <script type="module">
 const el=id=>document.getElementById(id);
 const translations={
-edition:['Atlas urbano · 01','Urban atlas · 01'],settings:['Controles','Controls'],hour:['Hora local','Local time'],vehicles:['Tráfico','Traffic'],air:['Bruma','Haze'],weather:['Clima','Weather'],clear:['Despejado','Clear'],cloud:['Nublado','Cloudy'],rain:['Lluvia débil','Light rain'],snow:['Nieve','Snow'],snowCover:['Nieve acumulada','Snow cover'],phenomenon:['Fenómeno','Phenomenon'],none:['Ninguno','None'],eclipse:['Eclipse solar','Solar eclipse'],quake:['Sismo simulado','Earthquake simulation'],eclipseIn:['Eclipse · la Luna empieza a cubrir el Sol','Eclipse · the Moon begins to cover the Sun'],eclipseTotal:['Eclipse · máximo oscurecimiento','Eclipse · maximum obscuration'],eclipseOut:['Eclipse · vuelve la luz','Eclipse · daylight returns'],quakeIn:['Simulación · comienza la oscilación','Simulation · building sway begins'],quakeOut:['Simulación · la oscilación disminuye','Simulation · the sway settles'],reduced:['Movimiento reducido: sismo sin balanceo','Reduced motion: building sway disabled'],quality:['Calidad','Quality'],auto:['Adaptativa','Adaptive'],low:['Baja','Low'],med:['Media','Medium'],high:['Alta','High'],labels:['Rótulos','Labels'],cycle:['Reloj en marcha','Run clock'],shot:['Capturar PNG','Capture PNG'],full:['Pantalla completa','Fullscreen'],reset:['Restablecer','Reset'],hide:['Ocultar interfaz','Hide interface'],hint:['Arrastra para orbitar. Rueda o pellizca para acercarte. Shift + arrastre para desplazar.','Drag to orbit. Scroll or pinch to zoom. Shift + drag to pan.'],view:['Vista','View'],sky:['Skyline','Skyline'],aerial:['Aérea','Aerial'],river:['Mapocho','Mapocho River'],street:['Nivel calle','Street level'],andes:['Cordillera','Andes panorama'],station:['Teleférico','Cable car'],film:['Cinemática','Cinematic'],pause:['Pausa','Pause'],play:['Reanudar','Resume'],model:['Maqueta interpretativa','Interpretive model'],restore:['Mostrar interfaz','Show interface'],loading:['Cargando Santiago…','Loading Santiago…'],unavailable:['No se pudo abrir la escena 3D','The 3D scene could not open'],cdn:['Verifica tu conexión a Internet y vuelve a cargar para descargar los módulos 3D.','Check your connection and reload to download the 3D modules.'],webgl:['Este navegador necesita WebGL 2 con aceleración gráfica activada. Prueba otro navegador o dispositivo.','This browser needs WebGL 2 with graphics acceleration. Try a different browser or device.'],captured:['PNG descargado.','PNG downloaded.'],nofull:['El navegador no permite pantalla completa aquí.','Fullscreen is unavailable here.'],lost:['El navegador perdió el contexto gráfico. Vuelve a cargar la página.','The graphics context was lost. Reload the page.'],loading_scene:['Preparando la escena 3D.','Preparing the 3D scene.']};
+edition:['Atlas urbano · 01','Urban atlas · 01'],settings:['Controles','Controls'],hour:['Hora local','Local time'],vehicles:['Tráfico','Traffic'],air:['Bruma','Haze'],weather:['Clima','Weather'],clear:['Despejado','Clear'],cloud:['Nublado','Cloudy'],rain:['Lluvia débil','Light rain'],snow:['Nieve','Snow'],snowCover:['Nieve acumulada','Snow cover'],phenomenon:['Fenómeno','Phenomenon'],none:['Ninguno','None'],eclipse:['Eclipse solar','Solar eclipse'],quake:['Sismo simulado','Earthquake simulation'],eclipseIn:['Eclipse · la Luna empieza a cubrir el Sol','Eclipse · the Moon begins to cover the Sun'],eclipseTotal:['Eclipse · máximo oscurecimiento','Eclipse · maximum obscuration'],eclipseOut:['Eclipse · vuelve la luz','Eclipse · daylight returns'],quakeIn:['Simulación · comienza la oscilación','Simulation · building sway begins'],quakeOut:['Simulación · la oscilación disminuye','Simulation · the sway settles'],reduced:['Movimiento reducido: sismo sin balanceo','Reduced motion: building sway disabled'],quality:['Calidad','Quality'],auto:['Adaptativa','Adaptive'],low:['Baja','Low'],med:['Media','Medium'],high:['Alta','High'],labels:['Rótulos','Labels'],cycle:['Reloj en marcha','Run clock'],shot:['Capturar PNG','Capture PNG'],gif:['GIF de esta vista','GIF of this view'],gifRendering:['Preparando GIF','Preparing GIF'],gifSaved:['GIF descargado','GIF downloaded'],gifError:['No se pudo exportar el GIF','Could not export GIF'],gifStopped:['Exportación cancelada','Export cancelled'],cancel:['Cancelar','Cancel'],full:['Pantalla completa','Fullscreen'],reset:['Restablecer','Reset'],hide:['Ocultar interfaz','Hide interface'],hint:['Arrastra para orbitar. Rueda o pellizca para acercarte. Shift + arrastre para desplazar.','Drag to orbit. Scroll or pinch to zoom. Shift + drag to pan.'],view:['Vista','View'],sky:['Skyline','Skyline'],aerial:['Aérea','Aerial'],river:['Mapocho','Mapocho River'],street:['Nivel calle','Street level'],andes:['Cordillera','Andes panorama'],station:['Teleférico','Cable car'],film:['Cinemática','Cinematic'],pause:['Pausa','Pause'],play:['Reanudar','Resume'],model:['Maqueta interpretativa','Interpretive model'],restore:['Mostrar interfaz','Show interface'],loading:['Cargando Santiago…','Loading Santiago…'],unavailable:['No se pudo abrir la escena 3D','The 3D scene could not open'],cdn:['Verifica tu conexión a Internet y vuelve a cargar para descargar los módulos 3D.','Check your connection and reload to download the 3D modules.'],webgl:['Este navegador necesita WebGL 2 con aceleración gráfica activada. Prueba otro navegador o dispositivo.','This browser needs WebGL 2 with graphics acceleration. Try a different browser or device.'],captured:['PNG descargado.','PNG downloaded.'],nofull:['El navegador no permite pantalla completa aquí.','Fullscreen is unavailable here.'],lost:['El navegador perdió el contexto gráfico. Vuelve a cargar la página.','The graphics context was lost. Reload the page.'],loading_scene:['Preparando la escena 3D.','Preparing the 3D scene.']};
 let lang=0;
 function tr(){document.documentElement.lang=lang?'en':'es'; document.querySelectorAll('[data-i]').forEach(n=>{n.textContent=translations[n.dataset.i][lang]}); el('language').textContent=lang?'ES':'EN';el('language').setAttribute('aria-label',lang?'Cambiar a español':'Switch to English');}
 function blocker(message){el('fallback').hidden=false;el('fallback').querySelector('strong').dataset.i='unavailable';tr();el('fallbackMsg').textContent=translations[message][lang];}
@@ -146,6 +146,29 @@ function addSnow(ma,asphalt=false,strength=1){
 }
 for(const m of [mat.sand,mat.grass,mat.concrete,mat.roof,mat.bright])addSnow(m);
 for(const m of [mat.roads,mat.minor])addSnow(m,true);
+function addSurfaceGrain(material,kind){
+ const old=material.onBeforeCompile,cache=material.customProgramCacheKey();
+ material.onBeforeCompile=shader=>{
+  old.call(material,shader);
+  shader.uniforms.pavingKind={value:kind};shader.uniforms.pavingWet=wet;
+  shader.fragmentShader='uniform float pavingKind,pavingWet;\n'+shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+   vec2 floorP=sanhSnowPos.xz;
+   float grain=fract(sin(dot(floor(floorP*7.5),vec2(13.19,77.71)))*4783.8);
+   float fine=grain*(1.-smoothstep(.04,.21,length(fwidth(floorP))));
+   float broad=.53+.23*sin(floorP.x*.14+sin(floorP.y*.18))+.16*sin(floorP.y*.29+floorP.x*.25);
+   float joints=max(1.-smoothstep(.012,.060,abs(fract(floorP.x*.47)-.5)),1.-smoothstep(.012,.06,abs(fract(floorP.y*.69)-.5)));
+   joints*=1.-smoothstep(.14,.48,length(fwidth(floorP)));
+   float street=(.91+.13*broad+.039*fine)*(1.-.13*pavingWet);
+   float walk=.955+.072*broad+.041*fine-.075*joints;
+   vec3 lawn=mix(vec3(.78,.88,.73),vec3(1.08,1.10,.95),broad+fine*.17);
+   diffuseColor.rgb*=mix(vec3(mix(street,walk,step(.5,pavingKind))),lawn,step(1.5,pavingKind));
+  `);
+ };
+ material.customProgramCacheKey=()=>cache+'-sanh-surface-'+kind;
+}
+for(const m of [mat.roads,mat.minor])addSurfaceGrain(m,0);
+addSurfaceGrain(mat.concrete,1);addSurfaceGrain(mat.grass,2);
+
 function mesh(g,m,x=0,y=0,z=0,sx=1,sy=1,sz=1,parent=scene,shadow=false){const o=new T.Mesh(g,m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.castShadow=shadow;o.receiveShadow=true;parent.add(o);return o}
 const box=(m,x,y,z,w,h,d,p=scene,s=false)=>mesh(B,m,x,y,z,w,h,d,p,s);
 function imesh(geo,ma,entries,{shadow=false,receive=true}={}){const o=new T.InstancedMesh(geo,ma,entries.length);entries.forEach((k,i)=>{dummy.position.set(k[0],k[1],k[2]);dummy.scale.set(k[3],k[4],k[5]);dummy.rotation.set(0,k[6]||0,0);dummy.updateMatrix();o.setMatrixAt(i,dummy.matrix);if(k[7])o.setColorAt(i,mixCol.set(k[7]));});o.castShadow=shadow;o.receiveShadow=receive;o.computeBoundingSphere();scene.add(o);return o;}
@@ -1095,7 +1118,7 @@ for(let r=0;r<3;r++)terrainStrips(-1450,1450,145,.122,x=>roadZ(x,r)-roads[r].hal
 const presets={
  sky:{eye:[-626,183,-754],look:[38,127,108],fov:37},
  air:{eye:[-367,803,-465],look:[118,42,132],fov:40},
- river:{eye:[-363,21,-207],look:[70,97,33],fov:47},
+ river:{eye:[-458,27,-274],look:[57,142,51],fov:49},
  street:{eye:[-14,2.1,124],look:[147,18,149],fov:64},
  andes:{eye:[-1100,480,-558],look:[470,155,440],fov:45},
  station:{eye:[-79,52,-115],look:[29,33,72],fov:52},
@@ -1274,6 +1297,7 @@ function rain(t){
 }
 function draw(timestamp){
  requestAnimationFrame(draw);
+ if(exporting)return;
  const ms=lastTs?Math.min(timestamp-lastTs,1000):16;lastTs=timestamp;
  const dt=Math.min(ms/1000,.10);smoothMS=mix(smoothMS,ms,.055);perfSec+=ms*.001;autoWarm+=ms*.001;
  let simDt=0;
@@ -1335,6 +1359,147 @@ el('shot').addEventListener('click',()=>{
  if(!blob)return;const a=document.createElement('a'),u=URL.createObjectURL(blob);
  a.href=u;a.download='sanhattan-'+clockText(state.clock).replace(':','')+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(u),5000);showToast('captured');},'image/png');
 });
+// Small self-contained GIF89a encoder. Uses a shared 256-color palette, not a video fallback.
+function gifPalette(rgba){
+ const buckets=new Map();
+ // Sample every few pixels, but retain occurrence counts within each bucket.
+ for(let i=0;i<rgba.length;i+=16){
+  const r=rgba[i],g=rgba[i+1],b=rgba[i+2],k=((r>>3)<<10)|((g>>3)<<5)|(b>>3);
+  let x=buckets.get(k);
+  if(!x){x=[0,0,0,0];buckets.set(k,x);}
+  x[0]+=r;x[1]+=g;x[2]+=b;x[3]++;
+ }
+ const cells=Array.from(buckets.values(),([r,g,b,n])=>[Math.round(r/n),Math.round(g/n),Math.round(b/n),n]);
+ const zone=c=>{
+  const lo=[255,255,255],hi=[0,0,0];let pixels=0;
+  for(const a of c){pixels+=a[3];for(let k=0;k<3;k++){lo[k]=Math.min(lo[k],a[k]);hi[k]=Math.max(hi[k],a[k]);}}
+  const ranges=hi.map((v,k)=>v-lo[k]), axis=ranges.indexOf(Math.max(...ranges));
+  return {c,axis,pixels,score:c.length>1?ranges[axis]*Math.pow(pixels,.42):0};
+ };
+ const zones=[zone(cells)];
+ while(zones.length<256){
+  let i=0;for(let j=1;j<zones.length;j++)if(zones[j].score>zones[i].score)i=j;
+  const {c,axis,pixels,score}=zones[i];if(!score)break;
+  c.sort((a,b)=>a[axis]-b[axis]);let j=0,k=0;
+  while(j<c.length-1&&k<pixels*.5)k+=c[j++][3];
+  if(!j)j=1;
+  zones[i]=zone(c.slice(0,j));zones.push(zone(c.slice(j)));
+ }
+ const palette=new Uint8Array(768);
+ zones.forEach(({c,pixels},i)=>{
+  let r=0,g=0,b=0;for(const [x,y,z,n] of c){r+=x*n;g+=y*n;b+=z*n;}
+  palette[i*3]=Math.round(r/pixels);palette[i*3+1]=Math.round(g/pixels);palette[i*3+2]=Math.round(b/pixels);
+ });
+ const cache=new Int16Array(32768).fill(-1);
+ const indices=rgba=>{
+  const output=new Uint8Array(rgba.length/4);
+  for(let i=0,j=0;i<rgba.length;i+=4,j++){
+   const r=rgba[i],g=rgba[i+1],b=rgba[i+2];
+   const k=((r>>3)<<10)|((g>>3)<<5)|(b>>3);
+   if(cache[k]>=0){output[j]=cache[k];continue}
+   let best=1e9,index=0;
+   for(let p=0;p<zones.length;p++){
+    const a=r-palette[p*3],c=g-palette[p*3+1],d=b-palette[p*3+2];
+    const q=a*a*.9+c*c*1.2+d*d*.96;if(q<best){best=q;index=p;}
+   }
+   output[j]=cache[k]=index;
+  }
+  return output;
+ };
+ return {palette,indices};
+}
+function gifBuilder(w,h,first,delayCs=17) {
+ const {palette,indices}=gifPalette(first);
+ const le=n=>[n&255,n>>8&255], chunks=[];
+ const add=(...v)=>chunks.push(Uint8Array.from(v));
+ add(71,73,70,56,57,97,...le(w),...le(h),247,0,0);
+ chunks.push(palette);
+ add(33,255,11,78,69,84,83,67,65,80,69,50,46,48,3,1,0,0,0);
+ let ended=false;
+ function encode(pixels){
+  const map=new Map(), bytes=[];let n=258,bits=9,acc=0,used=0;
+  const emit=code=>{
+   acc|=code<<used;used+=bits;
+   while(used>=8){bytes.push(acc&255);acc>>>=8;used-=8;}
+   if(n>(1<<bits)-1&&bits<12)bits++;
+  };
+  emit(256);let prefix=pixels[0];
+  for(let i=1;i<pixels.length;i++){
+   const c=pixels[i],key=prefix*256+c,hit=map.get(key);
+   if(hit!==undefined){prefix=hit;continue;}
+   emit(prefix);
+   if(n<4096)map.set(key,n++);
+   else {emit(256);map.clear();n=258;bits=9;}
+   prefix=c;
+  }
+  emit(prefix);emit(257);
+  if(used)bytes.push(acc&255);
+  return Uint8Array.from(bytes);
+ }
+ return {
+  frame(rgba){
+   if(ended||rgba.length!==w*h*4)throw new Error('Invalid GIF frame');
+   const body=encode(indices(rgba));
+   add(33,249,4,4,...le(delayCs),0,0);add(44,0,0,0,0,...le(w),...le(h),0,8);
+   // Return one packed array per frame to keep the Blob part count small.
+   const data=new Uint8Array(body.length+Math.ceil(body.length/255)+1);let dest=0;
+   for(let i=0;i<body.length;i+=255){const part=body.subarray(i,i+255);data[dest++]=part.length;data.set(part,dest);dest+=part.length;}
+   data[dest]=0;chunks.push(data);
+  },
+  finish(){if(ended)throw new Error('GIF already closed');ended=true;add(59);return new Blob(chunks,{type:'image/gif'});}
+ };
+}
+
+      // Exported content uses a loopable camera move, with no interface drawn into the image.
+let exporting=false, stopExport=false;
+el('gif-cancel').addEventListener('click',()=>stopExport=true);
+async function exportViewGIF(){
+ if(exporting)return;
+ exporting=true;stopExport=false;
+ const key=selected.value, view=presets[key]||presets.sky, w=480,h=270,N=36,delay=17;
+ const oldDPR=renderer.getPixelRatio(), wasShadow=renderer.shadowMap.enabled, wasRain=rainFx.visible, wasSnow=snowFx.visible, originalFog=scene.fog.color.clone(), phase=state.real;
+ const exportCam=new T.PerspectiveCamera(view.fov,16/9,.65,16000), eye=new V(...view.eye), target=new V(...view.look), offset=eye.clone().sub(target), axis=new V(0,1,0);
+ const result=new Uint8ClampedArray(w*h*4), thumb=document.createElement('canvas');thumb.width=w;thumb.height=h;const g=thumb.getContext('2d',{alpha:false,willReadFrequently:true});
+ const settings=el('gif-build'),status=el('gif-status');settings.hidden=false;el('gif-cancel').hidden=false;el('gif').disabled=true;el('shot').disabled=true;
+ const sleep=()=>new Promise(r=>setTimeout(r,0));
+ const last=state.real, particlesClock=sec.value;
+ const saved=fleet.map(v=>[v.p,v.vel]);
+ function restoreFleet(){fleet.forEach((v,i)=>{v.p=saved[i][0];v.vel=saved[i][1]});}
+ let outcome='gifSaved';
+ try{
+  // Render into the existing canvas at modest resolution, preserving dimensions and state afterwards.
+  renderer.setPixelRatio(1);renderer.setSize(w,h,false);renderer.shadowMap.enabled=false;
+  let enc;
+  for(let i=0;i<N;i++){
+   if(stopExport)throw new Error('cancel');
+   const u=i/N, wobble=Math.sin(u*TAU)*(key==='street'?.013:.039);
+   const drift=Math.sin(u*TAU+PI/4)*.010;
+   exportCam.position.copy(offset).applyAxisAngle(axis,wobble).multiplyScalar(1+drift).add(target);
+   exportCam.lookAt(target);exportCam.updateMatrixWorld();
+   const t=phase+i*delay*.01;
+   sec.value=t;updateFleet(i?delay*.01:0,t,state.density,false);
+   updatePeople(t,true);updateCable(t);movables.forEach(o=>o.instanceMatrix.needsUpdate=true);
+   skies.position.copy(exportCam.position);
+   rainFx.visible=false;snowFx.visible=false;
+   renderer.render(scene,exportCam);
+   g.drawImage(renderer.domElement,0,0,w,h);
+   result.set(g.getImageData(0,0,w,h).data);
+   if(!enc)enc=gifBuilder(w,h,result,delay);
+   enc.frame(result);
+   status.textContent=translations.gifRendering[lang]+' '+Math.round((i+1)*100/N)+'%';
+   await sleep();
+  }
+  const objectURL=URL.createObjectURL(enc.finish()),link=document.createElement('a');
+  link.href=objectURL;link.download='sanhattan-'+key+'-'+clockText(state.clock).replace(':','')+'.gif';
+  document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(objectURL),10000);
+ }catch(e){outcome=e.message==='cancel'?'gifStopped':'gifError';if(outcome==='gifError')console.warn(e);}
+ finally{
+  restoreFleet();state.real=last;sec.value=particlesClock;renderer.setPixelRatio(oldDPR);resize();renderer.shadowMap.enabled=wasShadow;
+  rainFx.visible=wasRain;snowFx.visible=wasSnow;scene.fog.color.copy(originalFog);speedDt=0;lastTs=0;
+  el('gif-cancel').hidden=true;el('gif').disabled=false;el('shot').disabled=false;exporting=false;settings.hidden=true;showToast(outcome);
+ }
+}
+el('gif').addEventListener('click',exportViewGIF);
 function reset(){
  setPhenomenon('none');toggleFilm(false);togglePause(matchMedia('(prefers-reduced-motion: reduce)').matches);setHidden(false);
  snowCover.value=0;snowfall.value=0;state.clock=17+40/60;state.density=.65;state.haze=.28;state.weather='clear';state.running=false;state.labels=true;state.quality='auto';autoWarm=0;
