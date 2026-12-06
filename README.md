@@ -6,8 +6,9 @@ Una maqueta interactiva del distrito financiero de Santiago de Chile entre el r�
 
 ## Versiones
 
-Formato: `V-N.AAAA.MM.DD.HH.mm`, en hora local de Santiago (24 h). El botón **Controles** está al lado del título. El panel abre hacia abajo y muestra la versión cargada al pie.
+Formato: `V-N.AAAA.MM.DD.HH.mm`, en hora local de Santiago (24 h). El botón **Controles** está en la barra inferior, al lado de **Pausa/Reanudar**. El panel abre hacia arriba y muestra la versión cargada al pie.
 
+- **V-22.2026.12.06.09.04**: ambos sismos se ven desde el Mapocho, con la Gran Torre, Titanium La Portada y las tres torres de Parque Titanium en cuadro. Controles se reorganiza: exportar y sonido arriba, clima en Escenas y ajustes junto a Pausa/Reanudar. [Captura 17:40](capturas/V-22.2026.12.06.09.04.jpg) · [Encuadre de sismo](capturas/V-22.2026.12.06.09.04-sismo.jpg)
 - **V-21.2026.12.06.08.57**: el selector de vistas usa el mismo menú que Escenas y marca la vista activa. [Captura 17:40](capturas/V-21.2026.12.06.08.57.jpg) · [Selector de vistas](capturas/V-21.2026.12.06.08.57-vistas.jpg)
 - **V-20.2026.12.06.08.55**: luces que se encienden por etapas, encuadres automáticos y la vista Santiago HD tras la lluvia. [Captura 17:40](capturas/V-20.2026.12.06.08.55.jpg) · [Luces a medio encender](capturas/V-20.2026.12.06.08.55-anochecer.jpg) · [Santiago HD](capturas/V-20.2026.12.06.08.55-santiago-hd.jpg)
 - **V-19.2026.12.06.08.52**: modo **Sismo fuerte · 27F**, control separado del título y rótulos ocultos solo durante el eclipse. [Captura 17:40](capturas/V-19.2026.12.06.08.52.jpg) · [Sismo fuerte](capturas/V-19.2026.12.06.08.52-27f.jpg)
@@ -32,6 +33,9 @@ Formato: `V-N.AAAA.MM.DD.HH.mm`, en hora local de Santiago (24 h). El botón **C
 
 <details>
 <summary>Comparar capturas del skyline (17:40)</summary>
+
+**V-22.2026.12.06.09.04**  
+![Sanhattan al atardecer en la vigésima segunda versión](capturas/V-22.2026.12.06.09.04.jpg)
 
 **V-21.2026.12.06.08.57**  
 ![Sanhattan al atardecer en la vigésima primera versión](capturas/V-21.2026.12.06.08.57.jpg)
@@ -112,14 +116,14 @@ El horizonte tiene contrafuertes bajos y una línea posterior más ancha, con cu
 
 ### Escenas, controles y fenómenos
 
-- En **Escenas → Paisajes** están Atardecer en el Mapocho, **Atardecer acelerado**, Hora azul, Tormenta sobre Sanhattan y **Santiago HD**. Atardecer acelerado avanza de las 16:43 a las 19:20 en unos 26 segundos y deja unos segundos para ver las luces encendidas. Los faroles aparecen por tramos y las ventanas por sectores y pisos, con diferentes horarios. El patrón se conserva al repetir o mover el reloj y se completa entrada la noche. Se puede terminar antes o tomar control con el deslizador de hora. En **Escenas → Fenómenos** están Eclipse solar, Sismo simulado y **Sismo fuerte · 27F**. **Controles** agrupa hora, clima, sonido, tráfico, calidad y capturas.
-- **Escenas → Fenómenos** encuadra automáticamente la ciudad. En el eclipse, si el Sol está sobre el horizonte, se muestra su disco sin moverlo y se ve la ciudad oscurecerse. En los dos sismos, la cámara encuadra el corredor urbano con la Gran Torre y Titanium antes del movimiento y luego queda fija. Cuando el Sol está sobre el horizonte pero queda fuera de cuadro, **Ver el Sol** permite encuadrarlo manualmente. **Terminar efecto** vuelve al estado normal sin abrir el menú. Durante el eclipse los rótulos de edificios se ocultan y al terminar vuelven a su estado anterior.
+- En **Escenas → Paisajes** están Atardecer en el Mapocho, **Atardecer acelerado**, Hora azul, Tormenta sobre Sanhattan y **Santiago HD**. Atardecer acelerado avanza de las 16:43 a las 19:20 en unos 26 segundos y deja unos segundos para ver las luces encendidas. Los faroles aparecen por tramos y las ventanas por sectores y pisos, con diferentes horarios. El patrón se conserva al repetir o mover el reloj y se completa entrada la noche. Se puede terminar antes o tomar control con el deslizador de hora. En **Escenas → Fenómenos** están Eclipse solar, Sismo simulado y **Sismo fuerte · 27F**. **Controles** agrupa hora, tráfico, calidad y más opciones. **Escenas → Clima** cambia el ambiente; el parlante y la tuerca **Exportar** están arriba a la derecha.
+- **Escenas → Fenómenos** encuadra automáticamente la ciudad. En el eclipse, si el Sol está sobre el horizonte, se muestra su disco sin moverlo y se ve la ciudad oscurecerse. En ambos sismos, la cámara empieza sobre el Mapocho: Titanium La Portada a la izquierda, las tres torres de Parque Titanium al centro y la Gran Torre a la derecha. Luego queda fija para mostrar el balanceo. Cuando el Sol está sobre el horizonte pero queda fuera de cuadro, **Ver el Sol** permite encuadrarlo manualmente. **Terminar efecto** vuelve al estado normal sin abrir el menú. Durante el eclipse los rótulos de edificios se ocultan y al terminar vuelven a su estado anterior.
 - **Clima** ofrece lluvia ligera, fuerte y tormenta eléctrica. **Sonido** está apagado al abrir; al activarlo, el ambiente urbano cambia con la altura de la cámara y la lluvia. La tormenta usa relámpagos aislados y truenos con un retardo aproximado por distancia. El modo de movimiento reducido desactiva los destellos y la oscilación sísmica. El GIF no lleva audio.
 - Las micros Red tienen ventanales oscuros de frente, atrás y en ambos costados, visibles en todos los niveles de calidad. Se contrastaron con la [fotografía de Carlos yo del C03 en Av. Vitacura](https://commons.wikimedia.org/wiki/File:Bus_C03_en_avenida_Vitacura,_Las_Condes,_Santiago_20231020.jpg).
 
 ### Sismo fuerte · 27F
 
-Modo visual de 23 segundos, inspirado en el [terremoto del Maule de 2010 (Centro Sismológico Nacional)](https://www.csn.uchile.cl/efemerides-sismicas-terremoto-del-maule-2010/). Frente al sismo suave, las torres oscilan más y durante más tiempo, con pulsos en dos direcciones que se atenúan de forma gradual. La cámara no se sacude; La escena encuadra la avenida automáticamente antes de que empiece el movimiento. No reproduce la duración ni los registros reales, no modela daños y no simula cómo se comportaría un edificio real. Con movimiento reducido no hay balanceo.
+Modo visual de 23 segundos, inspirado en el [terremoto del Maule de 2010 (Centro Sismológico Nacional)](https://www.csn.uchile.cl/efemerides-sismicas-terremoto-del-maule-2010/). Frente al sismo suave, las torres oscilan más y durante más tiempo, con pulsos en dos direcciones que se atenúan de forma gradual. La cámara no se sacude; La escena encuadra la ribera automáticamente antes de que empiece el movimiento. Cada torre de Parque Titanium tiene su propia oscilación y el zócalo común permanece fijo. No reproduce la duración ni los registros reales, no modela daños y no simula cómo se comportaría un edificio real. Con movimiento reducido no hay balanceo.
 
 ### Santiago HD
 
@@ -187,7 +191,7 @@ En cada iteración, toma primero una foto identificable y aproxima su punto de v
 - Pulsa la vista actual (por ejemplo, **Skyline**) para abrir el menú de vistas junto a **Escenas**. Elige **Skyline**, **Aérea**, **Mapocho**, **Nivel calle**, **Cordillera**, **Teleférico**, **Cabinas** o **Paseo ribereño**. **Cinemática** enlaza las vistas; vuelve a tomar control arrastrando.
 - Cambia la hora para ver cómo evoluciona la luz y se encienden oficinas y vehículos. **Reloj en marcha** activa el avance automático. Ajusta bruma, tráfico, clima y calidad en **Controles**. **Nieve** es un escenario opcional: cae y se acumula por etapas en veredas, techos y asfalto; el tránsito deja franjas menos cubiertas. Al cambiar de clima, la cobertura baja gradualmente.
 - Los fenómenos son demostraciones visuales, no pronósticos ni modelos estructurales. El eclipse no aparece cuando el Sol está bajo el horizonte y el sismo no representa daños.
-- **Pausa** detiene el tiempo de la simulación sin bloquear la cámara. **Capturar PNG** descarga la vista sin controles. Para un GIF animado, elige cualquiera de las nueve vistas, abre **Controles → Capturas y más** y pulsa **GIF de esta vista**. Captura un movimiento breve de cámara de unos seis segundos (480 × 270, 36 cuadros). No incluye la interfaz. Puedes cancelar la preparación y la vista previa queda disponible después. Puedes ocultar la interfaz, cambiar entre español e inglés o usar pantalla completa si el navegador la admite.
+- **Pausa** detiene el tiempo de la simulación sin bloquear la cámara. **Capturar PNG** descarga la vista sin controles. Para un GIF animado, elige cualquiera de las nueve vistas, abre **Exportar** (tuerca arriba a la derecha) y pulsa **GIF de esta vista**. Captura un movimiento breve de cámara de unos seis segundos (480 × 270, 36 cuadros). No incluye la interfaz. Puedes cancelar la preparación y la vista previa queda disponible después. Puedes ocultar la interfaz, cambiar entre español e inglés o usar pantalla completa si el navegador la admite.
 - Teclado: **1–7** cambia de vista, **flechas** orbitan, **+ / −** acercan y alejan, **Espacio** pausa y **H** oculta la interfaz. Si el sistema pide movimiento reducido, la simulación empieza en pausa.
 
 ## Proyecto
