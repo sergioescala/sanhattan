@@ -8,6 +8,7 @@ Una maqueta interactiva del distrito financiero de Santiago de Chile entre el r�
 
 Formato: `V-N.AAAA.MM.DD.HH.mm`, en hora local de Santiago (24 h). El sello de la portada identifica la versión que está cargada.
 
+- **V-15.2026.12.06.06.04**: laderas que descienden al valle sin bordes suspendidos y apoyos del teleférico nivelados con el terreno. [Captura 17:40](capturas/V-15.2026.12.06.06.04.jpg) · [Laderas desde Cabinas](capturas/V-15.2026.12.06.06.04-laderas.jpg)
 - **V-14.2026.12.06.05.32**: teleférico con cabinas redondeadas, vidrio panorámico, suspensión solidaria y cubierta curva en Canal San Carlos. [Captura 17:40](capturas/V-14.2026.12.06.05.32.jpg) · [Vista Cabinas](capturas/V-14.2026.12.06.05.32-cabinas.jpg)
 - **V-13.2026.12.06.05.04**: manzanas detrás del skyline, calles conectadas, patios arbolados y una transición más gradual desde los barrios hacia el terreno. [Captura 17:40](capturas/V-13.2026.12.06.05.04.jpg) · [Vista aérea, 12:00](capturas/V-13.2026.12.06.05.04-aerea.jpg)
 - **V-12.2026.12.06.04.32**: cordillera con contrafuertes, cumbres de distintas alturas, quebradas y nieve en laderas altas. [Captura 17:40](capturas/V-12.2026.12.06.04.32.jpg) · [Vista Cordillera, 15:54](capturas/V-12.2026.12.06.04.32-cordillera.jpg)
@@ -25,6 +26,9 @@ Formato: `V-N.AAAA.MM.DD.HH.mm`, en hora local de Santiago (24 h). El sello de l
 
 <details>
 <summary>Comparar capturas del skyline (17:40)</summary>
+
+**V-15.2026.12.06.06.04**  
+![Sanhattan al atardecer en la decimoquinta versión](capturas/V-15.2026.12.06.06.04.jpg)
 
 **V-14.2026.12.06.05.32**  
 ![Sanhattan al atardecer en la decimocuarta versión](capturas/V-14.2026.12.06.05.32.jpg)
@@ -82,6 +86,10 @@ El asfalto, el césped y las veredas tienen un grano sutil que pierde detalle a 
 
 El horizonte tiene contrafuertes bajos y una línea posterior más ancha, con cumbres menos picudas y quebradas que separan las laderas. El blanco se reparte por altura y rugosidad; los flancos que se ven más empinados conservan roca visible. La vista **Cordillera** permite ver la separación de planos detrás de las torres. Es un relieve procedimental de referencia, no elevación topográfica ni posición exacta de cada cumbre. Cambiar el clima sigue controlando la nieve de la ciudad, no la de las cumbres distantes.
 
+### Laderas y apoyos
+
+En **Cabinas** y **Aérea**, los cerros cercanos bajan suavemente al plano urbano, sin puntas cortadas que queden en el aire. En las laderas más inclinadas aparece suelo más claro entre tonos de vegetación seca. Los apoyos del teleférico toman su altura del terreno dibujado, sin mover el cable ni la trayectoria de las cabinas. Se verificaron los contornos de ambas mallas, la separación respecto de los carriles y el contacto de las bases. Es una interpretación del relieve, no un modelo de elevación medido.
+
 ### Cabinas del teleférico
 
 La vista **Cabinas** se acerca al tramo sobre Av. Andrés Bello. El marco claro, las superficies curvas y el acristalamiento oscuro se inspiran en el prototipo mostrado por el MOP. La cabina y su brazo de suspensión se mueven desde el punto de agarre al cable. En **Teleférico** se mantiene el encuadre general y se aprecia la cubierta arqueada de la estación. La separación se volvió a comprobar contra el volumen de los edificios en ambos sentidos; estos valores corresponden a la maqueta y no describen la obra construida.
@@ -103,6 +111,8 @@ Los vehículos frenan según la distancia al vehículo que va delante y al pare 
 A las 18:40 del reloj de la maqueta se puede ver la transición al azul; a las 22:00 la ribera queda más oscura. Los edificios tienen franjas de oficinas con luces de distintas temperaturas y la Gran Torre un remate frío. Los faroles de ribera y avenidas existentes iluminan el pavimento con más contraste. Los destellos del agua dependen de la cámara, la ondulación y las posiciones de dos filas de faroles, con huecos en los cruces: no es un espejo perfecto ni una simulación fotométrica. La geometría, los carriles y el teleférico no cambiaron.
 
 ### Referencias y pauta de iteración
+
+- [Borghal: cerro San Cristóbal desde la Estación Mapocho](https://commons.wikimedia.org/wiki/File:Cerro_San_Crist%C3%B3bal.jpg) (2005), para la transición continua hacia el valle y el contraste entre vegetación y suelo claro. [MOP: registro de los apoyos del Teleférico Bicentenario](https://concesiones.mop.gob.cl/uploads/sites/4/2026/10/Informe-Ejecutivo_Teleferico-Bicentenario-agosto2026.pdf#page=7) (2026), para observar cómo se asientan los pilares en ladera.
 
 - [MOP: fotografía de la primera cabina del Teleférico Bicentenario](https://www.mop.gob.cl/mop-presenta-primera-cabina-para-pasajeros-del-teleferico-bicentenario/) (2025) e [informe de concesiones, fotos de Canal San Carlos](https://concesiones.mop.gob.cl/uploads/sites/4/2026/10/Informe-Ejecutivo_Teleferico-Bicentenario-agosto2026.pdf#page=4) (2026). Se contrastaron la forma y el color de la cabina y el perfil de la cubierta con fotografías, no el estado actual del servicio.
 
