@@ -17,12 +17,13 @@ Las ondas y la espuma del Mapocho se desplazan de oriente a poniente según el [
 - Con **A/B**, guarda el encuadre, luego guarda dos combinaciones de hora y clima. Abre A o B sin mover la cámara.
 - Prueba el **apagón por sectores**, la **crecida del Mapocho**, la **ráfaga de Tobalaba** y la **hora punta** en el paradero Red. El **sismo fuerte · 27F** pasa del movimiento de las torres a una escena ilustrativa de evacuación y respuesta. Estas escenas no representan mediciones, pronósticos ni protocolos oficiales.
 
-![Sanhattan y el menú de Eventos](capturas/V-33.2026.12.07.07.37-eventos.jpg)
+![Respuesta simulada al sismo al pie del Costanera Center](capturas/V-34.2026.12.07.08.05-sismo.jpg)
 
 ## Versiones
 
 Formato: `V-N.AAAA.MM.DD.HH.mm`, en hora local de Santiago (24 h). El botón **Controles** está en la barra inferior, al lado del botón de recorrido **▶/Ⅱ**. El panel abre hacia arriba; la calidad, la versión y Más opciones están dentro de la tuerca **Exportar**.
 
+- **V-34.2026.12.07.08.05**: la respuesta al 27F se concentra al pie del Costanera Center y la crecida rebalsa un tramo bajo hacia la calzada ribereña. [Respuesta a nivel de calle](capturas/V-34.2026.12.07.08.05-sismo.jpg) · [Desborde del Mapocho](capturas/V-34.2026.12.07.08.05-crecida.jpg)
 - **V-33.2026.12.07.07.37**: Clima y Eventos por separado, cámara por evento, fichas de hitos y comparación A/B con encuadre fijo. Se agregan apagón, crecida, ráfaga, hora punta y evacuación secuenciada tras el 27F. [Eventos](capturas/V-33.2026.12.07.07.37-eventos.jpg) · [Apagón](capturas/V-33.2026.12.07.07.37-apagon.jpg) · [Crecida](capturas/V-33.2026.12.07.07.37-crecida.jpg) · [Ráfaga](capturas/V-33.2026.12.07.07.37-rafaga.jpg) · [Hora punta](capturas/V-33.2026.12.07.07.37-paradero.jpg) · [Respuesta al sismo](capturas/V-33.2026.12.07.07.37-sismo.jpg)
 - **V-32.2026.12.06.18.12**: se reutiliza el mapa de sombras hasta que cambia la escena, se dibuja el cielo después de los objetos opacos y solo se envían a WebGL los datos de las partículas activas de lluvia y nieve. [Skyline](capturas/V-32.2026.12.06.18.12-skyline.jpg) · [Nivel calle](capturas/V-32.2026.12.06.18.12-calle.jpg)
 - **V-31.2026.12.06.14.28**: WTC orientado en diagonal en el sector Nueva Tajamar, Parque Titanium separado del Costanera, par de torres azules y referencia de Encomenderos. La vista Sector Tajamar muestra la estación Canal San Carlos entre el Costanera y el WTC. [Skyline](capturas/V-31.2026.12.06.14.28-sky.jpg) · [Sector Tajamar](capturas/V-31.2026.12.06.14.28-tajamar.jpg) · [Estación Tobalaba](capturas/V-31.2026.12.06.14.28-station.jpg)

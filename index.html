@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="sanhattan-version" content="V-33.2026.12.07.07.37">
+<meta name="sanhattan-version" content="V-34.2026.12.07.08.05">
 <meta name="theme-color" content="#111d23">
 <meta name="description" content="Sanhattan en 3D: una maqueta interactiva de Santiago, el Mapocho y la cordillera de los Andes.">
-<title>Sanhattan · Santiago en 3D · V-33.2026.12.07.07.37</title>
+<title>Sanhattan · Santiago en 3D · V-34.2026.12.07.08.05</title>
 <style>
 :root{color-scheme:dark;--cream:#fcf3e8;--muted:#bfccd1;--glass:rgba(15,26,31,.87);--edge:rgba(229,239,243,.22);--accent:#ffd09b;font:14px/1.4 system-ui,sans-serif}*{box-sizing:border-box}body{margin:0;background:#1a262f;color:var(--cream);overflow:hidden}button,input,select{font:inherit}button,select{color:inherit;background:#1d2b31;border:1px solid var(--edge);border-radius:8px;cursor:pointer}button{padding:.53rem .73rem;min-height:35px}button:hover,select:hover{background:#30434b}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}select{padding:.4rem .5rem;max-width:100%}input[type=range]{width:100%;margin:.38rem 0 0;accent-color:var(--accent)}a{color:var(--accent)}canvas{width:100%;height:100%;display:block;touch-action:none}#viewport{position:fixed;inset:0;background:radial-gradient(ellipse at 64% 43%,#886e61,#252d3e 65%,#101922)}.brand,.panel,.views,.footer,.restore,.toast,.fallback{position:fixed;z-index:1}.brand{top:max(24px,env(safe-area-inset-top));left:max(32px,env(safe-area-inset-left));text-shadow:0 2px 24px #111b21,0 2px 3px #10191e}.micro{font-size:.68rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--accent)}h1{font-size:clamp(2.5rem,6.4vw,6.3rem);line-height:.91;letter-spacing:-.08em;margin:.28rem 0 .25rem;font-weight:750}.build-version{display:inline-block;font:650 .67rem/1.2 ui-monospace,monospace;letter-spacing:.04em;margin-left:.48rem;border:1px solid #f3dbc265;border-radius:4px;padding:.19rem .3rem;background:#14222ccc;color:#ffe1c5;vertical-align:.07em}.brand p{margin:.55rem 0;color:#fff3e8;font-size:clamp(.78rem,1.3vw,1rem);letter-spacing:.025em}.panel,.views,.footer,.restore,.toast,.fallback{border:1px solid var(--edge);box-shadow:0 7px 35px #070d174d;background:var(--glass);backdrop-filter:blur(14px);border-radius:14px}.panel{width:250px;right:max(20px,env(safe-area-inset-right));top:max(20px,env(safe-area-inset-top));max-height:calc(100dvh - 145px);overflow:auto}.panel summary{padding:12px 13px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;list-style:none;font-weight:650}.panel summary::-webkit-details-marker{display:none}.panel summary::after{content:"+";color:var(--accent)}.panel[open] summary::after{content:"−"}.panel .inner{border-top:1px solid var(--edge);padding:4px 13px 13px}.field{display:block;margin-top:9px}.split{display:flex;justify-content:space-between;gap:6px;align-items:center}.split output,.time,.fps{font:600 .78rem ui-monospace,monospace;color:var(--accent);font-variant-numeric:tabular-nums}.radio{display:grid;grid-template-columns:1fr 1fr;gap:7px}.radio label{display:grid;gap:4px;color:var(--muted);font-size:.82rem}.actions{display:flex;flex-wrap:wrap;gap:5px;margin-top:11px}.actions button{flex:auto;font-size:.8rem}.views{bottom:max(26px,env(safe-area-inset-bottom));left:50%;translate:-50% 0;display:flex;align-items:center;gap:6px;padding:6px;max-width:calc(100% - 22px);white-space:nowrap}.views button{background:transparent}.views button[aria-pressed=true]{background:#42382e}.views select{max-width:44vw}.footer{bottom:max(26px,env(safe-area-inset-bottom));left:max(25px,env(safe-area-inset-left));padding:.5rem .72rem;color:var(--muted);font-size:.73rem}.footer .fps{margin-left:.5rem;color:#d2e7eb}.restore{right:20px;top:20px;padding:9px 13px}.toast{bottom:85px;left:50%;translate:-50% 0;padding:8px 13px;text-align:center}.fallback{top:50%;left:50%;translate:-50% -50%;padding:1.5rem;width:min(25rem,90vw);text-align:center}.fallback strong{display:block;margin-bottom:.5rem}.label{position:fixed;z-index:0;pointer-events:none;font-size:.73rem;font-weight:600;padding:.3rem .48rem;border-radius:5px;background:#111c2bde;color:#fff3de;white-space:nowrap;border:1px solid #ffffff55;translate:-50% -100%}.label:after{content:"";position:absolute;left:50%;top:100%;height:var(--leader,13px);width:1px;background:#e8e6db99}.label[hidden],[hidden]{display:none!important}.mini{color:var(--muted);font-size:.74rem;margin:.65rem 0 0}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media(max-width:840px){.footer{display:none}}@media(max-width:620px){.brand{left:15px;top:max(16px,env(safe-area-inset-top))}.brand p{margin:.4rem 0}.panel{right:10px;top:103px;width:min(235px,calc(100vw - 20px));max-height:calc(100dvh - 184px)}.views{bottom:max(12px,env(safe-area-inset-bottom));font-size:.77rem}.views button{padding:.45rem .5rem}.label{font-size:.62rem}}@media(max-height:515px){.panel{top:10px;max-height:calc(100dvh - 75px)}.brand{top:10px;left:13px}h1{font-size:2.4rem}}
 
@@ -264,7 +264,7 @@ body:has(#weatherMenu[open],#eventsMenu[open],#compareMenu[open],#viewMenu[open]
 <details id="exportGear" class="gear"><summary><span class="gear-mark" aria-hidden="true">⚙</span><span class="sr" data-i="exportMenu">Exportar</span></summary>
 <div class="gear-body"><div class="group-title" data-i="exportMenu">Exportar</div><div class="actions"><button id="gif" data-i="gif">GIF de esta vista</button><button id="shot" data-i="shot">Capturar PNG</button></div><div id="gif-build" class="mini" role="status" hidden><span id="gif-status"></span> <button hidden id="gif-cancel" type="button" data-i="cancel">Cancelar</button></div>
 <details class="controlGroup" id="exportsGroup"><summary data-i="exportsMenu">Más opciones</summary><div class="body"><label class="field"><span data-i="quality">Calidad</span><select id="quality"><option value="auto" data-i="auto">Adaptativa</option><option value="low" data-i="low">Baja</option><option value="med" data-i="med">Media</option><option value="high" data-i="high">Alta</option></select></label><div class="actions"><button id="pause" aria-pressed="false" data-i="pause">Pausar simulación</button><button id="full" data-i="full">Pantalla completa</button><button id="reset" data-i="reset">Restablecer</button><button id="hide" data-i="hide">Ocultar interfaz</button><button id="language" aria-label="Change language">EN</button></div><p class="mini" data-i="hint">Arrastra para orbitar. Rueda o pellizca para acercarte. Shift + arrastre para desplazar.</p></div></details>
-<div class="build-info"><span data-i="buildInfo">Versión</span><span class="build-version">V-33.2026.12.07.07.37</span></div></div>
+<div class="build-info"><span data-i="buildInfo">Versión</span><span class="build-version">V-34.2026.12.07.08.05</span></div></div>
 </details>
 </div>
 <div class="views hud">
@@ -337,8 +337,8 @@ body:has(#weatherMenu[open],#eventsMenu[open],#compareMenu[open],#viewMenu[open]
 const el=id=>document.getElementById(id);
 const translations={
 eventsMenu:['Eventos','Events'],eventView:['Cámara del evento','Event camera'],eventHere:['Desde aquí','From here'],eventGuided:['Vista recomendada','Recommended view'],
-blackout:['Apagón por sectores','Rolling blackout'],flood:['Crecida del Mapocho','Mapocho river rise'],windEvent:['Ráfaga en Tobalaba','Tobalaba wind gust'],rushEvent:['Hora punta en Tobalaba','Tobalaba rush hour'],
-responsePhase:['27F · evacuación y respuesta de emergencia','27F · evacuation and emergency response'],
+blackout:['Apagón por sectores','Rolling blackout'],flood:['Crecida del Mapocho','Mapocho river rise'],floodStreet:['Desborde · agua sobre la calzada','Overflow · water covering the road'],windEvent:['Ráfaga en Tobalaba','Tobalaba wind gust'],rushEvent:['Hora punta en Tobalaba','Tobalaba rush hour'],
+responsePhase:['27F · respuesta al pie del Costanera','27F · response at Costanera street level'],
 landmarkNear:['Acercarme','Get closer'],landmarkBack:['Volver a mi encuadre','Back to my framing'],landmarkGeneric:['Hito de la maqueta de Sanhattan.','Landmark in the Sanhattan model.'],
 compareMenu:['A/B','A/B'],compareFrame:['Guardar encuadre','Save framing'],compareSaved:['Encuadre guardado','Framing saved'],compareHint:['Guarda un encuadre. Cambia la hora o el clima y guarda A y B para compararlos desde el mismo lugar.','Save a framing. Change the time or weather and save A and B to compare both from the same spot.'],saveA:['Guardar A','Save A'],saveB:['Guardar B','Save B'],
 
@@ -654,6 +654,18 @@ for(const side of [-1,1]){
 const cityLightClock={value:0};
 const blackoutClock={value:-1},floodStrength={value:0},floodDrift={value:0};
 const riverRestY=-2.8, floodMaxRise=2.54;
+const spillFlow={value:0},spillCenter=-112;
+// Same profiles on the CPU and GLSL so gauges and optional traffic response
+// agree with the water surface. Cars remain on their routes.
+function spillBankProfile(x){return 1-sm(23,74,Math.abs(x-spillCenter));}
+function floodLaneDepth(x,z){
+ const width=spillFlow.value;if(width<=.001)return 0;
+ const lateral=z-riverZ(x)-riverHalf(x),along=Math.abs(x-spillCenter+8*width);
+ const reach=mix(9,28.1,width)*(1-.31*sm(26,63,along));
+ if(lateral<13||lateral>reach||along>mix(14,70,width))return 0;
+ const y=mix(.385,.217,sm(13.5,28.1,lateral))-.16*(1-width);
+ return Math.max(0,y-.09);
+}
 const powerGridGLSL=`uniform float blackoutClock;
  float cityPower(vec2 p){
   if(blackoutClock<0.||blackoutClock>=1.)return 1.;
@@ -678,6 +690,8 @@ function updateCityNatureEvent(key,elapsed=0,duration=20){
  floodStrength.value=amount;
  floodDrift.value=key==='flood'?18*Math.sin(PI*q)**2:0;
  riverSurface.position.y=floodMaxRise*amount;
+ spillFlow.value=key==='flood'?sm(.90,.995,amount)*(1-.14*sm(.75,.91,q)):0;
+ spillSurface.visible=spillFlow.value>.002;
  crownGlow.emissiveIntensity=.02+1.07*sm(18.62,19.03,cityLightClock.value)*cityPowerLevel(-104,47);
 }
 const lightSeed=(a,b)=>{const h=Math.sin(a*32.89+b*18.19)*15973.137;return h-Math.floor(h);};
@@ -694,7 +708,16 @@ const riverLanterns=new T.DataTexture(riverLanternData,40,2,T.RGBAFormat,T.Float
 const mapochoCurrent=4.4;
 const waterMat=new T.ShaderMaterial({
 uniforms:{sec,skyTop,skyLine,night,sunDir,wet,cityLightClock,eclipseAmount,blackoutClock,floodStrength,floodDrift,riverLanterns:{value:riverLanterns},fogColor:{value:scene.fog.color},fogDensity:{value:scene.fog.density}},
-vertexShader:`varying vec3 wp;void main(){wp=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(wp,1.);}`,
+vertexShader:`varying vec3 wp;uniform float floodStrength;
+ void main(){
+  wp=(modelMatrix*vec4(position,1.)).xyz;
+  float x=wp.x,center=-78.+30.*sin((x+165.)/370.)+x*.045;
+  float width=25.+4.*cos(x/190.)+3.*sin(x/80.);
+  float margin=smoothstep(-.28,1.,(wp.z-center)/width);
+  float sector=1.-smoothstep(23.,74.,abs(x-(${spillCenter.toFixed(1)})));
+  wp.y+=.88*sector*margin*smoothstep(.69,1.,floodStrength);
+  gl_Position=projectionMatrix*viewMatrix*vec4(wp,1.);
+ }`,
 fragmentShader:`varying vec3 wp;uniform vec3 skyTop,skyLine,sunDir,fogColor;uniform float sec,night,wet,fogDensity,floodStrength,floodDrift;uniform sampler2D riverLanterns;
 ${lampLevelGLSL}
 float rZ(float x){return -78.+30.*sin((x+165.)/370.)+x*.045;}
@@ -767,7 +790,54 @@ gl_FragColor=vec4(col,1.);
 #include <tonemapping_fragment>
 #include <colorspace_fragment>
 }`});
-const riverSurface=terrainStrips(-2200,2200,125,riverRestY,x=>riverZ(x)-riverHalf(x)-3,x=>riverZ(x)+riverHalf(x)+3,waterMat);
+const riverSurface=terrainStrips(-2200,2200,248,riverRestY,x=>riverZ(x)-riverHalf(x)-3,x=>riverZ(x)+riverHalf(x)+3,waterMat);
+// Build a close follower of the local river bank and road: +5.5 is
+// the modeled crest, +13 is the road edge (28 - 15), y=.09 is asphalt.
+const spillGeometry=(()=>{
+ const p=[],uv=[],idx=[],rows=17,cols=36;
+ for(let j=0;j<=rows;j++){
+  const d=2.7+j/rows*26.0;
+  for(let i=0;i<=cols;i++){
+   const x=spillCenter+(i/cols*2-1)*77;
+   const z=riverZ(x)+riverHalf(x)+d;
+   const peak=d<=5.5?mix(.617,.642,sm(2.7,5.5,d)):d<13.5?mix(.642,.385,sm(5.5,13.5,d)):mix(.385,.217,sm(13.5,28.1,d));
+   p.push(x,peak,z);uv.push(x,d);
+   if(i&&j){const k=j*(cols+1)+i;idx.push(k-cols-2,k-1,k-cols-1,k-cols-1,k-1,k);}
+  }
+ }
+ return geometry(p,uv,idx);
+})();
+const spillMaterial=new T.ShaderMaterial({
+ transparent:true,depthWrite:false,side:T.DoubleSide,
+ uniforms:{sec,spillFlow,night,fogColor:{value:scene.fog.color},fogDensity:waterMat.uniforms.fogDensity},
+ vertexShader:`varying vec2 spillUV;varying vec3 wp;uniform float spillFlow;
+ void main(){spillUV=uv;wp=position;
+ wp.y-=.16*(1.-spillFlow)*smoothstep(4.9,13.5,spillUV.y);
+ gl_Position=projectionMatrix*viewMatrix*vec4(wp,1.);}`,
+ fragmentShader:`varying vec2 spillUV;varying vec3 wp;uniform vec3 fogColor;
+ uniform float spillFlow,sec,night,fogDensity;
+ void main(){
+  float along=abs(spillUV.x-(${spillCenter.toFixed(1)})+8.*spillFlow);
+  float lengthwise=mix(14.,70.,spillFlow);
+  float edge=mix(9.,28.1,spillFlow)*(1.-.31*smoothstep(26.,63.,along));
+  edge+=.39*sin(spillUV.x*.19)+.26*sin(spillUV.x*.47);
+  float foot=smoothstep(0.,1.25,edge-spillUV.y)*(1.-smoothstep(lengthwise-9.,lengthwise,along));
+  if(foot<.012)discard;
+  float stream=sin(spillUV.x*.32+spillUV.y*.75-sec*3.90)*sin(spillUV.x*.64-spillUV.y*.27+sec*.69);
+  float lip=(1.-smoothstep(.04,2.0,abs(spillUV.y-5.5))),breakers=smoothstep(.63,.92,stream)*(.24+.76*lip);
+  float rim=(1.-smoothstep(.1,.78,abs(edge-spillUV.y)))*.19;
+  float fresnel=pow(1.-abs(normalize(cameraPosition-wp).y),3.);
+  vec3 water=mix(vec3(.13,.095,.052),vec3(.32,.28,.19),.32+fresnel*.39+stream*.08);
+  water+=vec3(.32,.28,.20)*(breakers+rim);
+  float d=length(wp-cameraPosition);
+  water=mix(water*(1.-.78*night),fogColor,1.-exp(-pow(d*fogDensity,2.)));
+  gl_FragColor=vec4(water,foot*(.67+.17*lip)*smoothstep(0.,.21,spillFlow));
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>
+ }`
+});
+const spillSurface=mesh(spillGeometry,spillMaterial);
+spillSurface.visible=false;
 // Fixed water-level markings on two bank faces. They are visible before,
 // during and after the rise so the camera has an unchanging reference.
 const gaugeVertices=[],gaugeColors=[],gaugeIndex=[];
@@ -2853,7 +2923,14 @@ function updateFleet(dt,t,density,detail){
     }
    }
    const comfortable=Math.sqrt(2*2.3*Math.max(0,gap-.58));
-   const target=Math.min(v.cruise,comfortable,Math.max(0,(gap-.51)*1.35));
+   // Slow traffic shortly before it reaches the shallow water. Keep lane
+   // order, signals and normal stopping-distance constraints intact.
+   let floodCap=Infinity;
+   if(spillFlow.value>.04&&!cross&&ri===0){
+    const d=Math.max(floodLaneDepth(v.p,roadZ(v.p,ri)+offset),floodLaneDepth(v.p+dir*10,roadZ(v.p+dir*10,ri)+offset));
+    if(d>.025)floodCap=mix(6,2.8,sm(.025,.28,d));
+   }
+   const target=Math.min(v.cruise,floodCap,comfortable,Math.max(0,(gap-.51)*1.35));
    v.vel=mix(v.vel,target,1-Math.exp(-dt*(target<v.vel?7.2:2.2)));
    const step=Math.min(v.vel*dt,Math.max(0,gap-.42));
    const p0=v.p;
@@ -3535,7 +3612,7 @@ function setPhenomenon(kind){
 }
 function progressPhenomenon(dt){
  const ph=state.phenomenon;
- if(ph==='eclipse'||(isQuake(ph)&&(!quakeGuided||!fly)))state.eventTime+=dt;
+ if(ph==='eclipse'||(isQuake(ph)&&(!quakeGuided||!fly||activeCityEvent?.cut)))state.eventTime+=dt;
  const t=state.eventTime, q=clamp(t/23.5,0,1);
  if(ph==='eclipse'){
    const edge=sm(0,.07,q)*(1-sm(.92,1,q)),align=1-Math.abs(2*q-1);
@@ -3643,59 +3720,16 @@ function updateStationGust(t,duration){
 // a pedestrian group or the through lane. The painted point is event-only.
 const evacuation=new T.Group();scene.add(evacuation);evacuation.visible=false;
 function evacuationLocation(){
- const keep=(x,z)=>landUseAt(x,z)===''&&!parcels.some(q=>insideLot(q,x,z,1.4))&&!trunks.some(q=>Math.abs(q[0]-x)<1.6&&Math.abs(q[2]-z)<1.6);
- for(const x of [248,242,255,232,262,220,273,-110,-124,-143]){
-  for(const depth of [55,66,77,87,98,111,123]){
-   const z=lowerPark(x,depth);let ok=true;
-   for(let a=-39;a<=27&&ok;a+=2)for(let b=-13;b<=14;b+=2)if(!keep(x+a,z+b)){ok=false;break;}
-   if(ok)return {x,z};
-  }
- }
- // The same narrow apron remains off all traffic lanes if detailed foliage
- // makes the full rectangle unavailable. Re-test shorter bounds.
- for(let x=192;x<=267;x+=3)for(let depth=49;depth<=153;depth+=3){
-  const z=lowerPark(x,depth);let ok=true;
-  for(let a=-30;a<=23&&ok;a+=2)for(let b=-10;b<=12;b+=2)if(!keep(x+a,z+b)){ok=false;break;}
-  if(ok)return {x,z,compact:true};
- }
- return null;
+ // Simulated forecourt beside Costanera Center and the Canal San Carlos station.
+ return {x:-23,z:108};
 }
 const evacuationSite=evacuationLocation();
 const responseCars=[], assemblyPeople=[];
 let rescueHelicopter=null, rescueRotor=null,rescueTail=null;
 function makeEvacuation(site){
- const {x,z,compact}=site,routeStart=compact?-28:-37;
+ const {x,z}=site,routeStart=17.2;
  evacuation.position.set(x,.04,z);
- const apron=M('#717978',{roughness:.88}),mark=M('#eeeccd',{roughness:.72}),green=M('#547c62',{roughness:.79}),rubber=M('#202729',{roughness:.94});
- box(apron,(routeStart+21)*.5,.006,7.6,21-routeStart,.10,6,evacuation);
- box(green,11.2,.012,-3.7,17.6,.108,13,evacuation);
- // The pavilion is part of the park; only the exercise overlays are event-only.
- // Three walking lanes start inside and go through the actual east opening.
- const origin=group(x-18,z-5.9,.04),masonry=M('#9f9d8d',{roughness:.91}),sunshade=M('#354b4b',{roughness:.81}),frame=M('#596164',{roughness:.79});
- box(apron,0,.06,0,14.8,.12,10.8,origin);
- box(masonry,-7.10,2.00,0,.53,4.0,10.7,origin,true);
- for(const edge of [-1,1]){
-  box(masonry,0,2.0,edge*5.08,14.7,4.0,.49,origin,true);
-  box(frame,7.05,1.65,edge*4.72,.36,3.30,1.56,origin,true);
- }
- box(masonry,7.1,3.43,0,.41,.82,10.45,origin,true);
- box(sunshade,.05,3.96,0,15.5,.27,11.2,origin,true);
- for(const a of [-4.0,4.0])box(frame,7.14,1.44,a,.14,2.85,.15,origin);
- box(apron,13.5,.046,0,13.6,.092,7.80,origin);
- // One idle draw for the opaque shade/masonry surfaces, keeping their colours.
- const pavilionParts=origin.children.filter(o=>o.geometry===B);
- const pavilionBatch=new T.InstancedMesh(B,M('#ffffff',{roughness:.88}),pavilionParts.length);
- pavilionBatch.castShadow=true;pavilionBatch.receiveShadow=true;
- for(const [i,o] of pavilionParts.entries()){
-  o.updateMatrix();pavilionBatch.setMatrixAt(i,o.matrix);pavilionBatch.setColorAt(i,o.material.color);
-  origin.remove(o);
- }
- pavilionBatch.computeBoundingSphere();origin.add(pavilionBatch);
- const fascia=document.createElement('canvas');fascia.width=512;fascia.height=88;
- const fc=fascia.getContext('2d');fc.fillStyle='#283c3c';fc.fillRect(0,0,512,88);
- fc.fillStyle='#e9e5d6';fc.font='680 40px system-ui';fc.textAlign='center';fc.fillText('CENTRO VECINAL',256,58);
- const fasciaMap=new T.CanvasTexture(fascia);fasciaMap.colorSpace=T.SRGBColorSpace;
- const title=mesh(new T.PlaneGeometry(4.7,.81),M('#ffffff',{map:fasciaMap,roughness:.8}),7.33,3.43,0,1,1,1,origin);title.rotation.y=PI*.5;
+ const mark=M('#eeeccd',{roughness:.72}),rubber=M('#202729',{roughness:.94});
  for(const side of [-1,1]){
   box(mark,11.2,.073,-3.7+side*6.3,17.7,.025,.15,evacuation);
   box(mark,11.2+side*8.8,.073,-3.7,.15,.025,12.7,evacuation);
@@ -3703,7 +3737,7 @@ function makeEvacuation(site){
  const board=document.createElement('canvas');board.width=768;board.height=384;const c=board.getContext('2d');
  c.fillStyle='#24513d';c.fillRect(0,0,768,384);c.strokeStyle='#e9f0dd';c.lineWidth=9;c.strokeRect(12,12,744,360);
  c.fillStyle='#f1f3e3';c.font='750 51px sans-serif';c.textAlign='center';c.fillText('PUNTO DE ENCUENTRO',384,72);
- c.font='650 38px sans-serif';c.fillText('SIMULACIÓN',384,318);
+ c.font='650 34px sans-serif';c.fillText('COSTANERA · SIMULACIÓN',384,318);
  for(const dx of [-79,0,79]){
   c.beginPath();c.arc(384+dx,153,15,0,TAU);c.fill();
   c.fillRect(369+dx,177,30,52);c.fillRect(369+dx,220,12,31);c.fillRect(387+dx,220,12,31);
@@ -3737,7 +3771,7 @@ function makeEvacuation(site){
   if(i===2)for(const side of [-1,1])box(gustStainless,side*w*.15,h*1.30,-d*.17,.075,.085,d*.53,v);
   const lampMat=new T.MeshBasicMaterial({color:i===0?'#35657b':'#743832'});
   box(lampMat,0,h*(i?1.29:1.13),d*.06,w*.66,.18,.32,v);
-  responseCars.push({g:v,material:lampMat,type:name,delay:[27,31,35][i],from:routeStart,dest:[15,7,-3][i],z:7.6});
+  responseCars.push({g:v,material:lampMat,type:name,delay:[27,31,35][i],from:routeStart,dest:[-7,2,11][i],z:6.3});
  }
  const shirts=['#efbe7c','#b1c6a3','#c16d5f','#668eb0','#dddfd7','#616774'].map(c=>M(c)), skin=M('#ba8e71'),dark=M('#343a40');
  for(let i=0;i<18;i++){
@@ -3746,7 +3780,7 @@ function makeEvacuation(site){
   mesh(icoLite,skin,0,1.55,0,.16,.22,.163,p);
   const feet=[-1,1].map(side=>box(dark,side*.106,.37,0,.118,.65,.14,p));
   const hands=[-1,1].map(side=>box(shirts[i%shirts.length],side*.225,.99,.018,.096,.45,.09,p));
-  assemblyPeople.push({g:p,feet,hands,delay:23+(i%5)*.32+Math.floor(i/6)*.20,sourceX:-22+(i%6)*1.25,sourceZ:-8.3+Math.floor(i/6)*2.4,targetX:4.4+(i%6)*1.48,targetZ:-8.3+Math.floor(i/6)*2.4});
+  assemblyPeople.push({g:p,feet,hands,delay:23+(i%5)*.32+Math.floor(i/6)*.20,sourceX:-21+(i%6)*.80,sourceZ:-8.3+Math.floor(i/6)*2.4,targetX:4.4+(i%6)*1.48,targetZ:-8.3+Math.floor(i/6)*2.4});
  }
  rescueHelicopter=heliFlight.clone(true);rescueHelicopter.visible=false;scene.add(rescueHelicopter);
  rescueRotor=rescueHelicopter.children[heliFlight.children.indexOf(mainRotorGroup)];
@@ -3768,7 +3802,7 @@ function updateEvacuation(t,duration){
  for(const v of responseCars){
   const a=clamp((t-v.delay)/5.8,0,1);v.g.visible=t>=v.delay;
   v.g.position.set(mix(v.from,v.dest,reduced?1:sm(0,1,a)),.04,v.z);
-  v.g.rotation.y=PI*.5;
+  v.g.rotation.y=-PI*.5;
   const q=(t-v.delay)%1.02,visiblePulse=!reduced&&q>.26&&q<.76;
   v.material.color.set(visiblePulse?(v.type==='police'?'#39aeef':'#ef644d'):(v.type==='police'?'#365a6d':'#743832'));
  }
@@ -3777,7 +3811,7 @@ function updateEvacuation(t,duration){
  rescueHelicopter.visible=t>=39&&(!reduced||t<duration);
  if(rescueHelicopter.visible){
   const {x,z}=evacuationSite,v=reduced?.63:u;
-  rescueHelicopter.position.set(x-99+202*v,41+4*Math.sin(v*PI),z+26+6*Math.sin(v*PI));
+  rescueHelicopter.position.set(x-18+24*v,31+4*Math.sin(v*PI),z+14-4*Math.sin(v*PI));
   rescueHelicopter.rotation.set(0,PI/2,reduced?0:.05*Math.sin(v*TAU));
   if(!reduced){rescueRotor.rotation.y=t*10.9;rescueTail.rotation.x=t*14.2;}
  }
@@ -3873,6 +3907,9 @@ function updateLabels(){
  const focusRank=l=>l.name.startsWith('Estación Tobalaba')?0:l.name.startsWith('World Trade')?1:l.name.startsWith("Wendy's")?2:l.preset==='tajamar'?3:4;
  const activeLabels=zoomDistrict?[...labels].sort((a,b)=>focusRank(a)-focusRank(b)):labels;
  for(const l of activeLabels){
+  const active=activeCityEvent;
+  if(active?.guided&&active.key==='quake27f'&&active.cut&&!['Costanera Center','Gran Torre Santiago','Estación Tobalaba · Canal San Carlos'].includes(l.name)){l.el.hidden=true;continue;}
+  if(active?.guided&&active.key==='flood'&&!['Río Mapocho','Costanera Center'].includes(l.name)){l.el.hidden=true;continue;}
   const cornerDetail=l.name.startsWith("Wendy's")||l.name==='Edificio CCU'||l.name==='Hotel DoubleTree';
   if(!show||(cornerDetail&&selected.value!=='tajamar'&&selected.value!=='air')){l.el.hidden=true;continue;}
   projection.copy(l.at).project(camera);
@@ -3915,6 +3952,8 @@ function rain(t,cam=camera){
  const position=rainGeo.attributes.position;
  position.clearUpdateRanges();position.addUpdateRange(0,n*6);position.needsUpdate=true;
 }
+const V34_RESPONSE_CAMERA={eye:[12,20,145],look:[-40,13,103],fov:62};
+const V34_FLOOD_CAMERA={eye:[-222,38,-115],look:[-87,2,-24],fov:52};
 const cityEvents={
  sunset:{duration:30,label:'sunsetRun'}, 
  eclipse:{duration:24,label:'eclipse'}, 
@@ -3936,11 +3975,17 @@ function restorePose(pose){
  camera.fov=pose.fov;camera.zoom=pose.zoom;camera.updateProjectionMatrix();
  ctr.maxPolarAngle=pose.polar;camera.lookAt(ctr.target);camera.updateMatrixWorld(true);
 }
-function directCityCamera(key,spec=null){
+function directCityCamera(key,spec=null,seconds=0){
  if(spec){const {eye,look,fov}=spec;
   const p=poseNow();p.pos.set(...eye);p.target.set(...look);p.fov=fov;p.polar=.965*PI;
-  if(innerWidth<innerHeight&&key!=='wind')p.fov*=1.10;
-  eventPoseLocked=true;restorePose(p);return;
+  if(innerWidth<innerHeight&&key!=='wind'){
+   p.fov*=1.10;
+   if(key==='response'){p.pos.set(19,23,155);p.target.set(-24,10,107);p.fov=67;}
+  }
+  eventPoseLocked=true;
+  if(seconds&&!reducedEvent.matches){fly={start:camera.position.clone(),from:ctr.target.clone(),pos:p.pos,target:p.target,fov:camera.fov,wantFov:p.fov,k:0,duration:seconds};}
+  else restorePose(p);
+  return;
  }
  gotoView(key,reducedEvent.matches);
 }
@@ -3980,7 +4025,7 @@ function beginCityEvent(key){
  else if(key==='flight')startRooftopFlight(guided);
  else{
   if(key==='blackout'){syncSunsetTime(21.1);if(guided)directCityCamera('sky');}
-  if(key==='flood'&&guided)directCityCamera('flood',{eye:[-330,17,-130],look:[40,2,-90],fov:48});
+  if(key==='flood'&&guided)directCityCamera('flood',V34_FLOOD_CAMERA);
   if(key==='wind'&&guided)directCityCamera('wind',{eye:[-15,19,1],look:[-26,9,65],fov:49});
   if(key==='rush'&&guided)directCityCamera('busstop');
  }
@@ -3991,10 +4036,10 @@ function beginCityEvent(key){
 }
 function advanceCityEvent(dt){
  const item=activeCityEvent;if(!item)return;
- if(!(item.guided&&fly))item.t+=dt;
- if(item.key==='quake27f'&&item.guided&&!item.cut&&state.eventTime>=23.05&&typeof evacuationSite!=='undefined'&&evacuationSite){
-  item.cut=true;const {x,z}=evacuationSite;
-  directCityCamera('response',{eye:[x-42,26,z-63],look:[x+4,13,z+3],fov:59});
+ if(!(item.guided&&fly&&!item.cut))item.t+=dt;
+ if(item.key==='quake27f'&&item.guided&&!item.cut&&state.eventTime>=22.65&&typeof evacuationSite!=='undefined'&&evacuationSite){
+  item.cut=true;
+  directCityCamera('response',V34_RESPONSE_CAMERA,2.35);
  }
  if(item.t>=cityEvents[item.key].duration)finishCityEvent(item.key==='sunset');
 }
@@ -4005,7 +4050,7 @@ function driveCityEvent(){
  if((key==='wind'||key==='quake27f')&&typeof updateCityMotionEvent==='function')updateCityMotionEvent(key==='quake27f'?'quake':key,key==='quake27f'?state.eventTime:t,duration);
  if(key==='rush'&&typeof updateRushEvent==='function')updateRushEvent(true,t,duration);
  if(key==='eclipse'||key==='quake27f'||key==='sunset')return;
- const n=el('phenomenon-status'),i=cityEvents[key].label;
+ const n=el('phenomenon-status'),i=key==='flood'&&typeof floodLaneDepth==='function'&&floodLaneDepth(spillCenter,roadZ(spillCenter,0)-8)>.02?'floodStreet':cityEvents[key].label;
  const value=translations[i][lang];if(n.textContent!==value)n.textContent=value;
  n.hidden=false;
 }
@@ -4450,7 +4495,7 @@ gotoView('sky',true);
 applyAtmosphere(1);
 togglePause(state.paused);
 el('fallback').hidden=true;
-if(new URLSearchParams(location.search).has('diagnostics'))Object.defineProperty(window,'sceneMetrics',{get:()=>({fps:reportedFPS,drawCalls:renderer.info.render.calls,activeInstances:movables.reduce((n,o)=>n+o.count,0),triangles:renderer.info.render.triangles,hour:state.clock,lunarDirection:lunarDir.value.toArray(),lunarScreen:camera.position.clone().addScaledVector(lunarDir.value,900).project(camera).toArray(),lunarNight:night.value,roofBeacons:roofBeacons.length,approvedDistrict:{park:[parkSite.x,parkSite.z],parkToGran:Math.hypot(parkSite.x-gran.position.x,parkSite.z-gran.position.z),wtc:[wtcSite.x,wtcSite.z,wtcSite.a],pair:vitacuraPair.map(i=>i?.name||null),wendys:!!wendysCorner,ccu:!!tajamarCcu,hotel:!!tajamarHotel,station:stationAnchor.slice(),parcelClearance:()=>{const filter=q=>['World Trade Center Santiago','Parque Titanium y zócalo','Torre de la Costanera','Torre de Vitacura','Edificio CCU','Hotel DoubleTree',"Wendy's · Encomenderos 300"].includes(q.tag);return parcels.filter(filter).flatMap(q=>parcels.filter(p=>p!==q&&overlapLot(p,q,0)).map(p=>[q.tag,p.tag]));}},mapochoVelocityX:-mapochoCurrent,roofGlow:Math.max(...beaconPhases.map(b=>b.halo.opacity)),quality:state.qualityActual,time:state.real,vehicles:fleet.filter(v=>v.threshold<=state.density).length,local:Array.from(camera.position),view:selected.value,haze:scene.fog.density,rain:rainFx.visible,rainStreaks:rainFx.visible?rainGeo.drawRange.count/2:0,stormFlash,stormStrikes:strikeCount,lastThunderDelay,audio:{on:soundWanted,state:citySound?.ctx.state||'idle',road:citySound?.rolling.gain.value||0,rain:citySound?.wash.gain.value||0,pass:citySound?.pass.gain.value||0,engine:citySound?.engine.gain.value||0,siren:citySound?.siren.gain.value||0,sirenType:citySound?.sirenType||null,master:citySound?.master.gain.value||0},response:responders.map(v=>({type:v.response,lane:lanes.indexOf(v.lane),p:v.p,active:!state.paused&&responseActive(v,state.real),visible:v.threshold<=state.density})),vitacura:{tiles:vitacuraSet.tiles,entries:vitacuraPortals.length,walkingInterval:[vitacuraSet.walk0,vitacuraSet.walk1]},rushHour:{active:rushBoarding.active,phase:rushBoarding.phase,queued:rushBoarding.queued,alighting:rushBoarding.leaving,busP:rushBoarding.actor?.p??null,doors:rushBoarding.actor?.dwell||0},redStops:redStops.map(a=>({road:roadName[a.L.ri],x:a.x,dir:a.L.dir,phase:a.active?.dwell||0,shown:!!a.active,served:a.served,velocity:a.active?.vel||0,dock:a.active?.dock||0})),flights:{heliPhase,heliElapsed,heliVisible:heliFlight.visible,passenger:passengerPlanes.filter(p=>p.visible).length,pad:padWorld.toArray()},nature:{blackout:blackoutClock.value,flood:floodStrength.value,waterY:riverRestY+riverSurface.position.y},parkPedestrians:parkPedN,parkCyclists:parkBikeN,phenomenon:state.phenomenon,phenomenonTime:state.eventTime,eclipse:eclipseAmount.value,sway:state.sway,cable:cabinTotal,cableFootings:supportGrounds.length,pasarelaClearance:walkwayClear,lots:parcels.length,roadConflicts:()=>verifyRegisteredLots(),laneConflicts:()=>auditVehiclePaths(),suburbLots:suburbPlans.length,suburbRoads:suburbRoads.length,urbanFrontages:fronts.length,urbanFurniture:cityBenches.length+cityTreePits.length+cityBollards.length,snow:snowFx.visible,snowCover:snowCover.value,shadows:renderer.shadowMap.enabled})});
+if(new URLSearchParams(location.search).has('diagnostics'))Object.defineProperty(window,'sceneMetrics',{get:()=>({fps:reportedFPS,drawCalls:renderer.info.render.calls,activeInstances:movables.reduce((n,o)=>n+o.count,0),triangles:renderer.info.render.triangles,hour:state.clock,lunarDirection:lunarDir.value.toArray(),lunarScreen:camera.position.clone().addScaledVector(lunarDir.value,900).project(camera).toArray(),lunarNight:night.value,roofBeacons:roofBeacons.length,approvedDistrict:{park:[parkSite.x,parkSite.z],parkToGran:Math.hypot(parkSite.x-gran.position.x,parkSite.z-gran.position.z),wtc:[wtcSite.x,wtcSite.z,wtcSite.a],pair:vitacuraPair.map(i=>i?.name||null),wendys:!!wendysCorner,ccu:!!tajamarCcu,hotel:!!tajamarHotel,station:stationAnchor.slice(),parcelClearance:()=>{const filter=q=>['World Trade Center Santiago','Parque Titanium y zócalo','Torre de la Costanera','Torre de Vitacura','Edificio CCU','Hotel DoubleTree',"Wendy's · Encomenderos 300"].includes(q.tag);return parcels.filter(filter).flatMap(q=>parcels.filter(p=>p!==q&&overlapLot(p,q,0)).map(p=>[q.tag,p.tag]));}},mapochoVelocityX:-mapochoCurrent,roofGlow:Math.max(...beaconPhases.map(b=>b.halo.opacity)),quality:state.qualityActual,time:state.real,vehicles:fleet.filter(v=>v.threshold<=state.density).length,local:Array.from(camera.position),view:selected.value,haze:scene.fog.density,rain:rainFx.visible,rainStreaks:rainFx.visible?rainGeo.drawRange.count/2:0,stormFlash,stormStrikes:strikeCount,lastThunderDelay,audio:{on:soundWanted,state:citySound?.ctx.state||'idle',road:citySound?.rolling.gain.value||0,rain:citySound?.wash.gain.value||0,pass:citySound?.pass.gain.value||0,engine:citySound?.engine.gain.value||0,siren:citySound?.siren.gain.value||0,sirenType:citySound?.sirenType||null,master:citySound?.master.gain.value||0},response:responders.map(v=>({type:v.response,lane:lanes.indexOf(v.lane),p:v.p,active:!state.paused&&responseActive(v,state.real),visible:v.threshold<=state.density})),vitacura:{tiles:vitacuraSet.tiles,entries:vitacuraPortals.length,walkingInterval:[vitacuraSet.walk0,vitacuraSet.walk1]},rushHour:{active:rushBoarding.active,phase:rushBoarding.phase,queued:rushBoarding.queued,alighting:rushBoarding.leaving,busP:rushBoarding.actor?.p??null,doors:rushBoarding.actor?.dwell||0},redStops:redStops.map(a=>({road:roadName[a.L.ri],x:a.x,dir:a.L.dir,phase:a.active?.dwell||0,shown:!!a.active,served:a.served,velocity:a.active?.vel||0,dock:a.active?.dock||0})),flights:{heliPhase,heliElapsed,heliVisible:heliFlight.visible,passenger:passengerPlanes.filter(p=>p.visible).length,pad:padWorld.toArray()},nature:{blackout:blackoutClock.value,flood:floodStrength.value,waterY:riverRestY+riverSurface.position.y,spill:spillFlow.value,laneDepth:floodLaneDepth(spillCenter,roadZ(spillCenter,0)-8)},parkPedestrians:parkPedN,parkCyclists:parkBikeN,phenomenon:state.phenomenon,phenomenonTime:state.eventTime,eclipse:eclipseAmount.value,sway:state.sway,cable:cabinTotal,cableFootings:supportGrounds.length,pasarelaClearance:walkwayClear,lots:parcels.length,roadConflicts:()=>verifyRegisteredLots(),laneConflicts:()=>auditVehiclePaths(),suburbLots:suburbPlans.length,suburbRoads:suburbRoads.length,urbanFrontages:fronts.length,urbanFurniture:cityBenches.length+cityTreePits.length+cityBollards.length,snow:snowFx.visible,snowCover:snowCover.value,shadows:renderer.shadowMap.enabled})});
 requestAnimationFrame(draw);
 }
 </script>
