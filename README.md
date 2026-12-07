@@ -16,122 +16,123 @@ Las ondas y la espuma del Mapocho se desplazan de oriente a poniente según el [
 - Toca una torre o su rótulo para abrir su ficha. **Acercarme** cambia el encuadre; **Volver a mi encuadre** recupera la posición, el objetivo y el zoom originales.
 - Prueba el **apagón por sectores**, la **crecida del Mapocho**, la **ráfaga de Tobalaba** y la **hora punta** en el paradero Red. El **sismo fuerte · 27F** pasa del movimiento de las torres a una escena ilustrativa de evacuación y respuesta. Estas escenas no representan mediciones, pronósticos ni protocolos oficiales.
 
-![Respuesta simulada al sismo al pie del Costanera Center](capturas/V-34.2026.12.07.08.05-sismo.jpg)
+![Respuesta simulada al sismo al pie del Costanera Center](capturas/V-34.2026.12.07.08.05-sismo.webp)
 
 ## Versiones
 
 Formato: `V-N.AAAA.MM.DD.HH.mm`, en hora local de Santiago (24 h). El botón **Controles** está en la barra inferior, al lado del botón de recorrido **▶/Ⅱ**. El panel abre hacia arriba; la calidad, la versión y Más opciones están dentro de la tuerca **Exportar**.
 
-- **V-35.2026.12.07.08.14**: se elimina A/B y Guardar encuadre; las fichas conservan Acercarme y Volver a mi encuadre. [Barra simplificada](capturas/V-35.2026.12.07.08.14-controles.jpg)
-- **V-34.2026.12.07.08.05**: la respuesta al 27F se concentra al pie del Costanera Center y la crecida rebalsa un tramo bajo hacia la calzada ribereña. [Respuesta a nivel de calle](capturas/V-34.2026.12.07.08.05-sismo.jpg) · [Desborde del Mapocho](capturas/V-34.2026.12.07.08.05-crecida.jpg)
-- **V-33.2026.12.07.07.37**: Clima y Eventos por separado, cámara por evento, fichas de hitos y comparación A/B con encuadre fijo. Se agregan apagón, crecida, ráfaga, hora punta y evacuación secuenciada tras el 27F. [Eventos](capturas/V-33.2026.12.07.07.37-eventos.jpg) · [Apagón](capturas/V-33.2026.12.07.07.37-apagon.jpg) · [Crecida](capturas/V-33.2026.12.07.07.37-crecida.jpg) · [Ráfaga](capturas/V-33.2026.12.07.07.37-rafaga.jpg) · [Hora punta](capturas/V-33.2026.12.07.07.37-paradero.jpg) · [Respuesta al sismo](capturas/V-33.2026.12.07.07.37-sismo.jpg)
-- **V-32.2026.12.06.18.12**: se reutiliza el mapa de sombras hasta que cambia la escena, se dibuja el cielo después de los objetos opacos y solo se envían a WebGL los datos de las partículas activas de lluvia y nieve. [Skyline](capturas/V-32.2026.12.06.18.12-skyline.jpg) · [Nivel calle](capturas/V-32.2026.12.06.18.12-calle.jpg)
-- **V-31.2026.12.06.14.28**: WTC orientado en diagonal en el sector Nueva Tajamar, Parque Titanium separado del Costanera, par de torres azules y referencia de Encomenderos. La vista Sector Tajamar muestra la estación Canal San Carlos entre el Costanera y el WTC. [Skyline](capturas/V-31.2026.12.06.14.28-sky.jpg) · [Sector Tajamar](capturas/V-31.2026.12.06.14.28-tajamar.jpg) · [Estación Tobalaba](capturas/V-31.2026.12.06.14.28-station.jpg)
-- **V-30.2026.12.06.12.54**: vehículos y peatones se dibujan según el encuadre y la distancia; se refinan las siluetas y reflejos de Gran Torre y Titanium y se detalla el paradero de Av. Vitacura. [Skyline 17:40](capturas/V-30.2026.12.06.12.54-skyline.jpg) · [Paradero Red](capturas/V-30.2026.12.06.12.54-vitacura.jpg)
-- **V-29.2026.12.06.11.27**: la corriente del Mapocho sigue el cauce de oriente a poniente; se corrigen las ondas y la espuma sin mover el río ni añadir audio. [Captura 17:40](capturas/V-29.2026.12.06.11.27.jpg) · [Detalle del Mapocho](capturas/V-29.2026.12.06.11.27-mapocho.jpg)
-- **V-28.2026.12.06.11.17**: menús completos sin desplazamiento interno, reloj a la vista, helicóptero en Titanium La Portada, aviones civiles, Luna y balizas rojas nocturnas. [Captura 17:40](capturas/V-28.2026.12.06.11.17.jpg) · [Noche](capturas/V-28.2026.12.06.11.17-noche.jpg) · [Helicóptero](capturas/V-28.2026.12.06.11.17-titanium.jpg)
-- **V-27.2026.12.06.10.00**: se retira el sonido de la corriente del Mapocho; se conservan el tráfico, las sirenas y el clima. [Captura 17:40](capturas/V-27.2026.12.06.10.00.jpg)
-- **V-26.2026.12.06.09.37**: paraderos Red con refugios y puertas animadas; primero bajan pasajeros y luego suben los de la fila. Patrullas verde y blanco; audio del río más suave y motores más presentes. [Captura 17:40](capturas/V-26.2026.12.06.09.37.jpg) · [Paradero Red](capturas/V-26.2026.12.06.09.37-paradero.jpg)
-- **V-25.2026.12.06.09.34**: ambiente estéreo según la cámara: tráfico, bocinas, sirenas y agua del Mapocho. Patrullas, ambulancias y carros de Bomberos comparten los carriles. [Captura 17:40](capturas/V-25.2026.12.06.09.34.jpg) · [Ambulancia a nivel de calle](capturas/V-25.2026.12.06.09.34-emergencias.jpg)
-- **V-24.2026.12.06.09.15**: los ajustes del panel inferior quedan visibles al abrir Controles, sin submenús. [Captura 17:40](capturas/V-24.2026.12.06.09.15.jpg) · [Panel abierto](capturas/V-24.2026.12.06.09.15-controles.jpg)
-- **V-23.2026.12.06.09.14**: un botón para iniciar y detener el recorrido; la cámara se mueve desde el primer toque. [Captura 17:40](capturas/V-23.2026.12.06.09.14.jpg) · [Recorrido en marcha](capturas/V-23.2026.12.06.09.14-recorrido.jpg)
-- **V-22.2026.12.06.09.04**: ambos sismos se ven desde el Mapocho, con la Gran Torre, Titanium La Portada y las tres torres de Parque Titanium en cuadro. Controles se reorganiza: exportar y sonido arriba, clima en Escenas y ajustes junto a Pausa/Reanudar. [Captura 17:40](capturas/V-22.2026.12.06.09.04.jpg) · [Encuadre de sismo](capturas/V-22.2026.12.06.09.04-sismo.jpg)
-- **V-21.2026.12.06.08.57**: el selector de vistas usa el mismo menú que Escenas y marca la vista activa. [Captura 17:40](capturas/V-21.2026.12.06.08.57.jpg) · [Selector de vistas](capturas/V-21.2026.12.06.08.57-vistas.jpg)
-- **V-20.2026.12.06.08.55**: luces que se encienden por etapas, encuadres automáticos y la vista Santiago HD tras la lluvia. [Captura 17:40](capturas/V-20.2026.12.06.08.55.jpg) · [Luces a medio encender](capturas/V-20.2026.12.06.08.55-anochecer.jpg) · [Santiago HD](capturas/V-20.2026.12.06.08.55-santiago-hd.jpg)
-- **V-19.2026.12.06.08.52**: modo **Sismo fuerte · 27F**, control separado del título y rótulos ocultos solo durante el eclipse. [Captura 17:40](capturas/V-19.2026.12.06.08.52.jpg) · [Sismo fuerte](capturas/V-19.2026.12.06.08.52-27f.jpg)
-- **V-18.2026.12.06.08.43**: Controles junto al título, encuadres guiados más urbanos y atardecer acelerado. [Captura 17:40](capturas/V-18.2026.12.06.08.43.jpg) · [Controles abiertos](capturas/V-18.2026.12.06.08.43-controles.jpg) · [Eclipse](capturas/V-18.2026.12.06.08.43-eclipse.jpg) · [Atardecer acelerado](capturas/V-18.2026.12.06.08.43-atardecer.jpg)
-- **V-17.2026.12.06.08.35**: firma bajo el título, versión dentro de Controles y menú Escenas con paisajes y fenómenos separados. [Captura 17:40](capturas/V-17.2026.12.06.08.35.jpg) · [Menú Escenas](capturas/V-17.2026.12.06.08.35-escenas.jpg)
-- **V-16.2026.12.06.08.24**: ventanales oscuros de las micros Red, eclipse con Sol fijo, encuadres opcionales para los fenómenos, tormenta, audio urbano y controles reorganizados. [Captura 17:40](capturas/V-16.2026.12.06.08.24.jpg) · [Tormenta](capturas/V-16.2026.12.06.08.24-tormenta.jpg)
-- **V-15.2026.12.06.06.04**: laderas que descienden al valle sin bordes suspendidos y apoyos del teleférico nivelados con el terreno. [Captura 17:40](capturas/V-15.2026.12.06.06.04.jpg) · [Laderas desde Cabinas](capturas/V-15.2026.12.06.06.04-laderas.jpg)
-- **V-14.2026.12.06.05.32**: teleférico con cabinas redondeadas, vidrio panorámico, suspensión solidaria y cubierta curva en Canal San Carlos. [Captura 17:40](capturas/V-14.2026.12.06.05.32.jpg) · [Vista Cabinas](capturas/V-14.2026.12.06.05.32-cabinas.jpg)
-- **V-13.2026.12.06.05.04**: manzanas detrás del skyline, calles conectadas, patios arbolados y una transición más gradual desde los barrios hacia el terreno. [Captura 17:40](capturas/V-13.2026.12.06.05.04.jpg) · [Vista aérea, 12:00](capturas/V-13.2026.12.06.05.04-aerea.jpg)
-- **V-12.2026.12.06.04.32**: cordillera con contrafuertes, cumbres de distintas alturas, quebradas y nieve en laderas altas. [Captura 17:40](capturas/V-12.2026.12.06.04.32.jpg) · [Vista Cordillera, 15:54](capturas/V-12.2026.12.06.04.32-cordillera.jpg)
-- **V-11.2026.12.06.04.03**: cruces con semáforo peatonal, detención antes de la cebra y buses Red con carrocería y letrero revisados. [Captura 17:40](capturas/V-11.2026.12.06.04.03.jpg) · [Cruce peatonal](capturas/V-11.2026.12.06.04.03-cruce.jpg)
-- **V-10.2026.12.06.03.36**: El Golf a pie, con cámara a la altura de los ojos, frentes comerciales y residenciales, veredas y árboles más detallados. [Captura 17:40](capturas/V-10.2026.12.06.03.36.jpg) · [Vista de calle](capturas/V-10.2026.12.06.03.36-calle.jpg)
-- **V-9.2026.12.06.03.06**: hora azul y noche con oficinas agrupadas, corona fría, faroles y reflejos ligados al cauce. [Captura 17:40](capturas/V-9.2026.12.06.03.06.jpg) · [Hora azul, 18:40](capturas/V-9.2026.12.06.03.06-hora-azul.jpg)
-- **V-8.2026.12.06.02.35**: paseo de ribera, ciclistas y peatones separados, cruces coordinados, agua menos uniforme y apoyo continuo bajo el punto de quiebre. [Captura](capturas/V-8.2026.12.06.02.35.jpg)
-- **V-7.2026.12.06.02.15**: descarga GIF por vista y superficies con detalle de pavimento. [Captura](capturas/V-7.2026.12.06.02.15.jpg)
-- **V-6.2026.12.06.02.12**: cables y cabinas con separación geométrica, eclipse solar y oscilación sísmica opcionales. [Captura](capturas/V-6.2026.12.06.02.12.jpg)
-- **V-5.2026.12.06.02.05**: carriles despejados, MUT, Torre de la Industria y pasarela elevada con rótulos. [Captura](capturas/V-5.2026.12.06.02.05.jpg)
-- **V-4.2026.12.06.01.59**: World Trade Center Santiago, estación Canal San Carlos y cabinas animadas del Teleférico Bicentenario. [Captura](capturas/V-4.2026.12.06.01.59.jpg)
-- **V-3.2026.12.06.01.56**: perspectiva y torres contrastadas con fotos, peatones con paso animado, buses Red y nieve opcional acumulativa. [Captura](capturas/V-3.2026.12.06.01.56.jpg)
-- **V-2.2026.12.06.01.49**: perfiles y fachadas más variados, una ribera más detallada y nuevo relieve de la cordillera. [Captura](capturas/V-2.2026.12.06.01.49.jpg)
-- **V-1.2026.12.06.01.39**: primera escena interactiva. [Captura](capturas/V-1.2026.12.06.01.39.jpg)
+- **V-36.2026.12.07.10.35**: arquitectura modular en ES Modules nativos (`styles/app.css`, `src/`), codificador GIF en Web Worker, rótulos compuestos con `translate3d` y caché de HUD, pausa de renderizado en pestaña oculta, recuperación de contexto WebGL, enlaces compartibles por URL, preferencias persistentes, atajos unificados (`1–9`, `0`, `[`/`]`), pruebas automáticas en GitHub Actions con `?diagnostics` y capturas optimizadas a WebP. [Skyline](capturas/V-36.2026.12.07.10.35-skyline.webp)
+- **V-35.2026.12.07.08.14**: se elimina A/B y Guardar encuadre; las fichas conservan Acercarme y Volver a mi encuadre. [Barra simplificada](capturas/V-35.2026.12.07.08.14-controles.webp)
+- **V-34.2026.12.07.08.05**: la respuesta al 27F se concentra al pie del Costanera Center y la crecida rebalsa un tramo bajo hacia la calzada ribereña. [Respuesta a nivel de calle](capturas/V-34.2026.12.07.08.05-sismo.webp) · [Desborde del Mapocho](capturas/V-34.2026.12.07.08.05-crecida.webp)
+- **V-33.2026.12.07.07.37**: Clima y Eventos por separado, cámara por evento, fichas de hitos y comparación A/B con encuadre fijo. Se agregan apagón, crecida, ráfaga, hora punta y evacuación secuenciada tras el 27F. [Eventos](capturas/V-33.2026.12.07.07.37-eventos.webp) · [Apagón](capturas/V-33.2026.12.07.07.37-apagon.webp) · [Crecida](capturas/V-33.2026.12.07.07.37-crecida.webp) · [Ráfaga](capturas/V-33.2026.12.07.07.37-rafaga.webp) · [Hora punta](capturas/V-33.2026.12.07.07.37-paradero.webp) · [Respuesta al sismo](capturas/V-33.2026.12.07.07.37-sismo.webp)
+- **V-32.2026.12.06.18.12**: se reutiliza el mapa de sombras hasta que cambia la escena, se dibuja el cielo después de los objetos opacos y solo se envían a WebGL los datos de las partículas activas de lluvia y nieve. [Skyline](capturas/V-32.2026.12.06.18.12-skyline.webp) · [Nivel calle](capturas/V-32.2026.12.06.18.12-calle.webp)
+- **V-31.2026.12.06.14.28**: WTC orientado en diagonal en el sector Nueva Tajamar, Parque Titanium separado del Costanera, par de torres azules y referencia de Encomenderos. La vista Sector Tajamar muestra la estación Canal San Carlos entre el Costanera y el WTC. [Skyline](capturas/V-31.2026.12.06.14.28-sky.webp) · [Sector Tajamar](capturas/V-31.2026.12.06.14.28-tajamar.webp) · [Estación Tobalaba](capturas/V-31.2026.12.06.14.28-station.webp)
+- **V-30.2026.12.06.12.54**: vehículos y peatones se dibujan según el encuadre y la distancia; se refinan las siluetas y reflejos de Gran Torre y Titanium y se detalla el paradero de Av. Vitacura. [Skyline 17:40](capturas/V-30.2026.12.06.12.54-skyline.webp) · [Paradero Red](capturas/V-30.2026.12.06.12.54-vitacura.webp)
+- **V-29.2026.12.06.11.27**: la corriente del Mapocho sigue el cauce de oriente a poniente; se corrigen las ondas y la espuma sin mover el río ni añadir audio. [Captura 17:40](capturas/V-29.2026.12.06.11.27.webp) · [Detalle del Mapocho](capturas/V-29.2026.12.06.11.27-mapocho.webp)
+- **V-28.2026.12.06.11.17**: menús completos sin desplazamiento interno, reloj a la vista, helicóptero en Titanium La Portada, aviones civiles, Luna y balizas rojas nocturnas. [Captura 17:40](capturas/V-28.2026.12.06.11.17.webp) · [Noche](capturas/V-28.2026.12.06.11.17-noche.webp) · [Helicóptero](capturas/V-28.2026.12.06.11.17-titanium.webp)
+- **V-27.2026.12.06.10.00**: se retira el sonido de la corriente del Mapocho; se conservan el tráfico, las sirenas y el clima. [Captura 17:40](capturas/V-27.2026.12.06.10.00.webp)
+- **V-26.2026.12.06.09.37**: paraderos Red con refugios y puertas animadas; primero bajan pasajeros y luego suben los de la fila. Patrullas verde y blanco; audio del río más suave y motores más presentes. [Captura 17:40](capturas/V-26.2026.12.06.09.37.webp) · [Paradero Red](capturas/V-26.2026.12.06.09.37-paradero.webp)
+- **V-25.2026.12.06.09.34**: ambiente estéreo según la cámara: tráfico, bocinas, sirenas y agua del Mapocho. Patrullas, ambulancias y carros de Bomberos comparten los carriles. [Captura 17:40](capturas/V-25.2026.12.06.09.34.webp) · [Ambulancia a nivel de calle](capturas/V-25.2026.12.06.09.34-emergencias.webp)
+- **V-24.2026.12.06.09.15**: los ajustes del panel inferior quedan visibles al abrir Controles, sin submenús. [Captura 17:40](capturas/V-24.2026.12.06.09.15.webp) · [Panel abierto](capturas/V-24.2026.12.06.09.15-controles.webp)
+- **V-23.2026.12.06.09.14**: un botón para iniciar y detener el recorrido; la cámara se mueve desde el primer toque. [Captura 17:40](capturas/V-23.2026.12.06.09.14.webp) · [Recorrido en marcha](capturas/V-23.2026.12.06.09.14-recorrido.webp)
+- **V-22.2026.12.06.09.04**: ambos sismos se ven desde el Mapocho, con la Gran Torre, Titanium La Portada y las tres torres de Parque Titanium en cuadro. Controles se reorganiza: exportar y sonido arriba, clima en Escenas y ajustes junto a Pausa/Reanudar. [Captura 17:40](capturas/V-22.2026.12.06.09.04.webp) · [Encuadre de sismo](capturas/V-22.2026.12.06.09.04-sismo.webp)
+- **V-21.2026.12.06.08.57**: el selector de vistas usa el mismo menú que Escenas y marca la vista activa. [Captura 17:40](capturas/V-21.2026.12.06.08.57.webp) · [Selector de vistas](capturas/V-21.2026.12.06.08.57-vistas.webp)
+- **V-20.2026.12.06.08.55**: luces que se encienden por etapas, encuadres automáticos y la vista Santiago HD tras la lluvia. [Captura 17:40](capturas/V-20.2026.12.06.08.55.webp) · [Luces a medio encender](capturas/V-20.2026.12.06.08.55-anochecer.webp) · [Santiago HD](capturas/V-20.2026.12.06.08.55-santiago-hd.webp)
+- **V-19.2026.12.06.08.52**: modo **Sismo fuerte · 27F**, control separado del título y rótulos ocultos solo durante el eclipse. [Captura 17:40](capturas/V-19.2026.12.06.08.52.webp) · [Sismo fuerte](capturas/V-19.2026.12.06.08.52-27f.webp)
+- **V-18.2026.12.06.08.43**: Controles junto al título, encuadres guiados más urbanos y atardecer acelerado. [Captura 17:40](capturas/V-18.2026.12.06.08.43.webp) · [Controles abiertos](capturas/V-18.2026.12.06.08.43-controles.webp) · [Eclipse](capturas/V-18.2026.12.06.08.43-eclipse.webp) · [Atardecer acelerado](capturas/V-18.2026.12.06.08.43-atardecer.webp)
+- **V-17.2026.12.06.08.35**: firma bajo el título, versión dentro de Controles y menú Escenas con paisajes y fenómenos separados. [Captura 17:40](capturas/V-17.2026.12.06.08.35.webp) · [Menú Escenas](capturas/V-17.2026.12.06.08.35-escenas.webp)
+- **V-16.2026.12.06.08.24**: ventanales oscuros de las micros Red, eclipse con Sol fijo, encuadres opcionales para los fenómenos, tormenta, audio urbano y controles reorganizados. [Captura 17:40](capturas/V-16.2026.12.06.08.24.webp) · [Tormenta](capturas/V-16.2026.12.06.08.24-tormenta.webp)
+- **V-15.2026.12.06.06.04**: laderas que descienden al valle sin bordes suspendidos y apoyos del teleférico nivelados con el terreno. [Captura 17:40](capturas/V-15.2026.12.06.06.04.webp) · [Laderas desde Cabinas](capturas/V-15.2026.12.06.06.04-laderas.webp)
+- **V-14.2026.12.06.05.32**: teleférico con cabinas redondeadas, vidrio panorámico, suspensión solidaria y cubierta curva en Canal San Carlos. [Captura 17:40](capturas/V-14.2026.12.06.05.32.webp) · [Vista Cabinas](capturas/V-14.2026.12.06.05.32-cabinas.webp)
+- **V-13.2026.12.06.05.04**: manzanas detrás del skyline, calles conectadas, patios arbolados y una transición más gradual desde los barrios hacia el terreno. [Captura 17:40](capturas/V-13.2026.12.06.05.04.webp) · [Vista aérea, 12:00](capturas/V-13.2026.12.06.05.04-aerea.webp)
+- **V-12.2026.12.06.04.32**: cordillera con contrafuertes, cumbres de distintas alturas, quebradas y nieve en laderas altas. [Captura 17:40](capturas/V-12.2026.12.06.04.32.webp) · [Vista Cordillera, 15:54](capturas/V-12.2026.12.06.04.32-cordillera.webp)
+- **V-11.2026.12.06.04.03**: cruces con semáforo peatonal, detención antes de la cebra y buses Red con carrocería y letrero revisados. [Captura 17:40](capturas/V-11.2026.12.06.04.03.webp) · [Cruce peatonal](capturas/V-11.2026.12.06.04.03-cruce.webp)
+- **V-10.2026.12.06.03.36**: El Golf a pie, con cámara a la altura de los ojos, frentes comerciales y residenciales, veredas y árboles más detallados. [Captura 17:40](capturas/V-10.2026.12.06.03.36.webp) · [Vista de calle](capturas/V-10.2026.12.06.03.36-calle.webp)
+- **V-9.2026.12.06.03.06**: hora azul y noche con oficinas agrupadas, corona fría, faroles y reflejos ligados al cauce. [Captura 17:40](capturas/V-9.2026.12.06.03.06.webp) · [Hora azul, 18:40](capturas/V-9.2026.12.06.03.06-hora-azul.webp)
+- **V-8.2026.12.06.02.35**: paseo de ribera, ciclistas y peatones separados, cruces coordinados, agua menos uniforme y apoyo continuo bajo el punto de quiebre. [Captura](capturas/V-8.2026.12.06.02.35.webp)
+- **V-7.2026.12.06.02.15**: descarga GIF por vista y superficies con detalle de pavimento. [Captura](capturas/V-7.2026.12.06.02.15.webp)
+- **V-6.2026.12.06.02.12**: cables y cabinas con separación geométrica, eclipse solar y oscilación sísmica opcionales. [Captura](capturas/V-6.2026.12.06.02.12.webp)
+- **V-5.2026.12.06.02.05**: carriles despejados, MUT, Torre de la Industria y pasarela elevada con rótulos. [Captura](capturas/V-5.2026.12.06.02.05.webp)
+- **V-4.2026.12.06.01.59**: World Trade Center Santiago, estación Canal San Carlos y cabinas animadas del Teleférico Bicentenario. [Captura](capturas/V-4.2026.12.06.01.59.webp)
+- **V-3.2026.12.06.01.56**: perspectiva y torres contrastadas con fotos, peatones con paso animado, buses Red y nieve opcional acumulativa. [Captura](capturas/V-3.2026.12.06.01.56.webp)
+- **V-2.2026.12.06.01.49**: perfiles y fachadas más variados, una ribera más detallada y nuevo relieve de la cordillera. [Captura](capturas/V-2.2026.12.06.01.49.webp)
+- **V-1.2026.12.06.01.39**: primera escena interactiva. [Captura](capturas/V-1.2026.12.06.01.39.webp)
 
 <details>
 <summary>Comparar capturas del skyline (17:40)</summary>
 
 **V-24.2026.12.06.09.15**  
-![Sanhattan al atardecer en la vigésima cuarta versión](capturas/V-24.2026.12.06.09.15.jpg)
+![Sanhattan al atardecer en la vigésima cuarta versión](capturas/V-24.2026.12.06.09.15.webp)
 
 **V-23.2026.12.06.09.14**  
-![Sanhattan al atardecer en la vigésima tercera versión](capturas/V-23.2026.12.06.09.14.jpg)
+![Sanhattan al atardecer en la vigésima tercera versión](capturas/V-23.2026.12.06.09.14.webp)
 
 **V-22.2026.12.06.09.04**  
-![Sanhattan al atardecer en la vigésima segunda versión](capturas/V-22.2026.12.06.09.04.jpg)
+![Sanhattan al atardecer en la vigésima segunda versión](capturas/V-22.2026.12.06.09.04.webp)
 
 **V-21.2026.12.06.08.57**  
-![Sanhattan al atardecer en la vigésima primera versión](capturas/V-21.2026.12.06.08.57.jpg)
+![Sanhattan al atardecer en la vigésima primera versión](capturas/V-21.2026.12.06.08.57.webp)
 
 **V-20.2026.12.06.08.55**  
-![Sanhattan al atardecer en la vigésima versión](capturas/V-20.2026.12.06.08.55.jpg)
+![Sanhattan al atardecer en la vigésima versión](capturas/V-20.2026.12.06.08.55.webp)
 
 **V-19.2026.12.06.08.52**  
-![Sanhattan al atardecer en la decimonovena versión](capturas/V-19.2026.12.06.08.52.jpg)
+![Sanhattan al atardecer en la decimonovena versión](capturas/V-19.2026.12.06.08.52.webp)
 
 **V-18.2026.12.06.08.43**  
-![Sanhattan al atardecer en la decimoctava versión](capturas/V-18.2026.12.06.08.43.jpg)
+![Sanhattan al atardecer en la decimoctava versión](capturas/V-18.2026.12.06.08.43.webp)
 
 **V-17.2026.12.06.08.35**  
-![Sanhattan al atardecer en la decimoséptima versión](capturas/V-17.2026.12.06.08.35.jpg)
+![Sanhattan al atardecer en la decimoséptima versión](capturas/V-17.2026.12.06.08.35.webp)
 
 **V-16.2026.12.06.08.24**  
-![Sanhattan al atardecer en la decimosexta versión](capturas/V-16.2026.12.06.08.24.jpg)
+![Sanhattan al atardecer en la decimosexta versión](capturas/V-16.2026.12.06.08.24.webp)
 
 **V-15.2026.12.06.06.04**  
-![Sanhattan al atardecer en la decimoquinta versión](capturas/V-15.2026.12.06.06.04.jpg)
+![Sanhattan al atardecer en la decimoquinta versión](capturas/V-15.2026.12.06.06.04.webp)
 
 **V-14.2026.12.06.05.32**  
-![Sanhattan al atardecer en la decimocuarta versión](capturas/V-14.2026.12.06.05.32.jpg)
+![Sanhattan al atardecer en la decimocuarta versión](capturas/V-14.2026.12.06.05.32.webp)
 
 **V-13.2026.12.06.05.04**  
-![Sanhattan al atardecer en la decimotercera versión](capturas/V-13.2026.12.06.05.04.jpg)
+![Sanhattan al atardecer en la decimotercera versión](capturas/V-13.2026.12.06.05.04.webp)
 
 **V-12.2026.12.06.04.32**  
-![Sanhattan al atardecer en la duodécima versión](capturas/V-12.2026.12.06.04.32.jpg)
+![Sanhattan al atardecer en la duodécima versión](capturas/V-12.2026.12.06.04.32.webp)
 
 **V-11.2026.12.06.04.03**  
-![Sanhattan al atardecer en la undécima versión](capturas/V-11.2026.12.06.04.03.jpg)
+![Sanhattan al atardecer en la undécima versión](capturas/V-11.2026.12.06.04.03.webp)
 
 **V-10.2026.12.06.03.36**  
-![Sanhattan al atardecer en la décima versión](capturas/V-10.2026.12.06.03.36.jpg)
+![Sanhattan al atardecer en la décima versión](capturas/V-10.2026.12.06.03.36.webp)
 
 **V-9.2026.12.06.03.06**  
-![Sanhattan al atardecer en la novena versión](capturas/V-9.2026.12.06.03.06.jpg)
+![Sanhattan al atardecer en la novena versión](capturas/V-9.2026.12.06.03.06.webp)
 
 **V-8.2026.12.06.02.35**  
-![Sanhattan, captura de la octava versión](capturas/V-8.2026.12.06.02.35.jpg)
+![Sanhattan, captura de la octava versión](capturas/V-8.2026.12.06.02.35.webp)
 
 **V-7.2026.12.06.02.15**  
-![Sanhattan, captura de la séptima versión](capturas/V-7.2026.12.06.02.15.jpg)
+![Sanhattan, captura de la séptima versión](capturas/V-7.2026.12.06.02.15.webp)
 
 **V-6.2026.12.06.02.12**  
-![Sanhattan, captura de la sexta versión](capturas/V-6.2026.12.06.02.12.jpg)
+![Sanhattan, captura de la sexta versión](capturas/V-6.2026.12.06.02.12.webp)
 
 **V-5.2026.12.06.02.05**  
-![Sanhattan, captura de la quinta versión](capturas/V-5.2026.12.06.02.05.jpg)
+![Sanhattan, captura de la quinta versión](capturas/V-5.2026.12.06.02.05.webp)
 
 **V-4.2026.12.06.01.59**  
-![Sanhattan, captura de la cuarta versión](capturas/V-4.2026.12.06.01.59.jpg)
+![Sanhattan, captura de la cuarta versión](capturas/V-4.2026.12.06.01.59.webp)
 
 **V-3.2026.12.06.01.56**  
-![Sanhattan, captura de la tercera versión](capturas/V-3.2026.12.06.01.56.jpg)
+![Sanhattan, captura de la tercera versión](capturas/V-3.2026.12.06.01.56.webp)
 
 **V-2.2026.12.06.01.49**  
-![Sanhattan, captura de la segunda versión](capturas/V-2.2026.12.06.01.49.jpg)
+![Sanhattan, captura de la segunda versión](capturas/V-2.2026.12.06.01.49.webp)
 
 **V-1.2026.12.06.01.39**  
-![Sanhattan, captura de la primera versión](capturas/V-1.2026.12.06.01.39.jpg)
+![Sanhattan, captura de la primera versión](capturas/V-1.2026.12.06.01.39.webp)
 
 </details>
 
@@ -141,7 +142,7 @@ La Gran Torre se modela como un obelisco de fachadas facetadas, según [sus arqu
 
 Cambios de trazado: las avenidas, veredas y cruces reservan un corredor que se contrasta con las huellas de edificios y zócalos. Las torres de Parque Titanium quedan en una manzana despejada para los buses; el tablero de la pasarela pasa por encima del tráfico. Las posiciones siguen siendo aproximadas, no datos de ingeniería.
 
-El asfalto, el césped y las veredas tienen un grano sutil que pierde detalle a distancia. Como referencia para las superficies y bordes se usó la [foto tomada desde el puente Padre Letelier](https://commons.wikimedia.org/wiki/File:Vista_Costanera_Center.jpg), manteniendo la lectura del cauce y el pavimento por separado.
+El asfalto, el césped y las veredas tienen un grano sutil que pierde detalle a distancia. Como referencia para las superficies y bordes se usó la [foto tomada desde el puente Padre Letelier](https://commons.wikimedia.org/wiki/File:Vista_Costanera_Center.webp), manteniendo la lectura del cauce y el pavimento por separado.
 
 ### Rendimiento gráfico
 
@@ -164,7 +165,7 @@ El horizonte tiene contrafuertes bajos y una línea posterior más ancha, con cu
 - En **Escenas → Paisajes** están Atardecer en el Mapocho, **Atardecer acelerado**, Hora azul, Tormenta sobre Sanhattan y **Santiago HD**. Atardecer acelerado avanza de las 16:43 a las 19:20 en unos 26 segundos y deja unos segundos para ver las luces encendidas. Los faroles aparecen por tramos y las ventanas por sectores y pisos, con diferentes horarios. El patrón se conserva al repetir o mover el reloj y se completa entrada la noche. Se puede terminar antes o tomar control con el deslizador de hora. En **Escenas → Fenómenos** están **Eclipse solar** y **Sismo fuerte · 27F**. **Controles** muestra juntos la hora, el tráfico, la bruma, los rótulos y el reloj, sin un segundo desplegable. La tuerca **Exportar** también contiene calidad y Más opciones, además de la versión. **Vistas** y **Escenas** muestran todas sus opciones al abrirse; **Clima** está a la vista dentro de Escenas. La hora que muestra la maqueta está bajo el título; el parlante y la tuerca **Exportar** están arriba a la derecha.
 - **Escenas → Fenómenos** encuadra automáticamente la ciudad. En el eclipse, si el Sol está sobre el horizonte, se muestra su disco sin moverlo y se ve la ciudad oscurecerse. En el sismo, la cámara empieza sobre el Mapocho: Titanium La Portada a la izquierda, las tres torres de Parque Titanium al centro y la Gran Torre a la derecha. Luego queda fija para mostrar el balanceo. Cuando el Sol está sobre el horizonte pero queda fuera de cuadro, **Ver el Sol** permite encuadrarlo manualmente. **Terminar efecto** vuelve al estado normal sin abrir el menú. Durante el eclipse los rótulos de edificios se ocultan y al terminar vuelven a su estado anterior.
 - **Clima** ofrece lluvia ligera, fuerte y tormenta eléctrica. **Sonido** está apagado al abrir; al activarlo, el tráfico y la lluvia cambian con la posición de la cámara. Las sirenas sintetizadas siguen a los vehículos en servicio. Las luces de emergencia no destellan en modo de movimiento reducido. La tormenta usa relámpagos aislados y truenos con un retardo aproximado por distancia. El modo de movimiento reducido desactiva los destellos y la oscilación sísmica. El GIF no lleva audio.
-- Las micros Red tienen ventanales oscuros de frente, atrás y en ambos costados, visibles en todos los niveles de calidad. Se contrastaron con la [fotografía de Carlos yo del C03 en Av. Vitacura](https://commons.wikimedia.org/wiki/File:Bus_C03_en_avenida_Vitacura,_Las_Condes,_Santiago_20231020.jpg).
+- Las micros Red tienen ventanales oscuros de frente, atrás y en ambos costados, visibles en todos los niveles de calidad. Se contrastaron con la [fotografía de Carlos yo del C03 en Av. Vitacura](https://commons.wikimedia.org/wiki/File:Bus_C03_en_avenida_Vitacura,_Las_Condes,_Santiago_20231020.webp).
 
 ### Sismo fuerte · 27F
 
@@ -172,7 +173,7 @@ Modo visual de 23 segundos, inspirado en el [terremoto del Maule de 2010 (Centro
 
 ### Santiago HD
 
-Disponible en **Escenas** y en el selector **Vista**. Representa Santiago después de llover: aire con menos bruma, cielo despejándose, cordillera visible y pavimento todavía húmedo. Está inspirada en [una fotografía de la cordillera nevada vista desde Santiago](https://commons.wikimedia.org/wiki/File:Cordillera_de_los_Andes_nevada.jpg). Cambiar el clima o elegir otra escena permite volver al ambiente habitual. No consulta el tiempo real ni cambia la resolución del navegador.
+Disponible en **Escenas** y en el selector **Vista**. Representa Santiago después de llover: aire con menos bruma, cielo despejándose, cordillera visible y pavimento todavía húmedo. Está inspirada en [una fotografía de la cordillera nevada vista desde Santiago](https://commons.wikimedia.org/wiki/File:Cordillera_de_los_Andes_nevada.webp). Cambiar el clima o elegir otra escena permite volver al ambiente habitual. No consulta el tiempo real ni cambia la resolución del navegador.
 
 ### Laderas y apoyos
 
@@ -200,32 +201,32 @@ A las 18:40 del reloj de la maqueta se puede ver la transición al azul; a las 2
 
 ### Referencias y pauta de iteración
 
-- [Borghal: cerro San Cristóbal desde la Estación Mapocho](https://commons.wikimedia.org/wiki/File:Cerro_San_Crist%C3%B3bal.jpg) (2005), para la transición continua hacia el valle y el contraste entre vegetación y suelo claro. [MOP: registro de los apoyos del Teleférico Bicentenario](https://concesiones.mop.gob.cl/uploads/sites/4/2026/10/Informe-Ejecutivo_Teleferico-Bicentenario-agosto2026.pdf#page=7) (2026), para observar cómo se asientan los pilares en ladera.
+- [Borghal: cerro San Cristóbal desde la Estación Mapocho](https://commons.wikimedia.org/wiki/File:Cerro_San_Crist%C3%B3bal.webp) (2005), para la transición continua hacia el valle y el contraste entre vegetación y suelo claro. [MOP: registro de los apoyos del Teleférico Bicentenario](https://concesiones.mop.gob.cl/uploads/sites/4/2026/10/Informe-Ejecutivo_Teleferico-Bicentenario-agosto2026.pdf#page=7) (2026), para observar cómo se asientan los pilares en ladera.
 
 - [MOP: fotografía de la primera cabina del Teleférico Bicentenario](https://www.mop.gob.cl/mop-presenta-primera-cabina-para-pasajeros-del-teleferico-bicentenario/) (2025) e [informe de concesiones, fotos de Canal San Carlos](https://concesiones.mop.gob.cl/uploads/sites/4/2026/10/Informe-Ejecutivo_Teleferico-Bicentenario-agosto2026.pdf#page=4) (2026). Se contrastaron la forma y el color de la cabina y el perfil de la cubierta con fotografías, no el estado actual del servicio.
 
-- [Warko: vista elevada de Isidora Goyenechea](https://commons.wikimedia.org/wiki/File:Avenida_Isidora_Goyenechea,_Barrio_El_Golf.jpg) (2019) y [Hector Garcia: Sanhattan visto a distancia](https://commons.wikimedia.org/wiki/File:Cordillera_de_los_Andes,_junto_a_Sanhattan.jpg) (2012). Referencias para la transición del corredor de oficinas hacia manzanas de menor altura y arbolado. Las cuadras nuevas no calcan el trazado de estas fotos.
+- [Warko: vista elevada de Isidora Goyenechea](https://commons.wikimedia.org/wiki/File:Avenida_Isidora_Goyenechea,_Barrio_El_Golf.webp) (2019) y [Hector Garcia: Sanhattan visto a distancia](https://commons.wikimedia.org/wiki/File:Cordillera_de_los_Andes,_junto_a_Sanhattan.webp) (2012). Referencias para la transición del corredor de oficinas hacia manzanas de menor altura y arbolado. Las cuadras nuevas no calcan el trazado de estas fotos.
 
-- [Hector Garcia: cordillera detrás de Sanhattan](https://commons.wikimedia.org/wiki/File:Cordillera_de_los_Andes,_junto_a_Sanhattan.jpg) (2012), para las capas de precordillera y la línea continua de cumbres detrás de las torres. [Vanevalverdes: Andes nevados desde la ciudad](https://commons.wikimedia.org/wiki/File:Cordillera_de_los_Andes_nevada.jpg) (2021), para la distribución de nieve y roca en quebradas. Son referencias visuales, no texturas incrustadas ni mediciones de relieve.
+- [Hector Garcia: cordillera detrás de Sanhattan](https://commons.wikimedia.org/wiki/File:Cordillera_de_los_Andes,_junto_a_Sanhattan.webp) (2012), para las capas de precordillera y la línea continua de cumbres detrás de las torres. [Vanevalverdes: Andes nevados desde la ciudad](https://commons.wikimedia.org/wiki/File:Cordillera_de_los_Andes_nevada.webp) (2021), para la distribución de nieve y roca en quebradas. Son referencias visuales, no texturas incrustadas ni mediciones de relieve.
 
-- [Carlos yo: bus C03 en avenida Vitacura](https://commons.wikimedia.org/wiki/File:Bus_C03_en_avenida_Vitacura,_Las_Condes,_Santiago_20231020.jpg) (2023), para el contraste de carrocería roja, faldón claro, ventanales oscuros y letrero ámbar. La vista de Isidora Goyenechea de Carlos Figueroa Rojas orienta el nivel de calle y la señalización del cruce.
+- [Carlos yo: bus C03 en avenida Vitacura](https://commons.wikimedia.org/wiki/File:Bus_C03_en_avenida_Vitacura,_Las_Condes,_Santiago_20231020.webp) (2023), para el contraste de carrocería roja, faldón claro, ventanales oscuros y letrero ámbar. La vista de Isidora Goyenechea de Carlos Figueroa Rojas orienta el nivel de calle y la señalización del cruce.
 
-- [Carlos Figueroa Rojas: Isidora Goyenechea a nivel calle](https://commons.wikimedia.org/wiki/File:Avenida_Isidora_Goyenechea,_Las_Condes,_Santiago_20220619.jpg) (2022), para veredas amplias, semáforos, bancas y primer piso de edificios con balcones. [Warko: vista elevada hacia el poniente](https://commons.wikimedia.org/wiki/File:Avenida_Isidora_Goyenechea,_Barrio_El_Golf.jpg) (2019), para la mezcla de alturas, fachadas de vidrio y mampostería y arbolado continuo. La mejora aplica estos rasgos al corredor de la maqueta; no recrea literalmente esa avenida.
+- [Carlos Figueroa Rojas: Isidora Goyenechea a nivel calle](https://commons.wikimedia.org/wiki/File:Avenida_Isidora_Goyenechea,_Las_Condes,_Santiago_20220619.webp) (2022), para veredas amplias, semáforos, bancas y primer piso de edificios con balcones. [Warko: vista elevada hacia el poniente](https://commons.wikimedia.org/wiki/File:Avenida_Isidora_Goyenechea,_Barrio_El_Golf.webp) (2019), para la mezcla de alturas, fachadas de vidrio y mampostería y arbolado continuo. La mejora aplica estos rasgos al corredor de la maqueta; no recrea literalmente esa avenida.
 
-- [Marco Nürnberger: hora azul en Santiago](https://commons.wikimedia.org/wiki/File:Blue_hour_in_Santiago_de_Chile.jpg) (2015), para el azul del cielo, el remate frío de la Gran Torre y las calles más cálidas. [Daniel Nussbaum: el Mapocho y Providencia de noche](https://commons.wikimedia.org/wiki/File:Santiago_de_Chile,_rio_Mapocho_y_Providencia_de_Noche_-_panoramio.jpg) (2012), para la diferencia entre el cauce oscuro y la iluminación de sus orillas. Las fotos son históricas y sirven como referencia visual, no como registro del alumbrado actual.
+- [Marco Nürnberger: hora azul en Santiago](https://commons.wikimedia.org/wiki/File:Blue_hour_in_Santiago_de_Chile.webp) (2015), para el azul del cielo, el remate frío de la Gran Torre y las calles más cálidas. [Daniel Nussbaum: el Mapocho y Providencia de noche](https://commons.wikimedia.org/wiki/File:Santiago_de_Chile,_rio_Mapocho_y_Providencia_de_Noche_-_panoramio.webp) (2012), para la diferencia entre el cauce oscuro y la iluminación de sus orillas. Las fotos son históricas y sirven como referencia visual, no como registro del alumbrado actual.
 
-- [Manuel Cañón P.: Mapocho y edificios de la Costanera](https://commons.wikimedia.org/wiki/File:Rio_Mapocho_y_edificios_de_La_Costanera_en_Santiago_-_panoramio.jpg) (2010), para textura del cauce y la baranda rojiza. El [plan de ciclovías Mapocho 42K](https://sustentable.vitacura.cl/wp-content/uploads/2021/03/MAPOCHO-42K.pdf) orienta la separación entre senda y ciclovía. Senderos, señales y mobiliario son interpretativos; no conforman un mapa de ruta. El paseo tiene ciclistas y gente caminando en bandas distintas y en los puentes ceden el paso al tráfico transversal.
+- [Manuel Cañón P.: Mapocho y edificios de la Costanera](https://commons.wikimedia.org/wiki/File:Rio_Mapocho_y_edificios_de_La_Costanera_en_Santiago_-_panoramio.webp) (2010), para textura del cauce y la baranda rojiza. El [plan de ciclovías Mapocho 42K](https://sustentable.vitacura.cl/wp-content/uploads/2021/03/MAPOCHO-42K.pdf) orienta la separación entre senda y ciclovía. Senderos, señales y mobiliario son interpretativos; no conforman un mapa de ruta. El paseo tiene ciclistas y gente caminando en bandas distintas y en los puentes ceden el paso al tráfico transversal.
 
 - [MUT: Jardín del Mercado](https://mut.cl/es/el-jardin-del-mercado-el-corazon-verde-de-mut/) y [descripción del proyecto](https://premioaporteurbano.cl/index.php/proyectos/mercado-urbano-tobalaba-mut), para el mercado, sus cuatro volúmenes y su terraza plantada. [Foto exterior de Canal 13](https://www.13.cl/c/programas/espacio-13c/el-mercado-urbano-tobalaba-esta-pronto-a-inaugurarse-revisa-sus-secretos-en).
-- [Carlos yo: Torre de la Industria](https://commons.wikimedia.org/wiki/File:Torre_de_la_Industria.jpg), para el perfil escalonado y su remate piramidal.
+- [Carlos yo: Torre de la Industria](https://commons.wikimedia.org/wiki/File:Torre_de_la_Industria.webp), para el perfil escalonado y su remate piramidal.
 - [Antecedentes de la vialidad del Costanera, SEA](https://infofirma.sea.gob.cl/DocumentosSEA/MostrarDocumento?docId=c0%2F1f%2F5da70a3d2e12a883d9f18535862a5200d57b), para corredores peatonales elevados en el entorno del mall.
 
-- [World Trade Centers Association: WTC Santiago](https://www.wtca.org/locations/world-trade-center-santiago) y [fotografía de Rodrigo Fernández](https://commons.wikimedia.org/wiki/File:Edificio_World_Trade_Center_f00.jpg), para distinguir el pórtico claro, el paño de vidrio y el volumen central.
+- [World Trade Centers Association: WTC Santiago](https://www.wtca.org/locations/world-trade-center-santiago) y [fotografía de Rodrigo Fernández](https://commons.wikimedia.org/wiki/File:Edificio_World_Trade_Center_f00.webp), para distinguir el pórtico claro, el paño de vidrio y el volumen central.
 - [MOP: plano y fotografías del Teleférico Bicentenario](https://concesiones.mop.gob.cl/uploads/sites/4/2026/10/Informe-Ejecutivo_Teleferico-Bicentenario-agosto2026.pdf), para la estación Canal San Carlos, los pilares y el cambio de dirección. Solo se ha recreado el tramo visible cerca del sector; no están modeladas todas las estaciones ni se usa esta animación para indicar el estado del servicio. Entre la estación y el punto de quiebre, y desde ahí hacia el cerro, los apoyos se alinean en planta. Se comprobó la separación en 3D con una envolvente de cable y cabina contra los modelos de edificios; no es una certificación ni reproduce el trazado real a escala exacta.
 
-- [AlexVanHeusen: perfil desde cerro San Cristóbal](https://commons.wikimedia.org/wiki/File:Sanhattan_desde_el_Cerro_San_Crist%C3%B3bal,_Santiago_de_Chile.jpg), para la silueta, el horizonte y las alturas aparentes.
-- [WeHaKa: perspectiva desde Chacarillas](https://commons.wikimedia.org/wiki/File:Sanhattan_2013_a.jpg), para contrastar Gran Torre, Titanium y los volúmenes curvos del Parque Titanium. Es una foto histórica, con obras todavía en construcción.
-- [Rjcastillo: vista desde puente Padre Letelier](https://commons.wikimedia.org/wiki/File:Vista_Costanera_Center.jpg), para observar caída y pendientes del cauce y proporciones de la Gran Torre a baja altura. Su iluminación muestra una celebración de 2016, no el aspecto habitual.
+- [AlexVanHeusen: perfil desde cerro San Cristóbal](https://commons.wikimedia.org/wiki/File:Sanhattan_desde_el_Cerro_San_Crist%C3%B3bal,_Santiago_de_Chile.webp), para la silueta, el horizonte y las alturas aparentes.
+- [WeHaKa: perspectiva desde Chacarillas](https://commons.wikimedia.org/wiki/File:Sanhattan_2013_a.webp), para contrastar Gran Torre, Titanium y los volúmenes curvos del Parque Titanium. Es una foto histórica, con obras todavía en construcción.
+- [Rjcastillo: vista desde puente Padre Letelier](https://commons.wikimedia.org/wiki/File:Vista_Costanera_Center.webp), para observar caída y pendientes del cauce y proporciones de la Gran Torre a baja altura. Su iluminación muestra una celebración de 2016, no el aspecto habitual.
 - [DTPM: manual gráfico de buses Red](https://www.dtpm.cl/descargas/manuales/MNGCap3_Buses%20Red_Sept2024_291124.pdf), para colores, ventanales y señalética vehicular. Los recorridos de la escena son simulados.
 
 En cada iteración, toma primero una foto identificable y aproxima su punto de vista y hora. Compara la silueta de las torres, sus alturas aparentes, el ancho del cauce, la posición del horizonte y la escala de peatones y vehículos. Corrige primero la diferencia más notoria; prueba desde cerca para comprobar que la geometría se sostiene sin depender del ángulo. Mantén la simulación responsiva y registra lo que sigue siendo interpretativo. Prioriza similitud fotográfica, no más elementos por sí solos.
