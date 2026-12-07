@@ -22,6 +22,7 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
 
 def run_smoke(capture_path=None):
     httpd = http.server.ThreadingHTTPServer(("127.0.0.1", 0), QuietHandler)
+    httpd.daemon_threads = True
     port = httpd.server_address[1]
     thread = threading.Thread(target=httpd.serve_forever, daemon=True)
     thread.start()
@@ -131,9 +132,59 @@ def run_smoke(capture_path=None):
             assert deep["lang"] == 1 and deep["docLang"] == "en", f"Expected EN lang, got {deep}"
             assert "Santiago in 3D" in deep["title"], f"Expected translated title, got {deep['title']}"
 
+            # 3. Events realism & storytelling (quake27f night, quakeDay day, flood heavy rain + restore)
+            page.click('#eventsMenu > summary')
+            page.click('button[data-event="quake27f"]')
+            page.wait_for_timeout(300)
+            q27 = page.evaluate("""() => ({
+                hour: window.sceneMetrics.hour,
+                storyVisible: !document.getElementById('storyCard').hidden,
+                storyTitle: document.getElementById('storyTitle').textContent
+            })""")
+            print("QUAKE27F:", json.dumps(q27))
+            assert abs(q27["hour"] - (3 + 34 / 60)) < 0.05, f"Expected 03:34 for 27F, got {q27['hour']}"
+            assert q27["storyVisible"] and q27["storyTitle"], "Expected storyCard visible during quake27f"
+
+            page.click('#eventsMenu > summary')
+            page.click('button[data-event="quakeDay"]')
+            page.wait_for_timeout(300)
+            qday = page.evaluate("""() => ({
+                hour: window.sceneMetrics.hour,
+                storyVisible: !document.getElementById('storyCard').hidden,
+                storyTitle: document.getElementById('storyTitle').textContent
+            })""")
+            print("QUAKEDAY:", json.dumps(qday))
+            assert abs(qday["hour"] - 15.5) < 0.05, f"Expected 15:30 for quakeDay, got {qday['hour']}"
+            assert qday["storyVisible"] and qday["storyTitle"], "Expected storyCard visible during quakeDay"
+
+            page.click('#eventsMenu > summary')
+            page.click('button[data-event="flood"]')
+            page.wait_for_timeout(300)
+            fld = page.evaluate("""() => ({
+                weather: window.sceneMetrics.weather,
+                storyVisible: !document.getElementById('storyCard').hidden
+            })""")
+            print("FLOOD:", json.dumps(fld))
+            assert fld["weather"] == "heavy", f"Expected heavy rain for flood, got {fld['weather']}"
+            assert fld["storyVisible"], "Expected storyCard visible during flood"
+
+            # End event and verify full restoration to deep-link state (tajamar, 12.5, rain)
+            page.click('#stopEvent')
+            page.wait_for_timeout(200)
+            restored = page.evaluate("""() => ({
+                view: window.sceneMetrics.view,
+                weather: window.sceneMetrics.weather,
+                hour: window.sceneMetrics.hour,
+                storyHidden: document.getElementById('storyCard').hidden
+            })""")
+            print("RESTORED:", json.dumps(restored))
+            assert restored["storyHidden"], "Expected storyCard hidden after stopEvent"
+            assert restored["weather"] == "rain", f"Expected restored weather=rain, got {restored['weather']}"
+            assert abs(restored["hour"] - 12.5) < 0.05, f"Expected restored hour=12.5, got {restored['hour']}"
+
             browser.close()
     finally:
-        httpd.shutdown()
+        httpd.server_close()
 
     if errors:
         print("ERRORS:", errors, file=sys.stderr)

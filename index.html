@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="sanhattan-version" content="V-36.2026.12.07.10.35">
+<meta name="sanhattan-version" content="V-37.2026.12.07.10.51">
 <meta name="theme-color" content="#111d23">
 <meta name="description" content="Sanhattan en 3D: una maqueta interactiva de Santiago, el Mapocho y la cordillera de los Andes.">
-<title>Sanhattan · Santiago en 3D · V-36.2026.12.07.10.35</title>
+<title>Sanhattan · Santiago en 3D · V-37.2026.12.07.10.51</title>
 <link rel="stylesheet" href="styles/app.css">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
 </head>
@@ -62,7 +62,7 @@
           </p>
         </div>
       </details>
-      <div class="build-info"><span data-i="buildInfo">Versión</span><span class="build-version">V-36.2026.12.07.10.35</span></div>
+      <div class="build-info"><span data-i="buildInfo">Versión</span><span class="build-version">V-37.2026.12.07.10.51</span></div>
     </div>
   </details>
 </div>
@@ -130,7 +130,8 @@
       <div class="event-grid">
         <button type="button" data-event="sunset" aria-pressed="false"><span data-i="sunsetRun">Atardecer acelerado</span><small>30 s</small></button>
         <button type="button" data-event="eclipse" aria-pressed="false"><span data-i="eclipse">Eclipse solar</span><small>24 s</small></button>
-        <button type="button" data-event="quake27f" aria-pressed="false"><span data-i="quake27f">Sismo fuerte · 27F</span><small>48 s</small></button>
+        <button type="button" data-event="quake27f" aria-pressed="false"><span data-i="quake27f">Sismo fuerte · 27F (noche)</span><small>48 s</small></button>
+        <button type="button" data-event="quakeDay" aria-pressed="false"><span data-i="quakeDay">Sismo fuerte · Día</span><small>48 s</small></button>
         <button type="button" data-event="blackout" aria-pressed="false"><span data-i="blackout">Apagón por sectores</span><small>24 s</small></button>
         <button type="button" data-event="flood" aria-pressed="false"><span data-i="flood">Crecida del Mapocho</span><small>24 s</small></button>
         <button type="button" data-event="wind" aria-pressed="false"><span data-i="windEvent">Ráfaga en Tobalaba</span><small>20 s</small></button>
@@ -182,6 +183,11 @@
 </section>
 
 <div class="phenomenon-banner hud">
+  <div id="storyCard" class="story-card" role="status" hidden>
+    <div class="story-head"><span id="storyTitle"></span><output id="storyClock" aria-live="off"></output></div>
+    <p id="storySub" class="story-sub"></p>
+    <div class="story-bar" aria-hidden="true"><span id="storyFill"></span></div>
+  </div>
   <div id="phenomenon-status" class="mini" role="status" hidden></div>
   <div id="sunsetStatus" class="mini" role="status" hidden><span id="sunsetPhase"></span> <output id="sunsetClock" aria-live="off"></output></div>
   <button id="lookSun" type="button" hidden></button>

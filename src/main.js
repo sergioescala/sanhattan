@@ -3,6 +3,7 @@ import { applyTranslations, browserLang, getLang, setLang, t, translations } fro
 import { buildShareUrl, loadPrefs, parseUrlState, savePrefs } from './state.js';
 import { createCityAudio } from './audio.js';
 import { createGifSession } from './gif.js';
+import { getStoryBeat } from './story.js';
 
 const el = id => document.getElementById(id);
 const savedPrefs = loadPrefs();
@@ -381,7 +382,7 @@ function cityPowerLevel(x,z){
 // weather mode, astronomical time, vehicle lighting or signals are changed.
 function updateCityNatureEvent(key,elapsed=0,duration=20){
  const q=clamp(elapsed/Math.max(.001,duration),0,1);
- blackoutClock.value=key==='blackout'?q:-1;
+ blackoutClock.value=key==='blackout'?q:key==='quake27f'?clamp((elapsed-4.5)/24,0,.46):-1;
  const amount=key==='flood'?sm(.035,.54,q)*(1-sm(.73,1,q)):0;
  floodStrength.value=amount;
  floodDrift.value=key==='flood'?18*Math.sin(PI*q)**2:0;
@@ -478,7 +479,8 @@ if((cityLightClock>17.96||eclipseAmount>.03)&&dist<870.){
  }
 }
 float turbulence=(.50+.50*sin(drift.y*.44+drift.x*.054))*.018+streak*.031;
-vec3 col=mix(base,sky*vec3(.64,.79,.88),fr*mix(.41,.17,night))+vec3(1.,.70,.39)*gl*(1.-night)*.54+(a*.046+rip*.014+foam*(.031+.072*floodStrength))*(1.-.69*night);
+vec3 riverBase=mix(base,vec3(.24,.18,.13)*(1.-.68*night),clamp(floodStrength*.88+wet*.20,0.,.88));
+vec3 col=mix(riverBase,sky*vec3(.64,.79,.88),fr*mix(.41,.17,night))+vec3(1.,.70,.39)*gl*(1.-night)*.54+(a*.046+rip*.014+foam*(.031+.072*floodStrength))*(1.-.69*night);
 col+=floodStrength*turbulence*vec3(1.,.90,.72)*(1.-smoothstep(250.,900.,dist))*(1.-.70*night);
 col+=reflectedLamp*fr*(.85+.15*wet)*(1.-smoothstep(340.,870.,dist));
 col=mix(col,fogColor,1.-exp(-pow(dist*fogDensity,2.)));
@@ -1067,8 +1069,10 @@ function poseAircraft(t,hTime){
  heliPhase=hTime<16?'approach':hTime<22?'descend':hTime<27?'parked':'depart';
  heliFlight.rotation.y=helipad.yaw+mix(-2.25,2.30,sm(26,30,hTime));
  heliFlight.rotation.x=reduced?0:.043*(1-sm(9,15,hTime))+.044*sm(30,42,hTime);
- mainRotorGroup.rotation.y=reduced?0:hTime*23;
- tailRotorGroup.rotation.x=reduced?0:hTime*34;
+ const idleDip=sm(21.4,22.8,hTime)*(1-sm(26.2,28.5,hTime));
+ const rotorPhase=hTime-idleDip*1.65;
+ mainRotorGroup.rotation.y=reduced?0:rotorPhase*23;
+ tailRotorGroup.rotation.x=reduced?0:rotorPhase*34;
 }
 function cancelRooftopFlight(){heliStart=null;heliElapsed=0;heliPhase='idle';heliFlight.visible=false;}
 function startRooftopFlight(guided=true){
@@ -2493,9 +2497,17 @@ pedMat.onBeforeCompile=shader=>{
 };
 const pedSigns=imesh(pedGeo,pedMat,pedLightData.map(s=>[s.x,s.y,s.z,.41,.48,1,s.a]));
 function lightSignals(t){
- signals.forEach((s,j)=>{const k=status(t,s.intersection,s.street,s.cross?1:0);for(let i=0;i<3;i++)signalBatch.setColorAt(j*3+i,(i===k?signalColors:signalDim)[i]);});
+ signals.forEach((s,j)=>{
+  const pwr=cityPowerLevel(s.x,s.z);
+  const k=pwr<.22?-1:pwr<.55?(Math.floor(t*2)%2===0?1:-1):status(t,s.intersection,s.street,s.cross?1:0);
+  for(let i=0;i<3;i++)signalBatch.setColorAt(j*3+i,(i===k?signalColors:signalDim)[i]);
+ });
  signalBatch.instanceColor.needsUpdate=true;
- for(const [k,p] of pedLightData.entries()){const q=walkPhase(t,p.i,p.r);pedBits.setX(k,q>=walkStart&&q<walkClose?1:0);}
+ for(const [k,p] of pedLightData.entries()){
+  const pwr=cityPowerLevel(p.x,p.z);
+  const q=walkPhase(t,p.i,p.r);
+  pedBits.setX(k,pwr>=.35&&q>=walkStart&&q<walkClose?1:0);
+ }
  pedBits.needsUpdate=true;
 }
 for(let k=0;k<84;k++){
@@ -2632,7 +2644,9 @@ function updateFleet(dt,t,density,detail){
     const d=Math.max(floodLaneDepth(v.p,roadZ(v.p,ri)+offset),floodLaneDepth(v.p+dir*10,roadZ(v.p+dir*10,ri)+offset));
     if(d>.025)floodCap=mix(6,2.8,sm(.025,.28,d));
    }
-   const target=Math.min(v.cruise,floodCap,comfortable,Math.max(0,(gap-.51)*1.35));
+   const weatherFactor=state.weather==='snow'?.65:state.weather==='storm'?.72:state.weather==='heavy'?.76:state.weather==='rain'?.88:1;
+   const quakeFactor=state.sway>.12?mix(1,.08,sm(.12,.85,state.sway)):1;
+   const target=Math.min(v.cruise*weatherFactor*quakeFactor,floodCap,comfortable,Math.max(0,(gap-.51)*1.35));
    v.vel=mix(v.vel,target,1-Math.exp(-dt*(target<v.vel?7.2:2.2)));
    const step=Math.min(v.vel*dt,Math.max(0,gap-.42));
    const p0=v.p;
@@ -3034,7 +3048,20 @@ function updateCamera(dt){
 }
 function press(id,status){el(id).setAttribute('aria-pressed',status);}
 function showToast(key){el('toast').textContent=t(key);el('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>el('toast').hidden=true,2900);}
-cityAudio=createCityAudio({T,camera,state,roads,roadZ,wing,streetSlope,fleet,responseActive,rainLevel,clamp,sm,el,t,showToast});
+function getEventAudioState(){
+ let heliStrength=0, heliIdle=false;
+ if(heliFlight.visible){
+  const d=camera.position.distanceTo(heliFlight.position);
+  heliStrength=1-sm(18,320,d);
+  heliIdle=heliPhase==='parked';
+ }else if(rescueHelicopter?.visible){
+  const d=camera.position.distanceTo(rescueHelicopter.position);
+  heliStrength=1-sm(22,300,d);
+ }
+ const blk=blackoutClock.value>=0?sm(.10,.36,blackoutClock.value)*(1-sm(.62,.95,blackoutClock.value)):0;
+ return {gust:stationGust,flood:floodStrength.value,eclipse:eclipseAmount.value,blackout:blk,heliStrength,heliIdle};
+}
+cityAudio=createCityAudio({T,camera,state,roads,roadZ,wing,streetSlope,fleet,responseActive,rainLevel,getEventAudioState,clamp,sm,el,t,showToast});
 function setHidden(val){
  state.hidden=val;el('landmarkCard').hidden=val||!activeLandmark;document.querySelectorAll('.hud:not(.label):not(#landmarkCard)').forEach(n=>n.hidden=val);el('restore').hidden=!val;hudDirty=true;
 }
@@ -3282,11 +3309,25 @@ for(const [x,z,color] of [[8.1,-16,'#ef9555'],[-8.15,-14,'#f4e4c5'],[8.1,15,'#dc
  const cloth=mesh(g,new T.MeshStandardMaterial({color,side:T.DoubleSide,roughness:.93}),0,0,0,1,1,1,stationWind);
  cloth.frustumCulled=false;gustCloths.push([x,z,g,N]);
 }
+const gustDebrisCount=90, gustDebrisPos=new Float32Array(gustDebrisCount*3), gustDebrisSeed=[];
+for(let i=0;i<gustDebrisCount;i++)gustDebrisSeed.push([(rand()-.5)*46,3+rand()*18,(rand()-.5)*52,.65+rand()*.9]);
+const gustDebrisGeo=new T.BufferGeometry();gustDebrisGeo.setAttribute('position',new T.BufferAttribute(gustDebrisPos,3));
+const gustDebrisMat=new T.PointsMaterial({color:'#dfd4be',size:.45,transparent:true,opacity:.48,depthWrite:false});
+const gustDebris=new T.Points(gustDebrisGeo,gustDebrisMat);gustDebris.frustumCulled=false;stationWind.add(gustDebris);
 function updateStationGust(t,duration){
  const u=clamp(t/Math.max(1,duration),0,1);
  stationGust=reducedEvent.matches?0:sm(.04,.22,u)*(1-sm(.65,.95,u))*(.63+.37*Math.sin(t*1.18)**2);
  stationWind.visible=true;
  swayStationCrowns(t,stationGust);
+ gustDebrisMat.opacity=stationGust*.58;
+ for(let i=0;i<gustDebrisCount;i++){
+  const [bx,by,bz,sp]=gustDebrisSeed[i], k=i*3;
+  const flow=((bz-t*15*sp*(.4+stationGust))%52+52)%52-26;
+  gustDebrisPos[k]=bx+Math.sin(t*2.4+i)*1.4*stationGust;
+  gustDebrisPos[k+1]=by+Math.cos(t*3.1+i*.7)*.9*stationGust;
+  gustDebrisPos[k+2]=flow;
+ }
+ gustDebrisGeo.attributes.position.needsUpdate=true;
  for(const [x,z,g,N] of gustCloths){
   const pos=g.attributes.position;
   for(let i=0;i<=N;i++){
@@ -3444,6 +3485,9 @@ function applyAtmosphere(dt){
  if(state.weather==='storm'){
   skyTop.value.multiplyScalar(.68);skyLine.value.multiplyScalar(.77);
   skyTop.value.lerp(blueH,stormFlash*.24);skyLine.value.lerp(blueH,stormFlash*.15);
+ }else if(state.weather==='snow'){
+  skyTop.value.lerp(mixCol.set('#7e8fa3'),.34*daylight);
+  skyLine.value.lerp(mixCol.set('#b9c6d4'),.42*daylight);
  }
  scene.fog.color.copy(skyLine.value).lerp(skyTop.value,.14).multiplyScalar(1-.53*eclipseAmount.value);
  scene.fog.density=(state.rainClear?.000092:.000175)+.00041*state.haze**1.35+overcast*.00016+Math.max(0,rainLevel()-.4)*.00017;
@@ -3495,7 +3539,7 @@ function updateLabels(){
  const activeLabels=zoomDistrict?[...labels].sort((a,b)=>focusRank(a)-focusRank(b)):labels;
  for(const l of activeLabels){
   const active=activeCityEvent;
-  if(active?.guided&&active.key==='quake27f'&&active.cut&&!['Costanera Center','Gran Torre Santiago','Estación Tobalaba · Canal San Carlos'].includes(l.name)){l.el.hidden=true;continue;}
+  if(active?.guided&&(active.key==='quake27f'||active.key==='quakeDay')&&active.cut&&!['Costanera Center','Gran Torre Santiago','Estación Tobalaba · Canal San Carlos'].includes(l.name)){l.el.hidden=true;continue;}
   if(active?.guided&&active.key==='flood'&&!['Río Mapocho','Costanera Center'].includes(l.name)){l.el.hidden=true;continue;}
   const cornerDetail=l.name.startsWith("Wendy's")||l.name==='Edificio CCU'||l.name==='Hotel DoubleTree';
   if(cornerDetail&&state.view!=='tajamar'&&state.view!=='air'){l.el.hidden=true;continue;}
@@ -3542,15 +3586,41 @@ function rain(t,cam=camera){
 const V34_RESPONSE_CAMERA={eye:[12,20,145],look:[-40,13,103],fov:62};
 const V34_FLOOD_CAMERA={eye:[-222,38,-115],look:[-87,2,-24],fov:52};
 const cityEvents={
- sunset:{duration:30,label:'sunsetRun'}, 
- eclipse:{duration:24,label:'eclipse'}, 
- quake27f:{duration:48,label:'quake27f'}, 
- blackout:{duration:24,label:'blackout'}, 
- flood:{duration:24,label:'flood'}, 
- wind:{duration:20,label:'windEvent'}, 
- rush:{duration:32,label:'rushEvent'}, 
- flight:{duration:44,label:'helicopterScene'}, 
+ sunset:{duration:30,label:'sunsetRun'},
+ eclipse:{duration:24,label:'eclipse'},
+ quake27f:{duration:48,label:'quake27f'},
+ quakeDay:{duration:48,label:'quakeDay'},
+ blackout:{duration:24,label:'blackout'},
+ flood:{duration:24,label:'flood'},
+ wind:{duration:20,label:'windEvent'},
+ rush:{duration:32,label:'rushEvent'},
+ flight:{duration:44,label:'helicopterScene'},
 };
+function applyEventEnv({hour,weather,haze,density,rainClear}){
+ if(hour!==undefined)syncSunsetTime(hour);
+ if(weather!==undefined){state.weather=weather;syncWeatherMenu();}
+ if(rainClear!==undefined)state.rainClear=rainClear;
+ if(haze!==undefined){state.haze=haze;el('haze').value=Math.round(haze*100);el('hazeOut').value=Math.round(haze*100)+'%';}
+ if(density!==undefined){state.density=density;el('density').value=Math.round(density*100);el('densityOut').value=Math.round(density*100)+'%';speedDt=0;}
+}
+function hideStoryCard(){
+ const card=el('storyCard');if(card)card.hidden=true;
+}
+function renderStoryCard(key,elapsed,duration){
+ const card=el('storyCard');if(!card)return;
+ const progress=clamp(elapsed/Math.max(.001,duration),0,1);
+ const beat=getStoryBeat(key,progress,getLang());
+ if(!beat){card.hidden=true;return;}
+ card.hidden=false;
+ el('phenomenon-status').hidden=true;
+ el('sunsetStatus').hidden=true;
+ const titleEl=el('storyTitle'), subEl=el('storySub'), clockEl=el('storyClock'), fillEl=el('storyFill');
+ if(titleEl.textContent!==beat.title)titleEl.textContent=beat.title;
+ if(subEl.textContent!==beat.subtitle)subEl.textContent=beat.subtitle;
+ const clockStr=clockText(state.clock);
+ if(clockEl.value!==clockStr)clockEl.value=clockStr;
+ fillEl.style.width=(progress*100).toFixed(1)+'%';
+}
 let activeCityEvent=null,eventPoseLocked=false,landmarkPose=false,eventGuided=true;
 let activeLandmark=null,landmarkBookmark=null,landmarkOrigin=null;
 const poseNow=()=>({pos:camera.position.clone(),target:ctr.target.clone(),fov:camera.fov,zoom:camera.zoom,view:state.view,polar:ctr.maxPolarAngle});
@@ -3578,18 +3648,21 @@ function finishCityEvent(keep=false){
  if(!activeCityEvent)return;
  const prev=activeCityEvent;activeCityEvent=null;eventPoseLocked=false;ctr.enabled=true;
  if(prev.key==='rush'&&typeof updateRushEvent==='function'){updateRushEvent(false,0,0);speedDt=0;}
- if((prev.key==='blackout'||prev.key==='flood')&&typeof updateCityNatureEvent==='function')updateCityNatureEvent(null,0,0);
- if((prev.key==='wind'||prev.key==='quake27f')&&typeof updateCityMotionEvent==='function')updateCityMotionEvent(null,0,0);
+ if((prev.key==='blackout'||prev.key==='flood'||prev.key==='quake27f')&&typeof updateCityNatureEvent==='function')updateCityNatureEvent(null,0,0);
+ if((prev.key==='wind'||prev.key==='quake27f'||prev.key==='quakeDay')&&typeof updateCityMotionEvent==='function')updateCityMotionEvent(null,0,0);
  if(prev.key==='flight')cancelRooftopFlight();
  if(prev.key==='eclipse'&&!prev.guided)sunBookmark=null;
  setPhenomenon('none');
  // Reset lighting immediately, even if simulation is paused.
  if(prev.key==='eclipse'){eclipseActive.value=eclipseAmount.value=sunCut.value=0;}
- if(prev.key==='blackout'||prev.key==='eclipse')syncSunsetTime(prev.hour);
  if(prev.key==='sunset')stopSunset();
- if(prev.key==='quake27f')quakeFramed=prev.guided&&keep;
+ if(prev.key==='quake27f'||prev.key==='quakeDay')quakeFramed=prev.guided&&keep;
+ if(!keep||prev.key!=='sunset'){
+  applyEventEnv({hour:prev.hour,weather:prev.weather,haze:prev.haze,density:prev.density,rainClear:prev.rainClear});
+ }
  state.running=prev.running;press('cycle',state.running);
  if(!keep){landmarkPose=prev.landmarkPose;restorePose(prev.pose);}
+ hideStoryCard();
  for(const b of document.querySelectorAll('[data-event]'))b.setAttribute('aria-pressed','false');
  el('stopEvent').hidden=true;
 }
@@ -3598,31 +3671,57 @@ function beginCityEvent(key){
  finishCityEvent();toggleFilm(false);fly=null;
  closeLandmark(false);
  const guided=eventGuided;
- const resume=activeCityEvent={key,guided,t:0,hour:state.clock,running:state.running,pose:poseNow(),landmarkPose};
+ const resume=activeCityEvent={
+  key,guided,t:0,
+  hour:state.clock,weather:state.weather,haze:state.haze,density:state.density,rainClear:state.rainClear,
+  running:state.running,pose:poseNow(),landmarkPose
+ };
  state.running=false;press('cycle',false);
  if(key==='eclipse'){
-  if(sunDir.value.y<.08){syncSunsetTime(17.5);applyAtmosphere(0);}
+  applyEventEnv({hour:17.5,weather:'clear',haze:.14,rainClear:false});
+  applyAtmosphere(0);
   setPhenomenon('eclipse');
  }else if(key==='quake27f'){
+  // Historic 27F: 03:34 pre-dawn with clear sky and partial sector power outages.
+  applyEventEnv({hour:3+34/60,weather:'clear',haze:.18,rainClear:false});
+  applyAtmosphere(0);
   if(!guided)landmarkPose=true;
   setPhenomenon('quake27f');
- }else if(key==='sunset')beginSunset(guided);
- else if(key==='flight')startRooftopFlight(guided);
- else{
-  if(key==='blackout'){syncSunsetTime(21.1);if(guided)directCityCamera('sky');}
-  if(key==='flood'&&guided)directCityCamera('flood',V34_FLOOD_CAMERA);
-  if(key==='wind'&&guided)directCityCamera('wind',{eye:[-15,19,1],look:[-26,9,65],fov:49});
-  if(key==='rush'&&guided)directCityCamera('busstop');
+ }else if(key==='quakeDay'){
+  // Same 27F shaking & Costanera response sequence in full daylight (15:30).
+  applyEventEnv({hour:15.5,weather:'clear',haze:.16,rainClear:false});
+  applyAtmosphere(0);
+  if(!guided)landmarkPose=true;
+  setPhenomenon('quake27f');
+ }else if(key==='sunset'){
+  applyEventEnv({weather:'clear',haze:.26,rainClear:false});
+  beginSunset(guided);
+ }else if(key==='flight'){
+  applyEventEnv({hour:17+20/60,weather:state.weather==='storm'||state.weather==='heavy'||state.weather==='snow'?'clear':state.weather,haze:.22,rainClear:false});
+  startRooftopFlight(guided);
+ }else if(key==='blackout'){
+  applyEventEnv({hour:21.25,weather:'clear',haze:.22,rainClear:false});
+  if(guided)directCityCamera('sky');
+ }else if(key==='flood'){
+  applyEventEnv({hour:15.5,weather:'heavy',haze:.56,rainClear:false});
+  if(guided)directCityCamera('flood',V34_FLOOD_CAMERA);
+ }else if(key==='wind'){
+  applyEventEnv({hour:16.75,weather:'cloud',haze:.34,rainClear:false});
+  if(guided)directCityCamera('wind',{eye:[-15,19,1],look:[-26,9,65],fov:49});
+ }else if(key==='rush'){
+  applyEventEnv({hour:18.5,weather:'clear',haze:.34,density:.94,rainClear:false});
+  if(guided)directCityCamera('busstop');
  }
  if(key!=='sunset')syncSunsetStop('endEvent');
  el('stopEvent').hidden=false;
  for(const b of document.querySelectorAll('[data-event]'))b.setAttribute('aria-pressed',String(b.dataset.event===resume.key));
  el('eventsMenu').open=false;el('eventsMenu').querySelector('summary').focus({preventScroll:true});hudDirty=true;
+ renderStoryCard(key,0,cityEvents[key].duration);
 }
 function advanceCityEvent(dt){
  const item=activeCityEvent;if(!item)return;
  if(!(item.guided&&fly&&!item.cut))item.t+=dt;
- if(item.key==='quake27f'&&item.guided&&!item.cut&&state.eventTime>=22.65&&typeof evacuationSite!=='undefined'&&evacuationSite){
+ if((item.key==='quake27f'||item.key==='quakeDay')&&item.guided&&!item.cut&&state.eventTime>=22.65&&typeof evacuationSite!=='undefined'&&evacuationSite){
   item.cut=true;
   directCityCamera('response',V34_RESPONSE_CAMERA,2.35);
  }
@@ -3631,13 +3730,11 @@ function advanceCityEvent(dt){
 function driveCityEvent(){
  const item=activeCityEvent;if(!item)return;
  const {key,t}=item,duration=cityEvents[key].duration;
- if((key==='blackout'||key==='flood')&&typeof updateCityNatureEvent==='function')updateCityNatureEvent(key,t,duration);
- if((key==='wind'||key==='quake27f')&&typeof updateCityMotionEvent==='function')updateCityMotionEvent(key==='quake27f'?'quake':key,key==='quake27f'?state.eventTime:t,duration);
+ const isQuakeEv=key==='quake27f'||key==='quakeDay';
+ if((key==='blackout'||key==='flood'||key==='quake27f')&&typeof updateCityNatureEvent==='function')updateCityNatureEvent(key,isQuakeEv?state.eventTime:t,duration);
+ if((key==='wind'||isQuakeEv)&&typeof updateCityMotionEvent==='function')updateCityMotionEvent(isQuakeEv?'quake':key,isQuakeEv?state.eventTime:t,duration);
  if(key==='rush'&&typeof updateRushEvent==='function')updateRushEvent(true,t,duration);
- if(key==='eclipse'||key==='quake27f'||key==='sunset')return;
- const n=el('phenomenon-status'),i=key==='flood'&&typeof floodLaneDepth==='function'&&floodLaneDepth(spillCenter,roadZ(spillCenter,0)-8)>.02?'floodStreet':cityEvents[key].label;
- const value=translations[i][lang];if(n.textContent!==value)n.textContent=value;
- n.hidden=false;
+ renderStoryCard(key,isQuakeEv?state.eventTime:t,duration);
 }
 for(const b of document.querySelectorAll('[data-event]'))b.addEventListener('click',()=>beginCityEvent(b.dataset.event));
 el('eventHere').addEventListener('click',()=>{eventGuided=false;press('eventHere',true);press('eventGuided',false);});
@@ -3833,8 +3930,8 @@ for(const b of sceneMenu.querySelectorAll('button[data-scene]'))b.addEventListen
  finishCityEvent();
  setPhenomenon('none');toggleFilm(false);
  state.running=false;press('cycle',false);
- const hour=el('hour');hour.value=p.hour;hour.dispatchEvent(new Event('input',{bubbles:true}));
- selectWeather(p.weather);
+ applyEventEnv({hour:p.hour,weather:p.weather,haze:p.haze,density:p.density,rainClear:p.rainClear});
+ if(p.weather==='storm'){nextStrike=Math.min(nextStrike,state.real+.9);}
  gotoView(p.view,reducedEvent.matches);
  sceneMenu.open=false;
  if(innerWidth<700)el('settings').open=false;

@@ -344,6 +344,22 @@ body:has(#viewMenu[open], #scenesMenu[open], #weatherMenu[open], #eventsMenu[ope
 .phenomenon-banner > * { pointer-events: auto; box-shadow: 0 3px 16px #070d1740; }
 .phenomenon-banner .mini { pointer-events: none; margin: 0; padding: 7px 10px; background: var(--glass); color: #fff0da; border: 1px solid var(--edge); border-radius: 8px; }
 .phenomenon-banner button { min-height: 34px; background: var(--glass); font-size: .74rem; }
+.story-card {
+  pointer-events: none;
+  display: grid;
+  gap: 2px;
+  padding: 7px 11px 6px;
+  max-width: min(440px, calc(100vw - 110px));
+  background: var(--glass);
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  backdrop-filter: blur(14px);
+}
+.story-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; font-size: .78rem; color: #fff0da; font-weight: 650; }
+.story-head output { font: 600 .72rem ui-monospace, monospace; color: var(--accent); font-variant-numeric: tabular-nums; }
+.story-sub { margin: 0; font-size: .71rem; color: var(--muted); line-height: 1.28; white-space: normal; }
+.story-bar { height: 2px; margin-top: 4px; background: rgba(255, 255, 255, .14); border-radius: 2px; overflow: hidden; }
+.story-bar > span { display: block; height: 100%; width: 0%; background: var(--accent); transition: width .12s linear; }
 body:has(#scenesMenu[open], #settings[open], #exportGear[open], #weatherMenu[open], #eventsMenu[open], #viewMenu[open]) .phenomenon-banner { visibility: hidden; }
 
 .footer { bottom: max(26px, env(safe-area-inset-bottom)); left: max(25px, env(safe-area-inset-left)); padding: .5rem .72rem; color: var(--muted); font-size: .73rem; }

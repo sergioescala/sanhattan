@@ -9,6 +9,7 @@ export function createCityAudio({
   fleet,
   responseActive,
   rainLevel,
+  getEventAudioState = () => ({ gust: 0, flood: 0, eclipse: 0, blackout: 0, heliStrength: 0, heliIdle: false }),
   clamp,
   sm,
   el,
@@ -104,11 +105,14 @@ export function createCityAudio({
     const rolling = layer('bandpass', 382, 0.7);
     const wash = layer('highpass', 920, 0.4);
     const pass = layer('bandpass', 240, 0.5, true);
+    const wind = layer('bandpass', 520, 1.35);
+    const quake = layer('lowpass', 72, 0.9);
+    const rotor = layer('bandpass', 110, 1.1);
     const engine = toneBus(ctx, master, 94, 'triangle', 2.15, 0.36);
     const siren = toneBus(ctx, master, 690, 'triangle');
     const horn = toneBus(ctx, master, 385, 'triangle');
     const alarm = toneBus(ctx, master, 820, 'sine');
-    return { ctx, master, buf, rumble, rolling, wash, pass, engine, siren, horn, alarm, sirenType: null, nextMix: 0 };
+    return { ctx, master, buf, rumble, rolling, wash, pass, wind, quake, rotor, engine, siren, horn, alarm, sirenType: null, nextMix: 0 };
   }
 
   function setLabel() {
@@ -142,13 +146,15 @@ export function createCityAudio({
 
   function mix() {
     if (!citySound || !soundWanted || document.hidden || citySound.ctx.state !== 'running') return;
-    const { ctx, rumble, rolling, pass, wash, engine, siren, horn, alarm } = citySound;
+    const { ctx, rumble, rolling, pass, wash, wind, quake, rotor, engine, siren, horn, alarm } = citySound;
     const now = ctx.currentTime;
     if (now < citySound.nextMix) return;
     citySound.nextMix = now + 0.035;
     const p = camera.position;
     const vehicles = state.density;
     const sim = state.real;
+    const ev = getEventAudioState();
+    const hush = (1 - 0.42 * (ev.eclipse || 0)) * (1 - 0.30 * (ev.blackout || 0));
     camera.getWorldDirection(soundForward);
     const pan = (node, x, z) => node.pan?.setTargetAtTime(clamp((-soundForward.z * x + soundForward.x * z) / Math.max(14, Math.hypot(x, z)), -0.88, 0.88), now, 0.105);
     const put = (node, g, hz, tau = 0.10) => {
@@ -189,18 +195,35 @@ export function createCityAudio({
     const near = best ? (1 - sm(6, 135, nearest)) * motion : 0;
     const heavy = best && (best.v.bus || best.v.response === 'fire');
     const speed = best?.v.vel || 0;
-    rumble.gain.setTargetAtTime(0.026 + vehicles * (0.051 + close * 0.073) * (state.paused ? 0.42 : 1), now, 0.19);
-    rolling.gain.setTargetAtTime((0.020 + close * 0.135 * (1 - sm(14, 150, roadDistance))) * vehicles * (state.paused ? 0.33 : 1), now, 0.20);
+    rumble.gain.setTargetAtTime((0.026 + vehicles * (0.051 + close * 0.073) * (state.paused ? 0.42 : 1)) * hush, now, 0.19);
+    rolling.gain.setTargetAtTime((0.020 + close * 0.135 * (1 - sm(14, 150, roadDistance))) * vehicles * (state.paused ? 0.33 : 1) * hush, now, 0.20);
     rolling.filter.setTargetAtTime(375 + 200 * close + 50 * Math.sin(sim * 0.73), now, 0.24);
     if (best) {
       pan(pass, best.dx, best.dz);
       pan(engine, best.dx, best.dz);
     }
-    pass.gain.setTargetAtTime((heavy ? 0.34 : 0.28) * near, now, 0.10);
+    pass.gain.setTargetAtTime((heavy ? 0.34 : 0.28) * near * hush, now, 0.10);
     pass.filter.setTargetAtTime((heavy ? 270 : 375) + approach(best, nearest) * 4.2 + speed * 17, now, 0.14);
-    put(engine, (heavy ? 0.068 : 0.050) * near, (heavy ? 64 : 80) + speed * 3.2 + approach(best, nearest) * 0.84);
+    put(engine, (heavy ? 0.068 : 0.050) * near * hush, (heavy ? 64 : 80) + speed * 3.2 + approach(best, nearest) * 0.84);
     engine.filter.setTargetAtTime(430 + 625 * near, now, 0.17);
-    wash.gain.setTargetAtTime(rainLevel() * (0.016 + 0.054 * close), now, 0.23);
+    wash.gain.setTargetAtTime(rainLevel() * (0.016 + 0.058 * close) + (ev.flood || 0) * (0.028 + 0.045 * close), now, 0.20);
+
+    // Wind gust & storm wind layer
+    const windAmt = Math.max(ev.gust || 0, state.weather === 'storm' ? 0.45 : state.weather === 'heavy' ? 0.22 : 0);
+    wind.gain.setTargetAtTime(windAmt * 0.14, now, 0.16);
+    wind.filter.setTargetAtTime(380 + windAmt * 480 + 95 * Math.sin(sim * 1.9), now, 0.18);
+
+    // Seismic sub-rumble during 27F shaking
+    const swayAmt = clamp((state.sway || 0) * 0.55, 0, 1);
+    quake.gain.setTargetAtTime(swayAmt * 0.34, now, 0.12);
+    quake.filter.setTargetAtTime(52 + swayAmt * 42 + 12 * Math.sin(sim * 5.2), now, 0.10);
+
+    // Helicopter rotor beat (Titanium helipad or 27F aerial support)
+    const heliAmt = ev.heliStrength || 0;
+    const bladeHz = ev.heliIdle ? 7.5 : 14.5;
+    const chop = 0.52 + 0.48 * Math.sin(sim * 2 * PI * bladeHz);
+    rotor.gain.setTargetAtTime(heliAmt * 0.19 * chop, now, 0.04);
+    rotor.filter.setTargetAtTime(ev.heliIdle ? 88 : 132, now, 0.12);
 
     if (bestEmergency) {
       const { v, dx, dz } = bestEmergency;
@@ -230,15 +253,16 @@ export function createCityAudio({
     const q = sim % 27;
     const beep = (a, b) => sm(a, a + 0.045, q) * (1 - sm(b, b + 0.085, q));
     pan(horn, hx, hz);
-    put(horn, !state.paused ? vehicles * (1 - sm(12, 135, honkDist)) * 0.049 * (beep(6, 6.16) + beep(6.35, 6.48)) : 0, 381, 0.034);
+    put(horn, !state.paused ? vehicles * (1 - sm(12, 135, honkDist)) * 0.049 * (beep(6, 6.16) + beep(6.35, 6.48)) * hush : 0, 381, 0.034);
 
     const ax = 233 - p.x;
     const az = roadZ(233, 2) - p.z;
     const ad = Math.hypot(ax, az, p.y);
     const a = sim % 67;
+    const quakeAlarm = swayAmt > 0.25 ? (Math.sin(sim * 2 * PI * 3.1) > 0 ? 0.038 * swayAmt : 0) : 0;
     const chirps = sm(18, 18.2, a) * (1 - sm(19.7, 20.3, a)) * (Math.sin(sim * 2 * PI * 2.2) > 0.12 ? 1 : 0);
     pan(alarm, ax, az);
-    put(alarm, !state.paused ? chirps * (1 - sm(13, 184, ad)) * 0.018 : 0, 805, 0.047);
+    put(alarm, !state.paused ? Math.max(chirps * (1 - sm(13, 184, ad)) * 0.018, quakeAlarm) : 0, swayAmt > 0.25 ? 880 : 805, 0.047);
   }
 
   function thunder(delay) {

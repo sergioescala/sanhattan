@@ -1,4 +1,4 @@
-export const APP_VERSION = 'V-36.2026.12.07.10.35';
+export const APP_VERSION = 'V-37.2026.12.07.10.51';
 
 export const VIEW_META = [
   { key: 'sky', i18n: 'sky' },
@@ -28,10 +28,10 @@ export const WEATHER_I18N = {
 };
 
 export const SCENE_SHORTCUTS = {
-  sunset: { hour: 17 + 40 / 60, weather: 'clear', view: 'river', label: 'sunsetScene' },
-  blue: { hour: 18 + 40 / 60, weather: 'clear', view: 'sky', label: 'blueScene' },
-  storm: { hour: 17 + 10 / 60, weather: 'storm', view: 'sky', label: 'stormScene' },
-  hd: { hour: 13.42, weather: 'clear', view: 'hd', label: 'santiagoHd' }
+  sunset: { hour: 17 + 40 / 60, weather: 'clear', haze: 0.30, density: 0.72, rainClear: false, view: 'river', label: 'sunsetScene' },
+  blue: { hour: 18 + 45 / 60, weather: 'clear', haze: 0.20, density: 0.68, rainClear: false, view: 'sky', label: 'blueScene' },
+  storm: { hour: 17 + 10 / 60, weather: 'storm', haze: 0.52, density: 0.58, rainClear: false, view: 'sky', label: 'stormScene' },
+  hd: { hour: 13.42, weather: 'clear', haze: 0.035, density: 0.60, rainClear: true, view: 'hd', label: 'santiagoHd' }
 };
 
 export const LANDMARK_INFO = [
