@@ -52,11 +52,18 @@ canvas { width: 100%; height: 100%; display: block; touch-action: none; }
 .brand .credit { display: block; margin: .18rem 0 0; color: #ede7db; font-size: .77rem; letter-spacing: .015em; }
 .credit a { font-weight: 650; text-underline-offset: 3px; }
 
+.scene-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: .44rem 0 0;
+}
 .scene-time {
   display: inline-flex;
   align-items: center;
   gap: .42em;
-  margin: .44rem 0 0;
+  margin: 0;
   padding: .23em .49em;
   border: 1px solid var(--edge);
   border-radius: 6px;
@@ -68,6 +75,28 @@ canvas { width: 100%; height: 100%; display: block; touch-action: none; }
 }
 .scene-time .clock-mark { font-size: .86em; }
 #sceneClock { font-weight: 750; min-width: 3ch; }
+.sector-link {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: .32em;
+  padding: .23em .56em;
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  background: #14222cce;
+  color: var(--cream);
+  text-decoration: none;
+  font-size: .67rem;
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: .015em;
+  transition: background .15s ease, border-color .15s ease, color .15s ease;
+}
+.sector-link:hover, .sector-link:focus-visible {
+  background: #30434b;
+  border-color: var(--accent);
+  color: var(--accent);
+}
 
 .panel, .views, .footer, .restore, .toast, .fallback {
   border: 1px solid var(--edge);

@@ -1,0 +1,141 @@
+import { APP_VERSION } from './config.js?v=1.1500';
+
+export const translations = {
+  eventsMenu: ['Eventos', 'Events'],
+  eventView: ['Cámara del evento', 'Event camera'],
+  eventHere: ['Desde aquí', 'From here'],
+  eventGuided: ['Vista recomendada', 'Recommended view'],
+  concertEvent: ['Noche de Concierto · Arena', 'Concert Night · Arena'],
+  fondasEvent: ['Fondas del 18 · Elipse', 'Sept. 18 Fondas · Elipse'],
+  festivalEvent: ['Festival en la Elipse', 'Elipse Music Festival'],
+  rushEvent: ['Hora punta · Metro L2', 'Rush Hour · Metro L2'],
+  sunsetRun: ['Atardecer acelerado', 'Sunset time-lapse'],
+  quakeEvent: ['Sismo fuerte · Santiago', 'Strong Earthquake · Santiago'],
+  blackout: ['Apagón por sectores', 'Rolling blackout'],
+  landmarkNear: ['Acercarme', 'Get closer'],
+  landmarkBack: ['Volver a mi encuadre', 'Back to my framing'],
+  landmarkGeneric: ["Hito de la maqueta del Parque O'Higgins.", "Landmark in the Parque O'Higgins model."],
+  audioOn: ['Sonido: activado', 'Sound: on'],
+  audioOff: ['Sonido: apagado', 'Sound: off'],
+  audioUnavailable: ['El audio no está disponible en este navegador', 'Audio is not available in this browser'],
+  heavyRain: ['Lluvia fuerte', 'Heavy rain'],
+  storm: ['Tormenta eléctrica', 'Thunderstorm'],
+  exportsMenu: ['Más opciones', 'More options'],
+  exportMenu: ['Exportar', 'Export'],
+  shareLink: ['Copiar enlace', 'Copy link'],
+  linkCopied: ['Enlace copiado al portapapeles.', 'Link copied to clipboard.'],
+  linkError: ['No se pudo copiar el enlace.', 'Could not copy link.'],
+  scenes: ['Escenas', 'Scenes'],
+  santiagoHd: ['Santiago HD', 'Santiago HD'],
+  sunsetScene: ['Atardecer en el Parque', 'Sunset in the Park'],
+  blueScene: ['Hora azul · Luces', 'Blue hour · Park lights'],
+  nightScene: ['Noche en Movistar Arena', 'Night at Movistar Arena'],
+  stormScene: ['Tormenta sobre Santiago', 'Storm over Santiago'],
+  credit: ['Hecho con ♥️ en Chile 🇨🇱 por', 'Made with ♥️ in Chile 🇨🇱 by'],
+  switchSanhattan: ['← Sanhattan', '← Sanhattan'],
+  buildInfo: ['Versión', 'Version'],
+  landscapes: ['Paisajes', 'Landscapes'],
+  sceneHour: ['Hora de la escena', 'Scene time'],
+  endEvent: ['Terminar', 'End event'],
+  settings: ['Controles', 'Controls'],
+  hour: ['Hora local', 'Local time'],
+  vehicles: ['Tráfico', 'Traffic'],
+  air: ['Bruma', 'Haze'],
+  weather: ['Clima', 'Weather'],
+  clear: ['Despejado', 'Clear'],
+  cloud: ['Nublado', 'Cloudy'],
+  rain: ['Lluvia ligera', 'Light rain'],
+  snow: ['Nieve', 'Snow'],
+  snowCover: ['Nieve acumulada', 'Snow cover'],
+  quality: ['Calidad', 'Quality'],
+  auto: ['Adaptativa', 'Adaptive'],
+  low: ['Baja', 'Low'],
+  med: ['Media', 'Medium'],
+  high: ['Alta', 'High'],
+  labels: ['Rótulos', 'Labels'],
+  cycle: ['Reloj en marcha', 'Run clock'],
+  shot: ['Capturar PNG', 'Capture PNG'],
+  gif: ['GIF de esta vista', 'GIF of this view'],
+  gifRendering: ['Preparando GIF', 'Preparing GIF'],
+  gifSaved: ['GIF descargado', 'GIF downloaded'],
+  gifError: ['No se pudo exportar el GIF', 'Could not export GIF'],
+  gifStopped: ['Exportación cancelada', 'Export cancelled'],
+  cancel: ['Cancelar', 'Cancel'],
+  full: ['Pantalla completa', 'Fullscreen'],
+  reset: ['Restablecer', 'Reset'],
+  hide: ['Ocultar interfaz', 'Hide interface'],
+  hint: ['Arrastra para orbitar. Rueda o pellizca para acercarte. Shift + arrastre para desplazar.', 'Drag to orbit. Scroll or pinch to zoom. Shift + drag to pan.'],
+  shortcutsTitle: ['Atajos:', 'Shortcuts:'],
+  shortcutsPause: ['pausa', 'pause'],
+  shortcutsHud: ['interfaz', 'UI'],
+  shortcutsViews: ['vistas', 'views'],
+  shortcutsCam: ['cámara', 'camera'],
+  view: ['Vista', 'View'],
+  parkView: ['Panorámica', 'Panorama'],
+  aerial: ['Aérea', 'Aerial'],
+  arenaView: ['Movistar Arena', 'Movistar Arena'],
+  fantasilandiaView: ['Fantasilandia', 'Fantasilandia'],
+  metroView: ['Metro L2', 'Metro Line 2'],
+  elipseView: ['Elipse', 'Elipse'],
+  lagunaView: ['Laguna', 'Lagoon'],
+  pueblitoView: ['Pueblito', 'Pueblito'],
+  street: ['Nivel calle', 'Street level'],
+  andes: ['Cordillera', 'Andes panorama'],
+  filmStart: ['Iniciar recorrido', 'Start tour'],
+  filmStop: ['Detener recorrido', 'Stop tour'],
+  pause: ['Pausar simulación', 'Pause simulation'],
+  play: ['Reanudar simulación', 'Resume simulation'],
+  model: ['Maqueta interpretativa', 'Interpretive model'],
+  restore: ['Mostrar interfaz', 'Show interface'],
+  loading: ["Cargando Parque O'Higgins…", "Loading Parque O'Higgins…"],
+  unavailable: ['No se pudo abrir la escena 3D', 'The 3D scene could not open'],
+  cdn: ['Verifica tu conexión a Internet y vuelve a cargar para descargar los módulos 3D.', 'Check your connection and reload to download the 3D modules.'],
+  webgl: ['Este navegador necesita WebGL 2 con aceleración gráfica activada. Prueba otro navegador o dispositivo.', 'This browser needs WebGL 2 with graphics acceleration. Try a different browser or device.'],
+  captured: ['PNG descargado.', 'PNG downloaded.'],
+  nofull: ['El navegador no permite pantalla completa aquí.', 'Fullscreen is unavailable here.'],
+  lost: ['El navegador perdió el contexto gráfico. Vuelve a cargar la página.', 'The graphics context was lost. Reload the page.'],
+  loading_scene: ['Preparando la escena 3D.', 'Preparing the 3D scene.'],
+  viewportLabel: ["Maqueta 3D del Parque O'Higgins", "3D model of Parque O'Higgins"],
+  canvasLabel: ["Escena 3D interactiva del Parque O'Higgins, Movistar Arena, Fantasilandia y Metro Línea 2", "Interactive 3D scene of Parque O'Higgins, Movistar Arena, Fantasilandia and Metro Line 2"],
+  srCaption: ['Hitos de la maqueta', 'Landmarks in the model'],
+  pageTitle: [`Parque O'Higgins · Santiago en 3D · ${APP_VERSION}`, `Parque O'Higgins · Santiago in 3D · ${APP_VERSION}`]
+};
+
+let currentLang = 0;
+
+export function getLang() {
+  return currentLang;
+}
+
+export function setLang(next) {
+  currentLang = next ? 1 : 0;
+  return currentLang;
+}
+
+export function t(key) {
+  const entry = translations[key];
+  return entry ? entry[currentLang] : key;
+}
+
+export function browserLang() {
+  return /^en\b/i.test(navigator.language || '') ? 1 : 0;
+}
+
+export function applyTranslations(canvasEl = null) {
+  document.documentElement.lang = currentLang ? 'en' : 'es';
+  document.title = t('pageTitle');
+  document.querySelectorAll('[data-i]').forEach(node => {
+    const entry = translations[node.dataset.i];
+    if (entry) node.textContent = entry[currentLang];
+  });
+  const vp = document.getElementById('viewport');
+  if (vp) vp.setAttribute('aria-label', t('viewportLabel'));
+  if (canvasEl) canvasEl.setAttribute('aria-label', t('canvasLabel'));
+  const caption = document.getElementById('srLandmarksCaption');
+  if (caption) caption.textContent = t('srCaption');
+  const langBtn = document.getElementById('language');
+  if (langBtn) {
+    langBtn.textContent = currentLang ? 'ES' : 'EN';
+    langBtn.setAttribute('aria-label', currentLang ? 'Cambiar a español' : 'Switch to English');
+  }
+}

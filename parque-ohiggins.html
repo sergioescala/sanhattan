@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="ohiggins-version" content="V-1.2026.12.07.15.00">
+<meta name="theme-color" content="#111d23">
+<meta name="description" content="Parque O'Higgins en 3D: maqueta interactiva con Movistar Arena, Fantasilandia, la Elipse, la laguna, Metro Línea 2 en Autopista Central y la cordillera de los Andes.">
+<title>Parque O'Higgins · Santiago en 3D · V-1.2026.12.07.15.00</title>
+<link rel="stylesheet" href="styles/app.css?v=38.1115">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div id="viewport" role="region" aria-label="Maqueta 3D del Parque O'Higgins"></div>
+<div class="masthead hud">
+  <header class="brand">
+    <h1>PARQUE O'HIGGINS</h1>
+    <p>Santiago, Chile · 33.46° S, 70.66° W</p>
+    <p class="credit"><span data-i="credit">Hecho con ♥️ en Chile 🇨🇱 por</span> <a href="https://github.com/sergioescala" target="_blank" rel="noopener noreferrer">Sergio</a></p>
+    <div class="scene-meta">
+      <div class="scene-time"><span class="clock-mark" aria-hidden="true">◷</span><span id="sceneClockLabel" class="sr" data-i="sceneHour">Hora de la escena</span><output id="sceneClock" aria-labelledby="sceneClockLabel" aria-live="off">17:45</output></div>
+      <a class="sector-link" href="index.html" data-i="switchSanhattan">← Sanhattan</a>
+    </div>
+  </header>
+</div>
+
+<div class="quick-util hud">
+  <button type="button" id="audio" aria-pressed="false" data-i="audioOff">Sonido: apagado</button>
+  <details id="exportGear" class="gear">
+    <summary><span class="gear-mark" aria-hidden="true">⚙</span><span class="sr" data-i="exportMenu">Exportar</span></summary>
+    <div class="gear-body">
+      <div class="group-title" data-i="exportMenu">Exportar</div>
+      <div class="actions">
+        <button type="button" id="gif" data-i="gif">GIF de esta vista</button>
+        <button type="button" id="shot" data-i="shot">Capturar PNG</button>
+        <button type="button" id="shareLink" data-i="shareLink">Copiar enlace</button>
+      </div>
+      <div id="gif-build" class="mini" role="status" hidden><span id="gif-status"></span> <button hidden id="gif-cancel" type="button" data-i="cancel">Cancelar</button></div>
+      <details class="controlGroup" id="exportsGroup">
+        <summary data-i="exportsMenu">Más opciones</summary>
+        <div class="body">
+          <label class="field">
+            <span data-i="quality">Calidad</span>
+            <select id="quality">
+              <option value="auto" data-i="auto">Adaptativa</option>
+              <option value="low" data-i="low">Baja</option>
+              <option value="med" data-i="med">Media</option>
+              <option value="high" data-i="high">Alta</option>
+            </select>
+          </label>
+          <div class="actions">
+            <button type="button" id="pause" aria-pressed="false" data-i="pause">Pausar simulación</button>
+            <button type="button" id="full" data-i="full">Pantalla completa</button>
+            <button type="button" id="reset" data-i="reset">Restablecer</button>
+            <button type="button" id="hide" data-i="hide">Ocultar interfaz</button>
+            <button type="button" id="language" aria-label="Switch to English">EN</button>
+          </div>
+          <p class="mini" data-i="hint">Arrastra para orbitar. Rueda o pellizca para acercarte. Shift + arrastre para desplazar.</p>
+          <p class="shortcuts-hint">
+            <strong data-i="shortcutsTitle">Atajos:</strong>
+            <kbd>Espacio</kbd> <span data-i="shortcutsPause">pausa</span> ·
+            <kbd>H</kbd> <span data-i="shortcutsHud">interfaz</span> ·
+            <kbd>1–9</kbd>/<kbd>[</kbd><kbd>]</kbd> <span data-i="shortcutsViews">vistas</span> ·
+            <kbd>←↑↓→</kbd>/<kbd>+</kbd><kbd>−</kbd> <span data-i="shortcutsCam">cámara</span>
+          </p>
+        </div>
+      </details>
+      <div class="build-info"><span data-i="buildInfo">Versión</span><span class="build-version">V-1.2026.12.07.15.00</span></div>
+    </div>
+  </details>
+</div>
+
+<div class="views hud">
+  <details class="scene-menu view-menu" id="viewMenu">
+    <summary><span class="sr" data-i="view">Vista</span><span id="viewTitle" data-i="parkView">Panorámica</span></summary>
+    <div class="list">
+      <button type="button" data-view="park" data-i="parkView" aria-pressed="true">Panorámica</button>
+      <button type="button" data-view="air" data-i="aerial" aria-pressed="false">Aérea</button>
+      <button type="button" data-view="arena" data-i="arenaView" aria-pressed="false">Movistar Arena</button>
+      <button type="button" data-view="fantasilandia" data-i="fantasilandiaView" aria-pressed="false">Fantasilandia</button>
+      <button type="button" data-view="metro" data-i="metroView" aria-pressed="false">Metro L2</button>
+      <button type="button" data-view="elipse" data-i="elipseView" aria-pressed="false">Elipse</button>
+      <button type="button" data-view="laguna" data-i="lagunaView" aria-pressed="false">Laguna</button>
+      <button type="button" data-view="pueblito" data-i="pueblitoView" aria-pressed="false">Pueblito</button>
+      <button type="button" data-view="street" data-i="street" aria-pressed="false">Nivel calle</button>
+      <button type="button" data-view="andes" data-i="andes" aria-pressed="false">Cordillera</button>
+    </div>
+  </details>
+
+  <details class="scene-menu" id="scenesMenu">
+    <summary data-i="scenes">Escenas</summary>
+    <div class="list">
+      <section class="scene-section landscapes" aria-labelledby="landscapeHeading">
+        <div class="group-title" id="landscapeHeading" data-i="landscapes">Paisajes</div>
+        <div class="scene-section-grid">
+          <button type="button" data-scene="sunset" data-i="sunsetScene">Atardecer en el Parque</button>
+          <button type="button" data-scene="blue" data-i="blueScene">Hora azul · Luces</button>
+          <button type="button" data-scene="night" data-i="nightScene">Noche en Movistar Arena</button>
+          <button type="button" data-scene="storm" data-i="stormScene">Tormenta sobre Santiago</button>
+          <button type="button" data-scene="hd" data-i="santiagoHd">Santiago HD</button>
+        </div>
+      </section>
+    </div>
+  </details>
+
+  <details class="scene-menu" id="weatherMenu">
+    <summary data-i="weather">Clima</summary>
+    <div class="list">
+      <section class="scene-section weather-choices" aria-labelledby="weatherHeading">
+        <div class="section-label"><span id="weatherHeading" data-i="weather">Clima</span><span id="weatherTitle" data-i="clear">Despejado</span></div>
+        <div class="scene-section-grid">
+          <button type="button" data-weather-choice="clear" data-i="clear" aria-pressed="true">Despejado</button>
+          <button type="button" data-weather-choice="cloud" data-i="cloud" aria-pressed="false">Nublado</button>
+          <button type="button" data-weather-choice="rain" data-i="rain" aria-pressed="false">Lluvia ligera</button>
+          <button type="button" data-weather-choice="heavy" data-i="heavyRain" aria-pressed="false">Lluvia fuerte</button>
+          <button type="button" data-weather-choice="storm" data-i="storm" aria-pressed="false">Tormenta eléctrica</button>
+          <button type="button" data-weather-choice="snow" data-i="snow" aria-pressed="false">Nieve</button>
+        </div>
+      </section>
+    </div>
+  </details>
+
+  <details class="scene-menu" id="eventsMenu">
+    <summary data-i="eventsMenu">Eventos</summary>
+    <div class="list">
+      <div class="event-view" role="group" aria-labelledby="eventViewHeading">
+        <span id="eventViewHeading" data-i="eventView">Cámara del evento</span>
+        <div>
+          <button type="button" id="eventHere" aria-pressed="false" data-i="eventHere">Desde aquí</button>
+          <button type="button" id="eventGuided" aria-pressed="true" data-i="eventGuided">Vista recomendada</button>
+        </div>
+      </div>
+      <div class="event-grid">
+        <button type="button" data-event="concert" aria-pressed="false"><span data-i="concertEvent">Noche de Concierto · Arena</span><small>36 s</small></button>
+        <button type="button" data-event="fondas" aria-pressed="false"><span data-i="fondasEvent">Fondas del 18 · Elipse</span><small>36 s</small></button>
+        <button type="button" data-event="festival" aria-pressed="false"><span data-i="festivalEvent">Festival en la Elipse</span><small>36 s</small></button>
+        <button type="button" data-event="rush" aria-pressed="false"><span data-i="rushEvent">Hora punta · Metro L2</span><small>32 s</small></button>
+        <button type="button" data-event="sunset" aria-pressed="false"><span data-i="sunsetRun">Atardecer acelerado</span><small>30 s</small></button>
+        <button type="button" data-event="quake" aria-pressed="false"><span data-i="quakeEvent">Sismo fuerte · Santiago</span><small>34 s</small></button>
+        <button type="button" data-event="blackout" aria-pressed="false"><span data-i="blackout">Apagón por sectores</span><small>24 s</small></button>
+      </div>
+    </div>
+  </details>
+
+  <button type="button" id="film" aria-pressed="false">
+    <span id="filmIcon" aria-hidden="true">▶</span><span id="filmLabel" class="sr" data-i="filmStart">Iniciar recorrido</span>
+  </button>
+
+  <details class="panel" id="settings">
+    <summary data-i="settings">Controles</summary>
+    <div class="inner">
+      <div class="quick">
+        <label class="field">
+          <span class="split"><span data-i="hour">Hora local</span><output id="hourOut" for="hour">17:45</output></span>
+          <input id="hour" type="range" min="0" max="24" step="any" value="17.75">
+        </label>
+        <div id="snow-status" class="mini" hidden><span data-i="snowCover">Nieve acumulada</span>: <output id="snowOut" aria-live="off">0%</output></div>
+      </div>
+      <div id="trafficGroup" class="always-controls">
+        <label class="field">
+          <span class="split"><span data-i="vehicles">Tráfico</span><output id="densityOut" for="density">65%</output></span>
+          <input id="density" type="range" min="0" max="100" value="65">
+        </label>
+        <label class="field">
+          <span class="split"><span data-i="air">Bruma</span><output id="hazeOut" for="haze">24%</output></span>
+          <input id="haze" type="range" min="0" max="100" value="24">
+        </label>
+        <div class="actions">
+          <button type="button" id="labelsBtn" aria-pressed="true" data-i="labels">Rótulos</button>
+          <button type="button" id="cycle" aria-pressed="false" data-i="cycle">Reloj en marcha</button>
+        </div>
+      </div>
+    </div>
+  </details>
+</div>
+
+<section id="landmarkCard" class="hud" hidden aria-labelledby="landmarkTitle">
+  <div class="landmark-top"><strong id="landmarkTitle"></strong><button id="landmarkClose" type="button" aria-label="Cerrar">×</button></div>
+  <p id="landmarkDescription" class="mini"></p>
+  <div class="actions">
+    <button id="landmarkNear" type="button" data-i="landmarkNear">Acercarme</button>
+    <button id="landmarkBack" type="button" data-i="landmarkBack" hidden>Volver a mi encuadre</button>
+  </div>
+</section>
+
+<div class="phenomenon-banner hud">
+  <div id="storyCard" class="story-card" role="status" hidden>
+    <div class="story-head"><span id="storyTitle"></span><output id="storyClock" aria-live="off"></output></div>
+    <p id="storySub" class="story-sub"></p>
+    <div class="story-bar" aria-hidden="true"><span id="storyFill"></span></div>
+  </div>
+  <div id="phenomenon-status" class="mini" role="status" hidden></div>
+  <button id="stopEvent" type="button" data-i="endEvent" hidden>Terminar</button>
+</div>
+
+<div class="footer hud"><span data-i="model">Maqueta interpretativa</span><span class="fps" id="fps">— FPS</span></div>
+<button type="button" class="restore" id="restore" data-i="restore" hidden>Mostrar interfaz</button>
+<div class="toast" id="toast" hidden role="status"></div>
+<div class="fallback" id="fallback" role="status"><strong data-i="loading">Cargando Parque O'Higgins…</strong><span id="fallbackMsg" data-i="loading_scene">Preparando la escena 3D.</span></div>
+<table class="sr"><caption id="srLandmarksCaption">Hitos de la maqueta</caption><tr><td>Movistar Arena</td><td>Fantasilandia</td><td>Metro Parque O'Higgins · Línea 2</td><td>Elipse del Parque O'Higgins</td><td>Laguna Parque O'Higgins</td><td>Pueblito Parque O'Higgins</td></tr></table>
+
+<script type="module" src="src/ohiggins/main.js?v=1.1500"></script>
+</body>
+</html>

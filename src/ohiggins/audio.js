@@ -1,0 +1,314 @@
+export function createParkAudio({
+  T,
+  camera,
+  state,
+  getAudioState,
+  rainLevel,
+  clamp,
+  sm,
+  el,
+  t,
+  showToast
+}) {
+  const PI = Math.PI;
+  const forward = new T.Vector3();
+  const masterVolume = 0.62;
+  let audio = null;
+  let wanted = false;
+
+  function toneBus(ctx, master, freq, type = 'sine', harmonic = 1.5, harmonicGain = 0.16) {
+    const osc = ctx.createOscillator();
+    const over = ctx.createOscillator();
+    const mix = ctx.createGain();
+    const filter = ctx.createBiquadFilter();
+    const gain = ctx.createGain();
+    osc.type = type;
+    over.type = 'sine';
+    osc.frequency.value = freq;
+    over.frequency.value = freq * harmonic;
+    mix.gain.value = harmonicGain;
+    filter.type = 'lowpass';
+    filter.frequency.value = 1400;
+    gain.gain.value = 0;
+    osc.connect(filter);
+    over.connect(mix);
+    mix.connect(filter);
+    filter.connect(gain);
+    const panner = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
+    if (panner) {
+      gain.connect(panner);
+      panner.connect(master);
+    } else {
+      gain.connect(master);
+    }
+    osc.start();
+    over.start();
+    return {
+      gain: gain.gain,
+      hz: osc.frequency,
+      high: over.frequency,
+      harmonic,
+      pan: panner?.pan,
+      filter: filter.frequency
+    };
+  }
+
+  function initSound() {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) throw new Error('Web Audio unavailable');
+    const ctx = new AudioCtx();
+    const master = ctx.createGain();
+    master.gain.value = 0;
+    const comp = ctx.createDynamicsCompressor();
+    comp.threshold.value = -20;
+    comp.ratio.value = 4;
+    master.connect(comp);
+    comp.connect(ctx.destination);
+
+    const buf = ctx.createBuffer(1, Math.round(ctx.sampleRate * 4), ctx.sampleRate);
+    const data = buf.getChannelData(0);
+    let seed = 48271;
+    for (let i = 0; i < data.length; i++) {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      data[i] = (seed / 2147483648 - 1) * 0.85;
+    }
+
+    function noiseLayer(type, hz, q, spatial = false) {
+      const src = ctx.createBufferSource();
+      const filter = ctx.createBiquadFilter();
+      const gain = ctx.createGain();
+      src.buffer = buf;
+      src.loop = true;
+      filter.type = type;
+      filter.frequency.value = hz;
+      filter.Q.value = q;
+      gain.gain.value = 0;
+      src.connect(filter);
+      filter.connect(gain);
+      const panner = spatial && ctx.createStereoPanner ? ctx.createStereoPanner() : null;
+      if (panner) {
+        gain.connect(panner);
+        panner.connect(master);
+      } else {
+        gain.connect(master);
+      }
+      src.start(0, Math.random() * 3);
+      return { gain: gain.gain, filter: filter.frequency, pan: panner?.pan };
+    }
+
+    const highway = noiseLayer('lowpass', 180, 0.45, true);
+    const breeze = noiseLayer('bandpass', 560, 0.9);
+    const wash = noiseLayer('highpass', 950, 0.45);
+    const railRoll = noiseLayer('bandpass', 290, 1.3, true);
+    const coasterAir = noiseLayer('bandpass', 430, 1.1, true);
+    const quake = noiseLayer('lowpass', 70, 0.95);
+    const crowd = noiseLayer('bandpass', 620, 0.8, true);
+
+    const metroMotor = toneBus(ctx, master, 118, 'triangle', 1.98, 0.24);
+    const metroChime = toneBus(ctx, master, 587, 'sine', 1.25, 0.2);
+    const stageBass = toneBus(ctx, master, 58, 'triangle', 2.0, 0.28);
+
+    return {
+      ctx,
+      master,
+      buf,
+      highway,
+      breeze,
+      wash,
+      railRoll,
+      coasterAir,
+      quake,
+      crowd,
+      metroMotor,
+      metroChime,
+      stageBass,
+      nextMix: 0
+    };
+  }
+
+  function setLabel() {
+    const btn = el('audio');
+    if (!btn) return;
+    btn.dataset.i = wanted ? 'audioOn' : 'audioOff';
+    btn.textContent = t(btn.dataset.i);
+    btn.setAttribute('aria-pressed', wanted ? 'true' : 'false');
+  }
+
+  async function toggle() {
+    if (wanted) {
+      wanted = false;
+      setLabel();
+      if (audio) audio.master.gain.setTargetAtTime(0, audio.ctx.currentTime, 0.07);
+      return;
+    }
+    wanted = true;
+    setLabel();
+    try {
+      audio ??= initSound();
+      const { ctx, master } = audio;
+      await ctx.resume();
+      master.gain.setTargetAtTime(wanted && !document.hidden ? masterVolume : 0, ctx.currentTime, 0.14);
+    } catch {
+      wanted = false;
+      setLabel();
+      showToast('audioUnavailable');
+    }
+  }
+
+  function panTo(node, dx, dz, now) {
+    if (!node?.pan) return;
+    const val = clamp((-forward.z * dx + forward.x * dz) / Math.max(20, Math.hypot(dx, dz)), -0.85, 0.85);
+    node.pan.setTargetAtTime(val, now, 0.11);
+  }
+
+  function mix() {
+    if (!audio || !wanted || document.hidden || audio.ctx.state !== 'running') return;
+    const now = audio.ctx.currentTime;
+    if (now < audio.nextMix) return;
+    audio.nextMix = now + 0.04;
+
+    const p = camera.position;
+    camera.getWorldDirection(forward);
+    const sim = state.real;
+    const info = getAudioState();
+    const hush = 1 - 0.35 * (info.blackout || 0);
+    const close = 1 - sm(15, 290, p.y);
+
+    // 1. Autopista Central highway wash (x ≈ 228)
+    const hwDx = 228 - p.x;
+    const hwDist = Math.abs(hwDx);
+    const hwNear = (1 - sm(35, 340, hwDist)) * close;
+    panTo(audio.highway, hwDx, 0, now);
+    audio.highway.gain.setTargetAtTime((0.02 + state.density * (0.045 + 0.09 * hwNear)) * (state.paused ? 0.35 : 1) * hush, now, 0.18);
+    audio.highway.filter.setTargetAtTime(160 + hwNear * 210, now, 0.2);
+
+    // 2. Park trees breeze & rain
+    const windAmt = state.weather === 'storm' ? 0.55 : state.weather === 'heavy' ? 0.28 : 0.12;
+    audio.breeze.gain.setTargetAtTime(windAmt * 0.055 * (0.65 + 0.35 * Math.sin(sim * 0.43)), now, 0.22);
+    audio.breeze.filter.setTargetAtTime(420 + windAmt * 380 + 70 * Math.sin(sim * 0.85), now, 0.25);
+    audio.wash.gain.setTargetAtTime(rainLevel() * (0.018 + 0.062 * close), now, 0.18);
+
+    // 3. Metro Line 2 traction & rails + arrival chime
+    const tr = info.nearestTrain;
+    if (tr && !state.paused) {
+      const dx = tr.x - p.x;
+      const dz = tr.z - p.z;
+      const d = Math.hypot(dx, dz, p.y * 0.7);
+      const near = 1 - sm(22, 230, d);
+      const speedNorm = clamp(tr.speed / 32, 0, 1);
+      panTo(audio.railRoll, dx, dz, now);
+      panTo(audio.metroMotor, dx, dz, now);
+      audio.railRoll.gain.setTargetAtTime(0.16 * near * speedNorm * hush, now, 0.09);
+      audio.railRoll.filter.setTargetAtTime(210 + speedNorm * 280, now, 0.12);
+      audio.metroMotor.gain.setTargetAtTime(0.042 * near * (0.2 + 0.8 * speedNorm) * hush, now, 0.1);
+      const pitch = 78 + speedNorm * 145;
+      audio.metroMotor.hz.setTargetAtTime(pitch, now, 0.06);
+      audio.metroMotor.high.setTargetAtTime(pitch * 1.98, now, 0.06);
+
+      // Door chime pulse while dwelling
+      const chimeActive = tr.chime > 0.01 && near > 0.08;
+      panTo(audio.metroChime, dx, dz, now);
+      const note = tr.chime > 0.5 ? 659.25 : 523.25;
+      audio.metroChime.hz.setTargetAtTime(note, now, 0.02);
+      audio.metroChime.high.setTargetAtTime(note * 1.25, now, 0.02);
+      audio.metroChime.gain.setTargetAtTime(chimeActive ? 0.032 * near * hush : 0, now, 0.03);
+    } else {
+      audio.railRoll.gain.setTargetAtTime(0, now, 0.15);
+      audio.metroMotor.gain.setTargetAtTime(0, now, 0.15);
+      audio.metroChime.gain.setTargetAtTime(0, now, 0.08);
+    }
+
+    // 4. Fantasilandia coaster air whoosh
+    const fcDx = -148 - p.x;
+    const fcDz = -152 - p.z;
+    const fcDist = Math.hypot(fcDx, fcDz, p.y * 0.8);
+    const fcNear = (1 - sm(25, 195, fcDist)) * (state.paused ? 0 : 1) * hush;
+    panTo(audio.coasterAir, fcDx, fcDz, now);
+    const coasterSpd = info.coasterSpeed || 0;
+    audio.coasterAir.gain.setTargetAtTime(0.095 * fcNear * coasterSpd, now, 0.1);
+    audio.coasterAir.filter.setTargetAtTime(260 + coasterSpd * 420, now, 0.12);
+
+    // 5. Concert / Festival / Fondas crowd + bass
+    const show = info.showIntensity || 0;
+    if (show > 0.01 && !state.paused) {
+      const sx = info.showX - p.x;
+      const sz = info.showZ - p.z;
+      const sd = Math.hypot(sx, sz, p.y * 0.65);
+      const sNear = 1 - sm(30, 420, sd);
+      panTo(audio.crowd, sx, sz, now);
+      panTo(audio.stageBass, sx, sz, now);
+      const bpm = info.showKind === 'fondas' ? 2.8 : info.showKind === 'festival' ? 2.15 : 1.95;
+      const beat = Math.pow(0.5 + 0.5 * Math.sin(sim * 2 * PI * bpm), 4);
+      audio.crowd.gain.setTargetAtTime(0.065 * show * sNear * hush, now, 0.14);
+      audio.stageBass.gain.setTargetAtTime((0.025 + 0.055 * beat) * show * sNear * hush, now, 0.04);
+      const baseHz = info.showKind === 'fondas' ? 74 + 12 * Math.floor((sim * 1.4) % 3) : 55 + 8 * Math.floor((sim * 0.5) % 4);
+      audio.stageBass.hz.setTargetAtTime(baseHz, now, 0.04);
+      audio.stageBass.high.setTargetAtTime(baseHz * 2, now, 0.04);
+    } else {
+      audio.crowd.gain.setTargetAtTime(0, now, 0.15);
+      audio.stageBass.gain.setTargetAtTime(0, now, 0.12);
+    }
+
+    // 6. Seismic rumble
+    const sway = clamp((state.sway || 0) * 0.65, 0, 1);
+    audio.quake.gain.setTargetAtTime(sway * 0.32, now, 0.1);
+    audio.quake.filter.setTargetAtTime(50 + sway * 42, now, 0.1);
+  }
+
+  function thunder(delay = 0.7) {
+    if (!audio || !wanted || document.hidden || audio.ctx.state !== 'running') return;
+    const { ctx, master, buf } = audio;
+    const at = ctx.currentTime + delay;
+    const src = ctx.createBufferSource();
+    src.buffer = buf;
+    const f = ctx.createBiquadFilter();
+    f.type = 'lowpass';
+    f.frequency.setValueAtTime(195, at);
+    f.frequency.exponentialRampToValueAtTime(42, at + 2.4);
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.001, at);
+    g.gain.linearRampToValueAtTime(0.32, at + 0.12);
+    g.gain.exponentialRampToValueAtTime(0.001, at + 2.6);
+    src.connect(f);
+    f.connect(g);
+    g.connect(master);
+    src.start(at);
+    src.stop(at + 2.7);
+  }
+
+  function fireworkPop() {
+    if (!audio || !wanted || document.hidden || audio.ctx.state !== 'running') return;
+    const { ctx, master, buf } = audio;
+    const at = ctx.currentTime;
+    const src = ctx.createBufferSource();
+    src.buffer = buf;
+    const f = ctx.createBiquadFilter();
+    f.type = 'bandpass';
+    f.frequency.setValueAtTime(750, at);
+    f.frequency.exponentialRampToValueAtTime(140, at + 0.35);
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.001, at);
+    g.gain.linearRampToValueAtTime(0.16, at + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.001, at + 0.42);
+    src.connect(f);
+    f.connect(g);
+    g.connect(master);
+    src.start(at);
+    src.stop(at + 0.45);
+  }
+
+  function handleVisibility() {
+    if (!audio) return;
+    audio.master.gain.setTargetAtTime(document.hidden || !wanted ? 0 : masterVolume, audio.ctx.currentTime, 0.06);
+  }
+
+  return {
+    toggle,
+    setLabel,
+    mix,
+    thunder,
+    fireworkPop,
+    handleVisibility,
+    diagnostics: () => ({ wanted, state: audio?.ctx.state || 'idle' })
+  };
+}

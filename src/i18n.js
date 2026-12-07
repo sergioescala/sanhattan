@@ -40,6 +40,7 @@ export const translations = {
   busstop: ['Paradero Red', 'Red bus stop'],
   helipad: ['Helipuerto', 'Helipad'],
   credit: ['Hecho con ♥️ en Chile 🇨🇱 por', 'Made with ♥️ in Chile 🇨🇱 by'],
+  switchOhiggins: ["Parque O'Higgins →", "Parque O'Higgins →"],
   buildInfo: ['Versión', 'Version'],
   landscapes: ['Paisajes', 'Landscapes'],
   helicopterScene: ['Helicóptero en Titanium', 'Helicopter at Titanium'],

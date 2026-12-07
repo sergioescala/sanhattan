@@ -1,0 +1,1298 @@
+export function buildParkWorld(T, scene, mat, uniforms, helpers) {
+  const { Vector3: V, Color: C } = T;
+  const PI = Math.PI;
+  const TAU = PI * 2;
+  const clamp = T.MathUtils.clamp;
+  const mix = T.MathUtils.lerp;
+  const sm = (a, b, v) => {
+    const q = clamp((v - a) / (b - a), 0, 1);
+    return q * q * (3 - 2 * q);
+  };
+  const { B, cylinder, ico, icoLite, M, mesh, box, imesh, rand, swayGroups } = helpers;
+
+  const parkRoot = new T.Group();
+  scene.add(parkRoot);
+
+  // Broad valley floor & park lawn
+  box(M('#777966'), 0, -8.5, 0, 14400, 1, 14400);
+  // Urban ground west & east of Autopista Central (leaving trench open at x ∈ [197, 259])
+  box(mat.sand, -920, -0.18, 0, 2234, 0.24, 3400);
+  box(mat.sand, 1280, -0.18, 0, 2042, 0.24, 3400);
+
+  // Parque O'Higgins lush lawn pad
+  box(mat.grass, -25, -0.02, 4, 416, 0.14, 502);
+  // Subtle grassy park perimeter mounds/edges
+  box(mat.grass2, -25, 0.06, -242, 412, 0.14, 10);
+  box(mat.grass2, -25, 0.06, 250, 412, 0.14, 10);
+
+  // Paved main park promenades & connecting walks
+  // 1. Main East-West promenade from Metro Parque O'Higgins overpass (x=180, z=-14) to Movistar Arena & heart of park
+  const walkwayMat = mat.concrete;
+  box(walkwayMat, 140, 0.09, -14, 86, 0.06, 13);
+  // Diagonal boulevard from Metro entry toward Movistar Arena plaza
+  const metroDiag = box(walkwayMat, 122, 0.09, -36, 76, 0.06, 12);
+  metroDiag.rotation.y = 0.42;
+  // North-south central avenue inside park between Fantasilandia/Laguna and Movistar Arena/Elipse
+  box(walkwayMat, -72, 0.08, -10, 9.5, 0.06, 460);
+  // East-west central avenue between Movistar/Fantasilandia and Laguna/Elipse
+  box(walkwayMat, -18, 0.08, -12, 375, 0.06, 9);
+  // Path to Pueblito & Teatro La Cúpula
+  box(walkwayMat, 114, 0.08, 95, 8.5, 0.06, 195);
+  box(walkwayMat, 40, 0.08, 54, 150, 0.06, 7.5);
+  // Park perimeter sidewalk
+  box(walkwayMat, -25, 0.08, -246, 420, 0.06, 4.5);
+  box(walkwayMat, -25, 0.08, 254, 420, 0.06, 4.5);
+  box(walkwayMat, -232, 0.08, 4, 4.5, 0.06, 504);
+  box(walkwayMat, 182, 0.08, 4, 5.5, 0.06, 504);
+
+  // Helper to build crisp canvas signage
+  function makeSignTexture(text, subtext, bg, fg, accent) {
+    const cv = document.createElement('canvas');
+    cv.width = 512;
+    cv.height = 128;
+    const c = cv.getContext('2d');
+    c.fillStyle = bg;
+    c.fillRect(0, 0, 512, 128);
+    if (accent) {
+      c.fillStyle = accent;
+      c.fillRect(0, 0, 512, 12);
+      c.fillRect(0, 116, 512, 12);
+    }
+    c.fillStyle = fg;
+    c.textAlign = 'center';
+    c.textBaseline = 'middle';
+    c.font = subtext ? '800 44px system-ui, sans-serif' : '800 50px system-ui, sans-serif';
+    c.fillText(text, 256, subtext ? 50 : 64);
+    if (subtext) {
+      c.font = '650 22px system-ui, sans-serif';
+      c.fillStyle = accent || '#cde8ff';
+      c.fillText(subtext, 256, 93);
+    }
+    const tex = new T.CanvasTexture(cv);
+    tex.colorSpace = T.SRGBColorSpace;
+    return tex;
+  }
+
+  // =========================================================================
+  // 1. MOVISTAR ARENA (x = 58, z = -66)
+  // =========================================================================
+  const arenaGroup = new T.Group();
+  arenaGroup.position.set(58, 0, -66);
+  parkRoot.add(arenaGroup);
+
+  // Paved circular plaza / explanada
+  const arenaPlaza = new T.Mesh(new T.CylinderGeometry(64, 65, 0.24, 40), mat.concrete);
+  arenaPlaza.position.y = 0.08;
+  arenaPlaza.receiveShadow = true;
+  arenaGroup.add(arenaPlaza);
+
+  const arenaRingPave = new T.Mesh(new T.RingGeometry(49.5, 53.5, 40), M('#6c757d', { roughness: 0.88 }));
+  arenaRingPave.rotation.x = -PI / 2;
+  arenaRingPave.position.y = 0.21;
+  arenaGroup.add(arenaRingPave);
+
+  // Stepped concrete drum base & illuminated glass concourse
+  const arenaConcrete = M('#b2afa6', { roughness: 0.78 });
+  const arenaDarkMetal = M('#384752', { metalness: 0.58, roughness: 0.36 });
+  const arenaTitanium = M('#b8c3ca', { metalness: 0.62, roughness: 0.32 });
+  const arenaGlass = M('#294557', {
+    metalness: 0.5,
+    roughness: 0.25,
+    emissive: new C('#38a3dc'),
+    emissiveIntensity: 0.08
+  });
+
+  const baseDrum = new T.Mesh(new T.CylinderGeometry(48.5, 50.5, 4.4, 36), arenaConcrete);
+  baseDrum.position.y = 2.2;
+  baseDrum.castShadow = true;
+  baseDrum.receiveShadow = true;
+  arenaGroup.add(baseDrum);
+
+  const concourseGlass = new T.Mesh(new T.CylinderGeometry(47.2, 47.6, 5.2, 36), arenaGlass);
+  concourseGlass.position.y = 6.8;
+  concourseGlass.castShadow = true;
+  arenaGroup.add(concourseGlass);
+
+  // Perimeter structural buttress fins around concourse (24 fins)
+  for (let i = 0; i < 24; i++) {
+    const a = (i / 24) * TAU;
+    const fin = new T.Mesh(B, arenaConcrete);
+    fin.scale.set(1.4, 10.6, 4.2);
+    fin.position.set(Math.cos(a) * 48.2, 5.3, Math.sin(a) * 48.2);
+    fin.rotation.y = -a + PI / 2;
+    fin.castShadow = true;
+    arenaGroup.add(fin);
+  }
+
+  // Upper cornice collar + signature glowing LED ring
+  const arenaUpperRing = new T.Mesh(new T.CylinderGeometry(49.2, 48.8, 2.2, 36), arenaDarkMetal);
+  arenaUpperRing.position.y = 10.4;
+  arenaUpperRing.castShadow = true;
+  arenaGroup.add(arenaUpperRing);
+
+  const arenaLedMat = new T.MeshStandardMaterial({
+    color: '#34b4ff',
+    emissive: new C('#16a4ff'),
+    emissiveIntensity: 0.85,
+    roughness: 0.28,
+    metalness: 0.2
+  });
+  const arenaLedRing = new T.Mesh(new T.TorusGeometry(49.35, 0.55, 10, 56), arenaLedMat);
+  arenaLedRing.rotation.x = PI / 2;
+  arenaLedRing.position.y = 10.65;
+  arenaGroup.add(arenaLedRing);
+
+  // Iconic ribbed geodesic dome shell
+  const domeGeo = new T.SphereGeometry(47.6, 36, 18, 0, TAU, 0, PI * 0.48);
+  const domeMesh = new T.Mesh(domeGeo, arenaTitanium);
+  domeMesh.scale.set(1, 0.49, 1);
+  domeMesh.position.y = 10.8;
+  domeMesh.castShadow = true;
+  domeMesh.receiveShadow = true;
+  arenaGroup.add(domeMesh);
+
+  // 18 radial sculptural arched ribs on the dome
+  const ribCurvePts = [];
+  for (let i = 0; i <= 14; i++) {
+    const th = (i / 14) * PI * 0.47;
+    ribCurvePts.push(new V(Math.sin(th) * 48.1, 10.8 + Math.cos(th) * 47.6 * 0.495, 0));
+  }
+  const ribGeo = new T.TubeGeometry(new T.CatmullRomCurve3(ribCurvePts), 14, 0.48, 6, false);
+  for (let i = 0; i < 18; i++) {
+    const rib = new T.Mesh(ribGeo, arenaDarkMetal);
+    rib.rotation.y = (i / 18) * TAU;
+    arenaGroup.add(rib);
+  }
+
+  // Crown lantern / oculus ring at the top of the dome
+  const arenaCrownMat = new T.MeshStandardMaterial({
+    color: '#63d2ff',
+    emissive: new C('#2bb8ff'),
+    emissiveIntensity: 0.9,
+    roughness: 0.25
+  });
+  const arenaCrown = new T.Mesh(new T.CylinderGeometry(9.5, 11.2, 2.3, 24), arenaDarkMetal);
+  arenaCrown.position.y = 33.8;
+  arenaGroup.add(arenaCrown);
+  const arenaCrownGlow = new T.Mesh(new T.TorusGeometry(10.5, 0.55, 8, 32), arenaCrownMat);
+  arenaCrownGlow.rotation.x = PI / 2;
+  arenaCrownGlow.position.y = 34.4;
+  arenaGroup.add(arenaCrownGlow);
+
+  // Four entrance marquees + illuminated "MOVISTAR ARENA" fascia signs
+  const arenaSignTex = makeSignTexture('MOVISTAR ARENA', 'PARQUE O’HIGGINS', '#0d2238', '#ffffff', '#1eb8ff');
+  const arenaSignMat = new T.MeshStandardMaterial({
+    map: arenaSignTex,
+    emissiveMap: arenaSignTex,
+    emissive: new C('#ffffff'),
+    emissiveIntensity: 0.55,
+    roughness: 0.4
+  });
+  for (const ang of [0.35, -1.25, 2.15, 3.55]) {
+    const portal = new T.Group();
+    portal.rotation.y = ang;
+    box(arenaDarkMetal, 50.8, 5.6, 0, 5.4, 1.1, 16, portal, true);
+    box(arenaConcrete, 52.8, 2.8, -7.2, 1.0, 5.6, 1.0, portal);
+    box(arenaConcrete, 52.8, 2.8, 7.2, 1.0, 5.6, 1.0, portal);
+    const sign = new T.Mesh(new T.PlaneGeometry(14.5, 3.4), arenaSignMat);
+    sign.position.set(53.6, 6.2, 0);
+    sign.rotation.y = PI / 2;
+    portal.add(sign);
+    arenaGroup.add(portal);
+  }
+
+  // Concert searchlight beams anchored around the Movistar Arena crown
+  const arenaBeamsGroup = new T.Group();
+  arenaGroup.add(arenaBeamsGroup);
+  const arenaBeams = [];
+  const beamGeo = new T.ConeGeometry(9.5, 115, 14, 1, true);
+  beamGeo.translate(0, 57.5, 0);
+  const beamColors = ['#29c7ff', '#ff4dd2', '#64f0ff', '#a970ff', '#29c7ff', '#ffd166'];
+  for (let i = 0; i < 6; i++) {
+    const a = (i / 6) * TAU;
+    const bm = new T.MeshBasicMaterial({
+      color: beamColors[i],
+      transparent: true,
+      opacity: 0.0,
+      side: T.DoubleSide,
+      depthWrite: false,
+      blending: T.AdditiveBlending
+    });
+    const cone = new T.Mesh(beamGeo, bm);
+    cone.position.set(Math.cos(a) * 32, 22, Math.sin(a) * 32);
+    arenaBeamsGroup.add(cone);
+    arenaBeams.push({ mesh: cone, mat: bm, baseAngle: a, phase: i * 1.13 });
+  }
+  swayGroups.push({ g: arenaGroup, height: 36, id: 1, kind: 'arena' });
+
+  // =========================================================================
+  // 2. FANTASILANDIA (x ∈ [-218, -78], z ∈ [-232, -82])
+  // =========================================================================
+  const fantaGroup = new T.Group();
+  parkRoot.add(fantaGroup);
+
+  // Festive colored plaza paving inside Fantasilandia
+  box(M('#87857f', { roughness: 0.85 }), -148, 0.07, -156, 138, 0.10, 148, fantaGroup);
+  box(M('#a99e8f', { roughness: 0.84 }), -142, 0.11, -130, 114, 0.05, 84, fantaGroup);
+
+  // Perimeter fence around Fantasilandia
+  const fenceMat = M('#32485c', { metalness: 0.45, roughness: 0.5 });
+  box(fenceMat, -148, 1.5, -230, 138, 3.0, 0.6, fantaGroup);
+  box(fenceMat, -148, 1.5, -82, 138, 3.0, 0.6, fantaGroup);
+  box(fenceMat, -217, 1.5, -156, 0.6, 3.0, 148, fantaGroup);
+  box(fenceMat, -79, 1.5, -196, 0.6, 3.0, 68, fantaGroup);
+  box(fenceMat, -79, 1.5, -100, 0.6, 3.0, 36, fantaGroup);
+
+  // Entrance Portal ("FANTASILANDIA") facing east at x = -79, z = -140
+  const portalGroup = new T.Group();
+  portalGroup.position.set(-79, 0, -140);
+  fantaGroup.add(portalGroup);
+  const fantaRed = M('#d93a49', { roughness: 0.48 });
+  const fantaGold = M('#f4b942', { roughness: 0.42, metalness: 0.25 });
+  const fantaBlue = M('#1f6fd4', { roughness: 0.46 });
+  const fantaTeal = M('#18a999', { roughness: 0.45 });
+  const fantaPurple = M('#7c4dff', { roughness: 0.45 });
+
+  box(fantaRed, 0, 5.5, -10.5, 3.2, 11, 3.2, portalGroup, true);
+  box(fantaRed, 0, 5.5, 10.5, 3.2, 11, 3.2, portalGroup, true);
+  mesh(new T.ConeGeometry(2.8, 5.2, 8), fantaGold, 0, 13.5, -10.5, 1, 1, 1, portalGroup, true);
+  mesh(new T.ConeGeometry(2.8, 5.2, 8), fantaGold, 0, 13.5, 10.5, 1, 1, 1, portalGroup, true);
+  box(fantaBlue, 0, 9.6, 0, 2.8, 3.2, 22, portalGroup, true);
+
+  const fantaSignTex = makeSignTexture('FANTASILANDIA', 'LA DIVERSIÓN TOTAL', '#c9233b', '#fff6d6', '#ffd047');
+  const fantaSignMat = new T.MeshStandardMaterial({
+    map: fantaSignTex,
+    emissiveMap: fantaSignTex,
+    emissive: new C('#fff3d1'),
+    emissiveIntensity: 0.65,
+    roughness: 0.35
+  });
+  const fantaSignE = new T.Mesh(new T.PlaneGeometry(18.5, 4.4), fantaSignMat);
+  fantaSignE.position.set(1.55, 9.8, 0);
+  fantaSignE.rotation.y = PI / 2;
+  portalGroup.add(fantaSignE);
+  const fantaSignW = fantaSignE.clone();
+  fantaSignW.position.x = -1.55;
+  fantaSignW.rotation.y = -PI / 2;
+  portalGroup.add(fantaSignW);
+
+  // 2A. MONTAÑA RUSA (Boomerang / Raptor style) with vertical loop & animated 5-car train
+  const coasterGroup = new T.Group();
+  fantaGroup.add(coasterGroup);
+
+  // Closed 3D spline inside x ∈ [-208, -104], z ∈ [-222, -148]
+  const rawTrackPts = [
+    new V(-118, 3.5, -156),  // station
+    new V(-138, 3.5, -156),
+    new V(-166, 13.0, -158), // lift hill climbing
+    new V(-196, 26.5, -165), // crest of lift hill!
+    new V(-206, 23.0, -184), // sweeping west turn
+    new V(-196, 10.5, -204), // steep first drop!
+    new V(-174, 5.0, -210),  // bottom of drop into loop
+    // Vertical loop centered around (-160, 12.5, -206)
+    new V(-159, 6.2, -209),
+    new V(-153, 13.5, -208),
+    new V(-161, 20.8, -205),
+    new V(-169, 13.8, -202),
+    new V(-160, 5.8, -200),
+    // High banked east turnaround
+    new V(-134, 11.5, -214),
+    new V(-110, 19.5, -210),
+    new V(-104, 15.0, -190),
+    new V(-124, 7.5, -182),
+    new V(-146, 13.5, -180), // airtime camelback hill
+    new V(-124, 6.8, -168),
+    new V(-108, 4.0, -162)
+  ];
+  const coasterCurve = new T.CatmullRomCurve3(rawTrackPts, true, 'catmullrom', 0.42);
+  const trackSpineMat = M('#e34a3c', { metalness: 0.42, roughness: 0.36 });
+  const trackRailMat = new T.MeshStandardMaterial({
+    color: '#f4d156',
+    emissive: new C('#ffbe3b'),
+    emissiveIntensity: 0.15,
+    metalness: 0.55,
+    roughness: 0.30
+  });
+  const supportMat = M('#385978', { metalness: 0.50, roughness: 0.42 });
+
+  const coasterTube = new T.Mesh(new T.TubeGeometry(coasterCurve, 190, 0.52, 7, true), trackSpineMat);
+  coasterTube.castShadow = true;
+  coasterGroup.add(coasterTube);
+
+  // Parallel top rail highlight
+  const railPts = [];
+  for (let i = 0; i < 120; i++) {
+    const pt = coasterCurve.getPointAt(i / 120);
+    pt.y += 0.62;
+    railPts.push(pt);
+  }
+  const railCurve = new T.CatmullRomCurve3(railPts, true);
+  const coasterRail = new T.Mesh(new T.TubeGeometry(railCurve, 140, 0.24, 5, true), trackRailMat);
+  coasterGroup.add(coasterRail);
+
+  // Steel support columns along the coaster track
+  const colEntries = [];
+  for (let i = 0; i < 38; i++) {
+    const pt = coasterCurve.getPointAt(i / 38);
+    if (pt.y < 2.2) continue;
+    // Skip columns right under the upper half of the loop
+    if (pt.x > -171 && pt.x < -151 && pt.z < -200 && pt.z > -211 && pt.y > 10) continue;
+    colEntries.push([pt.x, pt.y * 0.5, pt.z, 0.55, pt.y, 0.55, 0]);
+  }
+  imesh(cylinder, supportMat, colEntries, { shadow: true });
+
+  // Coaster boarding station roof
+  box(fantaBlue, -128, 5.4, -156, 22, 0.7, 7.6, coasterGroup, true);
+  box(arenaConcrete, -128, 1.5, -156, 21, 3.0, 6.2, coasterGroup);
+
+  // Animated 5-car roller coaster train
+  const coasterCars = [];
+  const carColors = ['#ffcf33', '#ff595e', '#1982c4', '#ffca3a', '#ff595e'];
+  for (let i = 0; i < 5; i++) {
+    const car = new T.Group();
+    const body = box(M(carColors[i], { roughness: 0.35, metalness: 0.2 }), 0, 0.75, 0, 1.65, 1.05, 2.55, car, true);
+    body.castShadow = true;
+    box(M('#1e2b36', { roughness: 0.4 }), 0, 1.25, -0.1, 1.32, 0.5, 1.6, car);
+    if (i === 0) {
+      const noseLight = new T.MeshBasicMaterial({ color: '#fff4be' });
+      box(noseLight, 0, 0.72, 1.32, 0.85, 0.32, 0.12, car);
+    }
+    coasterGroup.add(car);
+    coasterCars.push(car);
+  }
+
+  // 2B. RUEDA DE LA FORTUNA (Ferris Wheel) at x = -114, z = -114
+  const wheelBase = new T.Group();
+  wheelBase.position.set(-114, 0, -114);
+  wheelBase.rotation.y = 0.38;
+  fantaGroup.add(wheelBase);
+
+  const wheelHubY = 20.5;
+  const wheelR = 16.5;
+  const wheelSteel = M('#e2e6ea', { metalness: 0.52, roughness: 0.35 });
+  // Twin A-frame legs
+  for (const side of [-1, 1]) {
+    for (const splay of [-1, 1]) {
+      const leg = new T.Mesh(B, wheelSteel);
+      leg.scale.set(0.75, 22.8, 0.75);
+      leg.position.set(splay * 4.5, wheelHubY * 0.5, side * 3.1);
+      leg.rotation.z = splay * 0.36;
+      leg.castShadow = true;
+      wheelBase.add(leg);
+    }
+  }
+  box(fantaRed, 0, 0.9, 0, 15, 1.8, 9.5, wheelBase, true);
+
+  const wheelRotor = new T.Group();
+  wheelRotor.position.y = wheelHubY;
+  wheelBase.add(wheelRotor);
+
+  const wheelRimMat = new T.MeshStandardMaterial({
+    color: '#ffe07d',
+    emissive: new C('#ffb830'),
+    emissiveIntensity: 0.35,
+    metalness: 0.45,
+    roughness: 0.32
+  });
+  for (const dz of [-1.45, 1.45]) {
+    const outerRim = new T.Mesh(new T.TorusGeometry(wheelR, 0.34, 8, 40), wheelRimMat);
+    outerRim.position.z = dz;
+    wheelRotor.add(outerRim);
+    const innerRim = new T.Mesh(new T.TorusGeometry(wheelR * 0.62, 0.22, 6, 32), wheelSteel);
+    innerRim.position.z = dz;
+    wheelRotor.add(innerRim);
+  }
+  const hubAxle = new T.Mesh(cylinder, fantaGold);
+  hubAxle.scale.set(1.6, 5.2, 1.6);
+  hubAxle.rotation.x = PI / 2;
+  wheelRotor.add(hubAxle);
+
+  const wheelGondolas = [];
+  const wheelLights = [];
+  const gondolaPalette = ['#ff4d6d', '#ffb703', '#2ec4b6', '#4cc9f0', '#9b5de5', '#fb5607'];
+  const spokeGeo = new T.BoxGeometry(0.18, wheelR * 2, 0.18);
+  for (let i = 0; i < 8; i++) {
+    const a = (i / 8) * PI;
+    for (const dz of [-1.45, 1.45]) {
+      const spoke = new T.Mesh(spokeGeo, wheelSteel);
+      spoke.rotation.z = a;
+      spoke.position.z = dz;
+      wheelRotor.add(spoke);
+    }
+  }
+  for (let i = 0; i < 16; i++) {
+    const a = (i / 16) * TAU;
+    const g = new T.Group();
+    g.position.set(Math.cos(a) * wheelR, Math.sin(a) * wheelR, 0);
+    const colHex = gondolaPalette[i % gondolaPalette.length];
+    const cab = box(M(colHex, { roughness: 0.36 }), 0, -1.5, 0, 2.0, 1.85, 2.3, g, true);
+    cab.castShadow = true;
+    box(M('#ffffff', { roughness: 0.4 }), 0, -0.4, 0, 2.15, 0.28, 2.45, g);
+    const bulbMat = new T.MeshBasicMaterial({ color: colHex });
+    const bulb = new T.Mesh(icoLite, bulbMat);
+    bulb.scale.setScalar(0.45);
+    bulb.position.set(0, 0, 1.75);
+    g.add(bulb);
+    wheelRotor.add(g);
+    wheelGondolas.push(g);
+    wheelLights.push({ mat: bulbMat, base: new C(colHex), phase: i * 0.42 });
+  }
+  swayGroups.push({ g: wheelBase, height: 37, id: 2, kind: 'wheel' });
+
+  // 2C. EVOLUTION / KAMIKAZE PENDULUM at x = -176, z = -114
+  const evoGroup = new T.Group();
+  evoGroup.position.set(-176, 0, -114);
+  fantaGroup.add(evoGroup);
+  for (const side of [-1, 1]) {
+    const post = new T.Mesh(B, fantaBlue);
+    post.scale.set(1.1, 22, 1.1);
+    post.position.set(side * 4.4, 10.5, 0);
+    post.rotation.z = side * 0.20;
+    post.castShadow = true;
+    evoGroup.add(post);
+  }
+  box(fantaGold, 0, 21.2, 0, 4.4, 1.8, 2.4, evoGroup);
+  const evoArm = new T.Group();
+  evoArm.position.y = 21.2;
+  evoGroup.add(evoArm);
+  box(fantaRed, 0, -6.5, 0, 1.0, 15.5, 1.0, evoArm, true);
+  box(fantaGold, 0, 4.2, 0, 2.6, 3.2, 2.6, evoArm); // counterweight
+  const evoStar = new T.Group();
+  evoStar.position.y = -14.2;
+  evoArm.add(evoStar);
+  const evoRingMat = new T.MeshStandardMaterial({
+    color: '#ff6bd6',
+    emissive: new C('#ff3dc8'),
+    emissiveIntensity: 0.55,
+    roughness: 0.3
+  });
+  const evoRing = new T.Mesh(new T.TorusGeometry(4.4, 0.42, 8, 24), evoRingMat);
+  evoRing.rotation.x = PI / 2;
+  evoStar.add(evoRing);
+  for (let i = 0; i < 8; i++) {
+    const a = (i / 8) * TAU;
+    box(M(gondolaPalette[i % gondolaPalette.length]), Math.cos(a) * 4.4, -0.5, Math.sin(a) * 4.4, 1.2, 1.0, 1.2, evoStar);
+  }
+  swayGroups.push({ g: evoGroup, height: 24, id: 3, kind: 'ride' });
+
+  // 2D. BARCO PIRATA at x = -145, z = -104
+  const pirateGroup = new T.Group();
+  pirateGroup.position.set(-145, 0, -104);
+  fantaGroup.add(pirateGroup);
+  for (const s of [-1, 1]) {
+    for (const d of [-1, 1]) {
+      const leg = new T.Mesh(B, M('#6c5641'));
+      leg.scale.set(0.55, 13.5, 0.55);
+      leg.position.set(d * 2.5, 6.4, s * 2.2);
+      leg.rotation.z = d * 0.24;
+      pirateGroup.add(leg);
+    }
+  }
+  const piratePivot = new T.Group();
+  piratePivot.position.y = 12.6;
+  pirateGroup.add(piratePivot);
+  box(M('#8f704e'), 0, -4.5, 0, 0.5, 9.0, 0.5, piratePivot);
+  box(M('#7e3d28', { roughness: 0.65 }), 0, -9.2, 0, 11.5, 2.4, 3.4, piratePivot, true);
+  box(fantaGold, -5.2, -7.8, 0, 2.2, 1.2, 2.8, piratePivot);
+  box(fantaGold, 5.2, -7.8, 0, 2.2, 1.2, 2.8, piratePivot);
+
+  // 2E. CASTILLO ENCANTADO + colorful park booths & festoon lights
+  const castle = new T.Group();
+  castle.position.set(-200, 0, -106);
+  fantaGroup.add(castle);
+  const castleWall = M('#807994', { roughness: 0.78 });
+  const castleRoof = M('#4c3975', { roughness: 0.55 });
+  box(castleWall, 0, 5.2, 0, 14, 10.4, 12, castle, true);
+  for (const [tx, tz, th] of [[-7, -6, 14], [7, -6, 14], [-7, 6, 12.5], [7, 6, 12.5], [0, 0, 17]]) {
+    mesh(cylinder, castleWall, tx, th * 0.5, tz, 2.2, th, 2.2, castle, true);
+    mesh(new T.ConeGeometry(2.8, 4.8, 8), castleRoof, tx, th + 2.3, tz, 1, 1, 1, castle);
+  }
+
+  // Colorful booths / carousels along Fantasilandia midway
+  const boothPalette = [fantaRed, fantaBlue, fantaTeal, fantaGold, fantaPurple];
+  for (const [i, [bx, bz, bw, bd]] of [
+    [-98, -158, 9, 6], [-115, -138, 8, 6], [-136, -130, 9, 7],
+    [-162, -134, 8, 6], [-188, -138, 10, 7], [-96, -98, 8, 6]
+  ].entries()) {
+    box(M('#e5dfd3'), bx, 2.1, bz, bw, 4.2, bd, fantaGroup, true);
+    mesh(new T.ConeGeometry(Math.max(bw, bd) * 0.68, 3.2, 6), boothPalette[i % boothPalette.length], bx, 5.7, bz, 1, 1, 1, fantaGroup);
+  }
+
+  // Twinkling Fantasilandia string lights
+  const fantaStringLights = [];
+  const fantaLightGeo = new T.SphereGeometry(0.45, 6, 6);
+  const stringCols = ['#ffd166', '#ff595e', '#4cc9f0', '#b5179e', '#80ed99'];
+  for (let i = 0; i < 36; i++) {
+    const u = i / 36;
+    const x = mix(-206, -84, (i % 12) / 11);
+    const z = -96 - Math.floor(i / 12) * 38 + Math.sin(u * TAU * 3) * 6;
+    const m = new T.MeshBasicMaterial({ color: stringCols[i % stringCols.length] });
+    const bulb = new T.Mesh(fantaLightGeo, m);
+    bulb.position.set(x, 6.2 + Math.sin(i * 1.3) * 0.5, z);
+    fantaGroup.add(bulb);
+    fantaStringLights.push({ mesh: bulb, mat: m, base: new C(stringCols[i % stringCols.length]), phase: i * 0.55 });
+  }
+
+  // =========================================================================
+  // 3. ELIPSE DEL PARQUE O'HIGGINS (x = -14, z = 138) + FONDAS & FESTIVAL
+  // =========================================================================
+  const elipseGroup = new T.Group();
+  elipseGroup.position.set(-14, 0, 138);
+  parkRoot.add(elipseGroup);
+
+  // Outer grassy amphitheater ring & grand asphalt oval
+  const elipseRim = new T.Mesh(new T.CylinderGeometry(1, 1.07, 1.3, 48), mat.grass2);
+  elipseRim.scale.set(82, 1, 51);
+  elipseRim.position.y = 0.32;
+  elipseRim.receiveShadow = true;
+  elipseGroup.add(elipseRim);
+
+  const elipsePad = new T.Mesh(new T.CylinderGeometry(1, 1, 0.25, 48), mat.minor);
+  elipsePad.scale.set(74, 1, 44);
+  elipsePad.position.y = 0.88;
+  elipsePad.receiveShadow = true;
+  elipseGroup.add(elipsePad);
+
+  // Crisp oval parade marking lines
+  const ovalTrack = new T.Mesh(new T.RingGeometry(0.91, 0.94, 56), M('#e0d8c0', { roughness: 0.85 }));
+  ovalTrack.rotation.x = -PI / 2;
+  ovalTrack.scale.set(73, 43, 1);
+  ovalTrack.position.y = 1.02;
+  elipseGroup.add(ovalTrack);
+
+  // Tribuna Oficial (Grandstand) on north side of Elipse
+  const tribuna = new T.Group();
+  tribuna.position.set(0, 1.0, -45);
+  elipseGroup.add(tribuna);
+  box(mat.concrete, 0, 2.2, 0, 48, 4.4, 11, tribuna, true);
+  box(M('#8e9396'), 0, 5.0, -2.5, 48, 2.2, 6, tribuna, true);
+  // Slanted modernist canopy roof over Tribuna
+  const tribRoof = box(M('#d7d2c6', { roughness: 0.65 }), 0, 8.6, 0.6, 52, 0.7, 14, tribuna, true);
+  tribRoof.rotation.x = 0.08;
+  for (let i = -3; i <= 3; i++) {
+    box(mat.struct, i * 7.6, 5.2, -4.4, 0.5, 6.8, 0.5, tribuna);
+  }
+
+  // Flagpoles with animated Chilean tricolor flags on north-east & north-west of Elipse
+  const elipseFlags = [];
+  for (const fx of [-30, -22, 22, 30]) {
+    box(mat.metal, fx, 7.2, -43, 0.24, 14.4, 0.24, elipseGroup);
+    const flagTex = makeSignTexture('★', '', '#0039a6', '#ffffff', '#d52b1e');
+    const flag = new T.Mesh(new T.PlaneGeometry(3.8, 2.4), new T.MeshStandardMaterial({ map: flagTex, side: T.DoubleSide, roughness: 0.75 }));
+    flag.position.set(fx + 1.9, 13.0, -43);
+    elipseGroup.add(flag);
+    elipseFlags.push(flag);
+  }
+
+  // 3A. DYNAMIC EVENT LAYER: FONDAS DEL 18 (visible during 'fondas' event)
+  const fondasGroup = new T.Group();
+  fondasGroup.visible = false;
+  elipseGroup.add(fondasGroup);
+
+  const fondaBlue = M('#164ea6', { roughness: 0.65 });
+  const fondaRed = M('#c92a2a', { roughness: 0.65 });
+  const fondaWhite = M('#f4efe4', { roughness: 0.72 });
+  const fondaMats = [fondaRed, fondaWhite, fondaBlue];
+  for (let i = 0; i < 12; i++) {
+    const a = (i / 12) * TAU + 0.14;
+    const rx = 56 * Math.cos(a);
+    const rz = 31 * Math.sin(a);
+    const tent = new T.Group();
+    tent.position.set(rx, 1.0, rz);
+    tent.rotation.y = -a + PI / 2;
+    box(M('#e7decb'), 0, 2.1, 0, 13, 4.2, 8.5, tent, true);
+    const roof = new T.Mesh(new T.ConeGeometry(8.5, 3.6, 4), fondaMats[i % 3]);
+    roof.rotation.y = PI / 4;
+    roof.position.y = 5.9;
+    tent.add(roof);
+    // Warm interior glow
+    const warmPanel = new T.MeshBasicMaterial({ color: '#ffcb74' });
+    box(warmPanel, 0, 1.8, 4.3, 9.2, 2.4, 0.12, tent);
+    fondasGroup.add(tent);
+  }
+  // Central Fonda Oficial pavilion
+  box(fondaWhite, 0, 2.8, 0, 28, 5.6, 16, fondasGroup, true);
+  const grandRoof = new T.Mesh(new T.ConeGeometry(18.5, 5.4, 4), fondaRed);
+  grandRoof.rotation.y = PI / 4;
+  grandRoof.position.set(0, 8.2, 0);
+  fondasGroup.add(grandRoof);
+  const fondaSignTex = makeSignTexture('FONDAS DEL 18', 'PARQUE O’HIGGINS · CHILE', '#0039a6', '#ffffff', '#d52b1e');
+  const fondaSign = new T.Mesh(new T.PlaneGeometry(20, 4.2), new T.MeshStandardMaterial({
+    map: fondaSignTex, emissiveMap: fondaSignTex, emissive: new C('#ffffff'), emissiveIntensity: 0.7
+  }));
+  fondaSign.position.set(0, 5.8, 8.15);
+  fondasGroup.add(fondaSign);
+
+  // Tricolor guirnaldas + warm festoon lights radiating across the Elipse
+  const guirnaldaCols = ['#d52b1e', '#ffffff', '#0039a6', '#ffd166'];
+  for (let s = 0; s < 10; s++) {
+    const a = (s / 10) * TAU;
+    for (let k = 1; k <= 8; k++) {
+      const f = k / 9;
+      const gx = mix(0, Math.cos(a) * 56, f);
+      const gz = mix(0, Math.sin(a) * 31, f);
+      const sag = Math.sin(f * PI) * 1.4;
+      const pMat = new T.MeshBasicMaterial({ color: guirnaldaCols[(s + k) % 4] });
+      const pennant = new T.Mesh(B, pMat);
+      pennant.scale.set(0.95, 0.72, 0.2);
+      pennant.position.set(gx, 7.6 - sag, gz);
+      pennant.rotation.y = -a;
+      fondasGroup.add(pennant);
+    }
+  }
+
+  // Animated fireworks particle system above Elipse during Fondas
+  const fwCount = 180;
+  const fwPos = new Float32Array(fwCount * 3);
+  const fwCol = new Float32Array(fwCount * 3);
+  const fwSeeds = [];
+  const fwPalette = [new C('#ff5252'), new C('#ffd166'), new C('#4cc9f0'), new C('#ffffff'), new C('#ff70a6')];
+  for (let i = 0; i < fwCount; i++) {
+    const burst = Math.floor(i / 45);
+    const th = rand() * TAU;
+    const ph = Math.acos(2 * rand() - 1);
+    const sp = 14 + rand() * 18;
+    const cc = fwPalette[(burst + (i % 2)) % fwPalette.length];
+    fwSeeds.push({
+      burst,
+      vx: Math.sin(ph) * Math.cos(th) * sp,
+      vy: Math.cos(ph) * sp,
+      vz: Math.sin(ph) * Math.sin(th) * sp,
+      cx: [-35, 10, 38, -12][burst],
+      cy: [52, 62, 50, 68][burst],
+      cz: [-12, 16, -8, 6][burst]
+    });
+    fwCol[i * 3] = cc.r;
+    fwCol[i * 3 + 1] = cc.g;
+    fwCol[i * 3 + 2] = cc.b;
+  }
+  const fwGeo = new T.BufferGeometry();
+  fwGeo.setAttribute('position', new T.BufferAttribute(fwPos, 3));
+  fwGeo.setAttribute('color', new T.BufferAttribute(fwCol, 3));
+  const fwMat = new T.PointsMaterial({
+    size: 2.3,
+    vertexColors: true,
+    transparent: true,
+    opacity: 0,
+    blending: T.AdditiveBlending,
+    depthWrite: false
+  });
+  const fireworks = new T.Points(fwGeo, fwMat);
+  fireworks.frustumCulled = false;
+  fondasGroup.add(fireworks);
+
+  // 3B. DYNAMIC EVENT LAYER: FESTIVAL EN LA ELIPSE (Lollapalooza-style)
+  const festivalGroup = new T.Group();
+  festivalGroup.visible = false;
+  elipseGroup.add(festivalGroup);
+
+  const festScreens = [];
+  const festBeams = [];
+  const festStageSpecs = [
+    { x: -46, z: 0, rot: PI / 2, color: '#00f5d4', accent: '#ff006e' },
+    { x: 46, z: 0, rot: -PI / 2, color: '#ffbe0b', accent: '#8338ec' }
+  ];
+  for (const st of festStageSpecs) {
+    const sg = new T.Group();
+    sg.position.set(st.x, 1.0, st.z);
+    sg.rotation.y = st.rot;
+    box(M('#222831', { roughness: 0.6 }), 0, 1.6, 0, 34, 3.2, 14, sg, true);
+    // Steel truss columns & roof
+    for (const sx of [-15.5, 15.5]) {
+      box(mat.struct, sx, 9.5, -5.5, 1.4, 19, 1.4, sg);
+      box(mat.struct, sx, 9.5, 5.5, 1.4, 19, 1.4, sg);
+    }
+    box(M('#1a2026'), 0, 19.2, 0, 34, 1.8, 13.5, sg, true);
+    // Giant glowing LED screen
+    const scrMat = new T.MeshBasicMaterial({ color: st.color });
+    const scr = new T.Mesh(new T.PlaneGeometry(26, 11.5), scrMat);
+    scr.position.set(0, 10.5, 5.6);
+    sg.add(scr);
+    festScreens.push({ mat: scrMat, c1: new C(st.color), c2: new C(st.accent) });
+
+    // Sweeping festival stage beams
+    for (let b = -1; b <= 1; b++) {
+      const bm = new T.MeshBasicMaterial({
+        color: b === 0 ? st.accent : st.color,
+        transparent: true,
+        opacity: 0.24,
+        side: T.DoubleSide,
+        depthWrite: false,
+        blending: T.AdditiveBlending
+      });
+      const cone = new T.Mesh(beamGeo, bm);
+      cone.scale.set(0.62, 0.72, 0.62);
+      cone.position.set(b * 10, 18.5, 5.2);
+      sg.add(cone);
+      festBeams.push({ mesh: cone, mat: bm, phase: b * 1.4 + st.x * 0.05 });
+    }
+    festivalGroup.add(sg);
+  }
+  // Festival crowd dots (instanced)
+  const crowdEntries = [];
+  const crowdCols = ['#ff6b6b', '#4ecdc4', '#ffe66d', '#c77dff', '#f8f9fa', '#48cae4'];
+  for (let i = 0; i < 220; i++) {
+    const cx = (rand() - 0.5) * 68;
+    const cz = (rand() - 0.5) * 52;
+    if ((cx / 36) ** 2 + (cz / 28) ** 2 > 1) continue;
+    crowdEntries.push([cx, 1.9, cz, 0.65, 1.65, 0.65, rand() * TAU, crowdCols[i % crowdCols.length]]);
+  }
+  const festCrowd = new T.InstancedMesh(B, M('#ffffff', { roughness: 0.8 }), crowdEntries.length);
+  const tmpD = new T.Object3D();
+  const tmpC = new C();
+  crowdEntries.forEach((k, i) => {
+    tmpD.position.set(k[0], k[1], k[2]);
+    tmpD.scale.set(k[3], k[4], k[5]);
+    tmpD.rotation.set(0, k[6], 0);
+    tmpD.updateMatrix();
+    festCrowd.setMatrixAt(i, tmpD.matrix);
+    festCrowd.setColorAt(i, tmpC.set(k[7]));
+  });
+  festivalGroup.add(festCrowd);
+
+  // =========================================================================
+  // 4. LAGUNA DEL PARQUE O'HIGGINS (x = -152, z = 48) + BOTES A PEDAL
+  // =========================================================================
+  const lagunaGroup = new T.Group();
+  lagunaGroup.position.set(-152, 0, 48);
+  parkRoot.add(lagunaGroup);
+
+  // Organic kidney-shaped lagoon geometry
+  const lagunaShape = new T.Shape();
+  const lagPts = 42;
+  for (let i = 0; i < lagPts; i++) {
+    const a = (i / lagPts) * TAU;
+    const rMod = 1 + 0.14 * Math.sin(2 * a + 0.6) - 0.09 * Math.cos(3 * a - 0.4);
+    const lx = Math.cos(a) * 48 * rMod;
+    const lz = Math.sin(a) * 41 * rMod;
+    if (i === 0) lagunaShape.moveTo(lx, lz);
+    else lagunaShape.lineTo(lx, lz);
+  }
+  lagunaShape.closePath();
+
+  // Stone rim slightly larger
+  const rimGeo = new T.ShapeGeometry(lagunaShape, 24);
+  rimGeo.rotateX(-PI / 2);
+  const lagunaRim = new T.Mesh(rimGeo, mat.concrete);
+  lagunaRim.scale.set(1.06, 1, 1.06);
+  lagunaRim.position.y = 0.05;
+  lagunaRim.receiveShadow = true;
+  lagunaGroup.add(lagunaRim);
+
+  // Reflective lagoon water shader (matching Sanhattan's water language)
+  const lagunaWaterMat = new T.ShaderMaterial({
+    uniforms: {
+      sec: uniforms.sec,
+      skyTop: uniforms.skyTop,
+      skyLine: uniforms.skyLine,
+      night: uniforms.night,
+      sunDir: uniforms.sunDir,
+      fogColor: { value: scene.fog.color },
+      fogDensity: { value: scene.fog.density }
+    },
+    vertexShader: `varying vec3 wp; void main(){
+      wp=(modelMatrix*vec4(position,1.)).xyz;
+      gl_Position=projectionMatrix*viewMatrix*vec4(wp,1.);
+    }`,
+    fragmentShader: `varying vec3 wp;
+      uniform vec3 skyTop,skyLine,sunDir,fogColor;
+      uniform float sec,night,fogDensity;
+      float wave(vec2 p){
+        return sin(p.x*.28+sec*1.1)*0.12+sin(p.y*.34-sec*.85)*0.11+sin((p.x+p.y)*.52+sec*1.6)*0.06;
+      }
+      void main(){
+        vec3 v=normalize(cameraPosition-wp);
+        float a=wave(wp.xz), gx=wave(wp.xz+vec2(.25,0.))-a, gz=wave(wp.xz+vec2(0.,.25))-a;
+        vec3 n=normalize(vec3(-gx*.9,.45,-gz*.9));
+        float fr=.20+.80*pow(1.-max(0.,dot(v,n)),3.4);
+        vec3 sky=mix(skyLine,skyTop,clamp(reflect(-v,n).y,0.,1.));
+        vec3 deep=mix(vec3(.045,.13,.13),vec3(.012,.025,.038),night);
+        float gl=pow(max(dot(reflect(-sunDir,n),v),0.),38.)*(1.-night);
+        vec3 col=mix(deep,sky*vec3(.72,.84,.92),fr*mix(.48,.22,night))+vec3(1.,.74,.45)*gl*.55;
+        float dist=length(cameraPosition-wp);
+        col=mix(col,fogColor,1.-exp(-pow(dist*fogDensity,2.)));
+        gl_FragColor=vec4(col,1.);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }`
+  });
+  const waterGeo = new T.ShapeGeometry(lagunaShape, 24);
+  waterGeo.rotateX(-PI / 2);
+  const lagunaWater = new T.Mesh(waterGeo, lagunaWaterMat);
+  lagunaWater.position.y = 0.14;
+  lagunaGroup.add(lagunaWater);
+
+  // Central green islote + arched wooden footbridge + jetty/embarcadero
+  const islote = new T.Mesh(new T.CylinderGeometry(11.5, 13.5, 1.35, 20), mat.grass2);
+  islote.scale.set(1.25, 1, 0.92);
+  islote.position.set(4, 0.55, -2);
+  islote.receiveShadow = true;
+  lagunaGroup.add(islote);
+
+  // Little trees on the islote
+  for (const [ix, iz, s] of [[0, -2, 1.1], [7, 1, 0.95], [5, -6, 1.0], [-2, 3, 0.85]]) {
+    mesh(cylinder, mat.trunk, ix, 2.7, iz, 0.42, 3.6, 0.42, lagunaGroup, true);
+    mesh(ico, mat.leaf, ix, 5.4, iz, 2.7 * s, 3.1 * s, 2.7 * s, lagunaGroup, true);
+  }
+
+  // Wooden footbridge from east shore of lagoon to islote
+  const woodMat = M('#7c5a3e', { roughness: 0.82 });
+  for (let i = 0; i < 12; i++) {
+    const f = i / 11;
+    const bx = mix(15, 45, f);
+    const by = 0.45 + Math.sin(f * PI) * 2.1;
+    box(woodMat, bx, by, -2, 2.8, 0.35, 3.6, lagunaGroup, true);
+    if (i % 2 === 0) {
+      box(woodMat, bx, by + 0.65, -3.6, 0.2, 1.1, 0.2, lagunaGroup);
+      box(woodMat, bx, by + 0.65, -0.4, 0.2, 1.1, 0.2, lagunaGroup);
+    }
+  }
+  // Wooden boat jetty anchored to south-east shore with pilings & ticket awning
+  box(woodMat, 33, 0.42, 24, 15, 0.35, 6.2, lagunaGroup, true);
+  for (const px of [26.5, 33, 39.5]) {
+    for (const pz of [21.3, 26.7]) {
+      box(woodMat, px, 0.15, pz, 0.4, 1.1, 0.4, lagunaGroup);
+    }
+  }
+  for (const px of [36.5, 41.5]) {
+    for (const pz of [21.2, 26.8]) {
+      box(mat.metal, px, 1.55, pz, 0.22, 2.2, 0.22, lagunaGroup);
+    }
+  }
+  box(fantaBlue, 39, 2.65, 24, 6.4, 0.35, 6.8, lagunaGroup);
+
+  // Animated colorful pedal boats gliding smoothly in open water
+  const boats = [];
+  const boatColors = ['#f94144', '#f9c74f', '#43aa8b', '#4cc9f0', '#f3722c', '#90be6d', '#e5e5e5'];
+  for (let i = 0; i < 7; i++) {
+    const b = new T.Group();
+    const hull = box(M(boatColors[i], { roughness: 0.42 }), 0, 0.38, 0, 1.45, 0.55, 3.1, b, true);
+    hull.castShadow = true;
+    box(M('#ffffff', { roughness: 0.5 }), 0, 0.92, -0.2, 1.2, 0.16, 1.6, b);
+    lagunaGroup.add(b);
+    boats.push({
+      g: b,
+      angle: (i / 7) * TAU,
+      speed: (i % 2 ? 1 : -1) * (0.065 + (i % 3) * 0.018),
+      rx: 21 + (i % 3) * 4.4,
+      rz: 18 + ((i + 1) % 3) * 3.6
+    });
+  }
+
+  // =========================================================================
+  // 5. TEATRO LA CÚPULA (x = 116, z = 54) & PUEBLITO PARQUE O'HIGGINS (x = 114, z = 148)
+  // =========================================================================
+  const cupulaGroup = new T.Group();
+  cupulaGroup.position.set(116, 0, 54);
+  parkRoot.add(cupulaGroup);
+  const cupulaWhite = M('#ebe6dc', { roughness: 0.62 });
+  const cupulaBase = new T.Mesh(new T.CylinderGeometry(16, 16.5, 3.2, 28), mat.concrete);
+  cupulaBase.position.y = 1.6;
+  cupulaBase.castShadow = true;
+  cupulaGroup.add(cupulaBase);
+  const cupulaDome = new T.Mesh(new T.SphereGeometry(15.2, 28, 14, 0, TAU, 0, PI * 0.5), cupulaWhite);
+  cupulaDome.scale.set(1, 0.68, 1);
+  cupulaDome.position.y = 3.0;
+  cupulaDome.castShadow = true;
+  cupulaGroup.add(cupulaDome);
+  // Warm glass entry foyer
+  box(M('#335061', { emissive: new C('#ffba66'), emissiveIntensity: 0.25 }), -15.5, 2.2, 0, 4.5, 4.2, 9.5, cupulaGroup);
+
+  // Pueblito Parque O'Higgins: colonial Chilean adobe & terracotta-tile pavilions
+  const pueblitoGroup = new T.Group();
+  pueblitoGroup.position.set(114, 0, 148);
+  parkRoot.add(pueblitoGroup);
+  box(M('#c4b49a', { roughness: 0.88 }), 0, 0.08, 0, 72, 0.14, 82, pueblitoGroup);
+  const adobeMat = M('#dfd2bc', { roughness: 0.85 });
+  const terracotta = M('#a44a32', { roughness: 0.78 });
+  const pueblitoWings = [
+    [-22, -22, 18, 5.2, 11, 0],
+    [16, -24, 24, 5.0, 10, 0],
+    [-24, 6, 12, 4.8, 28, 0],
+    [22, 8, 13, 5.2, 26, 0],
+    [-10, 28, 28, 5.0, 11, 0],
+    [20, 29, 14, 4.6, 10, 0]
+  ];
+  for (const [px, pz, pw, ph, pd] of pueblitoWings) {
+    box(adobeMat, px, ph * 0.5, pz, pw, ph, pd, pueblitoGroup, true);
+    // Pitched terracotta roof
+    const roof = new T.Mesh(new T.ConeGeometry(Math.hypot(pw, pd) * 0.56, 3.0, 4), terracotta);
+    roof.position.set(px, ph + 1.4, pz);
+    roof.rotation.y = PI / 4;
+    roof.scale.set(pw / Math.max(pw, pd), 1, pd / Math.max(pw, pd));
+    roof.castShadow = true;
+    pueblitoGroup.add(roof);
+  }
+  // Central pergola courtyard
+  box(woodMat, 0, 3.4, 2, 12, 0.35, 12, pueblitoGroup);
+  for (const sx of [-5.5, 5.5]) for (const sz of [-3.5, 7.5]) box(woodMat, sx, 1.7, sz, 0.4, 3.4, 0.4, pueblitoGroup);
+
+  // =========================================================================
+  // 6. SKATEPARK & MULTICANCHAS (x = -28, z = -176)
+  // =========================================================================
+  const sportGroup = new T.Group();
+  sportGroup.position.set(-28, 0, -176);
+  parkRoot.add(sportGroup);
+  box(mat.concrete, -14, 0.12, 0, 32, 0.24, 52, sportGroup); // Skatepark bowl deck
+  box(M('#898c8e'), -14, 0.8, -18, 26, 1.6, 8, sportGroup); // quarter pipe
+  box(M('#898c8e'), -14, 0.8, 18, 26, 1.6, 8, sportGroup);
+  // Two colorful multicanchas
+  box(M('#2d6a4f', { roughness: 0.85 }), 17, 0.10, -13, 24, 0.16, 20, sportGroup);
+  box(M('#3b6d96', { roughness: 0.85 }), 17, 0.10, 14, 24, 0.16, 20, sportGroup);
+
+  // =========================================================================
+  // 7. INSTANCED PARK TREES (Cypresses, pines & broad-leaf trees avoiding landmarks!)
+  // =========================================================================
+  function isClearForTree(x, z) {
+    // Inside park bounds
+    if (x < -226 || x > 176 || z < -238 || z > 246) return false;
+    // Clear of Fantasilandia
+    if (x > -222 && x < -74 && z > -236 && z < -78) return false;
+    // Clear of Movistar Arena + plaza
+    if (Math.hypot(x - 58, z + 66) < 67) return false;
+    // Clear of Skatepark / multicanchas
+    if (x > -66 && x < 10 && z > -216 && z < -138) return false;
+    // Clear of Laguna (full kidney-shape rim margin)
+    if (((x + 152) / 66) ** 2 + ((z - 48) / 57) ** 2 < 1) return false;
+    // Clear of Elipse + Tribuna
+    if (((x + 14) / 86) ** 2 + ((z - 138) / 56) ** 2 < 1) return false;
+    // Clear of Teatro La Cúpula
+    if (Math.hypot(x - 116, z - 54) < 22) return false;
+    // Clear of Pueblito
+    if (x > 74 && x < 156 && z > 102 && z < 196) return false;
+    // Clear of main promenades
+    if (Math.abs(x + 72) < 9 || Math.abs(z + 12) < 9) return false;
+    if (x > 92 && Math.abs(z + 14) < 11) return false;
+    if (x > 80 && x < 165 && Math.abs((z + 36) + (x - 122) * 0.45) < 12) return false;
+    if (Math.abs(x - 114) < 8 && z > -10 && z < 200) return false;
+    return true;
+  }
+
+  const trunkEntries = [];
+  const leafEntries = [];
+  const pineEntries = [];
+  const leafColors = ['#54683b', '#627642', '#4c6238', '#6f7e48', '#5c7244', '#75824b'];
+  const pineColors = ['#3d5334', '#475e3a', '#35492e'];
+
+  // Place dense natural groves throughout Parque O'Higgins
+  for (let i = 0; i < 620; i++) {
+    const x = mix(-224, 174, rand());
+    const z = mix(-236, 244, rand());
+    if (!isClearForTree(x, z)) continue;
+    const h = 4.2 + rand() * 5.8;
+    const isPine = rand() < 0.32;
+    trunkEntries.push([x, h * 0.36, z, 0.42, h * 0.72, 0.42, 0]);
+    if (isPine) {
+      pineEntries.push([x, h * 0.85, z, 1.8 + rand() * 1.1, h * 0.92, 1.8 + rand() * 1.1, rand() * TAU, pineColors[i % pineColors.length]]);
+    } else {
+      const r = 2.6 + rand() * 2.2;
+      leafEntries.push([x, h * 0.78 + r * 0.45, z, r, r * (0.85 + rand() * 0.3), r, rand() * TAU, leafColors[i % leafColors.length]]);
+    }
+  }
+  // Street trees lining Av. Beauchef, Av. Tupper, Av. Rondizzoni & Av. Matta
+  for (let z = -240; z <= 240; z += 22) {
+    for (const x of [-252, -231, 181, 276]) {
+      if (Math.abs(z + 14) < 14 && x > 150) continue;
+      trunkEntries.push([x, 2.2, z, 0.34, 4.4, 0.34, 0]);
+      leafEntries.push([x, 5.6, z, 2.5, 2.6, 2.5, 0, leafColors[Math.abs(z) % leafColors.length]]);
+    }
+  }
+  imesh(cylinder, mat.trunk, trunkEntries, { shadow: false });
+  imesh(ico, M('#ffffff', { roughness: 0.92 }), leafEntries, { shadow: true });
+  imesh(new T.ConeGeometry(1, 1.8, 7), M('#ffffff', { roughness: 0.92 }), pineEntries, { shadow: true });
+
+  // =========================================================================
+  // 8. SURROUNDING URBAN CONTEXT (Beauchef, Av. Matta, Santiago Centro, Torre Entel)
+  // =========================================================================
+  const cityMat = M('#ffffff', { roughness: 0.76, metalness: 0.12 });
+  // Custom night window glow injected into urban buildings!
+  cityMat.onBeforeCompile = shader => {
+    Object.assign(shader.uniforms, {
+      uNight: uniforms.night,
+      uLightClock: uniforms.cityLightClock,
+      blackoutClock: uniforms.blackoutClock
+    });
+    shader.vertexShader = 'varying vec3 vCityW; varying vec3 vCityN;\n' + shader.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+      vec4 cw=vec4(position,1.);
+      #ifdef USE_INSTANCING
+      cw=instanceMatrix*cw;
+      #endif
+      vCityW=(modelMatrix*cw).xyz;
+      vCityN=normal;
+    `);
+    shader.fragmentShader = `varying vec3 vCityW; varying vec3 vCityN; uniform float uNight,uLightClock,blackoutClock;
+      float cHash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+      float cityPow(vec2 p){
+        if(blackoutClock<0.||blackoutClock>=1.)return 1.;
+        float zone=clamp(floor((p.x+420.)/220.),0.,4.);
+        float trip=.10+(4.-zone)*.075;
+        float back=.62+zone*.065;
+        return 1.-.97*smoothstep(trip,trip+.05,blackoutClock)*(1.-smoothstep(back,back+.06,blackoutClock));
+      }\n` + shader.fragmentShader.replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+      if(abs(vCityN.y)<.5&&vCityW.y>2.2){
+        float horiz=abs(vCityN.x)>.5?vCityW.z:vCityW.x;
+        vec2 grid=vec2(horiz*.28,vCityW.y*.31);
+        vec2 cid=floor(grid), f=fract(grid);
+        float win=step(.18,f.x)*step(f.x,.82)*step(.22,f.y)*step(f.y,.78);
+        float seed=cHash(cid+floor(vCityW.xz*.02)*17.3);
+        float on=step(.67,seed)*smoothstep(18.05+seed*.7,18.55+seed*.7,uLightClock)*cityPow(vCityW.xz);
+        vec3 warm=mix(vec3(1.,.81,.52),vec3(.78,.89,1.),step(.78,cHash(cid*1.7)));
+        totalEmissiveRadiance+=warm*win*on*.54;
+      }
+    `);
+  };
+
+  const bldEntries = [];
+  const urbanPalette = ['#c6b8a6', '#b8aca0', '#a9a49c', '#d0c4b2', '#9ca7b0', '#c0a994', '#8f98a0'];
+  const beauchefGlass = ['#7e99ac', '#8aa2b2', '#b9c4cc'];
+
+  // Barrio Beauchef (West of Av. Beauchef: x ∈ [-760, -264])
+  // Highlight: Facultad de Ingeniería U. de Chile (Beauchef 850 / 851) right across from Fantasilandia!
+  const beauchefBlocks = [
+    [-286, -165, 34, 24, 58, '#8da4b5'],
+    [-286, -98, 30, 18, 46, '#c8beb0'],
+    [-335, -155, 36, 28, 44, '#7d96a8'],
+    [-335, -95, 32, 16, 42, '#bfb4a4']
+  ];
+  for (const [bx, bz, bw, bh, bd, col] of beauchefBlocks) {
+    bldEntries.push([bx, bh * 0.5, bz, bw, bh, bd, 0, col]);
+  }
+  for (let gx = -720; gx <= -280; gx += 46) {
+    for (let gz = -660; gz <= 640; gz += 48) {
+      if (gx > -365 && gz > -210 && gz < -60) continue; // keep Beauchef campus clean
+      if (Math.abs(gz + 256) < 24 || Math.abs(gz - 264) < 24) continue;
+      if (rand() < 0.16) continue;
+      const w = 18 + rand() * 19;
+      const d = 18 + rand() * 19;
+      const h = 8 + rand() * 26 + (rand() < 0.14 ? 22 : 0);
+      bldEntries.push([gx + (rand() - 0.5) * 8, h * 0.5, gz + (rand() - 0.5) * 8, w, h, d, 0, urbanPalette[Math.floor(rand() * urbanPalette.length)]]);
+    }
+  }
+
+  // Barrio Av. Matta / Santiago Centro (East of Autopista Central: x ∈ [292, 920])
+  for (let gx = 298; gx <= 880; gx += 46) {
+    for (let gz = -720; gz <= 680; gz += 48) {
+      if (Math.abs(gz + 182) < 25 || Math.abs(gz + 256) < 22 || Math.abs(gz - 264) < 24) continue;
+      if (rand() < 0.15) continue;
+      const w = 18 + rand() * 20;
+      const d = 18 + rand() * 20;
+      const nearCenter = gz < -150 ? 1.35 : 1.0;
+      const h = (9 + rand() * 24 + (rand() < 0.18 ? 26 : 0)) * nearCenter;
+      const col = rand() < 0.25 ? beauchefGlass[Math.floor(rand() * beauchefGlass.length)] : urbanPalette[Math.floor(rand() * urbanPalette.length)];
+      bldEntries.push([gx + (rand() - 0.5) * 7, h * 0.5, gz + (rand() - 0.5) * 7, w, h, d, 0, col]);
+    }
+  }
+
+  // North of Av. Tupper & South of Av. Rondizzoni (x ∈ [-240, 170])
+  for (let gx = -225; gx <= 165; gx += 46) {
+    for (let gz = -740; gz <= -290; gz += 46) {
+      if (rand() < 0.16) continue;
+      const w = 18 + rand() * 18;
+      const d = 18 + rand() * 18;
+      const h = 11 + rand() * 28 + (gz < -460 && rand() < 0.28 ? 32 : 0);
+      bldEntries.push([gx + (rand() - 0.5) * 6, h * 0.5, gz + (rand() - 0.5) * 6, w, h, d, 0, urbanPalette[Math.floor(rand() * urbanPalette.length)]]);
+    }
+    for (let gz = 296; gz <= 690; gz += 48) {
+      if (rand() < 0.18) continue;
+      const w = 18 + rand() * 18;
+      const d = 18 + rand() * 18;
+      const h = 8 + rand() * 19;
+      bldEntries.push([gx + (rand() - 0.5) * 6, h * 0.5, gz + (rand() - 0.5) * 6, w, h, d, 0, urbanPalette[Math.floor(rand() * urbanPalette.length)]]);
+    }
+  }
+  const cityBuildings = imesh(B, cityMat, bldEntries, { shadow: false });
+  swayGroups.push({ g: cityBuildings, height: 32, id: 4, kind: 'city' });
+
+  // Distant Santiago Centro skyline highlight: Torre Entel silhouette to the North (+X=+250, -Z=-860)!
+  const entel = new T.Group();
+  entel.position.set(245, 0, -860);
+  scene.add(entel);
+  mesh(cylinder, M('#b8b3a8'), 0, 52, 0, 4.2, 104, 4.2, entel);
+  box(M('#c8c4ba'), 0, 108, 0, 16, 12, 16, entel);
+  mesh(cylinder, M('#d43c3c'), 0, 125, 0, 0.9, 26, 0.9, entel);
+  const entelBeaconMat = new T.MeshBasicMaterial({ color: '#ff3b30' });
+  const entelBeacon = new T.Mesh(icoLite, entelBeaconMat);
+  entelBeacon.scale.setScalar(1.8);
+  entelBeacon.position.set(0, 139, 0);
+  entel.add(entelBeacon);
+
+  // =========================================================================
+  // ANIMATION UPDATERS
+  // =========================================================================
+  const coasterPos = new V();
+  const coasterNext = new V();
+  const coasterUp = new V(0, 1, 0);
+  const coasterLook = new V();
+  let coasterSpeedNorm = 0.5;
+  let lastFwBurst = -1;
+
+  function updateLandmarks(t, simDt, stateInfo) {
+    const {
+      nightVal,
+      powerLevel,
+      concertLevel,
+      fondasLevel,
+      festivalLevel,
+      reducedMotion,
+      onFirework
+    } = stateInfo;
+
+    const pwr = powerLevel;
+    const eve = sm(17.7, 19.0, stateInfo.lightClock) * pwr;
+
+    // 1. Movistar Arena ring, glass & concert beams
+    const showPulse = concertLevel > 0.01 ? 0.5 + 0.5 * Math.sin(t * 4.2) : 0;
+    const hueShift = concertLevel > 0.01 ? (t * 0.16) % 1 : 0.56;
+    if (concertLevel > 0.01) {
+      arenaLedMat.emissive.setHSL(hueShift, 0.85, 0.56);
+      arenaCrownMat.emissive.setHSL((hueShift + 0.18) % 1, 0.9, 0.58);
+    } else {
+      arenaLedMat.emissive.set('#16a4ff');
+      arenaCrownMat.emissive.set('#2bb8ff');
+    }
+    arenaLedMat.emissiveIntensity = (0.18 + eve * 1.15 + concertLevel * (0.9 + 0.7 * showPulse)) * pwr;
+    arenaCrownMat.emissiveIntensity = (0.15 + eve * 1.0 + concertLevel * 1.2) * pwr;
+    arenaGlass.emissiveIntensity = (0.04 + eve * 0.42 + concertLevel * 0.5) * pwr;
+    arenaSignMat.emissiveIntensity = (0.2 + eve * 0.85) * pwr;
+
+    const beamVis = (concertLevel > 0.02 || (eve > 0.45 && festivalLevel < 0.1)) && pwr > 0.15;
+    arenaBeamsGroup.visible = beamVis;
+    if (beamVis) {
+      const baseOp = concertLevel > 0.02 ? (0.14 + 0.12 * concertLevel) : 0.045 * eve;
+      for (const b of arenaBeams) {
+        b.mat.opacity = baseOp * pwr;
+        const sway = reducedMotion ? 0.22 : Math.sin(t * (0.75 + concertLevel * 0.85) + b.phase) * (0.35 + concertLevel * 0.25);
+        b.mesh.rotation.set(sway, b.baseAngle + (reducedMotion ? 0 : t * 0.22), Math.cos(t * 0.62 + b.phase) * 0.28);
+      }
+    }
+
+    // 2. Fantasilandia rides & twinkling lights
+    if (!reducedMotion && pwr > 0.1) {
+      // Roller coaster train speed modulates with height (energy conservation feel!)
+      const uHead = ((t * 0.068) % 1 + 1) % 1;
+      coasterCurve.getPointAt(uHead, coasterPos);
+      coasterSpeedNorm = clamp(1.18 - (coasterPos.y - 4) / 28, 0.28, 1.0);
+      for (let i = 0; i < coasterCars.length; i++) {
+        const u = ((uHead - i * 0.011) % 1 + 1) % 1;
+        const u2 = ((u + 0.005) % 1 + 1) % 1;
+        coasterCurve.getPointAt(u, coasterPos);
+        coasterCurve.getPointAt(u2, coasterNext);
+        const car = coasterCars[i];
+        car.position.copy(coasterPos);
+        car.position.y += 0.48;
+        coasterLook.copy(coasterNext);
+        coasterLook.y += 0.48;
+        car.up.copy(coasterUp);
+        car.lookAt(coasterLook);
+      }
+
+      // Ferris wheel smooth spin with upright gondolas
+      const wheelAngle = t * 0.24;
+      wheelRotor.rotation.z = wheelAngle;
+      for (const g of wheelGondolas) {
+        g.rotation.z = -wheelAngle + Math.sin(t * 1.4) * 0.03;
+      }
+
+      // Evolution pendulum swing + star rotation
+      evoArm.rotation.z = Math.sin(t * 0.92) * 1.18;
+      evoStar.rotation.y = t * 1.85;
+
+      // Pirate ship rocking
+      piratePivot.rotation.z = Math.sin(t * 1.25) * 0.72;
+    }
+
+    // Fantasilandia night lighting
+    const fantaGlow = (0.12 + eve * 1.1) * pwr;
+    wheelRimMat.emissiveIntensity = fantaGlow;
+    evoRingMat.emissiveIntensity = fantaGlow * 1.1;
+    trackRailMat.emissiveIntensity = (0.06 + eve * 0.72) * pwr;
+    fantaSignMat.emissiveIntensity = (0.2 + eve * 0.9) * pwr;
+    for (const l of wheelLights) {
+      const pulse = eve > 0.05 ? 0.55 + 0.45 * Math.sin(t * 3.8 + l.phase) : 0.25;
+      l.mat.color.copy(l.base).multiplyScalar((0.35 + pulse * 0.9) * pwr);
+    }
+    for (const s of fantaStringLights) {
+      s.mesh.visible = eve > 0.08;
+      if (s.mesh.visible) {
+        const tw = 0.65 + 0.35 * Math.sin(t * 4.5 + s.phase);
+        s.mat.color.copy(s.base).multiplyScalar(tw * pwr);
+      }
+    }
+
+    // 3. Elipse flags, Fondas & Festival layers
+    for (let i = 0; i < elipseFlags.length; i++) {
+      elipseFlags[i].rotation.y = Math.sin(t * 2.2 + i) * 0.18;
+    }
+
+    fondasGroup.visible = fondasLevel > 0.01;
+    if (fondasGroup.visible) {
+      const fwCycle = (t * 0.42) % 4;
+      const activeBurst = Math.floor(fwCycle);
+      const localPhase = fwCycle - activeBurst;
+      if (activeBurst !== lastFwBurst && localPhase < 0.2 && fondasLevel > 0.45) {
+        lastFwBurst = activeBurst;
+        if (onFirework) onFirework();
+      }
+      fwMat.opacity = fondasLevel > 0.4 ? clamp(Math.sin(localPhase * PI) * 1.15, 0, 1) * pwr : 0;
+      for (let i = 0; i < fwCount; i++) {
+        const s = fwSeeds[i];
+        const k = i * 3;
+        if (s.burst === activeBurst && fondasLevel > 0.4) {
+          const age = localPhase * 1.6;
+          fwPos[k] = s.cx + s.vx * age;
+          fwPos[k + 1] = s.cy + s.vy * age - 4.8 * age * age;
+          fwPos[k + 2] = s.cz + s.vz * age;
+        } else {
+          fwPos[k + 1] = -999;
+        }
+      }
+      fwGeo.attributes.position.needsUpdate = true;
+    }
+
+    festivalGroup.visible = festivalLevel > 0.01;
+    if (festivalGroup.visible) {
+      for (let i = 0; i < festScreens.length; i++) {
+        const sc = festScreens[i];
+        const blend = 0.5 + 0.5 * Math.sin(t * 3.1 + i * 2.0);
+        sc.mat.color.copy(sc.c1).lerp(sc.c2, blend).multiplyScalar(pwr);
+      }
+      for (const fb of festBeams) {
+        fb.mat.opacity = 0.25 * festivalLevel * pwr;
+        fb.mesh.rotation.set(
+          Math.sin(t * 1.3 + fb.phase) * 0.45,
+          0,
+          Math.cos(t * 1.1 + fb.phase) * 0.42
+        );
+      }
+    }
+
+    // 4. Laguna boats gliding
+    if (!reducedMotion) {
+      for (const b of boats) {
+        b.angle += b.speed * simDt;
+        const bx = Math.cos(b.angle) * b.rx;
+        const bz = Math.sin(b.angle) * b.rz;
+        const nx = Math.cos(b.angle + Math.sign(b.speed) * 0.05) * b.rx;
+        const nz = Math.sin(b.angle + Math.sign(b.speed) * 0.05) * b.rz;
+        b.g.position.set(bx, 0.12 + Math.sin(t * 2.4 + b.rx) * 0.04, bz);
+        b.g.lookAt(nx - 152, 0.12, nz + 48);
+      }
+    }
+
+    // 5. Distant Torre Entel aviation beacon
+    const blink = 0.25 + 0.75 * Math.pow(0.5 + 0.5 * Math.sin(t * 2.7), 4);
+    entelBeaconMat.color.set('#ff3b30').multiplyScalar(nightVal > 0.1 ? blink : 0.3);
+  }
+
+  return {
+    arenaGroup,
+    fantaGroup,
+    elipseGroup,
+    lagunaGroup,
+    cupulaGroup,
+    pueblitoGroup,
+    lagunaWaterMat,
+    updateLandmarks,
+    getCoasterSpeed: () => coasterSpeedNorm
+  };
+}

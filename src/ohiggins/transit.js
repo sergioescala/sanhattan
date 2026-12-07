@@ -1,0 +1,684 @@
+export function buildTransitAndLife(T, scene, mat, uniforms, helpers) {
+  const { Vector3: V, Color: C } = T;
+  const PI = Math.PI;
+  const TAU = PI * 2;
+  const clamp = T.MathUtils.clamp;
+  const mix = T.MathUtils.lerp;
+  const sm = (a, b, v) => {
+    const q = clamp((v - a) / (b - a), 0, 1);
+    return q * q * (3 - 2 * q);
+  };
+  const { B, cylinder, icoLite, M, mesh, box, imesh, rand, swayGroups } = helpers;
+
+  const transitRoot = new T.Group();
+  scene.add(transitRoot);
+
+  // Helper for crisp Metro signage with the iconic 3 red diamonds
+  function makeMetroSignTex(stationName, lineLabel = 'L2') {
+    const cv = document.createElement('canvas');
+    cv.width = 512;
+    cv.height = 128;
+    const c = cv.getContext('2d');
+    c.fillStyle = '#f5f5f2';
+    c.fillRect(0, 0, 512, 128);
+    // Yellow Line 2 accent strip at bottom
+    c.fillStyle = '#f0a500';
+    c.fillRect(0, 108, 512, 20);
+    // 3 red Metro de Santiago diamonds on left
+    c.fillStyle = '#d62828';
+    for (let i = 0; i < 3; i++) {
+      const cx = 34 + i * 26;
+      const cy = 54;
+      c.beginPath();
+      c.moveTo(cx, cy - 17);
+      c.lineTo(cx + 12, cy);
+      c.lineTo(cx, cy + 17);
+      c.lineTo(cx - 12, cy);
+      c.closePath();
+      c.fill();
+    }
+    // Line 2 badge circle
+    c.fillStyle = '#f0a500';
+    c.beginPath();
+    c.arc(466, 54, 28, 0, TAU);
+    c.fill();
+    c.fillStyle = '#1b1d20';
+    c.font = '800 28px system-ui, sans-serif';
+    c.textAlign = 'center';
+    c.textBaseline = 'middle';
+    c.fillText(lineLabel, 466, 56);
+
+    c.fillStyle = '#1c242b';
+    c.textAlign = 'left';
+    c.font = '800 30px system-ui, sans-serif';
+    c.fillText(stationName, 114, 56);
+
+    const tex = new T.CanvasTexture(cv);
+    tex.colorSpace = T.SRGBColorSpace;
+    return tex;
+  }
+
+  // =========================================================================
+  // 1. AVENUES & AUTOPISTA CENTRAL SUNKEN CORRIDOR (x = 197..259, y = -2.2)
+  // =========================================================================
+  const roadY = 0.04;
+  const trenchY = -2.2;
+
+  // Perimeter avenues
+  // Av. Tupper (North, z = -256)
+  box(mat.roads, -280, roadY, -256, 980, 0.08, 16, transitRoot);
+  // Bridge over Autopista Central at Av. Tupper
+  box(mat.roads, 228, 0.35, -256, 78, 0.72, 16.5, transitRoot, true);
+  box(mat.concrete, 228, 0.95, -264.2, 78, 1.1, 0.7, transitRoot);
+  box(mat.concrete, 228, 0.95, -247.8, 78, 1.1, 0.7, transitRoot);
+
+  // Av. Rondizzoni (South, z = +264)
+  box(mat.roads, 20, roadY, 264, 1580, 0.08, 16, transitRoot);
+  // Bridge over Autopista Central at Av. Rondizzoni
+  box(mat.roads, 228, 0.35, 264, 78, 0.72, 16.5, transitRoot, true);
+  box(mat.concrete, 228, 0.95, 255.8, 78, 1.1, 0.7, transitRoot);
+  box(mat.concrete, 228, 0.95, 272.2, 78, 1.1, 0.7, transitRoot);
+
+  // Av. Beauchef (West, x = -242)
+  box(mat.roads, -242, roadY, 0, 14, 0.08, 1560, transitRoot);
+  // Av. Viel (West frontage road, x = 190) & Caletera Oriente (x = 266)
+  box(mat.roads, 190, roadY, 0, 11.5, 0.08, 1560, transitRoot);
+  box(mat.roads, 266, roadY, 0, 11.5, 0.08, 1560, transitRoot);
+  // Av. Matta (East of Autopista Central, z = -182)
+  box(mat.roads, 680, roadY, -182, 830, 0.08, 18, transitRoot);
+  // Bridge connecting Av. Matta across Autopista Central to Av. Tupper / Viel
+  box(mat.roads, 228, 0.35, -182, 78, 0.72, 16.5, transitRoot, true);
+  box(mat.concrete, 228, 0.95, -190.2, 78, 1.1, 0.7, transitRoot);
+  box(mat.concrete, 228, 0.95, -173.8, 78, 1.1, 0.7, transitRoot);
+
+  // Dashed lane lines on avenues
+  const dashEntries = [];
+  for (let z = -720; z <= 720; z += 18) {
+    dashEntries.push([-242, 0.10, z, 0.28, 0.03, 7, 0]);
+    dashEntries.push([206.5, trenchY + 0.06, z, 0.25, 0.03, 7, 0]);
+    dashEntries.push([211.5, trenchY + 0.06, z, 0.25, 0.03, 7, 0]);
+    dashEntries.push([244.5, trenchY + 0.06, z, 0.25, 0.03, 7, 0]);
+    dashEntries.push([249.5, trenchY + 0.06, z, 0.25, 0.03, 7, 0]);
+  }
+  for (let x = -720; x <= 740; x += 20) {
+    dashEntries.push([x, 0.10, -256, 7.5, 0.03, 0.28, 0]);
+    dashEntries.push([x, 0.10, 264, 7.5, 0.03, 0.28, 0]);
+  }
+  for (let x = 285; x <= 980; x += 20) {
+    dashEntries.push([x, 0.10, -182, 7.5, 0.03, 0.28, 0]);
+  }
+  imesh(B, mat.line, dashEntries, { shadow: false, receive: false });
+
+  // Sunken Autopista Central roadbed & retaining walls
+  box(mat.roads, 209, trenchY, 0, 19, 0.12, 1680, transitRoot); // Southbound 3 lanes
+  box(mat.roads, 247, trenchY, 0, 19, 0.12, 1680, transitRoot); // Northbound 3 lanes
+  // Concrete trench retaining walls along x = 197.5 and x = 258.5
+  box(mat.concrete, 197.2, -0.8, 0, 1.8, 3.0, 1680, transitRoot);
+  box(mat.concrete, 258.8, -0.8, 0, 1.8, 3.0, 1680, transitRoot);
+  // Concrete jersey barriers separating Autopista Central from Metro Line 2 median
+  box(mat.concrete, 219.2, trenchY + 0.65, 0, 1.1, 1.35, 1680, transitRoot);
+  box(mat.concrete, 236.8, trenchY + 0.65, 0, 1.1, 1.35, 1680, transitRoot);
+
+  // =========================================================================
+  // 2. METRO DE SANTIAGO · LÍNEA 2 TRACKS & ESTACIÓN PARQUE O'HIGGINS
+  // =========================================================================
+  // Gravel ballast bed in central median (x = 228)
+  box(M('#6f6a63', { roughness: 0.96 }), 228, trenchY + 0.25, 0, 16.5, 0.48, 1680, transitRoot);
+
+  // Steel rails for Southbound (x = 224.2) and Northbound (x = 231.8)
+  const railMat = M('#99a3aa', { metalness: 0.72, roughness: 0.34 });
+  for (const trackX of [224.2, 231.8]) {
+    box(railMat, trackX - 0.85, trenchY + 0.58, 0, 0.16, 0.18, 1680, transitRoot);
+    box(railMat, trackX + 0.85, trenchY + 0.58, 0, 0.16, 0.18, 1680, transitRoot);
+    // Guideway / power third rail
+    box(M('#545b60'), trackX + (trackX < 228 ? -1.45 : 1.45), trenchY + 0.62, 0, 0.18, 0.22, 1680, transitRoot);
+  }
+  // Concrete railway sleepers (instanced along visible range)
+  const sleeperEntries = [];
+  for (let z = -620; z <= 620; z += 2.6) {
+    sleeperEntries.push([224.2, trenchY + 0.50, z, 2.5, 0.12, 0.42, 0]);
+    sleeperEntries.push([231.8, trenchY + 0.50, z, 2.5, 0.12, 0.42, 0]);
+  }
+  imesh(B, M('#8b867e', { roughness: 0.92 }), sleeperEntries, { shadow: false });
+
+  // Estación Parque O'Higgins (x = 228, z = -14)
+  const stationGroup = new T.Group();
+  stationGroup.position.set(228, 0, -14);
+  transitRoot.add(stationGroup);
+
+  const platformMat = M('#b7b3aa', { roughness: 0.82 });
+  const canopyMetal = M('#d4d8dc', { metalness: 0.52, roughness: 0.36 });
+  const canopyGlass = M('#4b7182', { metalness: 0.45, roughness: 0.24, transparent: true, opacity: 0.78 });
+  const yellowTactile = M('#ebb424', { roughness: 0.75 });
+  const metroRed = M('#d62828', { roughness: 0.45 });
+
+  // Outer platforms (West platform x = -7.6, East platform x = +7.6) length 98m
+  for (const side of [-1, 1]) {
+    const px = side * 7.5;
+    box(platformMat, px, trenchY + 0.95, 0, 4.1, 1.9, 98, stationGroup, true);
+    box(yellowTactile, px - side * 1.75, trenchY + 1.92, 0, 0.42, 0.04, 96, stationGroup);
+    // Glass windscreens along outer edge
+    box(canopyGlass, px + side * 1.85, trenchY + 3.4, 0, 0.18, 2.8, 92, stationGroup);
+    // Modernist arched steel roof ribs every 9m
+    for (let rz = -45; rz <= 45; rz += 9) {
+      box(mat.struct, px + side * 1.6, trenchY + 4.4, rz, 0.38, 5.2, 0.38, stationGroup);
+      const beam = box(canopyMetal, px * 0.52, trenchY + 6.95, rz, 8.2, 0.32, 0.38, stationGroup);
+      beam.rotation.z = side * 0.08;
+    }
+    // Canopy roof deck
+    const roof = box(canopyMetal, px * 0.62, trenchY + 7.15, 0, 7.6, 0.22, 98, stationGroup, true);
+    roof.rotation.z = side * 0.08;
+    // Translucent skylight strip
+    box(canopyGlass, side * 1.8, trenchY + 7.42, 0, 3.6, 0.12, 96, stationGroup);
+  }
+
+  // Station warm platform ceiling light strips (controlled by night + blackout)
+  const stationLightMat = new T.MeshBasicMaterial({ color: '#fff2d2' });
+  const stationLights = [];
+  for (const side of [-1, 1]) {
+    for (let rz = -40; rz <= 40; rz += 16) {
+      const strip = box(stationLightMat, side * 6.8, trenchY + 6.72, rz, 0.7, 0.12, 8.5, stationGroup);
+      stationLights.push(strip);
+    }
+  }
+
+  // Iconic Metro Parque O'Higgins signage boards (facing park & highway)
+  const metroSignTex = makeMetroSignTex("PARQUE O'HIGGINS", 'L2');
+  const metroSignMat = new T.MeshStandardMaterial({
+    map: metroSignTex,
+    emissiveMap: metroSignTex,
+    emissive: new C('#ffffff'),
+    emissiveIntensity: 0.48,
+    roughness: 0.35
+  });
+
+  // Elevated Mezzanine & Pasarela Peatonal spanning x = -48 (park) to +48 (east Santiago Centro)
+  const passY = 5.4;
+  // Main enclosed pedestrian bridge deck
+  box(platformMat, 0, passY, 0, 96, 0.55, 7.6, stationGroup, true);
+  // Glass & steel bridge railings & roof
+  box(canopyGlass, 0, passY + 1.45, -3.6, 94, 2.3, 0.16, stationGroup);
+  box(canopyGlass, 0, passY + 1.45, 3.6, 94, 2.3, 0.16, stationGroup);
+  box(canopyMetal, 0, passY + 3.4, 0, 96, 0.35, 8.4, stationGroup, true);
+  // Central station mezzanine concourse box above tracks
+  box(M('#e5e3dc', { roughness: 0.6 }), 0, passY + 1.9, 0, 22, 4.4, 15.5, stationGroup, true);
+  box(metroRed, 0, passY + 4.15, 0, 22.6, 0.55, 16.0, stationGroup);
+
+  // Illuminated Metro station signs on both sides of the mezzanine & park portal
+  const signW = new T.Mesh(new T.PlaneGeometry(16, 3.6), metroSignMat);
+  signW.position.set(-11.2, passY + 2.2, 0);
+  signW.rotation.y = -PI / 2;
+  stationGroup.add(signW);
+  const signE = signW.clone();
+  signE.position.x = 11.2;
+  signE.rotation.y = PI / 2;
+  stationGroup.add(signE);
+
+  // Park entrance portal totem at west end of pasarela (x = -48 local -> world x = 180)
+  box(mat.concrete, -47, 2.7, 0, 5.5, 5.4, 9.2, stationGroup, true);
+  // Access ramp descending gently into Parque O'Higgins promenade
+  const rampW = box(platformMat, -56, 2.7, 0, 16, 0.5, 6.2, stationGroup, true);
+  rampW.rotation.z = 0.33;
+  // East side stairs/ramp descending to Caletera Oriente / Av. Matta side
+  box(mat.concrete, 47, 2.7, 0, 5.5, 5.4, 9.2, stationGroup, true);
+  const rampE = box(platformMat, 56, 2.7, 0, 16, 0.5, 6.2, stationGroup, true);
+  rampE.rotation.z = -0.33;
+
+  // Metro Totem pole at the park entrance (world x = 175, z = -14)
+  box(mat.struct, -53, 4.4, 6.5, 0.65, 8.8, 0.65, stationGroup);
+  const totemSign = new T.Mesh(new T.PlaneGeometry(7.2, 1.8), metroSignMat);
+  totemSign.position.set(-53, 7.6, 7.0);
+  stationGroup.add(totemSign);
+  const totemSignBack = totemSign.clone();
+  totemSignBack.position.z = 6.0;
+  totemSignBack.rotation.y = PI;
+  stationGroup.add(totemSignBack);
+
+  // Bridge support piers clear of highway lanes
+  for (const px of [-31, -10.5, 10.5, 31]) {
+    box(mat.concrete, px, 1.5, -3.1, 1.1, 7.6, 1.1, stationGroup);
+    box(mat.concrete, px, 1.5, 3.1, 1.1, 7.6, 1.1, stationGroup);
+  }
+  swayGroups.push({ g: stationGroup, height: 12, id: 5, kind: 'station' });
+
+  // Neighboring Station: Estación Rondizzoni (South, z = +340) & Estación Toesca portal (North, z = -375)
+  const rondizzoni = new T.Group();
+  rondizzoni.position.set(228, 0, 340);
+  transitRoot.add(rondizzoni);
+  for (const side of [-1, 1]) {
+    box(platformMat, side * 7.5, trenchY + 0.95, 0, 3.8, 1.8, 80, rondizzoni);
+    box(canopyMetal, side * 5.2, trenchY + 6.9, 0, 6.5, 0.28, 80, rondizzoni);
+  }
+  box(M('#e5e3dc'), 0, 5.2, 0, 26, 3.6, 11, rondizzoni);
+  const rondSignTex = makeMetroSignTex('RONDIZZONI', 'L2');
+  const rondSignMat = new T.MeshStandardMaterial({ map: rondSignTex, emissiveMap: rondSignTex, emissive: new C('#ffffff'), emissiveIntensity: 0.4 });
+  const rSign = new T.Mesh(new T.PlaneGeometry(14, 3.2), rondSignMat);
+  rSign.position.set(-13.2, 5.3, 0);
+  rSign.rotation.y = -PI / 2;
+  rondizzoni.add(rSign);
+
+  // Estación Toesca tunnel portal to the north (z = -385)
+  box(mat.concrete, 228, 1.5, -395, 22, 7.5, 18, transitRoot);
+  box(M('#14181c'), 228, -0.4, -385.8, 15.5, 4.4, 0.6, transitRoot);
+
+  // =========================================================================
+  // 3. ANIMATED METRO LÍNEA 2 TRAINS (NS-93 / NS-16 celeste + franja roja)
+  // =========================================================================
+  const trainBodyMat = M('#9fd2ee', { metalness: 0.42, roughness: 0.34 });
+  const trainRoofMat = M('#d4dce2', { metalness: 0.35, roughness: 0.45 });
+  const trainCabMat = M('#1f2833', { metalness: 0.3, roughness: 0.35 });
+  const trainWinMat = new T.MeshStandardMaterial({
+    color: '#25394a',
+    emissive: new C('#ffdf9e'),
+    emissiveIntensity: 0.35,
+    roughness: 0.25,
+    metalness: 0.4
+  });
+  const trainHeadMat = new T.MeshBasicMaterial({ color: '#fff8d4' });
+  const trainTailMat = new T.MeshBasicMaterial({ color: '#ff3b30' });
+  const doorGlowMat = new T.MeshBasicMaterial({ color: '#ffe8a6' });
+
+  function buildMetroTrain(dir) {
+    const train = new T.Group();
+    const cars = 6;
+    const carLen = 13.4;
+    const gap = 0.65;
+    const totalLen = cars * carLen + (cars - 1) * gap;
+    const doorStrips = [];
+
+    for (let i = 0; i < cars; i++) {
+      const cz = -totalLen * 0.5 + carLen * 0.5 + i * (carLen + gap);
+      const car = new T.Group();
+      car.position.z = cz;
+      // Main celeste body
+      box(trainBodyMat, 0, 1.85, 0, 2.75, 2.95, carLen, car, true);
+      // Signature Metro red waist stripe
+      box(metroRed, 0, 1.25, 0, 2.81, 0.38, carLen + 0.04, car);
+      // Roof HVAC pods
+      box(trainRoofMat, 0, 3.42, 0, 2.35, 0.26, carLen - 0.5, car);
+      // Illuminated passenger windows along both sides
+      box(trainWinMat, 0, 2.28, 0, 2.80, 1.05, carLen - 1.1, car);
+      // Bogies / wheels
+      box(mat.black, 0, 0.38, -4.1, 2.3, 0.62, 2.2, car);
+      box(mat.black, 0, 0.38, 4.1, 2.3, 0.62, 2.2, car);
+
+      // Door indicator panels on platform side
+      const door = box(doorGlowMat, dir > 0 ? -1.42 : 1.42, 1.9, 0, 0.08, 1.85, 4.2, car);
+      door.visible = false;
+      doorStrips.push(door);
+
+      // Lead & tail cabs
+      if (i === (dir > 0 ? cars - 1 : 0)) {
+        const frontZ = dir > 0 ? carLen * 0.5 : -carLen * 0.5;
+        box(trainCabMat, 0, 2.1, frontZ + dir * 0.04, 2.55, 1.5, 0.2, car);
+        box(trainHeadMat, -0.82, 1.05, frontZ + dir * 0.08, 0.48, 0.32, 0.14, car);
+        box(trainHeadMat, 0.82, 1.05, frontZ + dir * 0.08, 0.48, 0.32, 0.14, car);
+      }
+      if (i === (dir > 0 ? 0 : cars - 1)) {
+        const backZ = dir > 0 ? -carLen * 0.5 : carLen * 0.5;
+        box(trainCabMat, 0, 2.1, backZ - dir * 0.04, 2.55, 1.5, 0.2, car);
+        box(trainTailMat, -0.82, 1.05, backZ - dir * 0.08, 0.48, 0.28, 0.14, car);
+        box(trainTailMat, 0.82, 1.05, backZ - dir * 0.08, 0.48, 0.28, 0.14, car);
+      }
+      train.add(car);
+    }
+
+    transitRoot.add(train);
+    return {
+      g: train,
+      dir,
+      x: dir > 0 ? 224.2 : 231.8,
+      z: 0,
+      speed: 26,
+      dwell: 0,
+      served: false,
+      doorStrips,
+      chime: 0
+    };
+  }
+
+  // 4 Line 2 trains (2 Southbound, 2 Northbound)
+  const metroTrains = [
+    buildMetroTrain(1),
+    buildMetroTrain(1),
+    buildMetroTrain(-1),
+    buildMetroTrain(-1)
+  ];
+  metroTrains[0].z = -240;
+  metroTrains[1].z = 260;
+  metroTrains[2].z = 220;
+  metroTrains[3].z = -280;
+
+  const stationStopZ = -14;
+  const trackMinZ = -580;
+  const trackMaxZ = 580;
+
+  function updateMetro(simDt, t, opts) {
+    const { rushActive, quakeHold, nightVal, powerLevel } = opts;
+    const maxSpeed = rushActive ? 34 : 28;
+    const dwellTarget = rushActive ? 4.8 : 6.0;
+    const accel = 13.5;
+
+    trainWinMat.emissiveIntensity = (0.18 + nightVal * 1.15) * (0.25 + 0.75 * powerLevel);
+    stationLightMat.color.set('#fff2d2').multiplyScalar(0.32 + 0.68 * powerLevel);
+    metroSignMat.emissiveIntensity = (0.22 + nightVal * 0.75) * (0.2 + 0.8 * powerLevel);
+
+    for (const tr of metroTrains) {
+      if (quakeHold) {
+        tr.speed = Math.max(0, tr.speed - 22 * simDt);
+        tr.z += tr.dir * tr.speed * simDt;
+        tr.chime = 0;
+      } else if (tr.dwell > 0) {
+        tr.dwell = Math.max(0, tr.dwell - simDt);
+        tr.speed = 0;
+        const doorsOpen = tr.dwell > 0.6 && tr.dwell < dwellTarget - 0.4;
+        for (const d of tr.doorStrips) d.visible = doorsOpen;
+        // Brief Metro door chime at arrival & before closing
+        tr.chime = (tr.dwell > dwellTarget - 1.1 || (tr.dwell < 1.2 && tr.dwell > 0.4)) ? ((t * 4) % 1) : 0;
+      } else {
+        for (const d of tr.doorStrips) d.visible = false;
+        tr.chime = 0;
+        const distToStop = (stationStopZ - tr.z) * tr.dir;
+        let desired = maxSpeed;
+        if (!tr.served && distToStop > -2 && distToStop < 125) {
+          desired = Math.sqrt(Math.max(0, 2 * 6.5 * Math.max(0, distToStop)));
+          if (distToStop <= 1.2) {
+            tr.z = stationStopZ;
+            tr.speed = 0;
+            tr.dwell = dwellTarget;
+            tr.served = true;
+            desired = 0;
+          }
+        }
+        if (tr.speed < desired) tr.speed = Math.min(desired, tr.speed + accel * simDt);
+        else tr.speed = Math.max(desired, tr.speed - accel * 1.15 * simDt);
+        tr.z += tr.dir * tr.speed * simDt;
+      }
+
+      // Wrap around ends of corridor
+      if (tr.dir > 0 && tr.z > trackMaxZ) {
+        tr.z = trackMinZ;
+        tr.served = false;
+      } else if (tr.dir < 0 && tr.z < trackMinZ) {
+        tr.z = trackMaxZ;
+        tr.served = false;
+      }
+      tr.g.position.set(tr.x, trenchY + 0.56, tr.z);
+    }
+  }
+
+  // =========================================================================
+  // 4. VEHICLE FLEET (Autopista Central + Perimeter Avenues + Red Buses!)
+  // =========================================================================
+  const lanes = [
+    // Autopista Central Southbound (+Z, y = trenchY)
+    { axis: 'z', coord: 204, dir: 1, y: trenchY + 0.08, min: -680, max: 680, speed: 30, highway: true },
+    { axis: 'z', coord: 209, dir: 1, y: trenchY + 0.08, min: -680, max: 680, speed: 35, highway: true },
+    { axis: 'z', coord: 214, dir: 1, y: trenchY + 0.08, min: -680, max: 680, speed: 27, highway: true },
+    // Autopista Central Northbound (-Z, y = trenchY)
+    { axis: 'z', coord: 242, dir: -1, y: trenchY + 0.08, min: -680, max: 680, speed: 28, highway: true },
+    { axis: 'z', coord: 247, dir: -1, y: trenchY + 0.08, min: -680, max: 680, speed: 35, highway: true },
+    { axis: 'z', coord: 252, dir: -1, y: trenchY + 0.08, min: -680, max: 680, speed: 29, highway: true },
+    // Av. Viel & Caletera Oriente
+    { axis: 'z', coord: 190, dir: 1, y: 0.12, min: -560, max: 560, speed: 15, busAllowed: true },
+    { axis: 'z', coord: 266, dir: -1, y: 0.12, min: -560, max: 560, speed: 15, busAllowed: true },
+    // Av. Beauchef
+    { axis: 'z', coord: -245, dir: 1, y: 0.12, min: -520, max: 520, speed: 14, busAllowed: true },
+    { axis: 'z', coord: -239, dir: -1, y: 0.12, min: -520, max: 520, speed: 14, busAllowed: true },
+    // Av. Tupper (North) & Av. Rondizzoni (South) & Av. Matta (East)
+    { axis: 'x', coord: -259, dir: -1, y: 0.12, min: -520, max: 520, speed: 15, busAllowed: true },
+    { axis: 'x', coord: -253, dir: 1, y: 0.12, min: -520, max: 520, speed: 15, busAllowed: true },
+    { axis: 'x', coord: 261, dir: -1, y: 0.12, min: -520, max: 520, speed: 15, busAllowed: true },
+    { axis: 'x', coord: 267, dir: 1, y: 0.12, min: -520, max: 520, speed: 15, busAllowed: true },
+    { axis: 'x', coord: -185, dir: -1, y: 0.12, min: 278, max: 820, speed: 16, busAllowed: true },
+    { axis: 'x', coord: -179, dir: 1, y: 0.12, min: 278, max: 820, speed: 16, busAllowed: true }
+  ];
+
+  const carColors = ['#d8dde2', '#3a4654', '#b83c34', '#2c5c8a', '#7f8992', '#c7a454', '#262b30', '#5a6e5c'];
+  const fleet = [];
+  for (const lane of lanes) {
+    const count = lane.highway ? 15 : 7;
+    const span = lane.max - lane.min;
+    for (let i = 0; i < count; i++) {
+      const isBus = !lane.highway && lane.busAllowed && i === 0;
+      fleet.push({
+        lane,
+        p: lane.min + (i / count) * span + rand() * 14,
+        speed: lane.speed * (0.85 + rand() * 0.3),
+        len: isBus ? 11.2 : 4.2 + rand() * 0.9,
+        w: isBus ? 2.45 : 1.85,
+        h: isBus ? 3.1 : 1.45 + rand() * 0.35,
+        color: isBus ? '#d62828' : carColors[Math.floor(rand() * carColors.length)],
+        isBus,
+        threshold: i / count
+      });
+    }
+  }
+
+  const carBodyInst = new T.InstancedMesh(B, M('#ffffff', { roughness: 0.42, metalness: 0.25 }), fleet.length);
+  const carHeadMat = new T.MeshBasicMaterial({ color: '#fff3c4' });
+  const carTailMat = new T.MeshBasicMaterial({ color: '#ff3b30' });
+  const carHeadInst = new T.InstancedMesh(B, carHeadMat, fleet.length);
+  const carTailInst = new T.InstancedMesh(B, carTailMat, fleet.length);
+  scene.add(carBodyInst, carHeadInst, carTailInst);
+
+  const dummy = new T.Object3D();
+  const colTmp = new C();
+  fleet.forEach((v, i) => carBodyInst.setColorAt(i, colTmp.set(v.color)));
+  if (carBodyInst.instanceColor) carBodyInst.instanceColor.needsUpdate = true;
+
+  function updateTraffic(simDt, density, speedScale, nightVal) {
+    carHeadMat.color.set('#c7c5bb').lerp(colTmp.set('#fff3bf'), nightVal);
+    carTailMat.color.set('#a3483b').lerp(colTmp.set('#ff3b30'), nightVal);
+    let activeCount = 0;
+    for (let i = 0; i < fleet.length; i++) {
+      const v = fleet[i];
+      const active = v.threshold <= density;
+      if (active) {
+        activeCount++;
+        v.p += v.lane.dir * v.speed * speedScale * simDt;
+        const span = v.lane.max - v.lane.min;
+        if (v.p > v.lane.max) v.p -= span;
+        if (v.p < v.lane.min) v.p += span;
+
+        // Slight elevation over bridges on Av. Tupper / Rondizzoni
+        let y = v.lane.y;
+        if (v.lane.axis === 'x' && Math.abs(v.p - 228) < 42) y = 0.72;
+
+        const isZ = v.lane.axis === 'z';
+        const x = isZ ? v.lane.coord : v.p;
+        const z = isZ ? v.p : v.lane.coord;
+        const rotY = isZ ? (v.lane.dir > 0 ? 0 : PI) : (v.lane.dir > 0 ? PI / 2 : -PI / 2);
+
+        dummy.position.set(x, y + v.h * 0.5, z);
+        dummy.rotation.set(0, rotY, 0);
+        dummy.scale.set(v.w, v.h, v.len);
+        dummy.updateMatrix();
+        carBodyInst.setMatrixAt(i, dummy.matrix);
+
+        // Headlights & taillights
+        const halfL = v.len * 0.5 + 0.05;
+        const fx = isZ ? x : x + v.lane.dir * halfL;
+        const fz = isZ ? z + v.lane.dir * halfL : z;
+        dummy.position.set(fx, y + 0.58, fz);
+        dummy.scale.set(v.w * 0.78, 0.24, 0.14);
+        dummy.updateMatrix();
+        carHeadInst.setMatrixAt(i, dummy.matrix);
+
+        const bx = isZ ? x : x - v.lane.dir * halfL;
+        const bz = isZ ? z - v.lane.dir * halfL : z;
+        dummy.position.set(bx, y + 0.62, bz);
+        dummy.scale.set(v.w * 0.78, 0.24, 0.14);
+        dummy.updateMatrix();
+        carTailInst.setMatrixAt(i, dummy.matrix);
+      } else {
+        dummy.position.set(0, -50, 0);
+        dummy.scale.set(0.01, 0.01, 0.01);
+        dummy.updateMatrix();
+        carBodyInst.setMatrixAt(i, dummy.matrix);
+        carHeadInst.setMatrixAt(i, dummy.matrix);
+        carTailInst.setMatrixAt(i, dummy.matrix);
+      }
+    }
+    carBodyInst.instanceMatrix.needsUpdate = true;
+    carHeadInst.instanceMatrix.needsUpdate = true;
+    carTailInst.instanceMatrix.needsUpdate = true;
+    return activeCount;
+  }
+
+  // =========================================================================
+  // 5. PEDESTRIANS (Pasarela Metro <-> Movistar Arena + Park Walkers)
+  // =========================================================================
+  const pedColors = ['#f1faee', '#e63946', '#457b9d', '#f4a261', '#2a9d8f', '#e9c46a', '#6d597a', '#264653'];
+  const peds = [];
+  // Overpass & Metro-to-Arena promenade walkers (44 people)
+  for (let i = 0; i < 44; i++) {
+    peds.push({
+      kind: 'metro',
+      u: rand(),
+      dir: i % 2 ? 1 : -1,
+      speed: 0.012 + rand() * 0.01,
+      lateral: (rand() - 0.5) * 4.4,
+      color: pedColors[i % pedColors.length]
+    });
+  }
+  // Park central promenade walkers & joggers (46 people)
+  for (let i = 0; i < 46; i++) {
+    peds.push({
+      kind: i % 2 ? 'ns' : 'ew',
+      u: rand(),
+      dir: i % 3 ? 1 : -1,
+      speed: 0.008 + rand() * 0.009,
+      lateral: (rand() - 0.5) * 5.2,
+      color: pedColors[i % pedColors.length]
+    });
+  }
+  // Metro platform waiting passengers (20 people)
+  for (let i = 0; i < 20; i++) {
+    peds.push({
+      kind: 'platform',
+      side: i % 2 ? 1 : -1,
+      z: -48 + (i / 20) * 68,
+      phase: rand() * TAU,
+      color: pedColors[i % pedColors.length]
+    });
+  }
+
+  const pedInst = new T.InstancedMesh(B, M('#ffffff', { roughness: 0.85 }), peds.length);
+  peds.forEach((p, i) => pedInst.setColorAt(i, colTmp.set(p.color)));
+  if (pedInst.instanceColor) pedInst.instanceColor.needsUpdate = true;
+  scene.add(pedInst);
+
+  function updatePedestrians(simDt, t, boost = 1) {
+    for (let i = 0; i < peds.length; i++) {
+      const p = peds[i];
+      let x = 0, y = 0.95, z = 0;
+      if (p.kind === 'metro') {
+        p.u = (p.u + p.dir * p.speed * boost * simDt + 1) % 1;
+        // Path from east entrance (274, -14) across bridge (y=5.7) down ramp to park promenade (110, -34)
+        if (p.u < 0.52) {
+          const f = p.u / 0.52;
+          x = mix(272, 181, f);
+          y = passY + 1.15;
+          z = -14 + p.lateral;
+        } else if (p.u < 0.64) {
+          const f = (p.u - 0.52) / 0.12;
+          x = mix(181, 165, f);
+          y = mix(passY + 1.15, 0.95, f);
+          z = -14 + p.lateral;
+        } else {
+          const f = (p.u - 0.64) / 0.36;
+          x = mix(165, 102, f);
+          y = 0.95;
+          z = mix(-14, -44, f) + p.lateral;
+        }
+      } else if (p.kind === 'ns') {
+        p.u = (p.u + p.dir * p.speed * simDt + 1) % 1;
+        x = -72 + p.lateral;
+        z = mix(-225, 225, p.u);
+      } else if (p.kind === 'ew') {
+        p.u = (p.u + p.dir * p.speed * simDt + 1) % 1;
+        x = mix(-195, 162, p.u);
+        z = -12 + p.lateral;
+      } else {
+        x = 228 + p.side * (6.8 + Math.sin(t * 0.7 + p.phase) * 0.55);
+        y = trenchY + 2.75;
+        z = -14 + p.z;
+      }
+      const bob = Math.abs(Math.sin(t * 7.2 + i)) * 0.14;
+      dummy.position.set(x, y + bob, z);
+      dummy.rotation.set(0, 0, 0);
+      dummy.scale.set(0.55, 1.65, 0.55);
+      dummy.updateMatrix();
+      pedInst.setMatrixAt(i, dummy.matrix);
+    }
+    pedInst.instanceMatrix.needsUpdate = true;
+  }
+
+  // =========================================================================
+  // 6. PARK & HIGHWAY STREETLAMPS + NIGHT HALOS
+  // =========================================================================
+  const lampCoords = [];
+  // Along park main walks, Movistar Arena ring, Elipse ring & Autopista Central
+  for (let z = -220; z <= 220; z += 36) {
+    lampCoords.push([-77, 0, z], [182, 0, z], [260, 0, z]);
+  }
+  for (let x = -180; x <= 165; x += 38) {
+    lampCoords.push([x, 0, -17], [x, 0, -246], [x, 0, 254]);
+  }
+  for (let i = 0; i < 12; i++) {
+    const a = (i / 12) * TAU;
+    lampCoords.push([58 + Math.cos(a) * 61, 0, -66 + Math.sin(a) * 61]);
+    lampCoords.push([-14 + Math.cos(a) * 78, 0.6, 138 + Math.sin(a) * 48]);
+  }
+
+  const poleEntries = lampCoords.map(([x, y, z]) => [x, y + 4.4, z, 0.22, 8.8, 0.22, 0]);
+  imesh(cylinder, mat.metal, poleEntries, { shadow: false });
+
+  const haloMat = new T.MeshBasicMaterial({
+    color: '#ffd58a',
+    transparent: true,
+    opacity: 0.85,
+    blending: T.AdditiveBlending,
+    depthWrite: false
+  });
+  const poolMat = new T.MeshBasicMaterial({
+    color: '#ffbe66',
+    transparent: true,
+    opacity: 0.18,
+    blending: T.AdditiveBlending,
+    depthWrite: false
+  });
+  const haloInst = imesh(icoLite, haloMat, lampCoords.map(([x, y, z]) => [x, y + 8.9, z, 0.9, 0.9, 0.9, 0]), { shadow: false, receive: false });
+  const poolGeo = new T.CircleGeometry(5.5, 14);
+  poolGeo.rotateX(-PI / 2);
+  const poolInst = imesh(poolGeo, poolMat, lampCoords.map(([x, y, z]) => [x, y + 0.18, z, 1, 1, 1, 0]), { shadow: false, receive: false });
+
+  function updateLamps(lightClock, powerLevel) {
+    const glow = sm(17.85, 18.85, lightClock) * powerLevel;
+    haloInst.visible = poolInst.visible = glow > 0.02;
+    haloMat.opacity = 0.88 * glow;
+    poolMat.opacity = 0.19 * glow;
+  }
+
+  return {
+    metroTrains,
+    stationGroup,
+    updateMetro,
+    updateTraffic,
+    updatePedestrians,
+    updateLamps,
+    getNearestTrain(camPos) {
+      let best = null;
+      let bestDist = Infinity;
+      for (const tr of metroTrains) {
+        const d = Math.hypot(tr.x - camPos.x, tr.z - camPos.z);
+        if (d < bestDist) {
+          bestDist = d;
+          best = tr;
+        }
+      }
+      return best;
+    }
+  };
+}
