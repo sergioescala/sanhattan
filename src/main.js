@@ -1,9 +1,9 @@
-import { LANDMARK_INFO, MENU_VIEW_KEYS, SCENE_SHORTCUTS, VIEW_I18N, WEATHER_I18N } from './config.js';
-import { applyTranslations, browserLang, getLang, setLang, t, translations } from './i18n.js';
-import { buildShareUrl, loadPrefs, parseUrlState, savePrefs } from './state.js';
-import { createCityAudio } from './audio.js';
-import { createGifSession } from './gif.js';
-import { getStoryBeat } from './story.js';
+import { LANDMARK_INFO, MENU_VIEW_KEYS, SCENE_SHORTCUTS, VIEW_I18N, WEATHER_I18N } from './config.js?v=38.1115';
+import { applyTranslations, browserLang, getLang, setLang, t, translations } from './i18n.js?v=38.1115';
+import { buildShareUrl, loadPrefs, parseUrlState, savePrefs } from './state.js?v=38.1115';
+import { createCityAudio } from './audio.js?v=38.1115';
+import { createGifSession } from './gif.js?v=38.1115';
+import { getStoryBeat } from './story.js?v=38.1115';
 
 const el = id => document.getElementById(id);
 const savedPrefs = loadPrefs();
@@ -78,12 +78,12 @@ const eclipseAmount={value:0},eclipseActive={value:0},sunCut={value:0},moonDir={
 // The visible night Moon is an illustrative orbit, separate from the eclipse.
 const lunarDir={value:new V(.69,.22,.69).normalize()};
 const skyMat=new T.ShaderMaterial({
-side:T.BackSide,depthWrite:false,fog:false,
+side:T.BackSide,depthWrite:false,depthFunc:T.LessEqualDepth,fog:false,
 uniforms:{skyTop,skyLine,skyWarm,sunDir,cloudiness,sec,night,eclipseAmount,eclipseActive,moonDir,lunarDir},
 vertexShader:`varying vec3 vPos; void main(){
  vPos=position;
  gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
- gl_Position.z=gl_Position.w;
+ gl_Position.z=gl_Position.w*.999999;
 }`,
 fragmentShader:`varying vec3 vPos; uniform vec3 skyTop,skyLine,skyWarm,sunDir,moonDir,lunarDir;uniform float sec,cloudiness,night,eclipseAmount,eclipseActive;
  float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
@@ -3490,6 +3490,7 @@ function applyAtmosphere(dt){
   skyLine.value.lerp(mixCol.set('#b9c6d4'),.42*daylight);
  }
  scene.fog.color.copy(skyLine.value).lerp(skyTop.value,.14).multiplyScalar(1-.53*eclipseAmount.value);
+ renderer.setClearColor(scene.fog.color,1);
  scene.fog.density=(state.rainClear?.000092:.000175)+.00041*state.haze**1.35+overcast*.00016+Math.max(0,rainLevel()-.4)*.00017;
  waterMat.uniforms.fogDensity.value=scene.fog.density;
  updateRoofLights(sec.value);
@@ -3516,6 +3517,11 @@ function resize(repaint=false){
   if(repaint&&!exporting&&!document.hidden&&!contextLost)renderer.render(scene,camera);
  }
 }
+function applyDetailLevel(q){
+ // Adjust LOD, particles and instance detail ranges without reallocating the
+ // WebGL backbuffer or toggling shadowMap shaders mid-playback.
+ state.qualityActual=q;qualityDetail=q>0;
+}
 function renderQuality(q,repaint=false){
  if(state.qualityActual===q&&renderer.getPixelRatio()===usable())return;
  state.qualityActual=q;qualityDetail=q>0;
@@ -3523,7 +3529,7 @@ function renderQuality(q,repaint=false){
  sun.castShadow=q>0;
  const r=q===2?2048:1024;
  if(sun.shadow.mapSize.x!==r){sun.shadow.mapSize.set(r,r);sun.shadow.map?.dispose();sun.shadow.map=null;}
- sun.shadow.needsUpdate=true;
+ if(q>0)sun.shadow.needsUpdate=true;
  resize(repaint);
 }
 let labelClock=-1, hudDirty=true, blockedRects=[];
@@ -3564,8 +3570,9 @@ function updateLabels(){
   }
   if(!chosen){l.el.hidden=true;continue;}
   taken.push(chosen);
-  l.el.style.transform=`translate3d(${(sx-half+8).toFixed(1)}px,${(chosen.bottom-height).toFixed(1)}px,0)`;
-  l.el.style.setProperty('--leader',Math.min(130,13+sy-chosen.bottom)+'px');
+  const tx=Math.round(sx-half+8), ty=Math.round(chosen.bottom-height), ld=Math.round(Math.min(130,13+sy-chosen.bottom));
+  if(l._tx!==tx||l._ty!==ty){l._tx=tx;l._ty=ty;l.el.style.transform=`translate3d(${tx}px,${ty}px,0)`;}
+  if(l._ld!==ld){l._ld=ld;l.el.style.setProperty('--leader',ld+'px');}
  }
 }
 function rain(t,cam=camera){
@@ -3865,8 +3872,8 @@ function draw(timestamp){
   perfSec=0;reportedFPS=Math.round(Math.min(240,1000/smoothMS));fps.textContent=reportedFPS+' FPS';
   if(state.quality==='auto'&&autoWarm>4.5&&timestamp-perfLast>8000){
    const q=state.qualityActual,down=mobile?26:38,up=mobile?50:57;
-   if(reportedFPS<down&&q>0){autoCeiling=Math.min(autoCeiling,q-1);renderQuality(q-1,false);perfLast=timestamp;smoothMS=19;}
-   else if(reportedFPS>up&&q<autoCeiling){renderQuality(q+1,false);perfLast=timestamp;smoothMS=19;}
+   if(reportedFPS<down&&q>0){autoCeiling=Math.min(autoCeiling,q-1);applyDetailLevel(q-1);perfLast=timestamp;smoothMS=19;}
+   else if(reportedFPS>up&&q<autoCeiling){applyDetailLevel(q+1);perfLast=timestamp;smoothMS=19;}
   }
  }
  renderer.render(scene,camera);updateLabels();

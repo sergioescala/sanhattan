@@ -1,4 +1,4 @@
-import { VIEW_I18N, WEATHER_I18N } from './config.js';
+import { VIEW_I18N, WEATHER_I18N } from './config.js?v=38.1115';
 
 const STORAGE_KEY = 'sanhattan.prefs.v1';
 
