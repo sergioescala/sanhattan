@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="sanhattan-version" content="V-34.2026.12.07.08.05">
+<meta name="sanhattan-version" content="V-35.2026.12.07.08.14">
 <meta name="theme-color" content="#111d23">
 <meta name="description" content="Sanhattan en 3D: una maqueta interactiva de Santiago, el Mapocho y la cordillera de los Andes.">
-<title>Sanhattan · Santiago en 3D · V-34.2026.12.07.08.05</title>
+<title>Sanhattan · Santiago en 3D · V-35.2026.12.07.08.14</title>
 <style>
 :root{color-scheme:dark;--cream:#fcf3e8;--muted:#bfccd1;--glass:rgba(15,26,31,.87);--edge:rgba(229,239,243,.22);--accent:#ffd09b;font:14px/1.4 system-ui,sans-serif}*{box-sizing:border-box}body{margin:0;background:#1a262f;color:var(--cream);overflow:hidden}button,input,select{font:inherit}button,select{color:inherit;background:#1d2b31;border:1px solid var(--edge);border-radius:8px;cursor:pointer}button{padding:.53rem .73rem;min-height:35px}button:hover,select:hover{background:#30434b}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}select{padding:.4rem .5rem;max-width:100%}input[type=range]{width:100%;margin:.38rem 0 0;accent-color:var(--accent)}a{color:var(--accent)}canvas{width:100%;height:100%;display:block;touch-action:none}#viewport{position:fixed;inset:0;background:radial-gradient(ellipse at 64% 43%,#886e61,#252d3e 65%,#101922)}.brand,.panel,.views,.footer,.restore,.toast,.fallback{position:fixed;z-index:1}.brand{top:max(24px,env(safe-area-inset-top));left:max(32px,env(safe-area-inset-left));text-shadow:0 2px 24px #111b21,0 2px 3px #10191e}.micro{font-size:.68rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--accent)}h1{font-size:clamp(2.5rem,6.4vw,6.3rem);line-height:.91;letter-spacing:-.08em;margin:.28rem 0 .25rem;font-weight:750}.build-version{display:inline-block;font:650 .67rem/1.2 ui-monospace,monospace;letter-spacing:.04em;margin-left:.48rem;border:1px solid #f3dbc265;border-radius:4px;padding:.19rem .3rem;background:#14222ccc;color:#ffe1c5;vertical-align:.07em}.brand p{margin:.55rem 0;color:#fff3e8;font-size:clamp(.78rem,1.3vw,1rem);letter-spacing:.025em}.panel,.views,.footer,.restore,.toast,.fallback{border:1px solid var(--edge);box-shadow:0 7px 35px #070d174d;background:var(--glass);backdrop-filter:blur(14px);border-radius:14px}.panel{width:250px;right:max(20px,env(safe-area-inset-right));top:max(20px,env(safe-area-inset-top));max-height:calc(100dvh - 145px);overflow:auto}.panel summary{padding:12px 13px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;list-style:none;font-weight:650}.panel summary::-webkit-details-marker{display:none}.panel summary::after{content:"+";color:var(--accent)}.panel[open] summary::after{content:"−"}.panel .inner{border-top:1px solid var(--edge);padding:4px 13px 13px}.field{display:block;margin-top:9px}.split{display:flex;justify-content:space-between;gap:6px;align-items:center}.split output,.time,.fps{font:600 .78rem ui-monospace,monospace;color:var(--accent);font-variant-numeric:tabular-nums}.radio{display:grid;grid-template-columns:1fr 1fr;gap:7px}.radio label{display:grid;gap:4px;color:var(--muted);font-size:.82rem}.actions{display:flex;flex-wrap:wrap;gap:5px;margin-top:11px}.actions button{flex:auto;font-size:.8rem}.views{bottom:max(26px,env(safe-area-inset-bottom));left:50%;translate:-50% 0;display:flex;align-items:center;gap:6px;padding:6px;max-width:calc(100% - 22px);white-space:nowrap}.views button{background:transparent}.views button[aria-pressed=true]{background:#42382e}.views select{max-width:44vw}.footer{bottom:max(26px,env(safe-area-inset-bottom));left:max(25px,env(safe-area-inset-left));padding:.5rem .72rem;color:var(--muted);font-size:.73rem}.footer .fps{margin-left:.5rem;color:#d2e7eb}.restore{right:20px;top:20px;padding:9px 13px}.toast{bottom:85px;left:50%;translate:-50% 0;padding:8px 13px;text-align:center}.fallback{top:50%;left:50%;translate:-50% -50%;padding:1.5rem;width:min(25rem,90vw);text-align:center}.fallback strong{display:block;margin-bottom:.5rem}.label{position:fixed;z-index:0;pointer-events:none;font-size:.73rem;font-weight:600;padding:.3rem .48rem;border-radius:5px;background:#111c2bde;color:#fff3de;white-space:nowrap;border:1px solid #ffffff55;translate:-50% -100%}.label:after{content:"";position:absolute;left:50%;top:100%;height:var(--leader,13px);width:1px;background:#e8e6db99}.label[hidden],[hidden]{display:none!important}.mini{color:var(--muted);font-size:.74rem;margin:.65rem 0 0}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media(max-width:840px){.footer{display:none}}@media(max-width:620px){.brand{left:15px;top:max(16px,env(safe-area-inset-top))}.brand p{margin:.4rem 0}.panel{right:10px;top:103px;width:min(235px,calc(100vw - 20px));max-height:calc(100dvh - 184px)}.views{bottom:max(12px,env(safe-area-inset-bottom));font-size:.77rem}.views button{padding:.45rem .5rem}.label{font-size:.62rem}}@media(max-height:515px){.panel{top:10px;max-height:calc(100dvh - 75px)}.brand{top:10px;left:13px}h1{font-size:2.4rem}}
 
@@ -218,7 +218,7 @@ body:has(#viewMenu[open],#scenesMenu[open]) .views{z-index:7}
 }
 
 .views{justify-content:center;flex-wrap:wrap;width:max-content;max-width:calc(100vw - 16px)}
-body:has(#weatherMenu[open],#eventsMenu[open],#compareMenu[open]) .views{z-index:7}
+body:has(#weatherMenu[open],#eventsMenu[open]) .views{z-index:7}
 #scenesMenu>.list,#weatherMenu>.list{width:min(410px,calc(100vw - 16px));grid-template-columns:minmax(0,1fr)}
 #scenesMenu .scene-section,#weatherMenu .scene-section{display:block}
 #scenesMenu .scene-section-grid,#weatherMenu .scene-section-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -226,21 +226,17 @@ body:has(#weatherMenu[open],#eventsMenu[open],#compareMenu[open]) .views{z-index
 #eventsMenu>.list{width:min(480px,calc(100vw - 16px));white-space:normal}
 .event-view{padding:2px 3px 6px;border-bottom:1px solid var(--edge);display:grid;gap:5px}
 .event-view>span{font-size:.72rem;color:var(--muted);font-weight:700}
-.event-view>div,.event-grid,.compare-slots{display:grid;gap:5px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.event-view>div,.event-grid{display:grid;gap:5px;grid-template-columns:repeat(2,minmax(0,1fr))}
 #eventsMenu>.list button{min-height:42px}
 .event-grid button{text-align:left!important;display:grid;align-content:center;gap:2px}
 .event-grid small{color:var(--accent);font-variant-numeric:tabular-nums;font-size:.67rem}
-#compareMenu>.list{width:min(380px,calc(100vw - 16px));white-space:normal}
-#compareMenu p{margin:.1rem .25rem .38rem}
-#compareMenu button:disabled{opacity:.48;cursor:default}
-#compareFrame[aria-pressed=true]{color:var(--accent)}
 .label{pointer-events:auto;cursor:pointer;min-height:0;min-width:0;line-height:1.2}
 .label:hover,.label:focus-visible{background:#30434b}
 #landmarkCard{position:fixed;left:max(12px,env(safe-area-inset-left));bottom:calc(max(16px,env(safe-area-inset-bottom)) + 108px);z-index:5;width:min(290px,calc(100vw - 24px));padding:10px 12px;background:var(--glass);border:1px solid var(--edge);border-radius:12px;backdrop-filter:blur(14px);box-shadow:0 7px 35px #070d174d}
 .landmark-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
 #landmarkCard .actions{margin-top:7px}
 #landmarkClose{min-height:34px;padding:2px 10px}
-body:has(#weatherMenu[open],#eventsMenu[open],#compareMenu[open],#viewMenu[open]) .phenomenon-banner{visibility:hidden}
+body:has(#weatherMenu[open],#eventsMenu[open],#viewMenu[open]) .phenomenon-banner{visibility:hidden}
 @media(max-width:480px){
  .views{gap:3px;padding:4px}
  .views>.scene-menu>summary,.views>#settings>summary{font-size:.74rem;padding:.42rem .37rem;min-height:36px}
@@ -264,7 +260,7 @@ body:has(#weatherMenu[open],#eventsMenu[open],#compareMenu[open],#viewMenu[open]
 <details id="exportGear" class="gear"><summary><span class="gear-mark" aria-hidden="true">⚙</span><span class="sr" data-i="exportMenu">Exportar</span></summary>
 <div class="gear-body"><div class="group-title" data-i="exportMenu">Exportar</div><div class="actions"><button id="gif" data-i="gif">GIF de esta vista</button><button id="shot" data-i="shot">Capturar PNG</button></div><div id="gif-build" class="mini" role="status" hidden><span id="gif-status"></span> <button hidden id="gif-cancel" type="button" data-i="cancel">Cancelar</button></div>
 <details class="controlGroup" id="exportsGroup"><summary data-i="exportsMenu">Más opciones</summary><div class="body"><label class="field"><span data-i="quality">Calidad</span><select id="quality"><option value="auto" data-i="auto">Adaptativa</option><option value="low" data-i="low">Baja</option><option value="med" data-i="med">Media</option><option value="high" data-i="high">Alta</option></select></label><div class="actions"><button id="pause" aria-pressed="false" data-i="pause">Pausar simulación</button><button id="full" data-i="full">Pantalla completa</button><button id="reset" data-i="reset">Restablecer</button><button id="hide" data-i="hide">Ocultar interfaz</button><button id="language" aria-label="Change language">EN</button></div><p class="mini" data-i="hint">Arrastra para orbitar. Rueda o pellizca para acercarte. Shift + arrastre para desplazar.</p></div></details>
-<div class="build-info"><span data-i="buildInfo">Versión</span><span class="build-version">V-34.2026.12.07.08.05</span></div></div>
+<div class="build-info"><span data-i="buildInfo">Versión</span><span class="build-version">V-35.2026.12.07.08.14</span></div></div>
 </details>
 </div>
 <div class="views hud">
@@ -305,11 +301,6 @@ body:has(#weatherMenu[open],#eventsMenu[open],#compareMenu[open],#viewMenu[open]
 <button type="button" id="eventHere" aria-pressed="false" data-i="eventHere">Desde aquí</button>
 <button type="button" id="eventGuided" aria-pressed="true" data-i="eventGuided">Vista recomendada</button></div></div>
 <div class="event-grid"><button type="button" data-event="sunset" aria-pressed="false"><span data-i="sunsetRun">Atardecer acelerado</span><small>30 s</small></button><button type="button" data-event="eclipse" aria-pressed="false"><span data-i="eclipse">Eclipse solar</span><small>24 s</small></button><button type="button" data-event="quake27f" aria-pressed="false"><span data-i="quake27f">Sismo fuerte · 27F</span><small>48 s</small></button><button type="button" data-event="blackout" aria-pressed="false"><span data-i="blackout">Apagón por sectores</span><small>24 s</small></button><button type="button" data-event="flood" aria-pressed="false"><span data-i="flood">Crecida del Mapocho</span><small>24 s</small></button><button type="button" data-event="wind" aria-pressed="false"><span data-i="windEvent">Ráfaga en Tobalaba</span><small>20 s</small></button><button type="button" data-event="rush" aria-pressed="false"><span data-i="rushEvent">Hora punta en Tobalaba</span><small>32 s</small></button><button type="button" data-event="flight" aria-pressed="false"><span data-i="helicopterScene">Helicóptero en Titanium</span><small>44 s</small></button></div></div></details>
-<details class="scene-menu" id="compareMenu"><summary aria-label="Comparar A/B" data-i="compareMenu">A/B</summary><div class="list">
-<p class="mini" data-i="compareHint">Guarda un encuadre. Cambia la hora o el clima y guarda A y B para compararlos desde el mismo lugar.</p>
-<button type="button" id="compareFrame" data-i="compareFrame">Guardar encuadre</button>
-<div class="compare-slots"><button type="button" id="saveA" data-i="saveA">Guardar A</button><button type="button" id="saveB" data-i="saveB">Guardar B</button><button type="button" id="loadA" disabled>A · —</button><button type="button" id="loadB" disabled>B · —</button></div>
-</div></details>
 <button type="button" id="film" aria-pressed="false">
 <span id="filmIcon" aria-hidden="true">▶</span><span id="filmLabel" class="sr" data-i="filmStart">Iniciar recorrido</span>
 </button>
@@ -340,7 +331,6 @@ eventsMenu:['Eventos','Events'],eventView:['Cámara del evento','Event camera'],
 blackout:['Apagón por sectores','Rolling blackout'],flood:['Crecida del Mapocho','Mapocho river rise'],floodStreet:['Desborde · agua sobre la calzada','Overflow · water covering the road'],windEvent:['Ráfaga en Tobalaba','Tobalaba wind gust'],rushEvent:['Hora punta en Tobalaba','Tobalaba rush hour'],
 responsePhase:['27F · respuesta al pie del Costanera','27F · response at Costanera street level'],
 landmarkNear:['Acercarme','Get closer'],landmarkBack:['Volver a mi encuadre','Back to my framing'],landmarkGeneric:['Hito de la maqueta de Sanhattan.','Landmark in the Sanhattan model.'],
-compareMenu:['A/B','A/B'],compareFrame:['Guardar encuadre','Save framing'],compareSaved:['Encuadre guardado','Framing saved'],compareHint:['Guarda un encuadre. Cambia la hora o el clima y guarda A y B para compararlos desde el mismo lugar.','Save a framing. Change the time or weather and save A and B to compare both from the same spot.'],saveA:['Guardar A','Save A'],saveB:['Guardar B','Save B'],
 
 audioOn:['Sonido: activado','Sound: on'],audioOff:['Sonido: apagado','Sound: off'],audioUnavailable:['El audio no está disponible en este navegador','Audio is not available in this browser'],heavyRain:['Lluvia fuerte','Heavy rain'],storm:['Tormenta eléctrica','Thunderstorm'],
 phenomenaMenu:['Fenómenos','Phenomena'],trafficMenu:['Tráfico y bruma','Traffic and haze'],exportsMenu:['Más opciones','More options'],exportMenu:['Exportar','Export'],
@@ -3966,8 +3956,6 @@ const cityEvents={
 };
 let activeCityEvent=null,eventPoseLocked=false,landmarkPose=false,eventGuided=true;
 let activeLandmark=null,landmarkBookmark=null,landmarkOrigin=null;
-let compareBookmark=null;
-const compareAB={A:null,B:null};
 const poseNow=()=>({pos:camera.position.clone(),target:ctr.target.clone(),fov:camera.fov,zoom:camera.zoom,view:selected.value,polar:ctr.maxPolarAngle});
 function restorePose(pose){
  const damping=ctr.enableDamping;ctr.enableDamping=false;ctr.update();ctr.enableDamping=damping;
@@ -4127,37 +4115,6 @@ renderer.domElement.addEventListener('pointerup',e=>{
  }
  if(best)openLandmark(best);else closeLandmark(false);
 });
-function renderCompare(){
- el('compareFrame').dataset.i=compareBookmark?'compareSaved':'compareFrame';
- el('compareFrame').textContent=translations[el('compareFrame').dataset.i][lang];
- press('compareFrame',!!compareBookmark);
- for(const k of ['A','B']){
-  const snap=compareAB[k],load=el('load'+k);load.disabled=!snap;
-  const key=Array.from(el('weather').options).find(o=>o.value===snap?.weather)?.dataset.i;
-  load.textContent=k+' · '+(snap?clockText(snap.hour)+' · '+(key?translations[key][lang]:snap.weather):'—');
-  el('save'+k).disabled=!compareBookmark;
- }
-}
-el('compareFrame').addEventListener('click',()=>{
- finishCityEvent();toggleFilm(false);compareBookmark=poseNow();fly=null;compareAB.A=compareAB.B=null;renderCompare();
-});
-for(const k of ['A','B']){
- el('save'+k).addEventListener('click',()=>{
-  if(!compareBookmark)return;finishCityEvent();
-  const a=compareAB[k]={hour:state.clock,weather:state.weather,haze:state.haze,rainClear:state.rainClear,snow:snowCover.value};
-  renderCompare();
-  // Moving the camera cannot introduce a parallax jump between snapshots.
-  if(a){landmarkPose=true;restorePose(compareBookmark);}
- });
- el('load'+k).addEventListener('click',()=>{
-  const a=compareAB[k];if(!a||!compareBookmark)return;finishCityEvent();toggleFilm(false);
-  state.running=false;press('cycle',false);
-  state.weather=a.weather;state.rainClear=a.rainClear;state.haze=a.haze;snowCover.value=a.snow;
-  el('weather').value=a.weather;el('haze').value=a.haze*100;el('hazeOut').value=Math.round(a.haze*100)+'%';syncWeatherMenu();syncSunsetTime(a.hour);
-  applyAtmosphere(1);landmarkPose=true;restorePose(compareBookmark);
- });
-}
-renderCompare();
 
 let lastFleetDensity=-1;
 function draw(timestamp){
@@ -4259,7 +4216,7 @@ for(const b of viewMenu.querySelectorAll('button[data-view]'))b.addEventListener
  viewSummary.focus({preventScroll:true});
 });
 
-const dockPanel=el('settings'), exportGear=el('exportGear'), dockMenus=[viewMenu,sceneMenu,el('weatherMenu'),el('eventsMenu'),el('compareMenu'),dockPanel,exportGear];
+const dockPanel=el('settings'), exportGear=el('exportGear'), dockMenus=[viewMenu,sceneMenu,el('weatherMenu'),el('eventsMenu'),dockPanel,exportGear];
 function closeOtherMenus(opened){for(const m of dockMenus)if(m!==opened)m.open=false;}
 for(const m of dockMenus){
  const summary=m.querySelector('summary');
@@ -4275,7 +4232,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dockPanel.open){doc
 document.addEventListener('pointerdown',e=>{if(viewMenu.open&&!viewMenu.contains(e.target))viewMenu.open=false;});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&viewMenu.open){viewMenu.open=false;viewSummary.focus({preventScroll:true});e.preventDefault();}});
 
-for(const m of [el('weatherMenu'),el('eventsMenu'),el('compareMenu')]){
+for(const m of [el('weatherMenu'),el('eventsMenu')]){
  document.addEventListener('pointerdown',e=>{if(m.open&&!m.contains(e.target))m.open=false});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus({preventScroll:true});e.preventDefault()}});
 }
@@ -4304,7 +4261,7 @@ el('labelsBtn').addEventListener('click',()=>{state.labels=!state.labels;press('
 el('cycle').addEventListener('click',()=>{state.running=!state.running;press('cycle',state.running)});
 el('pause').addEventListener('click',()=>togglePause(!state.paused));
 el('film').addEventListener('click',()=>toggleFilm(!state.cin));
-el('language').addEventListener('click',()=>{lang=1-lang;tr();renderCompare();if(activeLandmark)renderLandmark();});
+el('language').addEventListener('click',()=>{lang=1-lang;tr();if(activeLandmark)renderLandmark();});
 el('hide').addEventListener('click',()=>setHidden(true));
 el('restore').addEventListener('click',()=>setHidden(false));
 el('full').addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{showToast('nofull')}});
@@ -4461,7 +4418,7 @@ async function exportViewGIF(){
 el('gif').addEventListener('click',exportViewGIF);
 
 function reset(){
- finishCityEvent();closeLandmark(true);compareBookmark=null;compareAB.A=compareAB.B=null;renderCompare();
+ finishCityEvent();closeLandmark(true);
  cancelRooftopFlight();
  setPhenomenon('none');toggleFilm(false);togglePause(matchMedia('(prefers-reduced-motion: reduce)').matches);setHidden(false);
  snowCover.value=0;snowfall.value=0;state.clock=17+40/60;state.density=.65;state.haze=.28;state.rainClear=false;state.weather='clear';state.running=false;state.labels=true;state.quality='auto';autoWarm=0;

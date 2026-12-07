@@ -14,7 +14,6 @@ Las ondas y la espuma del Mapocho se desplazan de oriente a poniente según el [
 
 - **Clima** mantiene la condición que elijas. **Eventos** indica la duración y te deja elegir **Desde aquí** o **Vista recomendada** antes de iniciar. Usa **Terminar** para volver al encuadre anterior y limpiar el efecto.
 - Toca una torre o su rótulo para abrir su ficha. **Acercarme** cambia el encuadre; **Volver a mi encuadre** recupera la posición, el objetivo y el zoom originales.
-- Con **A/B**, guarda el encuadre, luego guarda dos combinaciones de hora y clima. Abre A o B sin mover la cámara.
 - Prueba el **apagón por sectores**, la **crecida del Mapocho**, la **ráfaga de Tobalaba** y la **hora punta** en el paradero Red. El **sismo fuerte · 27F** pasa del movimiento de las torres a una escena ilustrativa de evacuación y respuesta. Estas escenas no representan mediciones, pronósticos ni protocolos oficiales.
 
 ![Respuesta simulada al sismo al pie del Costanera Center](capturas/V-34.2026.12.07.08.05-sismo.jpg)
@@ -23,6 +22,7 @@ Las ondas y la espuma del Mapocho se desplazan de oriente a poniente según el [
 
 Formato: `V-N.AAAA.MM.DD.HH.mm`, en hora local de Santiago (24 h). El botón **Controles** está en la barra inferior, al lado del botón de recorrido **▶/Ⅱ**. El panel abre hacia arriba; la calidad, la versión y Más opciones están dentro de la tuerca **Exportar**.
 
+- **V-35.2026.12.07.08.14**: se elimina A/B y Guardar encuadre; las fichas conservan Acercarme y Volver a mi encuadre. [Barra simplificada](capturas/V-35.2026.12.07.08.14-controles.jpg)
 - **V-34.2026.12.07.08.05**: la respuesta al 27F se concentra al pie del Costanera Center y la crecida rebalsa un tramo bajo hacia la calzada ribereña. [Respuesta a nivel de calle](capturas/V-34.2026.12.07.08.05-sismo.jpg) · [Desborde del Mapocho](capturas/V-34.2026.12.07.08.05-crecida.jpg)
 - **V-33.2026.12.07.07.37**: Clima y Eventos por separado, cámara por evento, fichas de hitos y comparación A/B con encuadre fijo. Se agregan apagón, crecida, ráfaga, hora punta y evacuación secuenciada tras el 27F. [Eventos](capturas/V-33.2026.12.07.07.37-eventos.jpg) · [Apagón](capturas/V-33.2026.12.07.07.37-apagon.jpg) · [Crecida](capturas/V-33.2026.12.07.07.37-crecida.jpg) · [Ráfaga](capturas/V-33.2026.12.07.07.37-rafaga.jpg) · [Hora punta](capturas/V-33.2026.12.07.07.37-paradero.jpg) · [Respuesta al sismo](capturas/V-33.2026.12.07.07.37-sismo.jpg)
 - **V-32.2026.12.06.18.12**: se reutiliza el mapa de sombras hasta que cambia la escena, se dibuja el cielo después de los objetos opacos y solo se envían a WebGL los datos de las partículas activas de lluvia y nieve. [Skyline](capturas/V-32.2026.12.06.18.12-skyline.jpg) · [Nivel calle](capturas/V-32.2026.12.06.18.12-calle.jpg)
