@@ -6,16 +6,24 @@ Una maqueta interactiva del distrito financiero de Santiago de Chile entre el r�
 
 La cámara **Paradero Red** permite acercarse a un paradero de Av. Vitacura. Las micros se acercan a la vereda y abren las puertas. La fila espera junto a la franja táctil; quienes siguen a pie pasan detrás del refugio. Una persona que baja de la micro camina hasta la cebra, espera su verde y cruza mientras los vehículos tienen el rojo. La cuadra incluye baldosas de distintos tamaños, accesos de vidrio y un plano ilustrativo de la red.
 
-**Escenas → Paisajes → Helicóptero en Titanium** encuadra la llegada, una breve parada y el despegue. La plataforma se inspira en el [helipuerto real de Titanium La Portada](https://aslarquitectos.com/portfolio-item/edificio-titanium-la-portada/); el aterrizaje y su trayectoria son una animación ficticia. Los aviones cruzan el cielo por intervalos; de noche aparecen la Luna y las balizas rojas. La Luna es ilustrativa, no una efeméride astronómica.
+**Eventos → Helicóptero en Titanium** encuadra la llegada, una breve parada y el despegue. La plataforma se inspira en el [helipuerto real de Titanium La Portada](https://aslarquitectos.com/portfolio-item/edificio-titanium-la-portada/); el aterrizaje y su trayectoria son una animación ficticia. Los aviones cruzan el cielo por intervalos; de noche aparecen la Luna y las balizas rojas. La Luna es ilustrativa, no una efeméride astronómica.
 
 Las ondas y la espuma del Mapocho se desplazan de oriente a poniente según el [trazado descrito por el Ministerio del Medio Ambiente](https://sistemahumedales.mma.gob.cl/HumedalesUrbanos/DetailsPublico/114). La velocidad es ilustrativa; la animación no representa caudales reales.
 
-![Skyline de Sanhattan al atardecer](capturas/V-32.2026.12.06.18.12-skyline.jpg)
+## Explorar la maqueta
+
+- **Clima** mantiene la condición que elijas. **Eventos** indica la duración y te deja elegir **Desde aquí** o **Vista recomendada** antes de iniciar. Usa **Terminar** para volver al encuadre anterior y limpiar el efecto.
+- Toca una torre o su rótulo para abrir su ficha. **Acercarme** cambia el encuadre; **Volver a mi encuadre** recupera la posición, el objetivo y el zoom originales.
+- Con **A/B**, guarda el encuadre, luego guarda dos combinaciones de hora y clima. Abre A o B sin mover la cámara.
+- Prueba el **apagón por sectores**, la **crecida del Mapocho**, la **ráfaga de Tobalaba** y la **hora punta** en el paradero Red. El **sismo fuerte · 27F** pasa del movimiento de las torres a una escena ilustrativa de evacuación y respuesta. Estas escenas no representan mediciones, pronósticos ni protocolos oficiales.
+
+![Sanhattan y el menú de Eventos](capturas/V-33.2026.12.07.07.37-eventos.jpg)
 
 ## Versiones
 
 Formato: `V-N.AAAA.MM.DD.HH.mm`, en hora local de Santiago (24 h). El botón **Controles** está en la barra inferior, al lado del botón de recorrido **▶/Ⅱ**. El panel abre hacia arriba; la calidad, la versión y Más opciones están dentro de la tuerca **Exportar**.
 
+- **V-33.2026.12.07.07.37**: Clima y Eventos por separado, cámara por evento, fichas de hitos y comparación A/B con encuadre fijo. Se agregan apagón, crecida, ráfaga, hora punta y evacuación secuenciada tras el 27F. [Eventos](capturas/V-33.2026.12.07.07.37-eventos.jpg) · [Apagón](capturas/V-33.2026.12.07.07.37-apagon.jpg) · [Crecida](capturas/V-33.2026.12.07.07.37-crecida.jpg) · [Ráfaga](capturas/V-33.2026.12.07.07.37-rafaga.jpg) · [Hora punta](capturas/V-33.2026.12.07.07.37-paradero.jpg) · [Respuesta al sismo](capturas/V-33.2026.12.07.07.37-sismo.jpg)
 - **V-32.2026.12.06.18.12**: se reutiliza el mapa de sombras hasta que cambia la escena, se dibuja el cielo después de los objetos opacos y solo se envían a WebGL los datos de las partículas activas de lluvia y nieve. [Skyline](capturas/V-32.2026.12.06.18.12-skyline.jpg) · [Nivel calle](capturas/V-32.2026.12.06.18.12-calle.jpg)
 - **V-31.2026.12.06.14.28**: WTC orientado en diagonal en el sector Nueva Tajamar, Parque Titanium separado del Costanera, par de torres azules y referencia de Encomenderos. La vista Sector Tajamar muestra la estación Canal San Carlos entre el Costanera y el WTC. [Skyline](capturas/V-31.2026.12.06.14.28-sky.jpg) · [Sector Tajamar](capturas/V-31.2026.12.06.14.28-tajamar.jpg) · [Estación Tobalaba](capturas/V-31.2026.12.06.14.28-station.jpg)
 - **V-30.2026.12.06.12.54**: vehículos y peatones se dibujan según el encuadre y la distancia; se refinan las siluetas y reflejos de Gran Torre y Titanium y se detalla el paradero de Av. Vitacura. [Skyline 17:40](capturas/V-30.2026.12.06.12.54-skyline.jpg) · [Paradero Red](capturas/V-30.2026.12.06.12.54-vitacura.jpg)
