@@ -40,6 +40,8 @@ Incluye climas dinámicos, audio procedimental y eventos con relato por fases: *
 
 ![Metro Parque O’Higgins y su pasarela antes y después del ajuste nocturno](capturas/parque-ohiggins-V-23.2026.12.08.17.01-metro-nocturno.webp)
 
+- **Parque O'Higgins V-28.2026.12.08.19.31**: al pausar la simulación, los botes de la Laguna dejan de reenviar sus posiciones a la tarjeta gráfica. Siguen visibles mientras se mueve la cámara y retoman la animación al reanudar. [Abrir Laguna](https://sergioescala.github.io/sanhattan/parque-ohiggins.html?view=laguna&lang=es).
+
 ![Controles en móvil sin quedar debajo de una ficha abierta](capturas/parque-ohiggins-V-27.2026.12.08.19.01-panel-movil.webp)
 
 - **Parque O'Higgins V-27.2026.12.08.19.01**: los menús dejan la ficha en segundo plano para no tapar los controles. Al cerrar el menú reaparece la ficha sin perder el encuadre guardado; **Escape** cierra primero el menú visible.

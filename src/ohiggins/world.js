@@ -1027,6 +1027,7 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
 
   // Animated colorful pedal boats gliding smoothly in open water (instanced -> 2 draw calls!)
   const boats = [];
+  let lastBoatTime = null;
   const boatColors = ['#f94144', '#f9c74f', '#43aa8b', '#4cc9f0', '#f3722c', '#90be6d', '#e5e5e5'];
   const boatHullInst = new T.InstancedMesh(B, M('#ffffff', { roughness: 0.42 }), 7);
   const boatTopInst = new T.InstancedMesh(B, M('#ffffff', { roughness: 0.5 }), 7);
@@ -1474,7 +1475,9 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
       }
     }
 
-    // 4. Laguna boats gliding (instanced, floating cleanly on y = 0.30 water)
+    // 4. Laguna boats: both position and bob are constant while paused.
+    if (t === lastBoatTime && (simDt === 0 || reducedMotion)) return;
+    lastBoatTime = t;
     for (let i = 0; i < boats.length; i++) {
       const b = boats[i];
       if (!reducedMotion) b.angle += b.speed * simDt;
