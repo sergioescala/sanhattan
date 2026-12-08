@@ -38,6 +38,8 @@ Incluye climas dinámicos, audio procedimental y eventos con relato por fases: *
 
 ![Fantasilandia: nuevo encuadre en pantalla móvil y escritorio](capturas/parque-ohiggins-V-13.2026.12.08.12.01-fantasilandia.webp)
 
+- **Parque O'Higgins V-21.2026.12.08.16.00**: con la simulación pausada y la cámara fija, la lluvia y la nieve conservan sus posiciones sin reenviar las partículas a la GPU en cada cuadro. Los cambios de clima, calidad y cámara se siguen viendo. No cambia el aspecto de la escena.
+
 ![Comparativa del encuadre vertical de la estación Parque O’Higgins](capturas/parque-ohiggins-V-20.2026.12.08.15.32-metro.webp)
 
 - **Parque O'Higgins V-20.2026.12.08.15.32**: en móvil vertical, la vista **Metro L2** muestra la pasarela y ambos andenes a lo largo de la trinchera. En pantallas horizontales conserva el encuadre anterior. [Abrir Metro L2](https://sergioescala.github.io/sanhattan/parque-ohiggins.html?view=metro&lang=es).

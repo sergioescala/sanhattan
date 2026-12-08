@@ -1,6 +1,6 @@
-import { LANDMARK_INFO, MENU_VIEW_KEYS, SCENE_SHORTCUTS, VIEW_I18N, WEATHER_I18N } from './config.js?v=20.1532';
+import { LANDMARK_INFO, MENU_VIEW_KEYS, SCENE_SHORTCUTS, VIEW_I18N, WEATHER_I18N } from './config.js?v=21.1600';
 import { applyTranslations, browserLang, getLang, setLang, t, translations } from './i18n.js?v=12.1111';
-import { buildShareUrl, loadPrefs, parseUrlState, savePrefs } from './state.js?v=20.1532';
+import { buildShareUrl, loadPrefs, parseUrlState, savePrefs } from './state.js?v=21.1600';
 import { createParkAudio } from './audio.js?v=18.1433';
 import { getStoryBeat } from './story.js?v=4.2238';
 import { buildSkyAndTerrain } from './skyAndAndes.js?v=4.2238';
@@ -1003,47 +1003,66 @@ function start(T, OrbitControls) {
     renderer.toneMappingExposure = mix(1.06, 1.24, Math.max(uniforms.night.value, ecl * 0.6));
   }
 
+  // Keep the previous coordinates when simulation and camera are still.
+  // Opacity changes are independent and still update during weather transitions.
+  const rainPose = {}, snowPose = {};
+  function particlePositionsChanged(prev, t, x, y, z, n, level) {
+    if (prev.t === t && prev.x === x && prev.y === y && prev.z === z && prev.n === n && prev.level === level) return false;
+    prev.t = t;
+    prev.x = x;
+    prev.y = y;
+    prev.z = z;
+    prev.n = n;
+    prev.level = level;
+    return true;
+  }
+
   function updateWeatherParticles(t, cam = camera) {
+    const { x: cx, y: cy, z: cz } = cam.position;
     const level = rainLevel();
     rainFx.visible = level > 0 && uniforms.wet.value > 0.015;
     if (rainFx.visible) {
       const n = Math.min(rainN, Math.round([420, 900, 1400][state.qualityActual] * (0.45 + 0.55 * level)));
-      rainGeo.setDrawRange(0, n * 2);
       rainMat.opacity = (0.18 + 0.24 * level) * uniforms.wet.value;
-      const span = 165;
-      const floor = Math.max(0.4, cam.position.y - 78);
-      for (let i = 0; i < n; i++) {
-        const [sx, sy, sz, d] = rainInfo[i];
-        const k = i * 6;
-        const x = cam.position.x + sx * span;
-        const z = cam.position.z + sz * span;
-        const y = floor + (((sy * 120 - t * (26 + 15 * d + 18 * level)) % 120) + 120) % 120;
-        const len = 1.2 + d * 1.2 + level * 1.1;
-        rainData[k] = x;
-        rainData[k + 1] = y;
-        rainData[k + 2] = z;
-        rainData[k + 3] = x - 0.55 * level;
-        rainData[k + 4] = y + len;
-        rainData[k + 5] = z - 0.25 * level;
+      if (particlePositionsChanged(rainPose, t, cx, cy, cz, n, level)) {
+        rainGeo.setDrawRange(0, n * 2);
+        const span = 165;
+        const floor = Math.max(0.4, cy - 78);
+        for (let i = 0; i < n; i++) {
+          const [sx, sy, sz, d] = rainInfo[i];
+          const k = i * 6;
+          const x = cx + sx * span;
+          const z = cz + sz * span;
+          const y = floor + (((sy * 120 - t * (26 + 15 * d + 18 * level)) % 120) + 120) % 120;
+          const len = 1.2 + d * 1.2 + level * 1.1;
+          rainData[k] = x;
+          rainData[k + 1] = y;
+          rainData[k + 2] = z;
+          rainData[k + 3] = x - 0.55 * level;
+          rainData[k + 4] = y + len;
+          rainData[k + 5] = z - 0.25 * level;
+        }
+        rainGeo.attributes.position.needsUpdate = true;
       }
-      rainGeo.attributes.position.needsUpdate = true;
     }
 
     snowFx.visible = uniforms.snowfall.value > 0.02;
     if (snowFx.visible) {
       const n = Math.min(snowN, [350, 680, 1000][state.qualityActual]);
-      snowGeo.setDrawRange(0, n);
       snowMat.opacity = 0.72 * uniforms.snowfall.value;
-      const span = 160;
-      const floor = Math.max(0.5, cam.position.y - 72);
-      for (let i = 0; i < n; i++) {
-        const [sx, sy, sz, sp] = snowInfo[i];
-        const k = i * 3;
-        snowData[k] = cam.position.x + sx * span + Math.sin(t * 1.1 + i) * 1.6;
-        snowData[k + 1] = floor + (((sy * 115 - t * 6.5 * sp) % 115) + 115) % 115;
-        snowData[k + 2] = cam.position.z + sz * span + Math.cos(t * 0.9 + i) * 1.4;
+      if (particlePositionsChanged(snowPose, t, cx, cy, cz, n, 0)) {
+        snowGeo.setDrawRange(0, n);
+        const span = 160;
+        const floor = Math.max(0.5, cy - 72);
+        for (let i = 0; i < n; i++) {
+          const [sx, sy, sz, sp] = snowInfo[i];
+          const k = i * 3;
+          snowData[k] = cx + sx * span + Math.sin(t * 1.1 + i) * 1.6;
+          snowData[k + 1] = floor + (((sy * 115 - t * 6.5 * sp) % 115) + 115) % 115;
+          snowData[k + 2] = cz + sz * span + Math.cos(t * 0.9 + i) * 1.4;
+        }
+        snowGeo.attributes.position.needsUpdate = true;
       }
-      snowGeo.attributes.position.needsUpdate = true;
     }
   }
 
