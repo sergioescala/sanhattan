@@ -40,6 +40,10 @@ Incluye climas dinámicos, audio procedimental y eventos con relato por fases: *
 
 ![Metro Parque O’Higgins y su pasarela antes y después del ajuste nocturno](capturas/parque-ohiggins-V-23.2026.12.08.17.01-metro-nocturno.webp)
 
+![Pueblito: cubiertas planas anteriores y techos a dos aguas en la maqueta](capturas/parque-ohiggins-V-29.2026.12.08.20.01-techos-pueblito.webp)
+
+- **Parque O'Higgins V-29.2026.12.08.20.01**: la maqueta del Pueblito cambia los bloques planos por cubiertas a dos aguas, con aleros y cumbreras orientadas a lo largo de cada pabellón. Mantiene un único grupo de dibujo para los techos. Es una interpretación, no un levantamiento del recinto actual. [Fotografía histórica del Pueblito, Archivo Zig-Zag/Quimantú](https://www.fotografiapatrimonial.cl/Fotografia/Detalle/3580) · [Ver el Pueblito en 3D](https://sergioescala.github.io/sanhattan/parque-ohiggins.html?view=pueblito&lang=es).
+
 - **Parque O'Higgins V-28.2026.12.08.19.31**: al pausar la simulación, los botes de la Laguna dejan de reenviar sus posiciones a la tarjeta gráfica. Siguen visibles mientras se mueve la cámara y retoman la animación al reanudar. [Abrir Laguna](https://sergioescala.github.io/sanhattan/parque-ohiggins.html?view=laguna&lang=es).
 
 ![Controles en móvil sin quedar debajo de una ficha abierta](capturas/parque-ohiggins-V-27.2026.12.08.19.01-panel-movil.webp)

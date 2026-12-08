@@ -1078,13 +1078,24 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
     [-10, 28, 28, 5.0, 11],
     [20, 29, 14, 4.6, 10]
   ];
+  const roofSection = new T.Shape();
+  roofSection.moveTo(-0.5, -0.5);
+  roofSection.lineTo(0.5, -0.5);
+  roofSection.lineTo(0, 0.5);
+  roofSection.closePath();
+  const gabledRoof = new T.ExtrudeGeometry(roofSection, { depth: 1, bevelEnabled: false });
+  gabledRoof.translate(0, 0, -0.5);
   const pWalls = [], pRoofs = [];
   for (const [px, pz, pw, ph, pd] of pueblitoWings) {
     pWalls.push([px, ph * 0.5, pz, pw, ph, pd, 0]);
-    pRoofs.push([px, ph + 1.0, pz, pw + 1.4, 2.0, pd + 1.4, 0]);
+    // The ridge runs along local Z; turn it to follow each pavilion's length.
+    const span = Math.min(pw, pd);
+    const depth = Math.max(pw, pd);
+    const rise = span * 0.24;
+    pRoofs.push([px, ph + rise * 0.5 - 0.1, pz, span + 1.4, rise, depth + 1.4, pw >= pd ? PI / 2 : 0]);
   }
   imesh(B, adobeMat, pWalls, { shadow: true, parent: pueblitoGroup });
-  imesh(B, terracotta, pRoofs, { shadow: false, parent: pueblitoGroup });
+  imesh(gabledRoof, terracotta, pRoofs, { shadow: false, parent: pueblitoGroup });
   // Central pergola courtyard (instanced!)
   imesh(B, woodMat, [
     [0, 3.4, 2, 12, 0.35, 12, 0],
