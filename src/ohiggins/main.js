@@ -1,6 +1,6 @@
-import { LANDMARK_INFO, MENU_VIEW_KEYS, SCENE_SHORTCUTS, VIEW_I18N, WEATHER_I18N } from './config.js?v=21.1600';
+import { LANDMARK_INFO, MENU_VIEW_KEYS, SCENE_SHORTCUTS, VIEW_I18N, WEATHER_I18N } from './config.js?v=22.1631';
 import { applyTranslations, browserLang, getLang, setLang, t, translations } from './i18n.js?v=12.1111';
-import { buildShareUrl, loadPrefs, parseUrlState, savePrefs } from './state.js?v=21.1600';
+import { buildShareUrl, loadPrefs, parseUrlState, savePrefs } from './state.js?v=22.1631';
 import { createParkAudio } from './audio.js?v=18.1433';
 import { getStoryBeat } from './story.js?v=4.2238';
 import { buildSkyAndTerrain } from './skyAndAndes.js?v=4.2238';
@@ -1017,6 +1017,14 @@ function start(T, OrbitControls) {
     return true;
   }
 
+  function uploadVisibleParticles(position, componentCount) {
+    // The tail isn't drawn. Replace the range even if the geometry hasn't
+    // rendered since the last update (for example while switching weather).
+    position.clearUpdateRanges();
+    if (componentCount < position.array.length) position.addUpdateRange(0, componentCount);
+    position.needsUpdate = true;
+  }
+
   function updateWeatherParticles(t, cam = camera) {
     const { x: cx, y: cy, z: cz } = cam.position;
     const level = rainLevel();
@@ -1042,7 +1050,7 @@ function start(T, OrbitControls) {
           rainData[k + 4] = y + len;
           rainData[k + 5] = z - 0.25 * level;
         }
-        rainGeo.attributes.position.needsUpdate = true;
+        uploadVisibleParticles(rainGeo.attributes.position, n * 6);
       }
     }
 
@@ -1061,7 +1069,7 @@ function start(T, OrbitControls) {
           snowData[k + 1] = floor + (((sy * 115 - t * 6.5 * sp) % 115) + 115) % 115;
           snowData[k + 2] = cz + sz * span + Math.cos(t * 0.9 + i) * 1.4;
         }
-        snowGeo.attributes.position.needsUpdate = true;
+        uploadVisibleParticles(snowGeo.attributes.position, n * 3);
       }
     }
   }
