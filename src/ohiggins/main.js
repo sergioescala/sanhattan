@@ -1,6 +1,6 @@
-import { LANDMARK_INFO, MENU_VIEW_KEYS, SCENE_SHORTCUTS, VIEW_I18N, WEATHER_I18N } from './config.js?v=15.1302';
+import { LANDMARK_INFO, MENU_VIEW_KEYS, SCENE_SHORTCUTS, VIEW_I18N, WEATHER_I18N } from './config.js?v=16.1333';
 import { applyTranslations, browserLang, getLang, setLang, t, translations } from './i18n.js?v=12.1111';
-import { buildShareUrl, loadPrefs, parseUrlState, savePrefs } from './state.js?v=15.1302';
+import { buildShareUrl, loadPrefs, parseUrlState, savePrefs } from './state.js?v=16.1333';
 import { createParkAudio } from './audio.js?v=10.1030';
 import { getStoryBeat } from './story.js?v=4.2238';
 import { buildSkyAndTerrain } from './skyAndAndes.js?v=4.2238';
@@ -1051,6 +1051,11 @@ function start(T, OrbitControls) {
   const lastLabelView = new T.Matrix4();
   const lastLabelProjection = new T.Matrix4();
   let labelsWereShown = false;
+  let lastSkylineLabels = null;
+
+  function setLabelHidden(label, hidden) {
+    if (label.el.hidden !== hidden) label.el.hidden = hidden;
+  }
 
   function refreshHudRects() {
     blockedRects = [...document.querySelectorAll('.brand,#settings,.views,#settings[open] > .inner,#landmarkCard:not([hidden])')].map(n => n.getBoundingClientRect());
@@ -1063,16 +1068,18 @@ function start(T, OrbitControls) {
     labelClock = now;
     const show = state.labels && !state.hidden && !state.cin && activeEvent?.key !== 'eclipse';
     if (!show) {
-      if (labelsWereShown) for (const l of labels) l.el.hidden = true;
+      if (labelsWereShown) for (const l of labels) setLabelHidden(l, true);
       labelsWereShown = false;
       return;
     }
     // World-space label anchors are fixed. HUD changes can still affect
     // collisions, even if the view and projection matrices did not move.
-    if (labelsWereShown && !hudDirty &&
+    const skyline = state.view === 'skyline';
+    if (labelsWereShown && skyline === lastSkylineLabels && !hudDirty &&
         lastLabelView.equals(camera.matrixWorldInverse) &&
         lastLabelProjection.equals(camera.projectionMatrix)) return;
     labelsWereShown = true;
+    lastSkylineLabels = skyline;
     lastLabelView.copy(camera.matrixWorldInverse);
     lastLabelProjection.copy(camera.projectionMatrix);
     if (hudDirty) refreshHudRects();
@@ -1081,14 +1088,24 @@ function start(T, OrbitControls) {
     const collide = (a, b) => a.left < b.right + 3 && a.right > b.left - 3 && a.top < b.bottom + 3 && a.bottom > b.top - 3;
 
     for (const l of labels) {
-      if ((state.view === 'skyline') !== (l.preset === 'skyline')) { l.el.hidden = true; continue; }
+      if (skyline !== (l.preset === 'skyline')) { setLabelHidden(l, true); continue; }
+      const distSq = camera.position.distanceToSquared(l.at);
+      if (distSq <= 45 ** 2 || distSq >= (skyline ? 3350 ** 2 : 2100 ** 2)) {
+        setLabelHidden(l, true);
+        continue;
+      }
       projection.copy(l.at).project(camera);
-      const dist = camera.position.distanceTo(l.at);
-      const ons = dist > 45 && dist < (l.preset === 'skyline' ? 3350 : 2100) && Math.abs(projection.x) < 0.97 && Math.abs(projection.y) < 0.95 && projection.z > -1 && projection.z < 1;
-      l.el.hidden = !ons;
-      if (!ons) continue;
-      const half = (l.width ??= l.el.offsetWidth / 2 + 8);
-      const height = (l.height ??= l.el.offsetHeight);
+      const ons = Math.abs(projection.x) < 0.97 && Math.abs(projection.y) < 0.95 && projection.z > -1 && projection.z < 1;
+      if (!ons) { setLabelHidden(l, true); continue; }
+      // Only reveal a hidden node before collision checks if it needs measuring.
+      // Once measured, a blocked label can remain hidden without DOM writes.
+      if (l.width == null || l.height == null) {
+        setLabelHidden(l, false);
+        l.width = l.el.offsetWidth / 2 + 8;
+        l.height = l.el.offsetHeight;
+      }
+      const half = l.width;
+      const height = l.height;
       const sx = clamp((projection.x * 0.5 + 0.5) * innerWidth, half, innerWidth - half);
       const sy = (0.5 - projection.y * 0.5) * innerHeight;
       let chosen = null;
@@ -1098,7 +1115,8 @@ function start(T, OrbitControls) {
         chosen = boxR;
         break;
       }
-      if (!chosen) { l.el.hidden = true; continue; }
+      setLabelHidden(l, !chosen);
+      if (!chosen) continue;
       taken.push(chosen);
       const tx = Math.round(sx - half + 8);
       const ty = Math.round(chosen.bottom - height);

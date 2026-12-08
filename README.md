@@ -38,6 +38,8 @@ Incluye climas dinámicos, audio procedimental y eventos con relato por fases: *
 
 ![Fantasilandia: nuevo encuadre en pantalla móvil y escritorio](capturas/parque-ohiggins-V-13.2026.12.08.12.01-fantasilandia.webp)
 
+- **Parque O'Higgins V-16.2026.12.08.13.33**: al mover la cámara, los rótulos que siguen tapados no se muestran y ocultan de nuevo en cada revisión. Conservan su posición y las fichas funcionan igual. Sin cambio visual intencional.
+
 ![Cubierta del pabellón del Jardín Chino de día y de noche](capturas/parque-ohiggins-V-15.2026.12.08.13.02-jardin.webp)
 
 - **Parque O'Higgins V-15.2026.12.08.13.02**: el pabellón del **Jardín Chino** deja atrás los techos cónicos planos: dos cubiertas octogonales con aleros curvos, esquinas levantadas y tonos de teja, sin texturas externas. Es una interpretación, no un levantamiento arquitectónico. [Referencia fotográfica: Jorgebarrios](https://commons.wikimedia.org/wiki/File:Jard%C3%ADn_Chino_de_Santiago_-_Parque_O%27Higgins.jpg) · [Abrir Jardín Chino](https://sergioescala.github.io/sanhattan/parque-ohiggins.html?view=jardin&lang=es).
