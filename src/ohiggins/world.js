@@ -483,7 +483,9 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
   wheelRotor.add(spokeInst);
 
   const wheelGondolaInst = new T.InstancedMesh(B, M('#ffffff', { roughness: 0.36 }), 16);
-  const gondolaPivot = new T.Object3D();
+  const gondolaMatrix = new T.Matrix4();
+  const gondolaX = new Float64Array(16);
+  const gondolaY = new Float64Array(16);
   const gCol = new C();
   const wheelBulbEntries = [];
   for (let i = 0; i < 16; i++) {
@@ -491,11 +493,10 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
     const gx = Math.cos(a) * wheelR;
     const gy = Math.sin(a) * wheelR;
     const colHex = gondolaPalette[i % gondolaPalette.length];
-    gondolaPivot.position.set(gx, gy - 1.4, 0);
-    gondolaPivot.rotation.set(0, 0, 0);
-    gondolaPivot.scale.set(2.0, 1.9, 2.3);
-    gondolaPivot.updateMatrix();
-    wheelGondolaInst.setMatrixAt(i, gondolaPivot.matrix);
+    gondolaX[i] = gx;
+    gondolaY[i] = gy;
+    gondolaMatrix.makeScale(2.0, 1.9, 2.3).setPosition(gx, gy - 1.4, 0);
+    wheelGondolaInst.setMatrixAt(i, gondolaMatrix);
     wheelGondolaInst.setColorAt(i, gCol.set(colHex));
     wheelBulbEntries.push([gx, gy, 1.75, 0.45, 0.45, 0.45, 0, colHex]);
   }
@@ -1374,14 +1375,18 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
       const wheelAngle = t * 0.24;
       wheelRotor.rotation.z = wheelAngle;
       const gRot = -wheelAngle + Math.sin(t * 1.4) * 0.03;
-      const gOx = Math.sin(gRot) * 1.4, gOy = -Math.cos(gRot) * 1.4;
+      // All 16 cabins share the same rotation and scale; only their anchors differ.
+      const gs = Math.sin(gRot), gc = Math.cos(gRot);
+      const gOx = gs * 1.4, gOy = -gc * 1.4;
+      gondolaMatrix.set(
+        2.0 * gc, -1.9 * gs, 0, 0,
+        2.0 * gs,  1.9 * gc, 0, 0,
+        0,         0,        2.3, 0,
+        0,         0,        0,   1
+      );
       for (let i = 0; i < 16; i++) {
-        const a = (i / 16) * TAU;
-        gondolaPivot.position.set(Math.cos(a) * wheelR + gOx, Math.sin(a) * wheelR + gOy, 0);
-        gondolaPivot.rotation.set(0, 0, gRot);
-        gondolaPivot.scale.set(2.0, 1.9, 2.3);
-        gondolaPivot.updateMatrix();
-        wheelGondolaInst.setMatrixAt(i, gondolaPivot.matrix);
+        gondolaMatrix.setPosition(gondolaX[i] + gOx, gondolaY[i] + gOy, 0);
+        wheelGondolaInst.setMatrixAt(i, gondolaMatrix);
       }
       wheelGondolaInst.instanceMatrix.needsUpdate = true;
 
