@@ -924,13 +924,19 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
     fragmentShader: `varying vec3 wp;
       uniform vec3 skyTop,skyLine,sunDir,fogColor;
       uniform float sec,night,fogDensity;
-      float wave(vec2 p){
-        return sin(p.x*.28+sec*1.1)*0.12+sin(p.y*.34-sec*.85)*0.11+sin((p.x+p.y)*.52+sec*1.6)*0.06;
+      // sin(q+d) - sin(q) = 2*sin(d/2)*cos(q+d/2).
+      // The offset is fixed at 0.25 on each axis, so only three cosines vary per fragment.
+      vec2 waveDelta(vec2 p){
+        float sharedDelta=0.12*sin(.065)*cos((p.x+p.y)*.52+sec*1.6+.065);
+        return vec2(
+          .24*sin(.035)*cos(p.x*.28+sec*1.1+.035),
+          .22*sin(.0425)*cos(p.y*.34-sec*.85+.0425)
+        )+vec2(sharedDelta);
       }
       void main(){
         vec3 v=normalize(cameraPosition-wp);
-        float a=wave(wp.xz), gx=wave(wp.xz+vec2(.25,0.))-a, gz=wave(wp.xz+vec2(0.,.25))-a;
-        vec3 n=normalize(vec3(-gx*.9,.45,-gz*.9));
+        vec2 g=waveDelta(wp.xz);
+        vec3 n=normalize(vec3(-g.x*.9,.45,-g.y*.9));
         float fr=.20+.80*pow(1.-max(0.,dot(v,n)),3.4);
         vec3 sky=mix(skyLine,skyTop,clamp(reflect(-v,n).y,0.,1.));
         vec3 deep=mix(vec3(.045,.14,.145),vec3(.012,.028,.042),night);
