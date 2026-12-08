@@ -38,6 +38,10 @@ Incluye climas dinámicos, audio procedimental y eventos con relato por fases: *
 
 ![Fantasilandia: nuevo encuadre en pantalla móvil y escritorio](capturas/parque-ohiggins-V-13.2026.12.08.12.01-fantasilandia.webp)
 
+![Antes y después del encuadre vertical del Club Hípico](capturas/parque-ohiggins-V-19.2026.12.08.15.03-hipico.webp)
+
+- **Parque O'Higgins V-19.2026.12.08.15.03**: en móvil vertical, la vista del **Club Hípico** se eleva y se abre para mostrar la tribuna completa, la curva de la pista y el estanque en un mismo plano. En escritorio conserva el encuadre anterior. [Abrir Club Hípico](https://sergioescala.github.io/sanhattan/parque-ohiggins.html?view=hipico&lang=es).
+
 - **Parque O'Higgins V-18.2026.12.08.14.33**: la Autopista Central se oye junto a la vía y baja de forma gradual al adentrarse en el parque o subir la cámara. El tráfico simulado se silencia cuando su densidad llega a cero. Lluvia, Metro, eventos y botón de sonido siguen disponibles.
 
 ![Comparación del Jardín Chino de día y a las 22:00, antes y después de la iluminación](capturas/parque-ohiggins-V-17.2026.12.08.14.03-jardin-noche.webp)

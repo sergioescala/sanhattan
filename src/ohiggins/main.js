@@ -1,6 +1,6 @@
-import { LANDMARK_INFO, MENU_VIEW_KEYS, SCENE_SHORTCUTS, VIEW_I18N, WEATHER_I18N } from './config.js?v=18.1433';
+import { LANDMARK_INFO, MENU_VIEW_KEYS, SCENE_SHORTCUTS, VIEW_I18N, WEATHER_I18N } from './config.js?v=19.1503';
 import { applyTranslations, browserLang, getLang, setLang, t, translations } from './i18n.js?v=12.1111';
-import { buildShareUrl, loadPrefs, parseUrlState, savePrefs } from './state.js?v=18.1433';
+import { buildShareUrl, loadPrefs, parseUrlState, savePrefs } from './state.js?v=19.1503';
 import { createParkAudio } from './audio.js?v=18.1433';
 import { getStoryBeat } from './story.js?v=4.2238';
 import { buildSkyAndTerrain } from './skyAndAndes.js?v=4.2238';
@@ -297,7 +297,10 @@ function start(T, OrbitControls) {
     metro: { eye: [148, 34, 86], look: [228, 4, -14], fov: 45 },
     elipse: { eye: [-176, 62, 232], look: [-14, 10, 132], fov: 46 },
     jardin: { eye: [-12, 24, 92], look: [-52, 6, 44], fov: 44 },
-    hipico: { eye: [-636, 62, 232], look: [-422, 14, 114], fov: 46 },
+    hipico: {
+      eye: [-636, 62, 232], look: [-422, 14, 114], fov: 46,
+      portrait: { eye: [-780, 163, 195], look: [-510, 10, 122], fov: 48, minHfov: 29 }
+    },
     militar: { eye: [-185, 62, -135], look: [-15, 14, -308], fov: 46 },
     laguna: { eye: [-226, 26, 134], look: [-142, 5, 48], fov: 46 },
     pueblito: { eye: [24, 30, 212], look: [112, 9, 114], fov: 46 },
@@ -338,11 +341,12 @@ function start(T, OrbitControls) {
   }
 
   function gotoView(key, instant = false) {
-    const p = presets[key];
-    if (!p) return;
+    const preset = presets[key];
+    if (!preset) return;
+    const p = (innerWidth < innerHeight && preset.portrait) || preset;
     state.view = key;
     syncViewMenu();
-    // Keep the rides together in the portrait preset without widening other views.
+    // Preserve the horizontal composition on narrow screens where requested.
     const minHfov = key === 'skyline' ? p.fov : p.minHfov;
     const fov = minHfov
       ? Math.max(p.fov, 360 / PI * Math.atan(Math.tan(minHfov * PI / 360) / camera.aspect))
