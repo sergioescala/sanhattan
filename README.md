@@ -38,6 +38,10 @@ Incluye climas dinámicos, audio procedimental y eventos con relato por fases: *
 
 ![Fantasilandia: nuevo encuadre en pantalla móvil y escritorio](capturas/parque-ohiggins-V-13.2026.12.08.12.01-fantasilandia.webp)
 
+![Cubierta del pabellón del Jardín Chino de día y de noche](capturas/parque-ohiggins-V-15.2026.12.08.13.02-jardin.webp)
+
+- **Parque O'Higgins V-15.2026.12.08.13.02**: el pabellón del **Jardín Chino** deja atrás los techos cónicos planos: dos cubiertas octogonales con aleros curvos, esquinas levantadas y tonos de teja, sin texturas externas. Es una interpretación, no un levantamiento arquitectónico. [Referencia fotográfica: Jorgebarrios](https://commons.wikimedia.org/wiki/File:Jard%C3%ADn_Chino_de_Santiago_-_Parque_O%27Higgins.jpg) · [Abrir Jardín Chino](https://sergioescala.github.io/sanhattan/parque-ohiggins.html?view=jardin&lang=es).
+
 - **Parque O'Higgins V-14.2026.12.08.12.32**: reutiliza la rotación y escala de las 16 cabinas de la rueda de Fantasilandia, y precalcula sus anclajes. Obtiene las mismas posiciones y oscilaciones sin recalcular 16 rotaciones y escalas por fotograma. No cambia la geometría ni el encuadre.
 
 - **Parque O'Higgins V-13.2026.12.08.12.01**: reencuadra **Fantasilandia** para mostrar juntos la rueda, el loop de la montaña rusa y la torre de caída. En vertical protege el ancho de la escena para que la rueda no tape las demás atracciones. Mantiene la órbita y las vistas restantes. [Abrir Fantasilandia](https://sergioescala.github.io/sanhattan/parque-ohiggins.html?view=fantasilandia&lang=es).

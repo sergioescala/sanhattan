@@ -39,7 +39,7 @@ export function buildExtraLandmarks(T, scene, mat, uniforms, helpers) {
 
   const pagodaRed = M('#b8252a', { roughness: 0.52 });
   const pagodaGold = M('#e3b23c', { metalness: 0.45, roughness: 0.35 });
-  const pagodaRoof = M('#2d5a4c', { roughness: 0.58 });
+  const pagodaRoof = M('#35483e', { roughness: 0.72 });
   const pagodaWhite = M('#ece6d9', { roughness: 0.78 });
 
   // 8 vermilion columns (instanced -> 1 draw call)
@@ -53,20 +53,58 @@ export function buildExtraLandmarks(T, scene, mat, uniforms, helpers) {
   const jCoreMat = M('#d9c9b2', { emissive: new C('#ffaa44'), emissiveIntensity: 0.15 });
   mesh(new T.CylinderGeometry(3.4, 3.6, 3.8, 8), jCoreMat, 0, 2.5, 0, 1, 1, 1, jardin, true);
 
-  const roof1 = new T.Mesh(new T.ConeGeometry(8.2, 2.7, 8), pagodaRoof);
-  roof1.position.y = 6.1;
-  roof1.castShadow = true;
-  jardin.add(roof1);
-  const trim1 = new T.Mesh(new T.TorusGeometry(7.6, 0.22, 6, 8), pagodaGold);
-  trim1.rotation.x = PI / 2;
-  trim1.position.y = 4.9;
-  jardin.add(trim1);
+  // Octagonal eaves: the silhouette lifts at the corner of each roof facet.
+  // Vertex tones suggest ceramic tile ribs without extra draw calls or texture assets.
+  const roofMat = M('#3b5148', { roughness: 0.72, vertexColors: true, side: T.DoubleSide });
+  function pavilionRoof(radius, base, rise, curb = false) {
+    const positions = [], colors = [], indices = [], edge = [];
+    const rimSegments = 40;
+    const rings = [0, 0.16, 0.33, 0.55, 0.77, 0.98];
+    for (let ring = 0; ring < rings.length; ring++) {
+      const t = rings[ring];
+      for (let i = 0; i < rimSegments; i++) {
+        const facet = Math.floor(i / 5), u = (i % 5) / 5;
+        const a = TAU * facet / 8, b = TAU * (facet + 1) / 8;
+        const x = mix(Math.cos(a), Math.cos(b), u) * radius * (1 - t);
+        const z = mix(Math.sin(a), Math.sin(b), u) * radius * (1 - t);
+        const lift = 0.62 * Math.pow(Math.abs(2 * u - 1), 2) * (1 - t) ** 6;
+        const y = base + rise * (t ** 1.5) + lift;
+        positions.push(x, y, z);
+        const tint = (i % 5 === 0 ? 0.83 : i % 5 === 2 ? 1.12 : 1.0) * (ring % 2 ? 0.90 : 1.0);
+        colors.push(tint, tint, tint);
+        if (ring === 0 && curb) edge.push(new T.Vector3(x, y - 0.03, z));
+      }
+    }
+    for (let r = 0; r < rings.length - 1; r++) {
+      for (let i = 0; i < rimSegments; i++) {
+        const j = (i + 1) % rimSegments;
+        const a = r * rimSegments + i, b = r * rimSegments + j;
+        const c = a + rimSegments, d = b + rimSegments;
+        indices.push(a, c, b, b, c, d);
+      }
+    }
+    const tip = positions.length / 3;
+    positions.push(0, base + rise, 0);
+    colors.push(0.89, 0.89, 0.89);
+    const inner = (rings.length - 1) * rimSegments;
+    for (let i = 0; i < rimSegments; i++) indices.push(inner + i, tip, inner + (i + 1) % rimSegments);
+    const geo = new T.BufferGeometry();
+    geo.setAttribute('position', new T.Float32BufferAttribute(positions, 3));
+    geo.setAttribute('color', new T.Float32BufferAttribute(colors, 3));
+    geo.setIndex(indices);
+    geo.computeVertexNormals();
+    const roof = new T.Mesh(geo, roofMat);
+    roof.castShadow = true;
+    jardin.add(roof);
+    if (curb) {
+      const trim = new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(edge, true, 'centripetal'), 48, 0.15, 5, true), pagodaGold);
+      jardin.add(trim);
+    }
+  }
 
+  pavilionRoof(8.2, 4.9, 2.6, true);
   mesh(new T.CylinderGeometry(3.2, 3.4, 2.3, 8), pagodaRed, 0, 7.8, 0, 1, 1, 1, jardin, true);
-  const roof2 = new T.Mesh(new T.ConeGeometry(5.6, 2.5, 8), pagodaRoof);
-  roof2.position.y = 10.1;
-  roof2.castShadow = true;
-  jardin.add(roof2);
+  pavilionRoof(5.6, 8.86, 2.6);
   mesh(cylinder, pagodaGold, 0, 12.1, 0, 0.25, 2.0, 0.25, jardin);
   mesh(icoLite, pagodaGold, 0, 13.1, 0, 0.55, 0.55, 0.55, jardin);
 
