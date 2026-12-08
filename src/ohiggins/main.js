@@ -1,6 +1,6 @@
-import { LANDMARK_INFO, MENU_VIEW_KEYS, SCENE_SHORTCUTS, VIEW_I18N, WEATHER_I18N } from './config.js?v=26.1832';
+import { LANDMARK_INFO, MENU_VIEW_KEYS, SCENE_SHORTCUTS, VIEW_I18N, WEATHER_I18N } from './config.js?v=27.1901';
 import { applyTranslations, browserLang, getLang, setLang, t, translations } from './i18n.js?v=12.1111';
-import { buildShareUrl, loadPrefs, parseUrlState, savePrefs } from './state.js?v=26.1832';
+import { buildShareUrl, loadPrefs, parseUrlState, savePrefs } from './state.js?v=27.1901';
 import { createParkAudio } from './audio.js?v=24.1732';
 import { getStoryBeat } from './story.js?v=4.2238';
 import { buildSkyAndTerrain } from './skyAndAndes.js?v=4.2238';
@@ -1100,7 +1100,8 @@ function start(T, OrbitControls) {
   }
 
   function refreshHudRects() {
-    blockedRects = [...document.querySelectorAll('.brand,#settings,.views,#settings[open] > .inner,#landmarkCard:not([hidden])')].map(n => n.getBoundingClientRect());
+    blockedRects = [...document.querySelectorAll('.brand,#settings,.views,#settings[open] > .inner,#landmarkCard:not([hidden])')]
+      .map(n => n.getBoundingClientRect()).filter(r => r.width > 0 && r.height > 0);
     hudDirty = false;
   }
 
@@ -1344,7 +1345,6 @@ function start(T, OrbitControls) {
   });
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
-    if (activeLandmark) { e.preventDefault(); el('landmarkClose').click(); return; }
     for (const m of dockMenus) {
       if (m.open) {
         m.open = false;
@@ -1354,6 +1354,7 @@ function start(T, OrbitControls) {
         return;
       }
     }
+    if (activeLandmark) { e.preventDefault(); el('landmarkClose').click(); return; }
   });
 
   function syncViewMenu() {

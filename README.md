@@ -40,6 +40,10 @@ Incluye climas dinámicos, audio procedimental y eventos con relato por fases: *
 
 ![Metro Parque O’Higgins y su pasarela antes y después del ajuste nocturno](capturas/parque-ohiggins-V-23.2026.12.08.17.01-metro-nocturno.webp)
 
+![Controles en móvil sin quedar debajo de una ficha abierta](capturas/parque-ohiggins-V-27.2026.12.08.19.01-panel-movil.webp)
+
+- **Parque O'Higgins V-27.2026.12.08.19.01**: los menús dejan la ficha en segundo plano para no tapar los controles. Al cerrar el menú reaparece la ficha sin perder el encuadre guardado; **Escape** cierra primero el menú visible.
+
 ![Ficha de Torre Entel con el foco de teclado sobre Acercarme](capturas/parque-ohiggins-V-26.2026.12.08.18.32-ficha-teclado.webp)
 
 - **Parque O'Higgins V-26.2026.12.08.18.32**: las fichas de los hitos anuncian su título y descripción a tecnologías de asistencia. Con teclado, el foco pasa a **Acercarme** al abrir la ficha y vuelve al rótulo al cerrarla con **Escape**. [Probar con Torre Entel](https://sergioescala.github.io/sanhattan/parque-ohiggins.html?view=skyline&lang=es).

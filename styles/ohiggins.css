@@ -36,3 +36,8 @@
     padding-inline: .27rem;
   }
 }
+
+/* A settings or scene menu takes the foreground without discarding the open landmark. */
+.park-page:has(.views > details[open], #exportGear[open]) #landmarkCard {
+  display: none;
+}
