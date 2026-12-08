@@ -98,7 +98,7 @@ export function createParkAudio({
 
     const highway = noiseLayer('lowpass', 180, 0.45, true);
     const breeze = noiseLayer('bandpass', 560, 0.9);
-    const wash = noiseLayer('highpass', 950, 0.45);
+    const wash = noiseLayer('bandpass', 1100, 0.72);
     const railRoll = noiseLayer('bandpass', 290, 1.3, true);
     const coasterAir = noiseLayer('bandpass', 430, 1.1, true);
     const quake = noiseLayer('lowpass', 70, 0.95);
@@ -178,33 +178,40 @@ export function createParkAudio({
     const hush = (1 - 0.35 * (info.blackout || 0)) * (1 - 0.42 * (info.eclipse || 0));
     const close = 1 - sm(15, 290, p.y);
 
+    // Let a nearby train read through the diffuse ambience without changing the event buses.
+    const tr = info.nearestTrain;
+    const trainNear = tr && !state.paused
+      ? 1 - sm(22, 230, Math.hypot(tr.x - p.x, tr.z - p.z, p.y * 0.7))
+      : 0;
+    const trainFocus = trainNear * (tr?.chime > 0.01 ? 1 : clamp((tr?.speed || 0) / 32, 0, 1));
+
     // 1. Autopista Central highway wash (x ≈ 228)
     const hwDx = 228 - p.x;
     const hwDist = Math.abs(hwDx);
     const hwNear = (1 - sm(35, 340, hwDist)) * close;
     panTo(audio.highway, hwDx, 0, now);
-    audio.highway.gain.setTargetAtTime((0.02 + state.density * (0.045 + 0.09 * hwNear)) * (state.paused ? 0.35 : 1) * hush, now, 0.18);
+    audio.highway.gain.setTargetAtTime((0.007 + state.density * (0.017 + 0.09 * hwNear)) * (state.paused ? 0.35 : 1) * hush * (1 - 0.42 * trainFocus), now, 0.18);
     audio.highway.filter.setTargetAtTime(160 + hwNear * 210, now, 0.2);
 
     // 2. Park trees breeze & rain
     const windAmt = state.weather === 'storm' ? 0.55 : state.weather === 'heavy' ? 0.28 : 0.12;
-    audio.breeze.gain.setTargetAtTime(windAmt * 0.055 * (0.65 + 0.35 * Math.sin(sim * 0.43)), now, 0.22);
+    audio.breeze.gain.setTargetAtTime(windAmt * 0.041 * (0.65 + 0.35 * Math.sin(sim * 0.43)), now, 0.22);
     audio.breeze.filter.setTargetAtTime(420 + windAmt * 380 + 70 * Math.sin(sim * 0.85), now, 0.25);
-    audio.wash.gain.setTargetAtTime(rainLevel() * (0.018 + 0.062 * close), now, 0.18);
+    const rain = clamp(rainLevel(), 0, 1);
+    audio.wash.filter.setTargetAtTime(1100 + rain * 850, now, 0.25);
+    audio.wash.gain.setTargetAtTime(rain * (0.012 + 0.050 * close) * (1 - 0.28 * trainFocus), now, 0.18);
 
     // 3. Metro Line 2 traction & rails + arrival chime
-    const tr = info.nearestTrain;
     if (tr && !state.paused) {
       const dx = tr.x - p.x;
       const dz = tr.z - p.z;
-      const d = Math.hypot(dx, dz, p.y * 0.7);
-      const near = 1 - sm(22, 230, d);
+      const near = trainNear;
       const speedNorm = clamp(tr.speed / 32, 0, 1);
       panTo(audio.railRoll, dx, dz, now);
       panTo(audio.metroMotor, dx, dz, now);
-      audio.railRoll.gain.setTargetAtTime(0.16 * near * speedNorm * hush, now, 0.09);
+      audio.railRoll.gain.setTargetAtTime(0.115 * near * speedNorm * hush, now, 0.09);
       audio.railRoll.filter.setTargetAtTime(210 + speedNorm * 280, now, 0.12);
-      audio.metroMotor.gain.setTargetAtTime(0.042 * near * (0.2 + 0.8 * speedNorm) * hush, now, 0.1);
+      audio.metroMotor.gain.setTargetAtTime(0.051 * near * (0.2 + 0.8 * speedNorm) * hush, now, 0.1);
       const pitch = 78 + speedNorm * 145;
       audio.metroMotor.hz.setTargetAtTime(pitch, now, 0.06);
       audio.metroMotor.high.setTargetAtTime(pitch * 1.98, now, 0.06);
@@ -214,7 +221,7 @@ export function createParkAudio({
       const note = tr.chime > 0.5 ? 659.25 : 523.25;
       audio.metroChime.hz.setTargetAtTime(note, now, 0.02);
       audio.metroChime.high.setTargetAtTime(note * 1.25, now, 0.02);
-      audio.metroChime.gain.setTargetAtTime(chimeActive ? 0.032 * near * hush : 0, now, 0.03);
+      audio.metroChime.gain.setTargetAtTime(chimeActive ? 0.043 * near * hush : 0, now, 0.03);
     } else {
       audio.railRoll.gain.setTargetAtTime(0, now, 0.15);
       audio.metroMotor.gain.setTargetAtTime(0, now, 0.15);
