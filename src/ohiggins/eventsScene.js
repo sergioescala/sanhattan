@@ -145,6 +145,53 @@ export function buildEventsScene(T, scene, mat, helpers) {
   if (soldierBody.instanceColor) soldierBody.instanceColor.needsUpdate = true;
   if (soldierHead.instanceColor) soldierHead.instanceColor.needsUpdate = true;
 
+  // Battalion ceremonial standards (flags carried ahead of each unit)
+  const unitStandards = unitSpecs.map(spec => {
+    const fg = new T.Group();
+    box(mat.metal, 0, 2.4, 0, 0.12, 4.8, 0.12, fg);
+    box(M(spec.flag, { roughness: 0.65 }), -0.9, 4.2, 0, 1.8, 1.15, 0.12, fg);
+    paradeGroup.add(fg);
+    return { g: fg, baseX: spec.offset + 3.2, z: 138 };
+  });
+
+  // 4 Armored Leopard Tanks / Blindados rolling behind infantry battalions
+  const paradeTanks = [];
+  const tankMat = M('#4b5642', { roughness: 0.72, metalness: 0.25 });
+  const treadMat = M('#222629', { roughness: 0.9 });
+  for (let i = 0; i < 4; i++) {
+    const tk = new T.Group();
+    box(tankMat, 0, 1.15, 0, 6.2, 1.35, 3.2, tk, true);
+    box(treadMat, 0, 0.55, -1.55, 6.0, 0.9, 0.55, tk);
+    box(treadMat, 0, 0.55, 1.55, 6.0, 0.9, 0.55, tk);
+    box(tankMat, -0.3, 2.05, 0, 3.1, 0.95, 2.3, tk, true); // turret
+    box(tankMat, 2.4, 2.1, 0, 4.2, 0.24, 0.24, tk); // main cannon barrel
+    paradeGroup.add(tk);
+    paradeTanks.push({ g: tk, baseX: -146 - (i % 2) * 14, z: 138 + (i < 2 ? -4.5 : 4.5) });
+  }
+
+  // Spectator crowd filling Tribuna Oficial & north/south edges of the Elipse (1 InstancedMesh!)
+  const specEntries = [];
+  const specCols = ['#f8f9fa', '#e63946', '#1d3557', '#ffb703', '#457b9d', '#2a9d8f', '#d62828'];
+  for (let i = 0; i < 110; i++) {
+    const sx = -36 + (i % 22) * 2.1 + (rand() - 0.5) * 0.4;
+    const row = Math.floor(i / 22);
+    specEntries.push([sx, 2.6 + row * 0.55, 95.5 - row * 1.4, 0.52, 1.35, 0.48, 0, specCols[i % specCols.length]]);
+  }
+  for (let i = 0; i < 90; i++) {
+    const a = mix(0.25, PI - 0.25, i / 89);
+    specEntries.push([-14 + Math.cos(a) * 76, 1.75, 138 + Math.sin(a) * 46, 0.55, 1.55, 0.55, 0, specCols[(i + 3) % specCols.length]]);
+  }
+  const paradeSpecsInst = new T.InstancedMesh(B, M('#ffffff', { roughness: 0.8 }), specEntries.length);
+  specEntries.forEach((k, i) => {
+    tmpD.position.set(k[0], k[1], k[2]);
+    tmpD.scale.set(k[3], k[4], k[5]);
+    tmpD.rotation.set(0, k[6], 0);
+    tmpD.updateMatrix();
+    paradeSpecsInst.setMatrixAt(i, tmpD.matrix);
+    paradeSpecsInst.setColorAt(i, tmpC.set(k[7]));
+  });
+  paradeGroup.add(paradeSpecsInst);
+
   // 1B. Helicopter Formation (6 helicopters in V-formation)
   const paradeHelis = [];
   const heliFormOffsets = [
@@ -348,6 +395,17 @@ export function buildEventsScene(T, scene, mat, helpers) {
     }
     soldierBody.instanceMatrix.needsUpdate = true;
     soldierHead.instanceMatrix.needsUpdate = true;
+
+    for (const st of unitStandards) {
+      const sx = st.baseX + marchShift;
+      st.g.visible = sx > -82 && sx < 58;
+      st.g.position.set(sx, 1.0, st.z);
+    }
+    for (const tk of paradeTanks) {
+      const tx = tk.baseX + marchShift * 1.15;
+      tk.g.visible = tx > -84 && tx < 56;
+      tk.g.position.set(tx, 1.0, tk.z);
+    }
 
     // 2. Helicopters V-formation flyover (q ∈ [0.18, 0.62])
     const heliPhase = clamp((q - 0.18) / 0.44, 0, 1);

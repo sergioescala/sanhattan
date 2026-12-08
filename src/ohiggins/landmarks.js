@@ -20,13 +20,11 @@ export function buildExtraLandmarks(T, scene, mat, uniforms, helpers) {
   jardin.position.set(-52, 0, 44);
   extraRoot.add(jardin);
 
-  // Paved circular garden court & stone border
   const jCourt = new T.Mesh(new T.CylinderGeometry(24, 24.5, 0.16, 32), M('#c9beab', { roughness: 0.86 }));
   jCourt.position.y = 0.06;
   jCourt.receiveShadow = true;
   jardin.add(jCourt);
 
-  // Reflective lotus pond
   const jPond = new T.Mesh(
     new T.CylinderGeometry(16.5, 16.5, 0.14, 32),
     M('#225963', { metalness: 0.35, roughness: 0.18 })
@@ -34,7 +32,6 @@ export function buildExtraLandmarks(T, scene, mat, uniforms, helpers) {
   jPond.position.y = 0.12;
   jardin.add(jPond);
 
-  // Central stone island for the pagoda
   const jIsland = new T.Mesh(new T.CylinderGeometry(7.2, 7.8, 0.65, 16), M('#d4cec2', { roughness: 0.84 }));
   jIsland.position.y = 0.32;
   jIsland.receiveShadow = true;
@@ -42,30 +39,29 @@ export function buildExtraLandmarks(T, scene, mat, uniforms, helpers) {
 
   const pagodaRed = M('#b8252a', { roughness: 0.52 });
   const pagodaGold = M('#e3b23c', { metalness: 0.45, roughness: 0.35 });
-  const pagodaRoof = M('#2d5a4c', { roughness: 0.58 }); // imperial jade-green tiles
+  const pagodaRoof = M('#2d5a4c', { roughness: 0.58 });
   const pagodaWhite = M('#ece6d9', { roughness: 0.78 });
 
-  // 8 vermilion columns around the pavilion
+  // 8 vermilion columns (instanced -> 1 draw call)
+  const jColEntries = [];
   for (let i = 0; i < 8; i++) {
     const a = (i / 8) * TAU;
-    mesh(cylinder, pagodaRed, Math.cos(a) * 5.2, 2.75, Math.sin(a) * 5.2, 0.32, 4.3, 0.32, jardin, true);
+    jColEntries.push([Math.cos(a) * 5.2, 2.75, Math.sin(a) * 5.2, 0.32, 4.3, 0.32, 0]);
   }
-  // Core pavilion walls & warm lantern interior
+  imesh(cylinder, pagodaRed, jColEntries, { shadow: true, parent: jardin });
+
   const jCoreMat = M('#d9c9b2', { emissive: new C('#ffaa44'), emissiveIntensity: 0.15 });
   mesh(new T.CylinderGeometry(3.4, 3.6, 3.8, 8), jCoreMat, 0, 2.5, 0, 1, 1, 1, jardin, true);
 
-  // Lower & upper upturned octagonal Chinese pagoda roofs
   const roof1 = new T.Mesh(new T.ConeGeometry(8.2, 2.7, 8), pagodaRoof);
   roof1.position.y = 6.1;
   roof1.castShadow = true;
   jardin.add(roof1);
-  // Decorative gold eave trim
   const trim1 = new T.Mesh(new T.TorusGeometry(7.6, 0.22, 6, 8), pagodaGold);
   trim1.rotation.x = PI / 2;
   trim1.position.y = 4.9;
   jardin.add(trim1);
 
-  // Second tier & upper roof + golden spire finial
   mesh(new T.CylinderGeometry(3.2, 3.4, 2.3, 8), pagodaRed, 0, 7.8, 0, 1, 1, 1, jardin, true);
   const roof2 = new T.Mesh(new T.ConeGeometry(5.6, 2.5, 8), pagodaRoof);
   roof2.position.y = 10.1;
@@ -74,38 +70,41 @@ export function buildExtraLandmarks(T, scene, mat, uniforms, helpers) {
   mesh(cylinder, pagodaGold, 0, 12.1, 0, 0.25, 2.0, 0.25, jardin);
   mesh(icoLite, pagodaGold, 0, 13.1, 0, 0.55, 0.55, 0.55, jardin);
 
-  // Curved vermilion arched bridge connecting east side to island
+  // Curved vermilion arched bridge + Paifang gate posts (1 InstancedMesh!)
+  const jBridgeEntries = [
+    [21, 3.2, -3.2, 0.55, 6.4, 0.55, 0],
+    [21, 3.2, 3.2, 0.55, 6.4, 0.55, 0]
+  ];
   for (let i = 0; i < 9; i++) {
     const f = i / 8;
     const bx = mix(7.0, 18.2, f);
     const by = 0.35 + Math.sin(f * PI) * 1.9;
-    box(pagodaRed, bx, by, 0, 1.55, 0.28, 3.1, jardin, true);
+    jBridgeEntries.push([bx, by, 0, 1.55, 0.28, 3.1, 0]);
     if (i % 2 === 0) {
-      box(pagodaRed, bx, by + 0.65, -1.4, 0.18, 1.15, 0.18, jardin);
-      box(pagodaRed, bx, by + 0.65, 1.4, 0.18, 1.15, 0.18, jardin);
+      jBridgeEntries.push([bx, by + 0.65, -1.4, 0.18, 1.15, 0.18, 0]);
+      jBridgeEntries.push([bx, by + 0.65, 1.4, 0.18, 1.15, 0.18, 0]);
     }
   }
-  // Red ceremonial Torii/Paifang entry gate at east entrance
-  box(pagodaRed, 21, 3.2, -3.2, 0.55, 6.4, 0.55, jardin, true);
-  box(pagodaRed, 21, 3.2, 3.2, 0.55, 6.4, 0.55, jardin, true);
+  imesh(B, pagodaRed, jBridgeEntries, { shadow: true, parent: jardin });
   box(pagodaRoof, 21, 6.5, 0, 1.6, 0.75, 8.8, jardin, true);
   box(pagodaGold, 21, 5.4, 0, 0.5, 0.7, 6.4, jardin);
 
-  // Floating lotus pads & warm garden lanterns
-  const jardinLanterns = [];
+  // Stone lantern pillars, glowing bulbs & lotus pads (3 InstancedMeshes total)
+  const jPillarEntries = [];
+  const jLanternEntries = [];
+  const jLotusEntries = [];
   for (let i = 0; i < 6; i++) {
     const a = (i / 6) * TAU + 0.4;
     const lx = Math.cos(a) * 19.5;
     const lz = Math.sin(a) * 19.5;
-    box(pagodaWhite, lx, 1.1, lz, 0.5, 2.2, 0.5, jardin);
-    const lMat = new T.MeshBasicMaterial({ color: '#ffbd59' });
-    const lBox = box(lMat, lx, 2.45, lz, 0.65, 0.65, 0.65, jardin);
-    jardinLanterns.push({ mesh: lBox, mat: lMat });
-    // Lotus pad on pond
-    const pad = new T.Mesh(new T.CylinderGeometry(0.95, 0.95, 0.04, 10), M('#4e7d45'));
-    pad.position.set(Math.cos(a + 0.5) * 11.8, 0.21, Math.sin(a + 0.5) * 11.8);
-    jardin.add(pad);
+    jPillarEntries.push([lx, 1.1, lz, 0.5, 2.2, 0.5, 0]);
+    jLanternEntries.push([lx, 2.45, lz, 0.65, 0.65, 0.65, 0]);
+    jLotusEntries.push([Math.cos(a + 0.5) * 11.8, 0.21, Math.sin(a + 0.5) * 11.8, 0.95, 0.04, 0.95, 0]);
   }
+  imesh(B, pagodaWhite, jPillarEntries, { shadow: false, parent: jardin });
+  const jLanternMat = new T.MeshBasicMaterial({ color: '#ffbd59' });
+  const jLanternInst = imesh(B, jLanternMat, jLanternEntries, { shadow: false, receive: false, parent: jardin });
+  imesh(new T.CylinderGeometry(1, 1, 1, 10), M('#4e7d45'), jLotusEntries, { shadow: false, parent: jardin });
 
   // =========================================================================
   // 2. PISCINA MUNICIPAL DEL PARQUE O'HIGGINS (-168, 0, 168)
@@ -114,43 +113,40 @@ export function buildExtraLandmarks(T, scene, mat, uniforms, helpers) {
   piscina.position.set(-168, 0, 168);
   extraRoot.add(piscina);
 
-  // Sun-deck concrete apron & perimeter low wall
   box(M('#d4cfc4', { roughness: 0.82 }), 0, 0.1, 0, 56, 0.2, 72, piscina);
-  // Olympic turquoise pool basin (25m x 50m)
   const poolWater = box(
     M('#1fb8d4', { metalness: 0.25, roughness: 0.16, emissive: new C('#0f6a82'), emissiveIntensity: 0.12 }),
     -3, 0.16, -2, 26, 0.18, 50, piscina
   );
-  // White swimming lane lines
-  const laneMat = M('#f4f7f8', { roughness: 0.5 });
-  for (let i = -2; i <= 2; i++) {
-    box(laneMat, -3 + i * 4.4, 0.26, -2, 0.22, 0.05, 48.5, piscina);
-  }
-  // Diving platform tower on north end
+  const laneEntries = [];
+  for (let i = -2; i <= 2; i++) laneEntries.push([-3 + i * 4.4, 0.26, -2, 0.22, 0.05, 48.5, 0]);
+  imesh(B, M('#f4f7f8', { roughness: 0.5 }), laneEntries, { shadow: false, parent: piscina });
+
   box(M('#e2dfd7'), -3, 2.5, -29.5, 4.5, 5.0, 2.6, piscina, true);
   box(M('#e2dfd7'), -3, 5.1, -27.2, 2.8, 0.35, 4.8, piscina, true);
-  // Changing rooms & lifeguard pavilion on east side
   box(M('#d8d2c7'), 20, 2.3, 0, 11, 4.6, 44, piscina, true);
   box(M('#2d6da3'), 20, 4.8, 0, 12.2, 0.45, 45.5, piscina, true);
-  // Colorful summer parasols along west sun deck
+
   const paraCols = ['#e63946', '#ffb703', '#2a9d8f', '#4cc9f0', '#f77f00'];
+  const paraPoleEntries = [];
+  const paraTopEntries = [];
   for (let i = 0; i < 6; i++) {
     const pz = -22 + i * 8.8;
-    box(mat.metal, -21, 1.4, pz, 0.16, 2.8, 0.16, piscina);
-    mesh(new T.ConeGeometry(2.3, 1.1, 8), M(paraCols[i % paraCols.length]), -21, 3.0, pz, 1, 1, 1, piscina);
+    paraPoleEntries.push([-21, 1.4, pz, 0.16, 2.8, 0.16, 0]);
+    paraTopEntries.push([-21, 3.0, pz, 2.3, 1.1, 2.3, 0, paraCols[i % paraCols.length]]);
   }
+  imesh(B, mat.metal, paraPoleEntries, { shadow: false, parent: piscina });
+  imesh(new T.ConeGeometry(1, 1, 8), M('#ffffff'), paraTopEntries, { shadow: false, parent: piscina });
 
   // =========================================================================
-  // 3. CLUB HÍPICO DE SANTIAGO (-520, 0, 118) · West of Av. Beauchef
+  // 3. CLUB HÍPICO DE SANTIAGO (-520, 0, 118) · Polished Neoclassical Grandstand
   // =========================================================================
   const hipico = new T.Group();
   hipico.position.set(-520, 0, 118);
   extraRoot.add(hipico);
 
-  // Vast manicured emerald racecourse grounds (280m x 360m)
   box(M('#54733c', { roughness: 0.9 }), 0, 0.02, 0, 275, 0.14, 360, hipico);
 
-  // Outer main turf oval racetrack & inner training sand oval
   const outerTurf = new T.Mesh(new T.RingGeometry(0.76, 0.96, 64), M('#456b34', { roughness: 0.88 }));
   outerTurf.rotation.x = -PI / 2;
   outerTurf.scale.set(112, 162, 1);
@@ -164,7 +160,6 @@ export function buildExtraLandmarks(T, scene, mat, uniforms, helpers) {
   innerSand.position.set(-12, 0.11, 0);
   hipico.add(innerSand);
 
-  // Crisp white racetrack rails
   const whiteRail = M('#f4f2eb', { roughness: 0.6 });
   for (const rScale of [0.965, 0.755]) {
     const rail = new T.Mesh(new T.RingGeometry(rScale - 0.008, rScale + 0.008, 64), whiteRail);
@@ -174,30 +169,58 @@ export function buildExtraLandmarks(T, scene, mat, uniforms, helpers) {
     hipico.add(rail);
   }
 
-  // Iconic French Neoclassical Grandstand (Edificio Club Hípico, east straightaway facing track)
+  // Infield Electronic Tote / Scoreboard (Marcador) & ornamental lagoon pond
+  const infieldPond = new T.Mesh(new T.CylinderGeometry(18, 18, 0.12, 24), M('#2a6875', { metalness: 0.3, roughness: 0.2 }));
+  infieldPond.scale.set(1.2, 1, 1.9);
+  infieldPond.position.set(-18, 0.12, -26);
+  hipico.add(infieldPond);
+  box(mat.struct, -18, 4.5, 42, 1.2, 9.0, 1.2, hipico);
+  box(mat.struct, -18, 4.5, 58, 1.2, 9.0, 1.2, hipico);
+  const toteMat = new T.MeshStandardMaterial({ color: '#17232c', emissive: new C('#ffca57'), emissiveIntensity: 0.35 });
+  box(toteMat, -18, 8.2, 50, 1.8, 6.2, 19, hipico, true);
+
+  // Perimeter ornamental trees around Club Hípico
+  const hTreeTrunks = [];
+  const hTreeCrowns = [];
+  for (let i = 0; i < 24; i++) {
+    const a = (i / 24) * TAU;
+    if (Math.cos(a) > 0.45) continue; // keep grandstand straightaway open
+    const tx = -12 + Math.cos(a) * 124;
+    const tz = Math.sin(a) * 172;
+    hTreeTrunks.push([tx, 2.8, tz, 0.42, 5.6, 0.42, 0]);
+    hTreeCrowns.push([tx, 7.0, tz, 3.2, 3.6, 3.2, 0, i % 2 ? '#4c6939' : '#5e7a43']);
+  }
+  imesh(cylinder, mat.trunk, hTreeTrunks, { shadow: false, parent: hipico });
+  imesh(ico, M('#ffffff', { roughness: 0.92 }), hTreeCrowns, { shadow: false, parent: hipico });
+
+  // French Neoclassical Grandstand (east straightaway facing track)
   const stand = new T.Group();
   stand.position.set(106, 0, 0);
   hipico.add(stand);
 
   const neoStone = M('#e6dfd0', { roughness: 0.72 });
-  const mansardCopper = M('#4f7b72', { metalness: 0.35, roughness: 0.48 }); // classic oxidized copper-green domes!
+  const mansardCopper = M('#4f7b72', { metalness: 0.35, roughness: 0.48 });
   const neoTrim = M('#cfc4b0', { roughness: 0.78 });
   const standWinMat = M('#2d4354', { emissive: new C('#ffd58c'), emissiveIntensity: 0.18, roughness: 0.3 });
 
-  // Main long palace body (142m long)
   box(neoStone, 0, 8.5, 0, 24, 17, 142, stand, true);
-  // Warm arched window bands along facade
-  box(standWinMat, -12.1, 9.2, 0, 0.4, 6.2, 132, stand);
-  // Stepped spectator terrace overlooking the finish line
+  // Lower & upper classical glazed gallery bands
+  box(standWinMat, -12.1, 8.4, 0, 0.4, 4.8, 132, stand);
+  box(standWinMat, -12.1, 14.2, 0, 0.4, 2.8, 128, stand);
+  // Roofline classical cornice & balustrade
+  box(neoTrim, 0, 17.4, 0, 25.4, 1.0, 144, stand);
   box(neoTrim, -16, 2.2, 0, 10, 4.4, 134, stand, true);
   box(neoStone, -21, 1.1, 0, 5.5, 2.2, 130, stand, true);
-  // Grand cantilevered grandstand awning
   box(M('#d7d2c6'), -18, 12.2, 0, 14, 0.65, 136, stand, true);
-  // Classical white colonnade pillars
+
+  // Classical white colonnade pillars (instanced -> 1 draw call!)
+  const standColEntries = [];
   for (let z = -62; z <= 62; z += 12.4) {
-    mesh(cylinder, neoStone, -12.8, 8.5, z, 0.62, 16.5, 0.62, stand);
+    standColEntries.push([-12.8, 8.5, z, 0.62, 16.5, 0.62, 0]);
   }
-  // 3 signature French mansard copper domes (center grand dome + 2 flanking pavilions)
+  imesh(cylinder, neoStone, standColEntries, { shadow: false, parent: stand });
+
+  // 3 signature French mansard copper domes with upper gallery windows
   const domeSpecs = [
     [0, 17, 0, 27, 9.5, 32, 11.5],
     [0, 17, -56, 25, 7.5, 22, 8.0],
@@ -205,30 +228,30 @@ export function buildExtraLandmarks(T, scene, mat, uniforms, helpers) {
   ];
   for (const [dx, dy, dz, dw, dh, dd, domeR] of domeSpecs) {
     box(neoStone, dx, dy + dh * 0.45, dz, dw, dh * 0.9, dd, stand, true);
+    box(standWinMat, dx - dw * 0.5 - 0.15, dy + dh * 0.48, dz, 0.35, dh * 0.42, dd * 0.66, stand);
     const dome = new T.Mesh(new T.SphereGeometry(domeR, 18, 12, 0, TAU, 0, PI * 0.5), mansardCopper);
     dome.scale.set(0.85, 1.05, 1.0);
     dome.position.set(dx, dy + dh * 0.85, dz);
     dome.castShadow = true;
     stand.add(dome);
-    // Golden cupola finial
     mesh(cylinder, pagodaGold, dx, dy + dh * 0.85 + domeR * 1.12, dz, 0.35, 3.2, 0.35, stand);
   }
   swayGroups.push({ g: stand, height: 34, id: 6, kind: 'hipico' });
 
-  // Animated galloping racehorses on the turf oval!
+  // Animated galloping racehorses on the turf oval
   const raceHorses = [];
   const horseCols = ['#6b4226', '#3d2817', '#8c5a32', '#26211e', '#a6764c'];
   const silkCols = ['#e63946', '#1d3557', '#ffb703', '#2a9d8f', '#9b5de5'];
   for (let i = 0; i < 5; i++) {
     const h = new T.Group();
     box(M(horseCols[i]), 0, 1.35, 0, 0.8, 1.15, 2.4, h);
-    box(M(silkCols[i]), 0, 2.25, 0.1, 0.55, 0.8, 0.65, h); // jockey silk
+    box(M(silkCols[i]), 0, 2.25, 0.1, 0.55, 0.8, 0.65, h);
     hipico.add(h);
     raceHorses.push({ g: h, angle: i * 0.045, laneOffset: (i - 2) * 2.2, speed: 0.145 + (i % 2) * 0.004 });
   }
 
   // =========================================================================
-  // 4. EDIFICIO EJÉRCITO BICENTENARIO (-110, 0, -308) · North of Av. Tupper
+  // 4. EDIFICIO EJÉRCITO BICENTENARIO (-110, 0, -308) · Glazed Lobby & Instanced Fins
   // =========================================================================
   const ejercito = new T.Group();
   ejercito.position.set(-110, 0, -308);
@@ -236,26 +259,47 @@ export function buildExtraLandmarks(T, scene, mat, uniforms, helpers) {
 
   const ejGlass = makeGlassFacade('#496b82', 41.2, 9, 26);
   const ejStone = M('#cbc3b4', { roughness: 0.72 });
-  const ejDark = M('#2c3a44', { metalness: 0.5, roughness: 0.38 });
+  const ejLobbyGlass = M('#4c7b96', {
+    metalness: 0.45,
+    roughness: 0.22,
+    emissive: new C('#ffd496'),
+    emissiveIntensity: 0.28
+  });
 
-  // Ceremonial granite forecourt plaza
   box(M('#b8b3a8'), 0, 0.1, 24, 156, 0.2, 34, ejercito);
-  // Monumental long-span horizontal headquarters volume (144m x 29m x 36m)
+  // Stepped ceremonial granite stairs leading to the lobby
+  box(M('#c8c2b6'), 0, 0.45, 23.5, 34, 0.9, 6.5, ejercito);
+  box(M('#d4cfc3'), 0, 0.95, 21.8, 30, 0.9, 4.2, ejercito);
+
   box(ejGlass, 0, 14.5, 0, 144, 29, 34, ejercito, true);
-  // Heavy architectural cornice & plinth
   box(ejStone, 0, 29.6, 0, 147, 1.8, 36.5, ejercito, true);
   box(ejStone, 0, 2.2, 0, 146, 4.4, 36, ejercito, true);
-  // Rhythmic vertical travertine brise-soleil fins across the south facade
+
+  // Rhythmic vertical travertine brise-soleil fins (1 InstancedMesh -> saves 20 draw calls!)
+  const ejFinEntries = [];
   for (let fx = -68; fx <= 68; fx += 6.8) {
-    box(ejStone, fx, 16.5, 17.6, 1.15, 25.5, 1.8, ejercito, true);
+    ejFinEntries.push([fx, 16.5, 17.6, 1.15, 25.5, 1.8, 0]);
   }
-  // Recessed ceremonial central entrance portico
-  box(ejDark, 0, 6.2, 19.5, 28, 12.4, 5.2, ejercito, true);
-  box(ejStone, 0, 12.8, 21.5, 32, 1.2, 7.5, ejercito, true);
-  // 3 institutional flagpoles in front
-  for (const px of [-14, 0, 14]) {
-    box(mat.metal, px, 7.5, 29, 0.22, 15, 0.22, ejercito);
-  }
+  imesh(B, ejStone, ejFinEntries, { shadow: true, parent: ejercito });
+
+  // Illuminated glazed ceremonial entrance lobby + architectural canopy + mullions
+  box(ejLobbyGlass, 0, 6.4, 19.2, 27, 11.4, 4.6, ejercito, true);
+  box(ejStone, 0, 12.6, 21.2, 32, 1.15, 7.6, ejercito, true);
+  imesh(B, mat.struct, [
+    [-12.5, 6.4, 21.6, 0.55, 11.4, 0.55, 0],
+    [-4.2, 6.4, 21.6, 0.42, 11.4, 0.42, 0],
+    [4.2, 6.4, 21.6, 0.42, 11.4, 0.42, 0],
+    [12.5, 6.4, 21.6, 0.55, 11.4, 0.55, 0]
+  ], { shadow: false, parent: ejercito });
+
+  // 3 institutional flagpoles with flags
+  imesh(B, mat.metal, [
+    [-14, 7.5, 29, 0.22, 15, 0.22, 0],
+    [0, 8.2, 29, 0.24, 16.4, 0.24, 0],
+    [14, 7.5, 29, 0.22, 15, 0.22, 0]
+  ], { shadow: false, parent: ejercito });
+  box(M('#0039a6'), 1.8, 15.2, 29, 3.4, 2.0, 0.14, ejercito);
+  box(M('#d52b1e'), 1.8, 14.5, 29, 3.4, 0.85, 0.16, ejercito);
   swayGroups.push({ g: ejercito, height: 30, id: 7, kind: 'ejercito' });
 
   // =========================================================================
@@ -270,24 +314,18 @@ export function buildExtraLandmarks(T, scene, mat, uniforms, helpers) {
   const slateRoof = M('#455059', { roughness: 0.62 });
   const museWin = M('#293c4a', { emissive: new C('#ffcf84'), emissiveIntensity: 0.16, roughness: 0.3 });
 
-  // Forecourt esplanade
   box(M('#c4baaa'), 0, 0.1, 22, 118, 0.2, 32, museo);
-  // Heritage neoclassical U-shaped palace
   box(brickOchre, 0, 7.2, -4, 96, 14.4, 24, museo, true);
-  // Flanking projecting wings
   box(brickOchre, -44, 7.8, 7, 18, 15.6, 26, museo, true);
   box(brickOchre, 44, 7.8, 7, 18, 15.6, 26, museo, true);
-  // White stone cornices & base plinths
   box(creamStone, 0, 14.7, -4, 98, 1.1, 25.5, museo);
   box(creamStone, 0, 1.6, -4, 97, 3.2, 25, museo);
-  // Pitched slate-gray mansard roofs (cleanly aligned with the U-shaped palace)
   box(slateRoof, 0, 16.4, -4, 94, 2.4, 22, museo, true);
   box(slateRoof, 0, 18.2, -4, 86, 1.4, 14, museo);
   for (const wx of [-44, 44]) {
     box(slateRoof, wx, 16.9, 7, 17, 2.4, 24, museo, true);
     box(slateRoof, wx, 18.6, 7, 12, 1.4, 18, museo);
   }
-  // Central classical entrance portico with triangular pediment
   box(creamStone, 0, 8.2, 9.5, 22, 16.4, 5.5, museo, true);
   box(creamStone, 0, 17.6, 9.5, 16, 2.4, 5.2, museo);
   box(creamStone, 0, 19.4, 9.5, 9, 1.6, 5.0, museo);
@@ -301,14 +339,12 @@ export function buildExtraLandmarks(T, scene, mat, uniforms, helpers) {
   beauchef.position.set(-306, 0, -148);
   extraRoot.add(beauchef);
 
-  // Beauchef 850 (Historic neoclassical building facing Av. Beauchef)
   box(creamStone, 24, 8.5, 26, 26, 17, 68, beauchef, true);
   box(museWin, 37.2, 8.8, 26, 0.4, 6.0, 56, beauchef);
-  // Classical columns along Av. Beauchef front
-  for (let bz = -2; bz <= 54; bz += 8) {
-    mesh(cylinder, creamStone, 38.2, 8.2, bz, 0.52, 16, 0.52, beauchef);
-  }
-  // Beauchef 851 (Modern architectural glass complex with terraced courtyard)
+  const bColEntries = [];
+  for (let bz = -2; bz <= 54; bz += 8) bColEntries.push([38.2, 8.2, bz, 0.52, 16, 0.52, 0]);
+  imesh(cylinder, creamStone, bColEntries, { shadow: false, parent: beauchef });
+
   const b851Glass = makeGlassFacade('#587d96', 85.1, 10, 18);
   box(b851Glass, -14, 15, -18, 36, 30, 58, beauchef, true);
   box(b851Glass, 22, 12, -32, 32, 24, 34, beauchef, true);
@@ -317,7 +353,7 @@ export function buildExtraLandmarks(T, scene, mat, uniforms, helpers) {
   swayGroups.push({ g: beauchef, height: 30, id: 9, kind: 'beauchef' });
 
   // =========================================================================
-  // 7. HORIZONTE NORTE / NORORIENTE: TORRE ENTEL DETALLADA + GRAN TORRE LEJANA
+  // 7. HORIZONTE NORTE / NORORIENTE: TORRE ENTEL + GRAN TORRE SANTIAGO
   // =========================================================================
   const entel = new T.Group();
   entel.position.set(245, 0, -860);
@@ -332,7 +368,6 @@ export function buildExtraLandmarks(T, scene, mat, uniforms, helpers) {
   entelBeacon.position.set(0, 144, 0);
   entel.add(entelBeacon);
 
-  // Distant Gran Torre Santiago silhouette far to the northeast (linking to Sanhattan!)
   const costaneraFar = new T.Group();
   costaneraFar.position.set(1480, 0, -1950);
   extraRoot.add(costaneraFar);
@@ -343,26 +378,20 @@ export function buildExtraLandmarks(T, scene, mat, uniforms, helpers) {
   costaBeacon.position.set(0, 288, 0);
   costaneraFar.add(costaBeacon);
 
-  // =========================================================================
-  // ANIMATION UPDATER
-  // =========================================================================
   function updateExtraLandmarks(t, simDt, stateInfo) {
-    const { nightVal, lightClock, powerLevel, reducedMotion } = stateInfo;
-    const eve = sm(17.8, 19.0, lightClock) * powerLevel;
+    const { nightVal, lightClock, powerLevel, eclipseAmt = 0, reducedMotion } = stateInfo;
+    const eve = Math.max(sm(17.8, 19.0, lightClock), eclipseAmt * 0.85) * powerLevel;
 
-    // Jardín Chino evening lanterns & warm core
     jCoreMat.emissiveIntensity = (0.06 + eve * 0.95) * powerLevel;
-    for (const l of jardinLanterns) {
-      l.mesh.visible = eve > 0.05;
-      l.mat.color.set('#ffbd59').multiplyScalar(0.5 + 0.5 * eve);
-    }
+    jLanternInst.visible = eve > 0.05;
+    jLanternMat.color.set('#ffbd59').multiplyScalar(0.5 + 0.5 * eve);
 
-    // Club Hípico grandstand & Museo warm interior lights
     standWinMat.emissiveIntensity = (0.08 + eve * 0.85) * powerLevel;
     museWin.emissiveIntensity = (0.06 + eve * 0.72) * powerLevel;
+    ejLobbyGlass.emissiveIntensity = (0.14 + eve * 0.92) * powerLevel;
+    toteMat.emissiveIntensity = (0.22 + eve * 0.75) * powerLevel;
     poolWater.material.emissiveIntensity = (0.08 + eve * 0.42) * powerLevel;
 
-    // Galloping racehorses on Club Hípico turf oval
     if (!reducedMotion) {
       for (const h of raceHorses) {
         h.angle += h.speed * simDt;
@@ -377,10 +406,9 @@ export function buildExtraLandmarks(T, scene, mat, uniforms, helpers) {
       }
     }
 
-    // Distant aviation beacons (Torre Entel & Gran Torre Santiago)
     const blink = 0.25 + 0.75 * Math.pow(0.5 + 0.5 * Math.sin(t * 2.7), 4);
-    entelBeaconMat.color.set('#ff3b30').multiplyScalar(nightVal > 0.08 ? blink : 0.35);
-    costaBeaconMat.color.set('#ff3b30').multiplyScalar(nightVal > 0.08 ? blink : 0.35);
+    entelBeaconMat.color.set('#ff3b30').multiplyScalar(nightVal > 0.08 || eclipseAmt > 0.3 ? blink : 0.35);
+    costaBeaconMat.color.set('#ff3b30').multiplyScalar(nightVal > 0.08 || eclipseAmt > 0.3 ? blink : 0.35);
   }
 
   return { jardin, piscina, hipico, ejercito, museo, beauchef, updateExtraLandmarks };

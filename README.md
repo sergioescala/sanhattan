@@ -18,6 +18,18 @@ Las ondas y la espuma del Mapocho se desplazan de oriente a poniente según el [
 
 ![Respuesta simulada al sismo al pie del Costanera Center](capturas/V-34.2026.12.07.08.05-sismo.webp)
 
+## Parque O'Higgins 3D
+
+**[Abrir Parque O'Higgins 3D en GitHub Pages](https://sergioescala.github.io/sanhattan/parque-ohiggins.html)**
+
+Maqueta interactiva hermana del principal pulmón verde del centro-sur de Santiago, con **Movistar Arena** (explanada terracota y show de luces), **Fantasilandia** (montaña rusa con loop, Rueda de la Fortuna, Evolution, Barco Pirata, Castillo Encantado y Xtreme Fall), **Elipse del Parque**, **Laguna** con islote y botes a pedal, **Jardín Chino**, **Piscina Municipal**, **Teatro La Cúpula**, **Pueblito**, **Metro Parque O'Higgins · Línea 2** con trenes en superficie sobre **Autopista Central**, **Club Hípico de Santiago**, **Museo Histórico Militar**, **Edificio Ejército Bicentenario** y **Campus Beauchef**.
+
+Incluye climas dinámicos, audio procedimental y eventos con relato por fases: **Parada Militar** (formaciones de infantería, columna de tanques Leopard, estandartes, público en la Tribuna Oficial, aviones F-16/Halcones con estelas tricolores y helicópteros), **Noche de Concierto** en el Arena, **Fondas Dieciocheras**, **Festival / Lollapalooza**, **Sismo fuerte · 27F**, **Eclipse solar** (con encuadre interactivo al Sol), **Apagón** y **Ráfaga**.
+
+![Parque O'Higgins 3D al atardecer (V-3)](capturas/parque-ohiggins-V-3.2026.12.07.22.26.webp)
+
+- **Parque O'Higgins V-3.2026.12.07.22.26**: consolidación masiva con `InstancedMesh` (de 756 a 335 draw calls, verificado en CI con `drawCalls <= 350`), corrección definitiva del parpadeo en la Laguna (borde extruido + `polygonOffset`), lobby vidriado iluminado en Ejército Bicentenario, galería superior y marcador central en Club Hípico, remates de azoteas urbanas, tanques Leopard y público en Parada Militar, público en explanada para Noche de Concierto y botón *Ver el Sol* en Eclipse solar.
+
 ## Versiones
 
 Formato: `V-N.AAAA.MM.DD.HH.mm`, en hora local de Santiago (24 h). El botón **Controles** está en la barra inferior, al lado del botón de recorrido **▶/Ⅱ**. El panel abre hacia arriba; la calidad, la versión y Más opciones están dentro de la tuerca **Exportar**.

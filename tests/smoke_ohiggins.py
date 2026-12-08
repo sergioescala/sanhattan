@@ -78,7 +78,7 @@ def run_smoke(capture_dir=None):
 
             assert metrics["fallbackHidden"], "Fallback overlay remained visible"
             assert metrics["view"] == "park", f"Expected view 'park', got {metrics['view']}"
-            assert metrics["drawCalls"] <= 850, f"drawCalls budget exceeded: {metrics['drawCalls']}"
+            assert metrics["drawCalls"] <= 350, f"drawCalls budget exceeded: {metrics['drawCalls']}"
             assert metrics["triangles"] <= 480000, f"triangles budget exceeded: {metrics['triangles']}"
             assert len(metrics["metroTrains"]) == 4, "Expected 4 Metro L2 trains"
             assert metrics["labels"] >= 14, f"Expected >= 14 labels, got {metrics['labels']}"

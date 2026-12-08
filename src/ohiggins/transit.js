@@ -202,27 +202,30 @@ export function buildTransitAndLife(T, scene, mat, uniforms, helpers) {
   const yellowTactile = M('#ebb424', { roughness: 0.75 });
   const metroRed = M('#d62828', { roughness: 0.45 });
 
+  const stPostEntries = [];
+  const stBeamEntries = [];
   for (const side of [-1, 1]) {
     const px = side * 7.5;
     box(platformMat, px, trenchY + 0.95, 0, 4.1, 1.9, 98, stationGroup, true);
     box(yellowTactile, px - side * 1.75, trenchY + 1.92, 0, 0.42, 0.04, 96, stationGroup);
     box(canopyGlass, px + side * 1.85, trenchY + 3.4, 0, 0.18, 2.8, 92, stationGroup);
     for (let rz = -45; rz <= 45; rz += 9) {
-      box(mat.struct, px + side * 1.6, trenchY + 4.4, rz, 0.38, 5.2, 0.38, stationGroup);
-      const beam = box(canopyMetal, px * 0.52, trenchY + 6.95, rz, 8.2, 0.32, 0.38, stationGroup);
-      beam.rotation.z = side * 0.08;
+      stPostEntries.push([px + side * 1.6, trenchY + 4.4, rz, 0.38, 5.2, 0.38, 0]);
+      stBeamEntries.push([px * 0.52, trenchY + 6.95, rz, 8.2, 0.32, 0.38, 0]);
     }
     const roof = box(canopyMetal, px * 0.62, trenchY + 7.15, 0, 7.6, 0.22, 98, stationGroup, true);
     roof.rotation.z = side * 0.08;
     box(canopyGlass, side * 1.8, trenchY + 7.42, 0, 3.6, 0.12, 96, stationGroup);
   }
+  imesh(B, mat.struct, stPostEntries, { shadow: false, parent: stationGroup });
+  imesh(B, canopyMetal, stBeamEntries, { shadow: false, parent: stationGroup });
 
   const stationLightMat = new T.MeshBasicMaterial({ color: '#fff2d2' });
+  const stLightEntries = [];
   for (const side of [-1, 1]) {
-    for (let rz = -40; rz <= 40; rz += 16) {
-      box(stationLightMat, side * 6.8, trenchY + 6.72, rz, 0.7, 0.12, 8.5, stationGroup);
-    }
+    for (let rz = -40; rz <= 40; rz += 16) stLightEntries.push([side * 6.8, trenchY + 6.72, rz, 0.7, 0.12, 8.5, 0]);
   }
+  imesh(B, stationLightMat, stLightEntries, { shadow: false, receive: false, parent: stationGroup });
 
   const metroSignTex = makeMetroSignTex("PARQUE O'HIGGINS", 'L2');
   const metroSignMat = new T.MeshStandardMaterial({
@@ -266,10 +269,11 @@ export function buildTransitAndLife(T, scene, mat, uniforms, helpers) {
   totemSignBack.rotation.y = PI;
   stationGroup.add(totemSignBack);
 
+  const pierEntries = [];
   for (const px of [-31, -10.5, 10.5, 31]) {
-    box(mat.concrete, px, 1.5, -3.1, 1.1, 7.6, 1.1, stationGroup);
-    box(mat.concrete, px, 1.5, 3.1, 1.1, 7.6, 1.1, stationGroup);
+    pierEntries.push([px, 1.5, -3.1, 1.1, 7.6, 1.1, 0], [px, 1.5, 3.1, 1.1, 7.6, 1.1, 0]);
   }
+  imesh(B, mat.concrete, pierEntries, { shadow: false, parent: stationGroup });
   swayGroups.push({ g: stationGroup, height: 12, id: 5, kind: 'station' });
 
   // Estación Rondizzoni (South, z = +340) & Estación Toesca tunnel portal (North, z = -385)
@@ -292,7 +296,7 @@ export function buildTransitAndLife(T, scene, mat, uniforms, helpers) {
   box(M('#14181c'), 228, -0.4, -385.8, 15.5, 4.4, 0.6, transitRoot);
 
   // =========================================================================
-  // 3. DETAILED METRO LÍNEA 2 TRAINS (Articulated bellows, LED & sliding doors)
+  // 3. DETAILED METRO LÍNEA 2 TRAINS (Instanced 6-car trains -> 10 draw calls each!)
   // =========================================================================
   const trainBodyMat = M('#9fd2ee', { metalness: 0.42, roughness: 0.34 });
   const trainRoofMat = M('#d4dce2', { metalness: 0.35, roughness: 0.45 });
@@ -316,45 +320,38 @@ export function buildTransitAndLife(T, scene, mat, uniforms, helpers) {
     const carLen = 13.4;
     const gap = 0.68;
     const totalLen = cars * carLen + (cars - 1) * gap;
+    const bodyE = [], stripeE = [], roofE = [], winE = [], bogieE = [], bellowsE = [];
     const doorStrips = [];
 
     for (let i = 0; i < cars; i++) {
       const cz = -totalLen * 0.5 + carLen * 0.5 + i * (carLen + gap);
-      const car = new T.Group();
-      car.position.z = cz;
-      box(trainBodyMat, 0, 1.85, 0, 2.75, 2.95, carLen, car, true);
-      box(metroRed, 0, 1.25, 0, 2.81, 0.38, carLen + 0.04, car);
-      box(trainRoofMat, 0, 3.42, 0, 2.35, 0.26, carLen - 0.5, car);
-      box(trainWinMat, 0, 2.28, 0, 2.80, 1.05, carLen - 1.1, car);
-      box(mat.black, 0, 0.38, -4.1, 2.3, 0.62, 2.2, car);
-      box(mat.black, 0, 0.38, 4.1, 2.3, 0.62, 2.2, car);
-
-      // Articulated bellows connector between adjacent cars
-      if (i < cars - 1) {
-        box(bellowsMat, 0, 1.85, carLen * 0.5 + gap * 0.5, 2.25, 2.45, gap + 0.14, car);
-      }
-
-      // Smoothly opening door bay indicator on platform side
-      const door = box(doorGlowMat, dir > 0 ? -1.42 : 1.42, 1.9, 0, 0.08, 1.85, 4.4, car);
-      door.scale.z = 0.01;
-      door.visible = false;
-      doorStrips.push(door);
-
-      if (i === (dir > 0 ? cars - 1 : 0)) {
-        const frontZ = dir > 0 ? carLen * 0.5 : -carLen * 0.5;
-        box(trainCabMat, 0, 2.1, frontZ + dir * 0.04, 2.55, 1.5, 0.2, car);
-        box(ledDestMat, 0, 2.96, frontZ + dir * 0.09, 1.65, 0.24, 0.12, car);
-        box(trainHeadMat, -0.82, 1.05, frontZ + dir * 0.08, 0.48, 0.32, 0.14, car);
-        box(trainHeadMat, 0.82, 1.05, frontZ + dir * 0.08, 0.48, 0.32, 0.14, car);
-      }
-      if (i === (dir > 0 ? 0 : cars - 1)) {
-        const backZ = dir > 0 ? -carLen * 0.5 : carLen * 0.5;
-        box(trainCabMat, 0, 2.1, backZ - dir * 0.04, 2.55, 1.5, 0.2, car);
-        box(trainTailMat, -0.82, 1.05, backZ - dir * 0.08, 0.48, 0.28, 0.14, car);
-        box(trainTailMat, 0.82, 1.05, backZ - dir * 0.08, 0.48, 0.28, 0.14, car);
-      }
-      train.add(car);
+      bodyE.push([0, 1.85, cz, 2.75, 2.95, carLen, 0]);
+      stripeE.push([0, 1.25, cz, 2.81, 0.38, carLen + 0.04, 0]);
+      roofE.push([0, 3.42, cz, 2.35, 0.26, carLen - 0.5, 0]);
+      winE.push([0, 2.28, cz, 2.80, 1.05, carLen - 1.1, 0]);
+      bogieE.push([0, 0.38, cz - 4.1, 2.3, 0.62, 2.2, 0], [0, 0.38, cz + 4.1, 2.3, 0.62, 2.2, 0]);
+      if (i < cars - 1) bellowsE.push([0, 1.85, cz + carLen * 0.5 + gap * 0.5, 2.25, 2.45, gap + 0.14, 0]);
     }
+    imesh(B, trainBodyMat, bodyE, { shadow: true, parent: train });
+    imesh(B, metroRed, stripeE, { shadow: false, parent: train });
+    imesh(B, trainRoofMat, roofE, { shadow: false, parent: train });
+    imesh(B, trainWinMat, winE, { shadow: false, parent: train });
+    imesh(B, mat.black, bogieE, { shadow: false, parent: train });
+    imesh(B, bellowsMat, bellowsE, { shadow: false, parent: train });
+
+    // Single animated sliding-door strip per train on platform side
+    const door = box(doorGlowMat, dir > 0 ? -1.43 : 1.43, 1.9, 0, 0.08, 1.75, totalLen * 0.78, train);
+    door.visible = false;
+    doorStrips.push(door);
+
+    // Lead & tail cabs
+    const frontZ = dir > 0 ? totalLen * 0.5 : -totalLen * 0.5;
+    const backZ = -frontZ;
+    box(trainCabMat, 0, 2.1, frontZ + dir * 0.04, 2.55, 1.5, 0.2, train);
+    box(ledDestMat, 0, 2.96, frontZ + dir * 0.09, 1.65, 0.24, 0.12, train);
+    box(trainHeadMat, 0, 1.05, frontZ + dir * 0.08, 2.1, 0.30, 0.14, train);
+    box(trainCabMat, 0, 2.1, backZ - dir * 0.04, 2.55, 1.5, 0.2, train);
+    box(trainTailMat, 0, 1.05, backZ - dir * 0.08, 2.1, 0.28, 0.14, train);
 
     transitRoot.add(train);
     return {

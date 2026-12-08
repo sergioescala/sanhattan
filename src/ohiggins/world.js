@@ -86,10 +86,24 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
   arenaPlaza.receiveShadow = true;
   arenaGroup.add(arenaPlaza);
 
-  const arenaRingPave = new T.Mesh(new T.RingGeometry(49.5, 53.5, 40), M('#6c757d', { roughness: 0.88 }));
+  const arenaRingPave = new T.Mesh(
+    new T.RingGeometry(49.5, 62.5, 44),
+    M('#9c634c', { roughness: 0.86, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 })
+  );
   arenaRingPave.rotation.x = -PI / 2;
-  arenaRingPave.position.y = 0.21;
+  arenaRingPave.position.y = 0.22;
   arenaGroup.add(arenaRingPave);
+
+  // Concert crowd gathering on the Movistar Arena plaza (1 InstancedMesh, visible during 'concert')
+  const concertCrowdEntries = [];
+  const concertCols = ['#f8f9fa', '#ff6b6b', '#4cc9f0', '#ffd166', '#c77dff', '#80ed99'];
+  for (let i = 0; i < 160; i++) {
+    const a = rand() * TAU;
+    const r = 51.5 + rand() * 11.5;
+    concertCrowdEntries.push([Math.cos(a) * r, 1.02, Math.sin(a) * r, 0.58, 1.65, 0.58, rand() * TAU, concertCols[i % concertCols.length]]);
+  }
+  const concertCrowd = imesh(B, M('#ffffff', { roughness: 0.8 }), concertCrowdEntries, { shadow: false, parent: arenaGroup });
+  concertCrowd.visible = false;
 
   // Stepped concrete drum base & illuminated glass concourse
   const arenaConcrete = M('#b2afa6', { roughness: 0.78 });
@@ -113,16 +127,13 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
   concourseGlass.castShadow = true;
   arenaGroup.add(concourseGlass);
 
-  // Perimeter structural buttress fins around concourse (24 fins)
+  // Perimeter structural buttress fins around concourse (24 fins -> 1 InstancedMesh!)
+  const finEntries = [];
   for (let i = 0; i < 24; i++) {
     const a = (i / 24) * TAU;
-    const fin = new T.Mesh(B, arenaConcrete);
-    fin.scale.set(1.4, 10.6, 4.2);
-    fin.position.set(Math.cos(a) * 48.2, 5.3, Math.sin(a) * 48.2);
-    fin.rotation.y = -a + PI / 2;
-    fin.castShadow = true;
-    arenaGroup.add(fin);
+    finEntries.push([Math.cos(a) * 48.2, 5.3, Math.sin(a) * 48.2, 1.4, 10.6, 4.2, -a + PI / 2]);
   }
+  imesh(B, arenaConcrete, finEntries, { shadow: true, parent: arenaGroup });
 
   // Upper cornice collar + signature glowing LED ring
   const arenaUpperRing = new T.Mesh(new T.CylinderGeometry(49.2, 48.8, 2.2, 36), arenaDarkMetal);
@@ -151,18 +162,16 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
   domeMesh.receiveShadow = true;
   arenaGroup.add(domeMesh);
 
-  // 18 radial sculptural arched ribs on the dome
+  // 18 radial sculptural arched ribs on the dome (1 InstancedMesh!)
   const ribCurvePts = [];
   for (let i = 0; i <= 14; i++) {
     const th = (i / 14) * PI * 0.47;
     ribCurvePts.push(new V(Math.sin(th) * 48.1, 10.8 + Math.cos(th) * 47.6 * 0.495, 0));
   }
   const ribGeo = new T.TubeGeometry(new T.CatmullRomCurve3(ribCurvePts), 14, 0.48, 6, false);
-  for (let i = 0; i < 18; i++) {
-    const rib = new T.Mesh(ribGeo, arenaDarkMetal);
-    rib.rotation.y = (i / 18) * TAU;
-    arenaGroup.add(rib);
-  }
+  const ribEntries = [];
+  for (let i = 0; i < 18; i++) ribEntries.push([0, 0, 0, 1, 1, 1, (i / 18) * TAU]);
+  imesh(ribGeo, arenaDarkMetal, ribEntries, { shadow: false, parent: arenaGroup });
 
   // Crown lantern / oculus ring at the top of the dome
   const arenaCrownMat = new T.MeshStandardMaterial({
@@ -188,18 +197,20 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
     emissiveIntensity: 0.55,
     roughness: 0.4
   });
+  const pCanopies = [], pCols = [];
   for (const ang of [0.35, -1.25, 2.15, 3.55]) {
-    const portal = new T.Group();
-    portal.rotation.y = ang;
-    box(arenaDarkMetal, 50.8, 5.6, 0, 5.4, 1.1, 16, portal, true);
-    box(arenaConcrete, 52.8, 2.8, -7.2, 1.0, 5.6, 1.0, portal);
-    box(arenaConcrete, 52.8, 2.8, 7.2, 1.0, 5.6, 1.0, portal);
+    const ca = Math.cos(ang), sa = Math.sin(ang);
+    pCanopies.push([ca * 50.8, 5.6, -sa * 50.8, 5.4, 1.1, 16, ang]);
+    for (const dz of [-7.2, 7.2]) {
+      pCols.push([ca * 52.8 + sa * dz, 2.8, -sa * 52.8 + ca * dz, 1.0, 5.6, 1.0, ang]);
+    }
     const sign = new T.Mesh(new T.PlaneGeometry(14.5, 3.4), arenaSignMat);
-    sign.position.set(53.6, 6.2, 0);
-    sign.rotation.y = PI / 2;
-    portal.add(sign);
-    arenaGroup.add(portal);
+    sign.position.set(ca * 53.6, 6.2, -sa * 53.6);
+    sign.rotation.y = ang + PI / 2;
+    arenaGroup.add(sign);
   }
+  imesh(B, arenaDarkMetal, pCanopies, { shadow: true, parent: arenaGroup });
+  imesh(B, arenaConcrete, pCols, { shadow: false, parent: arenaGroup });
 
   // Concert searchlight beams anchored around the Movistar Arena crown (soft volumetric fade shader)
   const arenaBeamsGroup = new T.Group();
@@ -369,8 +380,7 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
   const carColors = ['#ffcf33', '#ff595e', '#1982c4', '#ffca3a', '#ff595e'];
   for (let i = 0; i < 5; i++) {
     const car = new T.Group();
-    const body = box(M(carColors[i], { roughness: 0.35, metalness: 0.2 }), 0, 0.75, 0, 1.65, 1.05, 2.55, car, true);
-    body.castShadow = true;
+    box(M(carColors[i], { roughness: 0.35, metalness: 0.2 }), 0, 0.75, 0, 1.65, 1.05, 2.55, car, false);
     box(M('#1e2b36', { roughness: 0.4 }), 0, 1.25, -0.1, 1.32, 0.5, 1.6, car);
     if (i === 0) {
       const noseLight = new T.MeshBasicMaterial({ color: '#fff4be' });
@@ -426,36 +436,42 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
   hubAxle.rotation.x = PI / 2;
   wheelRotor.add(hubAxle);
 
-  const wheelGondolas = [];
-  const wheelLights = [];
   const gondolaPalette = ['#ff4d6d', '#ffb703', '#2ec4b6', '#4cc9f0', '#9b5de5', '#fb5607'];
   const spokeGeo = new T.BoxGeometry(0.18, wheelR * 2, 0.18);
+  const spokeInst = new T.InstancedMesh(spokeGeo, wheelSteel, 16);
+  const sD = new T.Object3D();
   for (let i = 0; i < 8; i++) {
     const a = (i / 8) * PI;
-    for (const dz of [-1.45, 1.45]) {
-      const spoke = new T.Mesh(spokeGeo, wheelSteel);
-      spoke.rotation.z = a;
-      spoke.position.z = dz;
-      wheelRotor.add(spoke);
+    for (let s = 0; s < 2; s++) {
+      sD.position.set(0, 0, s ? 1.45 : -1.45);
+      sD.rotation.set(0, 0, a);
+      sD.scale.set(1, 1, 1);
+      sD.updateMatrix();
+      spokeInst.setMatrixAt(i * 2 + s, sD.matrix);
     }
   }
+  wheelRotor.add(spokeInst);
+
+  const wheelGondolaInst = new T.InstancedMesh(B, M('#ffffff', { roughness: 0.36 }), 16);
+  const gondolaPivot = new T.Object3D();
+  const gCol = new C();
+  const wheelBulbEntries = [];
   for (let i = 0; i < 16; i++) {
     const a = (i / 16) * TAU;
-    const g = new T.Group();
-    g.position.set(Math.cos(a) * wheelR, Math.sin(a) * wheelR, 0);
+    const gx = Math.cos(a) * wheelR;
+    const gy = Math.sin(a) * wheelR;
     const colHex = gondolaPalette[i % gondolaPalette.length];
-    const cab = box(M(colHex, { roughness: 0.36 }), 0, -1.5, 0, 2.0, 1.85, 2.3, g, true);
-    cab.castShadow = true;
-    box(M('#ffffff', { roughness: 0.4 }), 0, -0.4, 0, 2.15, 0.28, 2.45, g);
-    const bulbMat = new T.MeshBasicMaterial({ color: colHex });
-    const bulb = new T.Mesh(icoLite, bulbMat);
-    bulb.scale.setScalar(0.45);
-    bulb.position.set(0, 0, 1.75);
-    g.add(bulb);
-    wheelRotor.add(g);
-    wheelGondolas.push(g);
-    wheelLights.push({ mat: bulbMat, base: new C(colHex), phase: i * 0.42 });
+    gondolaPivot.position.set(gx, gy - 1.4, 0);
+    gondolaPivot.rotation.set(0, 0, 0);
+    gondolaPivot.scale.set(2.0, 1.9, 2.3);
+    gondolaPivot.updateMatrix();
+    wheelGondolaInst.setMatrixAt(i, gondolaPivot.matrix);
+    wheelGondolaInst.setColorAt(i, gCol.set(colHex));
+    wheelBulbEntries.push([gx, gy, 1.75, 0.45, 0.45, 0.45, 0, colHex]);
   }
+  wheelRotor.add(wheelGondolaInst);
+  const wheelBulbMat = new T.MeshBasicMaterial({ color: '#ffffff' });
+  imesh(icoLite, wheelBulbMat, wheelBulbEntries, { shadow: false, receive: false, parent: wheelRotor });
   swayGroups.push({ g: wheelBase, height: 37, id: 2, kind: 'wheel' });
 
   // 2C. EVOLUTION / KAMIKAZE PENDULUM at x = -176, z = -114
@@ -475,7 +491,7 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
   evoArm.position.y = 21.2;
   evoGroup.add(evoArm);
   box(fantaRed, 0, -6.5, 0, 1.0, 15.5, 1.0, evoArm, true);
-  box(fantaGold, 0, 4.2, 0, 2.6, 3.2, 2.6, evoArm); // counterweight
+  box(fantaGold, 0, 4.2, 0, 2.6, 3.2, 2.6, evoArm);
   const evoStar = new T.Group();
   evoStar.position.y = -14.2;
   evoArm.add(evoStar);
@@ -488,10 +504,12 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
   const evoRing = new T.Mesh(new T.TorusGeometry(4.4, 0.42, 8, 24), evoRingMat);
   evoRing.rotation.x = PI / 2;
   evoStar.add(evoRing);
+  const evoSeatEntries = [];
   for (let i = 0; i < 8; i++) {
     const a = (i / 8) * TAU;
-    box(M(gondolaPalette[i % gondolaPalette.length]), Math.cos(a) * 4.4, -0.5, Math.sin(a) * 4.4, 1.2, 1.0, 1.2, evoStar);
+    evoSeatEntries.push([Math.cos(a) * 4.4, -0.5, Math.sin(a) * 4.4, 1.2, 1.0, 1.2, 0, gondolaPalette[i % gondolaPalette.length]]);
   }
+  imesh(B, M('#ffffff'), evoSeatEntries, { shadow: false, parent: evoStar });
   swayGroups.push({ g: evoGroup, height: 24, id: 3, kind: 'ride' });
 
   // 2D. BARCO PIRATA at x = -145, z = -104
@@ -515,35 +533,38 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
   box(fantaGold, -5.2, -7.8, 0, 2.2, 1.2, 2.8, piratePivot);
   box(fantaGold, 5.2, -7.8, 0, 2.2, 1.2, 2.8, piratePivot);
 
-  // 2E. CASTILLO ENCANTADO + XTREME FALL (58m drop tower) + colorful park booths & festoon lights
+  // 2E. CASTILLO ENCANTADO (instanced towers & spires)
   const castle = new T.Group();
   castle.position.set(-200, 0, -106);
   fantaGroup.add(castle);
   const castleWall = M('#807994', { roughness: 0.78 });
   const castleRoof = M('#4c3975', { roughness: 0.55, emissive: new C('#381e6b'), emissiveIntensity: 0.14 });
   box(castleWall, 0, 5.2, 0, 14, 10.4, 12, castle, true);
+  const cTowers = [], cRoofs = [];
   for (const [tx, tz, th] of [[-7, -6, 14], [7, -6, 14], [-7, 6, 12.5], [7, 6, 12.5], [0, 0, 17]]) {
-    mesh(cylinder, castleWall, tx, th * 0.5, tz, 2.2, th, 2.2, castle, true);
-    mesh(new T.ConeGeometry(2.8, 4.8, 8), castleRoof, tx, th + 2.3, tz, 1, 1, 1, castle);
+    cTowers.push([tx, th * 0.5, tz, 2.2, th, 2.2, 0]);
+    cRoofs.push([tx, th + 2.3, tz, 2.8, 4.8, 2.8, 0]);
   }
+  imesh(cylinder, castleWall, cTowers, { shadow: true, parent: castle });
+  imesh(new T.ConeGeometry(1, 1, 8), castleRoof, cRoofs, { shadow: false, parent: castle });
 
   // 2F. XTREME FALL (iconic 58m vertical drop tower at x = -188, z = -172)
   const xtremeGroup = new T.Group();
   xtremeGroup.position.set(-188, 0, -172);
   fantaGroup.add(xtremeGroup);
   box(fantaRed, 0, 1.2, 0, 9.5, 2.4, 9.5, xtremeGroup, true);
-  // Tall red-and-white striped tower mast
+  const xRedSegs = [], xWhiteSegs = [];
   for (let seg = 0; seg < 7; seg++) {
-    box(seg % 2 === 0 ? fantaRed : M('#eceae4', { roughness: 0.45 }), 0, 6.2 + seg * 7.6, 0, 2.6, 7.6, 2.6, xtremeGroup, true);
+    (seg % 2 === 0 ? xRedSegs : xWhiteSegs).push([0, 6.2 + seg * 7.6, 0, 2.6, 7.6, 2.6, 0]);
   }
-  // Crown head & aviation strobe
-  box(fantaGold, 0, 57.2, 0, 4.4, 2.8, 4.4, xtremeGroup, true);
+  imesh(B, fantaRed, xRedSegs, { shadow: true, parent: xtremeGroup });
+  imesh(B, M('#eceae4', { roughness: 0.45 }), xWhiteSegs, { shadow: true, parent: xtremeGroup });
+  box(fantaGold, 0, 57.2, 0, 4.4, 2.8, 4.4, xtremeGroup, false);
   const xtremeBeaconMat = new T.MeshBasicMaterial({ color: '#ff3b30' });
   const xtremeBeacon = new T.Mesh(icoLite, xtremeBeaconMat);
   xtremeBeacon.scale.setScalar(0.85);
   xtremeBeacon.position.set(0, 59.5, 0);
   xtremeGroup.add(xtremeBeacon);
-  // Animated drop gondola ring
   const xtremeRingMat = new T.MeshStandardMaterial({
     color: '#38e8ff',
     emissive: new C('#00d4ff'),
@@ -554,10 +575,12 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
   const xRing = new T.Mesh(new T.TorusGeometry(3.2, 0.55, 8, 20), xtremeRingMat);
   xRing.rotation.x = PI / 2;
   xtremeCar.add(xRing);
+  const xSeatEntries = [];
   for (let s = 0; s < 8; s++) {
     const a = (s / 8) * TAU;
-    box(fantaGold, Math.cos(a) * 3.2, -0.45, Math.sin(a) * 3.2, 0.95, 1.1, 0.95, xtremeCar);
+    xSeatEntries.push([Math.cos(a) * 3.2, -0.45, Math.sin(a) * 3.2, 0.95, 1.1, 0.95, 0]);
   }
+  imesh(B, fantaGold, xSeatEntries, { shadow: false, parent: xtremeCar });
   xtremeCar.position.y = 14;
   xtremeGroup.add(xtremeCar);
   swayGroups.push({ g: xtremeGroup, height: 58, id: 10, kind: 'xtreme' });
@@ -572,36 +595,40 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
   });
   const fantaPoolGeo = new T.CircleGeometry(18, 20);
   fantaPoolGeo.rotateX(-PI / 2);
-  for (const [px, pz] of [[-114, -114], [-145, -104], [-176, -114], [-188, -172], [-128, -156], [-95, -140]]) {
-    const pl = new T.Mesh(fantaPoolGeo, fantaPoolMat);
-    pl.position.set(px, 0.19, pz);
-    fantaGroup.add(pl);
-  }
+  const fantaPoolInst = imesh(
+    fantaPoolGeo,
+    fantaPoolMat,
+    [[-114, 0.22, -114, 1, 1, 1, 0], [-145, 0.22, -104, 1, 1, 1, 0], [-176, 0.22, -114, 1, 1, 1, 0],
+     [-188, 0.22, -172, 1, 1, 1, 0], [-128, 0.22, -156, 1, 1, 1, 0], [-95, 0.22, -140, 1, 1, 1, 0]],
+    { shadow: false, receive: false, parent: fantaGroup }
+  );
 
-  // Colorful booths / carousels along Fantasilandia midway
-  const boothPalette = [fantaRed, fantaBlue, fantaTeal, fantaGold, fantaPurple];
+  // Colorful booths / carousels along Fantasilandia midway (instanced!)
+  const boothCols = ['#d93a49', '#1f6fd4', '#18a999', '#f4b942', '#7c4dff'];
+  const boothBases = [], boothTops = [];
   for (const [i, [bx, bz, bw, bd]] of [
     [-98, -158, 9, 6], [-115, -138, 8, 6], [-136, -130, 9, 7],
     [-162, -134, 8, 6], [-188, -138, 10, 7], [-96, -98, 8, 6]
   ].entries()) {
-    box(M('#e5dfd3'), bx, 2.1, bz, bw, 4.2, bd, fantaGroup, true);
-    mesh(new T.ConeGeometry(Math.max(bw, bd) * 0.68, 3.2, 6), boothPalette[i % boothPalette.length], bx, 5.7, bz, 1, 1, 1, fantaGroup);
+    boothBases.push([bx, 2.1, bz, bw, 4.2, bd, 0]);
+    const r = Math.max(bw, bd) * 0.68;
+    boothTops.push([bx, 5.7, bz, r, 3.2, r, 0, boothCols[i % boothCols.length]]);
   }
+  imesh(B, M('#e5dfd3'), boothBases, { shadow: false, parent: fantaGroup });
+  imesh(new T.ConeGeometry(1, 1, 6), M('#ffffff'), boothTops, { shadow: false, parent: fantaGroup });
 
-  // Twinkling Fantasilandia string lights
-  const fantaStringLights = [];
+  // Twinkling Fantasilandia string lights (36 bulbs -> 1 InstancedMesh!)
   const fantaLightGeo = new T.SphereGeometry(0.45, 6, 6);
   const stringCols = ['#ffd166', '#ff595e', '#4cc9f0', '#b5179e', '#80ed99'];
+  const fantaStringEntries = [];
   for (let i = 0; i < 36; i++) {
     const u = i / 36;
     const x = mix(-206, -84, (i % 12) / 11);
     const z = -96 - Math.floor(i / 12) * 38 + Math.sin(u * TAU * 3) * 6;
-    const m = new T.MeshBasicMaterial({ color: stringCols[i % stringCols.length] });
-    const bulb = new T.Mesh(fantaLightGeo, m);
-    bulb.position.set(x, 6.2 + Math.sin(i * 1.3) * 0.5, z);
-    fantaGroup.add(bulb);
-    fantaStringLights.push({ mesh: bulb, mat: m, base: new C(stringCols[i % stringCols.length]), phase: i * 0.55 });
+    fantaStringEntries.push([x, 6.2 + Math.sin(i * 1.3) * 0.5, z, 1, 1, 1, 0, stringCols[i % stringCols.length]]);
   }
+  const fantaStringMat = new T.MeshBasicMaterial({ color: '#ffffff' });
+  const fantaStringInst = imesh(fantaLightGeo, fantaStringMat, fantaStringEntries, { shadow: false, receive: false, parent: fantaGroup });
 
   // =========================================================================
   // 3. ELIPSE DEL PARQUE O'HIGGINS (x = -14, z = 138) + FONDAS & FESTIVAL
@@ -639,20 +666,23 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
   // Slanted modernist canopy roof over Tribuna
   const tribRoof = box(M('#d7d2c6', { roughness: 0.65 }), 0, 8.6, 0.6, 52, 0.7, 14, tribuna, true);
   tribRoof.rotation.x = 0.08;
-  for (let i = -3; i <= 3; i++) {
-    box(mat.struct, i * 7.6, 5.2, -4.4, 0.5, 6.8, 0.5, tribuna);
-  }
+  const tribCols = [];
+  for (let i = -3; i <= 3; i++) tribCols.push([i * 7.6, 5.2, -4.4, 0.5, 6.8, 0.5, 0]);
+  imesh(B, mat.struct, tribCols, { shadow: false, parent: tribuna });
 
   // Flagpoles with animated Chilean tricolor flags on north-east & north-west of Elipse
   const elipseFlags = [];
+  const flagPoleE = [];
+  const flagTex = makeSignTexture('★', '', '#0039a6', '#ffffff', '#d52b1e');
+  const flagMat = new T.MeshStandardMaterial({ map: flagTex, side: T.DoubleSide, roughness: 0.75 });
   for (const fx of [-30, -22, 22, 30]) {
-    box(mat.metal, fx, 7.2, -43, 0.24, 14.4, 0.24, elipseGroup);
-    const flagTex = makeSignTexture('★', '', '#0039a6', '#ffffff', '#d52b1e');
-    const flag = new T.Mesh(new T.PlaneGeometry(3.8, 2.4), new T.MeshStandardMaterial({ map: flagTex, side: T.DoubleSide, roughness: 0.75 }));
+    flagPoleE.push([fx, 7.2, -43, 0.24, 14.4, 0.24, 0]);
+    const flag = new T.Mesh(new T.PlaneGeometry(3.8, 2.4), flagMat);
     flag.position.set(fx + 1.9, 13.0, -43);
     elipseGroup.add(flag);
     elipseFlags.push(flag);
   }
+  imesh(B, mat.metal, flagPoleE, { shadow: false, parent: elipseGroup });
 
   // 3A. DYNAMIC EVENT LAYER: FONDAS DEL 18 (visible during 'fondas' event)
   const fondasGroup = new T.Group();
@@ -670,18 +700,16 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
     const tent = new T.Group();
     tent.position.set(rx, 1.0, rz);
     tent.rotation.y = -a + PI / 2;
-    box(M('#e7decb'), 0, 2.1, 0, 13, 4.2, 8.5, tent, true);
+    box(M('#e7decb'), 0, 2.1, 0, 13, 4.2, 8.5, tent, false);
     const roof = new T.Mesh(new T.ConeGeometry(8.5, 3.6, 4), fondaMats[i % 3]);
     roof.rotation.y = PI / 4;
     roof.position.y = 5.9;
     tent.add(roof);
-    // Warm interior glow
     const warmPanel = new T.MeshBasicMaterial({ color: '#ffcb74' });
     box(warmPanel, 0, 1.8, 4.3, 9.2, 2.4, 0.12, tent);
     fondasGroup.add(tent);
   }
-  // Central Fonda Oficial pavilion
-  box(fondaWhite, 0, 2.8, 0, 28, 5.6, 16, fondasGroup, true);
+  box(fondaWhite, 0, 2.8, 0, 28, 5.6, 16, fondasGroup, false);
   const grandRoof = new T.Mesh(new T.ConeGeometry(18.5, 5.4, 4), fondaRed);
   grandRoof.rotation.y = PI / 4;
   grandRoof.position.set(0, 8.2, 0);
@@ -693,8 +721,9 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
   fondaSign.position.set(0, 5.8, 8.15);
   fondasGroup.add(fondaSign);
 
-  // Tricolor guirnaldas + warm festoon lights radiating across the Elipse
+  // Tricolor guirnaldas radiating across the Elipse (80 pennants -> 1 InstancedMesh!)
   const guirnaldaCols = ['#d52b1e', '#ffffff', '#0039a6', '#ffd166'];
+  const pennantEntries = [];
   for (let s = 0; s < 10; s++) {
     const a = (s / 10) * TAU;
     for (let k = 1; k <= 8; k++) {
@@ -702,14 +731,10 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
       const gx = mix(0, Math.cos(a) * 56, f);
       const gz = mix(0, Math.sin(a) * 31, f);
       const sag = Math.sin(f * PI) * 1.4;
-      const pMat = new T.MeshBasicMaterial({ color: guirnaldaCols[(s + k) % 4] });
-      const pennant = new T.Mesh(B, pMat);
-      pennant.scale.set(0.95, 0.72, 0.2);
-      pennant.position.set(gx, 7.6 - sag, gz);
-      pennant.rotation.y = -a;
-      fondasGroup.add(pennant);
+      pennantEntries.push([gx, 7.6 - sag, gz, 0.95, 0.72, 0.2, -a, guirnaldaCols[(s + k) % 4]]);
     }
   }
+  imesh(B, new T.MeshBasicMaterial({ color: '#ffffff' }), pennantEntries, { shadow: false, receive: false, parent: fondasGroup });
 
   // Animated fireworks particle system above Elipse during Fondas
   const fwCount = 180;
@@ -840,17 +865,24 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
   }
   lagunaShape.closePath();
 
-  // Stone rim slightly larger
-  const rimGeo = new T.ShapeGeometry(lagunaShape, 24);
+  // Thickened stone rim cleanly above grass (matches waterGeo orientation, eliminates z-fighting)
+  const rimGeo = new T.ExtrudeGeometry(lagunaShape, { depth: 0.22, bevelEnabled: false, curveSegments: 24 });
   rimGeo.rotateX(-PI / 2);
-  const lagunaRim = new T.Mesh(rimGeo, mat.concrete);
+  const rimMat = mat.concrete.clone();
+  rimMat.polygonOffset = true;
+  rimMat.polygonOffsetFactor = -1;
+  rimMat.polygonOffsetUnits = -1;
+  const lagunaRim = new T.Mesh(rimGeo, rimMat);
   lagunaRim.scale.set(1.06, 1, 1.06);
-  lagunaRim.position.y = 0.05;
+  lagunaRim.position.y = 0.02;
   lagunaRim.receiveShadow = true;
   lagunaGroup.add(lagunaRim);
 
-  // Reflective lagoon water shader (matching Sanhattan's water language)
+  // Reflective lagoon water shader (cleanly elevated at y=0.30 with polygonOffset -> zero flicker)
   const lagunaWaterMat = new T.ShaderMaterial({
+    polygonOffset: true,
+    polygonOffsetFactor: -2,
+    polygonOffsetUnits: -2,
     uniforms: {
       sec: uniforms.sec,
       skyTop: uniforms.skyTop,
@@ -876,7 +908,7 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
         vec3 n=normalize(vec3(-gx*.9,.45,-gz*.9));
         float fr=.20+.80*pow(1.-max(0.,dot(v,n)),3.4);
         vec3 sky=mix(skyLine,skyTop,clamp(reflect(-v,n).y,0.,1.));
-        vec3 deep=mix(vec3(.045,.13,.13),vec3(.012,.025,.038),night);
+        vec3 deep=mix(vec3(.045,.14,.145),vec3(.012,.028,.042),night);
         float gl=pow(max(dot(reflect(-sunDir,n),v),0.),38.)*(1.-night);
         vec3 col=mix(deep,sky*vec3(.72,.84,.92),fr*mix(.48,.22,night))+vec3(1.,.74,.45)*gl*.55;
         float dist=length(cameraPosition-wp);
@@ -889,65 +921,65 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
   const waterGeo = new T.ShapeGeometry(lagunaShape, 24);
   waterGeo.rotateX(-PI / 2);
   const lagunaWater = new T.Mesh(waterGeo, lagunaWaterMat);
-  lagunaWater.position.y = 0.14;
+  lagunaWater.position.y = 0.30;
   lagunaGroup.add(lagunaWater);
 
   // Central green islote + arched wooden footbridge + jetty/embarcadero
-  const islote = new T.Mesh(new T.CylinderGeometry(11.5, 13.5, 1.35, 20), mat.grass2);
+  const islote = new T.Mesh(new T.CylinderGeometry(11.5, 13.5, 1.5, 20), mat.grass2);
   islote.scale.set(1.25, 1, 0.92);
-  islote.position.set(4, 0.55, -2);
+  islote.position.set(4, 0.72, -2);
   islote.receiveShadow = true;
   lagunaGroup.add(islote);
 
-  // Little trees on the islote
+  // Little trees on the islote (instanced!)
+  const islTrunks = [], islCrowns = [];
   for (const [ix, iz, s] of [[0, -2, 1.1], [7, 1, 0.95], [5, -6, 1.0], [-2, 3, 0.85]]) {
-    mesh(cylinder, mat.trunk, ix, 2.7, iz, 0.42, 3.6, 0.42, lagunaGroup, true);
-    mesh(ico, mat.leaf, ix, 5.4, iz, 2.7 * s, 3.1 * s, 2.7 * s, lagunaGroup, true);
+    islTrunks.push([ix, 2.85, iz, 0.42, 3.6, 0.42, 0]);
+    islCrowns.push([ix, 5.55, iz, 2.7 * s, 3.1 * s, 2.7 * s, 0]);
   }
+  imesh(cylinder, mat.trunk, islTrunks, { shadow: false, parent: lagunaGroup });
+  imesh(ico, mat.leaf, islCrowns, { shadow: true, parent: lagunaGroup });
 
-  // Wooden footbridge from east shore of lagoon to islote
+  // Wooden footbridge & jetty (instanced -> 1 draw call!)
   const woodMat = M('#7c5a3e', { roughness: 0.82 });
+  const lagWoodEntries = [[33, 0.56, 24, 15, 0.35, 6.2, 0]];
   for (let i = 0; i < 12; i++) {
     const f = i / 11;
     const bx = mix(15, 45, f);
-    const by = 0.45 + Math.sin(f * PI) * 2.1;
-    box(woodMat, bx, by, -2, 2.8, 0.35, 3.6, lagunaGroup, true);
+    const by = 0.60 + Math.sin(f * PI) * 2.1;
+    lagWoodEntries.push([bx, by, -2, 2.8, 0.35, 3.6, 0]);
     if (i % 2 === 0) {
-      box(woodMat, bx, by + 0.65, -3.6, 0.2, 1.1, 0.2, lagunaGroup);
-      box(woodMat, bx, by + 0.65, -0.4, 0.2, 1.1, 0.2, lagunaGroup);
+      lagWoodEntries.push([bx, by + 0.65, -3.6, 0.2, 1.1, 0.2, 0]);
+      lagWoodEntries.push([bx, by + 0.65, -0.4, 0.2, 1.1, 0.2, 0]);
     }
   }
-  // Wooden boat jetty anchored to south-east shore with pilings & ticket awning
-  box(woodMat, 33, 0.42, 24, 15, 0.35, 6.2, lagunaGroup, true);
   for (const px of [26.5, 33, 39.5]) {
-    for (const pz of [21.3, 26.7]) {
-      box(woodMat, px, 0.15, pz, 0.4, 1.1, 0.4, lagunaGroup);
-    }
+    for (const pz of [21.3, 26.7]) lagWoodEntries.push([px, 0.28, pz, 0.4, 1.1, 0.4, 0]);
   }
-  for (const px of [36.5, 41.5]) {
-    for (const pz of [21.2, 26.8]) {
-      box(mat.metal, px, 1.55, pz, 0.22, 2.2, 0.22, lagunaGroup);
-    }
-  }
-  box(fantaBlue, 39, 2.65, 24, 6.4, 0.35, 6.8, lagunaGroup);
+  imesh(B, woodMat, lagWoodEntries, { shadow: true, parent: lagunaGroup });
+  imesh(B, mat.metal, [
+    [36.5, 1.68, 21.2, 0.22, 2.2, 0.22, 0], [36.5, 1.68, 26.8, 0.22, 2.2, 0.22, 0],
+    [41.5, 1.68, 21.2, 0.22, 2.2, 0.22, 0], [41.5, 1.68, 26.8, 0.22, 2.2, 0.22, 0]
+  ], { shadow: false, parent: lagunaGroup });
+  box(fantaBlue, 39, 2.78, 24, 6.4, 0.35, 6.8, lagunaGroup);
 
-  // Animated colorful pedal boats gliding smoothly in open water
+  // Animated colorful pedal boats gliding smoothly in open water (instanced -> 2 draw calls!)
   const boats = [];
   const boatColors = ['#f94144', '#f9c74f', '#43aa8b', '#4cc9f0', '#f3722c', '#90be6d', '#e5e5e5'];
+  const boatHullInst = new T.InstancedMesh(B, M('#ffffff', { roughness: 0.42 }), 7);
+  const boatTopInst = new T.InstancedMesh(B, M('#ffffff', { roughness: 0.5 }), 7);
+  const boatD = new T.Object3D();
+  const boatCol = new C();
   for (let i = 0; i < 7; i++) {
-    const b = new T.Group();
-    const hull = box(M(boatColors[i], { roughness: 0.42 }), 0, 0.38, 0, 1.45, 0.55, 3.1, b, true);
-    hull.castShadow = true;
-    box(M('#ffffff', { roughness: 0.5 }), 0, 0.92, -0.2, 1.2, 0.16, 1.6, b);
-    lagunaGroup.add(b);
+    boatHullInst.setColorAt(i, boatCol.set(boatColors[i]));
     boats.push({
-      g: b,
       angle: (i / 7) * TAU,
       speed: (i % 2 ? 1 : -1) * (0.065 + (i % 3) * 0.018),
       rx: 21 + (i % 3) * 4.4,
       rz: 18 + ((i + 1) % 3) * 3.6
     });
   }
+  lagunaGroup.add(boatHullInst, boatTopInst);
 
   // =========================================================================
   // 5. TEATRO LA CÚPULA (x = 116, z = 54) & PUEBLITO PARQUE O'HIGGINS (x = 114, z = 148)
@@ -968,7 +1000,7 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
   // Warm glass entry foyer
   box(M('#335061', { emissive: new C('#ffba66'), emissiveIntensity: 0.25 }), -15.5, 2.2, 0, 4.5, 4.2, 9.5, cupulaGroup);
 
-  // Pueblito Parque O'Higgins: colonial Chilean adobe & terracotta-tile pavilions
+  // Pueblito Parque O'Higgins: colonial Chilean adobe & terracotta-tile pavilions (instanced!)
   const pueblitoGroup = new T.Group();
   pueblitoGroup.position.set(114, 0, 148);
   parkRoot.add(pueblitoGroup);
@@ -976,26 +1008,26 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
   const adobeMat = M('#dfd2bc', { roughness: 0.85 });
   const terracotta = M('#a44a32', { roughness: 0.78 });
   const pueblitoWings = [
-    [-22, -22, 18, 5.2, 11, 0],
-    [16, -24, 24, 5.0, 10, 0],
-    [-24, 6, 12, 4.8, 28, 0],
-    [22, 8, 13, 5.2, 26, 0],
-    [-10, 28, 28, 5.0, 11, 0],
-    [20, 29, 14, 4.6, 10, 0]
+    [-22, -22, 18, 5.2, 11],
+    [16, -24, 24, 5.0, 10],
+    [-24, 6, 12, 4.8, 28],
+    [22, 8, 13, 5.2, 26],
+    [-10, 28, 28, 5.0, 11],
+    [20, 29, 14, 4.6, 10]
   ];
+  const pWalls = [], pRoofs = [];
   for (const [px, pz, pw, ph, pd] of pueblitoWings) {
-    box(adobeMat, px, ph * 0.5, pz, pw, ph, pd, pueblitoGroup, true);
-    // Pitched terracotta roof
-    const roof = new T.Mesh(new T.ConeGeometry(Math.hypot(pw, pd) * 0.56, 3.0, 4), terracotta);
-    roof.position.set(px, ph + 1.4, pz);
-    roof.rotation.y = PI / 4;
-    roof.scale.set(pw / Math.max(pw, pd), 1, pd / Math.max(pw, pd));
-    roof.castShadow = true;
-    pueblitoGroup.add(roof);
+    pWalls.push([px, ph * 0.5, pz, pw, ph, pd, 0]);
+    pRoofs.push([px, ph + 1.0, pz, pw + 1.4, 2.0, pd + 1.4, 0]);
   }
-  // Central pergola courtyard
-  box(woodMat, 0, 3.4, 2, 12, 0.35, 12, pueblitoGroup);
-  for (const sx of [-5.5, 5.5]) for (const sz of [-3.5, 7.5]) box(woodMat, sx, 1.7, sz, 0.4, 3.4, 0.4, pueblitoGroup);
+  imesh(B, adobeMat, pWalls, { shadow: true, parent: pueblitoGroup });
+  imesh(B, terracotta, pRoofs, { shadow: false, parent: pueblitoGroup });
+  // Central pergola courtyard (instanced!)
+  imesh(B, woodMat, [
+    [0, 3.4, 2, 12, 0.35, 12, 0],
+    [-5.5, 1.7, -3.5, 0.4, 3.4, 0.4, 0], [5.5, 1.7, -3.5, 0.4, 3.4, 0.4, 0],
+    [-5.5, 1.7, 7.5, 0.4, 3.4, 0.4, 0], [5.5, 1.7, 7.5, 0.4, 3.4, 0.4, 0]
+  ], { shadow: false, parent: pueblitoGroup });
 
   // =========================================================================
   // 6. SKATEPARK & MULTICANCHAS (x = -28, z = -176)
@@ -1190,7 +1222,18 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
     }
   }
   const cityBuildings = imesh(B, cityMat, bldEntries, { shadow: false });
+  // Second instanced pass for rooftop penthouses, mechanical boxes & stepped crowns (1 draw call!)
+  const roofEntries = [];
+  for (const [bx, by, bz, bw, bh, bd] of bldEntries) {
+    if (rand() < 0.32) continue;
+    const rw = bw * (0.42 + rand() * 0.34);
+    const rd = bd * (0.42 + rand() * 0.34);
+    const rh = 1.6 + rand() * 3.4;
+    roofEntries.push([bx + (rand() - 0.5) * bw * 0.14, bh + rh * 0.5, bz + (rand() - 0.5) * bd * 0.14, rw, rh, rd, 0, rand() < 0.5 ? '#8b9296' : '#a8a298']);
+  }
+  const cityRoofs = imesh(B, M('#ffffff', { roughness: 0.85 }), roofEntries, { shadow: false });
   swayGroups.push({ g: cityBuildings, height: 32, id: 4, kind: 'city' });
+  swayGroups.push({ g: cityRoofs, height: 34, id: 11, kind: 'city' });
 
   // =========================================================================
   // ANIMATION UPDATERS
@@ -1217,7 +1260,8 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
     const pwr = powerLevel;
     const eve = Math.max(sm(17.7, 19.0, stateInfo.lightClock), eclipseAmt * 0.85) * pwr;
 
-    // 1. Movistar Arena ring, glass & soft volumetric concert beams
+    // 1. Movistar Arena ring, glass, plaza crowd & soft volumetric concert beams
+    concertCrowd.visible = concertLevel > 0.02;
     const showPulse = concertLevel > 0.01 ? 0.5 + 0.5 * Math.sin(t * 4.2) : 0;
     const hueShift = concertLevel > 0.01 ? (t * 0.16) % 1 : 0.56;
     if (concertLevel > 0.01) {
@@ -1264,15 +1308,22 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
 
       const wheelAngle = t * 0.24;
       wheelRotor.rotation.z = wheelAngle;
-      for (const g of wheelGondolas) {
-        g.rotation.z = -wheelAngle + Math.sin(t * 1.4) * 0.03;
+      const gRot = -wheelAngle + Math.sin(t * 1.4) * 0.03;
+      const gOx = Math.sin(gRot) * 1.4, gOy = -Math.cos(gRot) * 1.4;
+      for (let i = 0; i < 16; i++) {
+        const a = (i / 16) * TAU;
+        gondolaPivot.position.set(Math.cos(a) * wheelR + gOx, Math.sin(a) * wheelR + gOy, 0);
+        gondolaPivot.rotation.set(0, 0, gRot);
+        gondolaPivot.scale.set(2.0, 1.9, 2.3);
+        gondolaPivot.updateMatrix();
+        wheelGondolaInst.setMatrixAt(i, gondolaPivot.matrix);
       }
+      wheelGondolaInst.instanceMatrix.needsUpdate = true;
 
       evoArm.rotation.z = Math.sin(t * 0.92) * 1.18;
       evoStar.rotation.y = t * 1.85;
       piratePivot.rotation.z = Math.sin(t * 1.25) * 0.72;
 
-      // Xtreme Fall cycle (14s): slow climb (0..7.5s), suspense pause (7.5..10s), thrilling free-fall (10..11.4s), rest
       const xCycle = t % 14;
       let xY = 5.5;
       if (xCycle < 7.5) xY = mix(5.5, 53.5, xCycle / 7.5);
@@ -1293,19 +1344,16 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
     fantaSignMat.emissiveIntensity = (0.2 + eve * 0.9) * pwr;
     castleRoof.emissiveIntensity = (0.04 + eve * 0.42) * pwr;
     fantaPoolMat.opacity = 0.14 * eve;
+    fantaPoolInst.visible = eve > 0.04;
     const xBlink = 0.25 + 0.75 * Math.pow(0.5 + 0.5 * Math.sin(t * 3.1), 4);
     xtremeBeaconMat.color.set('#ff3b30').multiplyScalar(nightVal > 0.08 || eclipseAmt > 0.3 ? xBlink : 0.35);
 
-    for (const l of wheelLights) {
-      const pulse = eve > 0.05 ? 0.55 + 0.45 * Math.sin(t * 3.8 + l.phase) : 0.25;
-      l.mat.color.copy(l.base).multiplyScalar((0.35 + pulse * 0.9) * pwr);
-    }
-    for (const s of fantaStringLights) {
-      s.mesh.visible = eve > 0.08;
-      if (s.mesh.visible) {
-        const tw = 0.65 + 0.35 * Math.sin(t * 4.5 + s.phase);
-        s.mat.color.copy(s.base).multiplyScalar(tw * pwr);
-      }
+    const wbPulse = eve > 0.05 ? 0.72 + 0.28 * Math.sin(t * 3.8) : 0.45;
+    wheelBulbMat.color.setScalar(wbPulse * pwr);
+    fantaStringInst.visible = eve > 0.08;
+    if (fantaStringInst.visible) {
+      const tw = 0.72 + 0.28 * Math.sin(t * 4.5);
+      fantaStringMat.color.setScalar(tw * pwr);
     }
 
     // 3. Elipse flags, Fondas & Festival layers
@@ -1355,18 +1403,28 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
       }
     }
 
-    // 4. Laguna boats gliding
-    if (!reducedMotion) {
-      for (const b of boats) {
-        b.angle += b.speed * simDt;
-        const bx = Math.cos(b.angle) * b.rx;
-        const bz = Math.sin(b.angle) * b.rz;
-        const nx = Math.cos(b.angle + Math.sign(b.speed) * 0.05) * b.rx;
-        const nz = Math.sin(b.angle + Math.sign(b.speed) * 0.05) * b.rz;
-        b.g.position.set(bx, 0.12 + Math.sin(t * 2.4 + b.rx) * 0.04, bz);
-        b.g.lookAt(nx - 152, 0.12, nz + 48);
-      }
+    // 4. Laguna boats gliding (instanced, floating cleanly on y = 0.30 water)
+    for (let i = 0; i < boats.length; i++) {
+      const b = boats[i];
+      if (!reducedMotion) b.angle += b.speed * simDt;
+      const bx = Math.cos(b.angle) * b.rx;
+      const bz = Math.sin(b.angle) * b.rz;
+      const nx = Math.cos(b.angle + Math.sign(b.speed) * 0.05) * b.rx;
+      const nz = Math.sin(b.angle + Math.sign(b.speed) * 0.05) * b.rz;
+      const by = 0.32 + Math.sin(t * 2.4 + b.rx) * 0.03;
+      const yaw = Math.atan2(nx - bx, nz - bz);
+      boatD.position.set(bx, by + 0.24, bz);
+      boatD.rotation.set(0, yaw, 0);
+      boatD.scale.set(1.45, 0.55, 3.1);
+      boatD.updateMatrix();
+      boatHullInst.setMatrixAt(i, boatD.matrix);
+      boatD.position.set(bx - Math.sin(yaw) * 0.2, by + 0.78, bz - Math.cos(yaw) * 0.2);
+      boatD.scale.set(1.2, 0.16, 1.6);
+      boatD.updateMatrix();
+      boatTopInst.setMatrixAt(i, boatD.matrix);
     }
+    boatHullInst.instanceMatrix.needsUpdate = true;
+    boatTopInst.instanceMatrix.needsUpdate = true;
   }
 
   return {

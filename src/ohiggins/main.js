@@ -1,14 +1,14 @@
-import { LANDMARK_INFO, MENU_VIEW_KEYS, SCENE_SHORTCUTS, VIEW_I18N, WEATHER_I18N } from './config.js?v=2.2202';
-import { applyTranslations, browserLang, getLang, setLang, t, translations } from './i18n.js?v=2.2202';
-import { buildShareUrl, loadPrefs, parseUrlState, savePrefs } from './state.js?v=2.2202';
-import { createParkAudio } from './audio.js?v=2.2202';
+import { LANDMARK_INFO, MENU_VIEW_KEYS, SCENE_SHORTCUTS, VIEW_I18N, WEATHER_I18N } from './config.js?v=3.2226';
+import { applyTranslations, browserLang, getLang, setLang, t, translations } from './i18n.js?v=3.2226';
+import { buildShareUrl, loadPrefs, parseUrlState, savePrefs } from './state.js?v=3.2226';
+import { createParkAudio } from './audio.js?v=3.2226';
 import { createGifSession } from '../gif.js?v=38.1115';
-import { getStoryBeat } from './story.js?v=2.2202';
-import { buildSkyAndTerrain } from './skyAndAndes.js?v=2.2202';
-import { buildParkWorld } from './world.js?v=2.2202';
-import { buildExtraLandmarks } from './landmarks.js?v=2.2202';
-import { buildTransitAndLife } from './transit.js?v=2.2202';
-import { buildEventsScene } from './eventsScene.js?v=2.2202';
+import { getStoryBeat } from './story.js?v=3.2226';
+import { buildSkyAndTerrain } from './skyAndAndes.js?v=3.2226';
+import { buildParkWorld } from './world.js?v=3.2226';
+import { buildExtraLandmarks } from './landmarks.js?v=3.2226';
+import { buildTransitAndLife } from './transit.js?v=3.2226';
+import { buildEventsScene } from './eventsScene.js?v=3.2226';
 
 const el = id => document.getElementById(id);
 const savedPrefs = loadPrefs();
@@ -202,7 +202,7 @@ function start(T, OrbitControls) {
     return o;
   }
   const box = (m, x, y, z, w, h, d, p = scene, s = false) => mesh(B, m, x, y, z, w, h, d, p, s);
-  function imesh(geo, ma, entries, { shadow = false, receive = true } = {}) {
+  function imesh(geo, ma, entries, { shadow = false, receive = true, parent = scene } = {}) {
     const o = new T.InstancedMesh(geo, ma, entries.length);
     entries.forEach((k, i) => {
       dummy.position.set(k[0], k[1], k[2]);
@@ -215,7 +215,7 @@ function start(T, OrbitControls) {
     o.castShadow = shadow;
     o.receiveShadow = receive;
     o.computeBoundingSphere();
-    scene.add(o);
+    parent.add(o);
     return o;
   }
 
@@ -612,6 +612,11 @@ function start(T, OrbitControls) {
     fillEl.style.width = (progress * 100).toFixed(1) + '%';
   }
 
+  let sunBookmark = null;
+  const sunScreen = new V();
+  const sunCamAxis = new V();
+  const sunButton = el('lookSun');
+
   function aimAtSun() {
     const d = uniforms.sunDir.value;
     const heading = new V(d.x, 0, d.z).normalize();
@@ -622,8 +627,40 @@ function start(T, OrbitControls) {
     flyTo(pos.toArray(), target.toArray(), 48, 0.95, false, 0.96 * PI);
   }
 
+  function updateSunControl() {
+    if (!sunButton) return;
+    if (activeEvent?.key !== 'eclipse') {
+      sunButton.hidden = true;
+      sunBookmark = null;
+      return;
+    }
+    const sunUp = uniforms.sunDir.value.y > 0.015;
+    sunScreen.copy(camera.position).addScaledVector(uniforms.sunDir.value, 700).project(camera);
+    camera.getWorldDirection(sunCamAxis);
+    const visible = sunCamAxis.dot(uniforms.sunDir.value) > 0 && Math.abs(sunScreen.x) < 0.91 && Math.abs(sunScreen.y) < 0.91;
+    const key = sunBookmark ? 'eclipseBack' : 'eclipseLook';
+    if (sunButton.dataset.i !== key) {
+      sunButton.dataset.i = key;
+      sunButton.textContent = translations[key][lang];
+    }
+    sunButton.hidden = !sunBookmark && (!sunUp || visible);
+  }
+
+  sunButton?.addEventListener('click', () => {
+    if (sunBookmark) {
+      const saved = sunBookmark;
+      sunBookmark = null;
+      restorePose(saved);
+    } else if (activeEvent?.key === 'eclipse') {
+      sunBookmark = poseNow();
+      aimAtSun();
+    }
+    updateSunControl();
+  });
+
   function finishCityEvent(keep = false) {
     if (!activeEvent) return;
+    sunBookmark = null;
     const prev = activeEvent;
     activeEvent = null;
     concertLevel = 0;
@@ -1147,6 +1184,7 @@ function start(T, OrbitControls) {
       nightVal: uniforms.night.value,
       lightClock: uniforms.cityLightClock.value,
       powerLevel,
+      eclipseAmt: uniforms.eclipseAmount.value,
       reducedMotion: reducedMotion.matches
     });
 
@@ -1165,6 +1203,7 @@ function start(T, OrbitControls) {
 
     updateWeatherParticles(state.real, camera);
     parkAudio.mix();
+    if (activeEvent?.key === 'eclipse' || (sunButton && !sunButton.hidden)) updateSunControl();
 
     const snowTrack = el('snow-status');
     const snowOut = el('snowOut');
