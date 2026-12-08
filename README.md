@@ -38,6 +38,8 @@ Incluye climas dinámicos, audio procedimental y eventos con relato por fases: *
 
 ![Fantasilandia: nuevo encuadre en pantalla móvil y escritorio](capturas/parque-ohiggins-V-13.2026.12.08.12.01-fantasilandia.webp)
 
+- **Parque O'Higgins V-18.2026.12.08.14.33**: la Autopista Central se oye junto a la vía y baja de forma gradual al adentrarse en el parque o subir la cámara. El tráfico simulado se silencia cuando su densidad llega a cero. Lluvia, Metro, eventos y botón de sonido siguen disponibles.
+
 ![Comparación del Jardín Chino de día y a las 22:00, antes y después de la iluminación](capturas/parque-ohiggins-V-17.2026.12.08.14.03-jardin-noche.webp)
 
 - **Parque O'Higgins V-17.2026.12.08.14.03**: al anochecer, se distinguen los aleros, los pilares y el puente del Jardín Chino con un resplandor tenue que acompaña a los faroles. No añade luces dinámicas ni geometría, y las superficies mantienen su aspecto de día. [Ver Jardín Chino de noche](https://sergioescala.github.io/sanhattan/parque-ohiggins.html?view=jardin&hour=22&lang=es).

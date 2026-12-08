@@ -187,11 +187,15 @@ export function createParkAudio({
 
     // 1. Autopista Central highway wash (x ≈ 228)
     const hwDx = 228 - p.x;
-    const hwDist = Math.abs(hwDx);
-    const hwNear = (1 - sm(35, 340, hwDist)) * close;
-    panTo(audio.highway, hwDx, 0, now);
-    audio.highway.gain.setTargetAtTime((0.007 + state.density * (0.017 + 0.09 * hwNear)) * (state.paused ? 0.35 : 1) * hush * (1 - 0.42 * trainFocus), now, 0.18);
-    audio.highway.filter.setTargetAtTime(160 + hwNear * 210, now, 0.2);
+    // A corridor is a broad source: spread its stereo image as it recedes,
+    // and keep the tire hiss by the road rather than over the whole park.
+    const hwDist = Math.hypot(hwDx, p.y * 0.80);
+    const hwNear = 1 - sm(24, 370, hwDist);
+    const hwPan = clamp((-forward.z * hwDx) / Math.hypot(hwDx, p.y, 32), -0.85, 0.85);
+    audio.highway.pan?.setTargetAtTime(hwPan * (0.30 + 0.64 * hwNear), now, 0.18);
+    const hwVolume = state.density * (0.010 + 0.11 * hwNear ** 2);
+    audio.highway.gain.setTargetAtTime(hwVolume * (state.paused ? 0.35 : 1) * hush * (1 - 0.42 * trainFocus), now, 0.18);
+    audio.highway.filter.setTargetAtTime(145 + hwNear * 280, now, 0.2);
 
     // 2. Park trees breeze & rain
     const windAmt = state.weather === 'storm' ? 0.55 : state.weather === 'heavy' ? 0.28 : 0.12;
