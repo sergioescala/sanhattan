@@ -38,6 +38,10 @@ Incluye climas dinámicos, audio procedimental y eventos con relato por fases: *
 
 ![Fantasilandia: nuevo encuadre en pantalla móvil y escritorio](capturas/parque-ohiggins-V-13.2026.12.08.12.01-fantasilandia.webp)
 
+![Comparativa del encuadre vertical de la estación Parque O’Higgins](capturas/parque-ohiggins-V-20.2026.12.08.15.32-metro.webp)
+
+- **Parque O'Higgins V-20.2026.12.08.15.32**: en móvil vertical, la vista **Metro L2** muestra la pasarela y ambos andenes a lo largo de la trinchera. En pantallas horizontales conserva el encuadre anterior. [Abrir Metro L2](https://sergioescala.github.io/sanhattan/parque-ohiggins.html?view=metro&lang=es).
+
 ![Antes y después del encuadre vertical del Club Hípico](capturas/parque-ohiggins-V-19.2026.12.08.15.03-hipico.webp)
 
 - **Parque O'Higgins V-19.2026.12.08.15.03**: en móvil vertical, la vista del **Club Hípico** se eleva y se abre para mostrar la tribuna completa, la curva de la pista y el estanque en un mismo plano. En escritorio conserva el encuadre anterior. [Abrir Club Hípico](https://sergioescala.github.io/sanhattan/parque-ohiggins.html?view=hipico&lang=es).

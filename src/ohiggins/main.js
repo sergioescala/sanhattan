@@ -1,6 +1,6 @@
-import { LANDMARK_INFO, MENU_VIEW_KEYS, SCENE_SHORTCUTS, VIEW_I18N, WEATHER_I18N } from './config.js?v=19.1503';
+import { LANDMARK_INFO, MENU_VIEW_KEYS, SCENE_SHORTCUTS, VIEW_I18N, WEATHER_I18N } from './config.js?v=20.1532';
 import { applyTranslations, browserLang, getLang, setLang, t, translations } from './i18n.js?v=12.1111';
-import { buildShareUrl, loadPrefs, parseUrlState, savePrefs } from './state.js?v=19.1503';
+import { buildShareUrl, loadPrefs, parseUrlState, savePrefs } from './state.js?v=20.1532';
 import { createParkAudio } from './audio.js?v=18.1433';
 import { getStoryBeat } from './story.js?v=4.2238';
 import { buildSkyAndTerrain } from './skyAndAndes.js?v=4.2238';
@@ -294,7 +294,10 @@ function start(T, OrbitControls) {
     air: { eye: [-185, 415, 360], look: [-30, 0, -10], fov: 46 },
     arena: { eye: [-34, 42, 30], look: [58, 16, -66], fov: 44 },
     fantasilandia: { eye: [-94, 73, 24], look: [-155, 18, -149], fov: 41, minHfov: 34 },
-    metro: { eye: [148, 34, 86], look: [228, 4, -14], fov: 45 },
+    metro: {
+      eye: [148, 34, 86], look: [228, 4, -14], fov: 45,
+      portrait: { eye: [193, 48, 103], look: [227, 0, -7], fov: 45, minHfov: 29 }
+    },
     elipse: { eye: [-176, 62, 232], look: [-14, 10, 132], fov: 46 },
     jardin: { eye: [-12, 24, 92], look: [-52, 6, 44], fov: 44 },
     hipico: {
