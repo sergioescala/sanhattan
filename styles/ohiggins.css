@@ -1,0 +1,38 @@
+.park-page .masthead .brand p {
+  text-shadow: 0 1px 5px #09151c, 0 2px 12px #0b171f;
+}
+
+.park-page .scene-time,
+.park-page .sector-link {
+  background: #14222ceb;
+}
+
+@media (max-width: 600px) and (orientation: portrait) {
+  .park-page .masthead .brand h1 {
+    width: auto;
+    max-width: max(175px, calc(100vw - 112px));
+    text-wrap: balance;
+    letter-spacing: -.065em;
+    font-size: clamp(1.22rem, 6.35vw, 2rem);
+    line-height: 1.07;
+  }
+
+  .park-page .masthead .brand p {
+    margin: .3rem 0;
+  }
+
+  .park-page .scene-meta {
+    gap: .35rem;
+  }
+}
+
+@media (min-width: 370px) and (max-width: 480px) {
+  .park-page .views {
+    gap: 2px;
+    padding: 3px;
+  }
+  .park-page .views > .scene-menu > summary,
+  .park-page .views > #settings > summary {
+    padding-inline: .27rem;
+  }
+}

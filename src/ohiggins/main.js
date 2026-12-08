@@ -1,5 +1,5 @@
-import { LANDMARK_INFO, MENU_VIEW_KEYS, SCENE_SHORTCUTS, VIEW_I18N, WEATHER_I18N } from './config.js?v=4.2238';
-import { applyTranslations, browserLang, getLang, setLang, t, translations } from './i18n.js?v=4.2238';
+import { LANDMARK_INFO, MENU_VIEW_KEYS, SCENE_SHORTCUTS, VIEW_I18N, WEATHER_I18N } from './config.js?v=5.0806';
+import { applyTranslations, browserLang, getLang, setLang, t, translations } from './i18n.js?v=5.0806';
 import { buildShareUrl, loadPrefs, parseUrlState, savePrefs } from './state.js?v=4.2238';
 import { createParkAudio } from './audio.js?v=4.2238';
 import { createGifSession } from '../gif.js?v=38.1115';
@@ -526,6 +526,10 @@ function start(T, OrbitControls) {
     if (s !== lastClockStr) {
       lastClockStr = s;
       el('sceneClock').value = s;
+      if (state.running && !state.paused) {
+        el('hour').value = h;
+        el('hourOut').value = s;
+      }
     }
   }
   function press(id, on) {
@@ -1221,10 +1225,6 @@ function start(T, OrbitControls) {
 
     renderer.render(scene, camera);
     updateLabels();
-    if (state.running && !state.paused) {
-      el('hour').value = state.clock;
-      el('hourOut').value = clockText(state.clock);
-    }
     syncSceneClock();
   }
 
