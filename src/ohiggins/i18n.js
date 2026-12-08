@@ -1,4 +1,4 @@
-import { APP_VERSION } from './config.js?v=3.2226';
+import { APP_VERSION } from './config.js?v=4.2238';
 
 export const translations = {
   eventsMenu: ['Eventos', 'Events'],

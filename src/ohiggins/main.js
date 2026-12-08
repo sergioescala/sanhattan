@@ -1,14 +1,14 @@
-import { LANDMARK_INFO, MENU_VIEW_KEYS, SCENE_SHORTCUTS, VIEW_I18N, WEATHER_I18N } from './config.js?v=3.2226';
-import { applyTranslations, browserLang, getLang, setLang, t, translations } from './i18n.js?v=3.2226';
-import { buildShareUrl, loadPrefs, parseUrlState, savePrefs } from './state.js?v=3.2226';
-import { createParkAudio } from './audio.js?v=3.2226';
+import { LANDMARK_INFO, MENU_VIEW_KEYS, SCENE_SHORTCUTS, VIEW_I18N, WEATHER_I18N } from './config.js?v=4.2238';
+import { applyTranslations, browserLang, getLang, setLang, t, translations } from './i18n.js?v=4.2238';
+import { buildShareUrl, loadPrefs, parseUrlState, savePrefs } from './state.js?v=4.2238';
+import { createParkAudio } from './audio.js?v=4.2238';
 import { createGifSession } from '../gif.js?v=38.1115';
-import { getStoryBeat } from './story.js?v=3.2226';
-import { buildSkyAndTerrain } from './skyAndAndes.js?v=3.2226';
-import { buildParkWorld } from './world.js?v=3.2226';
-import { buildExtraLandmarks } from './landmarks.js?v=3.2226';
-import { buildTransitAndLife } from './transit.js?v=3.2226';
-import { buildEventsScene } from './eventsScene.js?v=3.2226';
+import { getStoryBeat } from './story.js?v=4.2238';
+import { buildSkyAndTerrain } from './skyAndAndes.js?v=4.2238';
+import { buildParkWorld } from './world.js?v=4.2238';
+import { buildExtraLandmarks } from './landmarks.js?v=4.2238';
+import { buildTransitAndLife } from './transit.js?v=4.2238';
+import { buildEventsScene } from './eventsScene.js?v=4.2238';
 
 const el = id => document.getElementById(id);
 const savedPrefs = loadPrefs();
