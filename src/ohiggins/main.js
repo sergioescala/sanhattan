@@ -1,8 +1,7 @@
-import { LANDMARK_INFO, MENU_VIEW_KEYS, SCENE_SHORTCUTS, VIEW_I18N, WEATHER_I18N } from './config.js?v=6.0834';
-import { applyTranslations, browserLang, getLang, setLang, t, translations } from './i18n.js?v=6.0834';
+import { LANDMARK_INFO, MENU_VIEW_KEYS, SCENE_SHORTCUTS, VIEW_I18N, WEATHER_I18N } from './config.js?v=7.0901';
+import { applyTranslations, browserLang, getLang, setLang, t, translations } from './i18n.js?v=7.0901';
 import { buildShareUrl, loadPrefs, parseUrlState, savePrefs } from './state.js?v=4.2238';
 import { createParkAudio } from './audio.js?v=4.2238';
-import { createGifSession } from '../gif.js?v=38.1115';
 import { getStoryBeat } from './story.js?v=4.2238';
 import { buildSkyAndTerrain } from './skyAndAndes.js?v=4.2238';
 import { buildParkWorld } from './world.js?v=4.2238';
@@ -1524,9 +1523,14 @@ function start(T, OrbitControls) {
     el('gif-cancel').hidden = false;
     el('gif').disabled = true;
     el('shot').disabled = true;
-    const gifSession = createGifSession(w, h, delay);
+    status.textContent = `${t('gifRendering')} 0%`;
+    let gifSession;
     let outcome = 'gifSaved';
     try {
+      // Save the encoder and worker requests for users who actually export.
+      const { createGifSession } = await import('../gif.js?v=38.1115');
+      if (stopExport) throw new Error('cancel');
+      gifSession = createGifSession(w, h, delay);
       renderer.setPixelRatio(1);
       renderer.setSize(w, h, false);
       renderer.shadowMap.enabled = false;
@@ -1575,7 +1579,7 @@ function start(T, OrbitControls) {
       link.remove();
       setTimeout(() => URL.revokeObjectURL(objectURL), 10000);
     } catch (err) {
-      gifSession.abort();
+      gifSession?.abort();
       outcome = err.message === 'cancel' ? 'gifStopped' : 'gifError';
     } finally {
       renderer.setPixelRatio(oldDPR);

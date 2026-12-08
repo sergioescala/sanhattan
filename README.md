@@ -30,6 +30,7 @@ Incluye climas dinámicos, audio procedimental y eventos con relato por fases: *
 
 ![Parque O'Higgins en pantalla móvil con controles visibles](capturas/parque-ohiggins-V-5.2026.12.08.08.06-movil.webp)
 
+- **Parque O'Higgins V-7.2026.12.08.09.01**: carga el codificador GIF solo al exportar. El arranque del parque evita 2 solicitudes de JavaScript (8.055 bytes de código sin comprimir). La exportación GIF (480 × 270, 32 fotogramas) y PNG se conservan.
 - **Parque O'Higgins V-6.2026.12.08.08.34**: recalcula los rótulos solo cuando cambia la cámara, la proyección o la interfaz; con el encuadre fijo se midieron 0 pasadas de cálculo en 2 s (antes, 11 en escritorio y 15 en el viewport móvil de prueba). Conserva el comportamiento de los rótulos al cambiar de vista y no implica una mejora medida en FPS.
 - **Parque O'Higgins V-5.2026.12.08.08.06**: evita que la tabla accesible ensanche el encuadre móvil y saque los controles de pantalla, compacta la barra inferior y limita las actualizaciones del reloj a cambios de minuto. Verificado en panorámica y Laguna a 1100 × 700 y 393 × 852, con el reloj sincronizado.
 - **Parque O'Higgins V-4.2026.12.07.22.38**: actualización de versión y caché de módulos ES en GitHub Pages sobre la base optimizada de V-3.
