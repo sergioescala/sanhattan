@@ -1307,7 +1307,7 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
   const coasterNext = new V();
   const coasterUp = new V(0, 1, 0);
   const coasterLook = new V();
-  let coasterSpeedNorm = 0.5;
+  const coasterAudio = { position: coasterCars[2].position, speed: 0 };
   let lastFwBurst = -1;
 
   function updateLandmarks(t, simDt, stateInfo) {
@@ -1354,10 +1354,11 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
     }
 
     // 2. Fantasilandia rides & twinkling lights
+    coasterAudio.speed = 0;
     if (!reducedMotion && pwr > 0.1) {
       const uHead = ((t * 0.068) % 1 + 1) % 1;
       coasterCurve.getPointAt(uHead, coasterPos);
-      coasterSpeedNorm = clamp(1.18 - (coasterPos.y - 4) / 28, 0.28, 1.0);
+      coasterAudio.speed = clamp(1.18 - (coasterPos.y - 4) / 28, 0.28, 1.0);
       for (let i = 0; i < coasterCars.length; i++) {
         const u = ((uHead - i * 0.011) % 1 + 1) % 1;
         const u2 = ((u + 0.005) % 1 + 1) % 1;
@@ -1506,6 +1507,6 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
     pueblitoGroup,
     lagunaWaterMat,
     updateLandmarks,
-    getCoasterSpeed: () => coasterSpeedNorm
+    getCoasterAudioState: () => coasterAudio
   };
 }

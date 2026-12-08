@@ -1,11 +1,11 @@
-import { LANDMARK_INFO, MENU_VIEW_KEYS, SCENE_SHORTCUTS, VIEW_I18N, WEATHER_I18N } from './config.js?v=23.1701';
+import { LANDMARK_INFO, MENU_VIEW_KEYS, SCENE_SHORTCUTS, VIEW_I18N, WEATHER_I18N } from './config.js?v=24.1732';
 import { applyTranslations, browserLang, getLang, setLang, t, translations } from './i18n.js?v=12.1111';
-import { buildShareUrl, loadPrefs, parseUrlState, savePrefs } from './state.js?v=23.1701';
-import { createParkAudio } from './audio.js?v=18.1433';
+import { buildShareUrl, loadPrefs, parseUrlState, savePrefs } from './state.js?v=24.1732';
+import { createParkAudio } from './audio.js?v=24.1732';
 import { getStoryBeat } from './story.js?v=4.2238';
 import { buildSkyAndTerrain } from './skyAndAndes.js?v=4.2238';
 import { SKYLINE_TOWERS } from './skyline.js?v=12.1111';
-import { buildParkWorld } from './world.js?v=14.1232';
+import { buildParkWorld } from './world.js?v=24.1732';
 import { buildExtraLandmarks } from './landmarks.js?v=17.1403';
 import { buildTransitAndLife } from './transit.js?v=23.1701';
 import { buildEventsScene } from './eventsScene.js?v=4.2238';
@@ -873,7 +873,7 @@ function start(T, OrbitControls) {
       const showKind = concertLevel > 0.01 ? 'concert' : fondasLevel > 0.01 ? 'fondas' : festivalLevel > 0.01 ? 'festival' : '';
       return {
         nearestTrain: tr,
-        coasterSpeed: world.getCoasterSpeed(),
+        coaster: world.getCoasterAudioState(),
         showIntensity,
         showKind,
         showX: showKind === 'concert' ? 58 : -14,

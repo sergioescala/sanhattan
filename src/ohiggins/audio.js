@@ -233,14 +233,19 @@ export function createParkAudio({
     }
 
     // 4. Fantasilandia coaster air whoosh
-    const fcDx = -148 - p.x;
-    const fcDz = -152 - p.z;
-    const fcDist = Math.hypot(fcDx, fcDz, p.y * 0.8);
-    const fcNear = (1 - sm(25, 195, fcDist)) * (state.paused ? 0 : 1) * hush;
-    panTo(audio.coasterAir, fcDx, fcDz, now);
-    const coasterSpd = info.coasterSpeed || 0;
-    audio.coasterAir.gain.setTargetAtTime(0.095 * fcNear * coasterSpd, now, 0.1);
-    audio.coasterAir.filter.setTargetAtTime(260 + coasterSpd * 420, now, 0.12);
+    const coaster = info.coaster;
+    if (coaster?.speed > 0 && !state.paused) {
+      const source = coaster.position;
+      const dx = source.x - p.x;
+      const dy = source.y - p.y;
+      const dz = source.z - p.z;
+      const near = 1 - sm(14, 145, Math.hypot(dx, dy, dz));
+      panTo(audio.coasterAir, dx, dz, now);
+      audio.coasterAir.gain.setTargetAtTime(0.095 * near ** 2 * coaster.speed * hush, now, 0.1);
+      audio.coasterAir.filter.setTargetAtTime(210 + (85 + coaster.speed * 355) * near, now, 0.12);
+    } else {
+      audio.coasterAir.gain.setTargetAtTime(0, now, 0.1);
+    }
 
     // 5. Concert / Festival / Fondas / Parada Militar crowd + bass/march
     const show = Math.max(info.showIntensity || 0, info.marchStrength || 0);

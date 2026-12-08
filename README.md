@@ -40,6 +40,7 @@ Incluye climas dinámicos, audio procedimental y eventos con relato por fases: *
 
 ![Metro Parque O’Higgins y su pasarela antes y después del ajuste nocturno](capturas/parque-ohiggins-V-23.2026.12.08.17.01-metro-nocturno.webp)
 
+- **Parque O'Higgins V-24.2026.12.08.17.32**: el audio de la montaña rusa sigue al tren de Fantasilandia en estéreo y pierde presencia y brillo con la distancia. Se silencia cuando la atracción no está en movimiento. [Vista Fantasilandia](https://sergioescala.github.io/sanhattan/parque-ohiggins.html?view=fantasilandia&lang=es).
 - **Parque O'Higgins V-23.2026.12.08.17.01**: iluminación interior cálida en la pasarela del Metro L2, más tenue de día y más visible de noche. Las luminarias comparten el mismo grupo de dibujo de los andenes. [Ver a las 21:30](https://sergioescala.github.io/sanhattan/parque-ohiggins.html?view=metro&hour=21.5&lang=es). La [fotografía de Ariel Cruz Pizarro, publicada por Metro de Santiago](https://www.flickr.com/photos/metrodesantiago/3340566665/) muestra la estación real; la iluminación de la maqueta es interpretativa.
 
 - **Parque O'Higgins V-22.2026.12.08.16.31**: bajo lluvia o nieve, cada actualización envía a la GPU solo los vértices que dibuja la calidad elegida. No cambia la densidad ni el aspecto de las partículas.
