@@ -1,5 +1,5 @@
-import { LANDMARK_INFO, MENU_VIEW_KEYS, SCENE_SHORTCUTS, VIEW_I18N, WEATHER_I18N } from './config.js?v=5.0806';
-import { applyTranslations, browserLang, getLang, setLang, t, translations } from './i18n.js?v=5.0806';
+import { LANDMARK_INFO, MENU_VIEW_KEYS, SCENE_SHORTCUTS, VIEW_I18N, WEATHER_I18N } from './config.js?v=6.0834';
+import { applyTranslations, browserLang, getLang, setLang, t, translations } from './i18n.js?v=6.0834';
 import { buildShareUrl, loadPrefs, parseUrlState, savePrefs } from './state.js?v=4.2238';
 import { createParkAudio } from './audio.js?v=4.2238';
 import { createGifSession } from '../gif.js?v=38.1115';
@@ -101,6 +101,7 @@ function start(T, OrbitControls) {
     if (!manualLang) {
       setLang(browserLang());
       tr();
+      hudDirty = true;
     }
   });
   renderer.domElement.tabIndex = 0;
@@ -381,6 +382,7 @@ function start(T, OrbitControls) {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'label';
+    btn.hidden = true;
     btn.textContent = name;
     document.body.append(btn);
     const entry = { name, at, preset, el: btn, width: null, height: null, _tx: null, _ty: null, _ld: null };
@@ -1036,8 +1038,12 @@ function start(T, OrbitControls) {
   // =========================================================================
   const projection = new V();
   let labelClock = -1;
+  let labelLayoutPasses = 0;
   let hudDirty = true;
   let blockedRects = [];
+  const lastLabelView = new T.Matrix4();
+  const lastLabelProjection = new T.Matrix4();
+  let labelsWereShown = false;
 
   function refreshHudRects() {
     blockedRects = [...document.querySelectorAll('.brand,#settings,.views,#settings[open] > .inner,#landmarkCard:not([hidden])')].map(n => n.getBoundingClientRect());
@@ -1050,10 +1056,20 @@ function start(T, OrbitControls) {
     labelClock = now;
     const show = state.labels && !state.hidden && !state.cin && activeEvent?.key !== 'eclipse';
     if (!show) {
-      for (const l of labels) l.el.hidden = true;
+      if (labelsWereShown) for (const l of labels) l.el.hidden = true;
+      labelsWereShown = false;
       return;
     }
+    // World-space label anchors are fixed. HUD changes can still affect
+    // collisions, even if the view and projection matrices did not move.
+    if (labelsWereShown && !hudDirty &&
+        lastLabelView.equals(camera.matrixWorldInverse) &&
+        lastLabelProjection.equals(camera.projectionMatrix)) return;
+    labelsWereShown = true;
+    lastLabelView.copy(camera.matrixWorldInverse);
+    lastLabelProjection.copy(camera.projectionMatrix);
     if (hudDirty) refreshHudRects();
+    labelLayoutPasses++;
     const taken = [];
     const collide = (a, b) => a.left < b.right + 3 && a.right > b.left - 3 && a.top < b.bottom + 3 && a.bottom > b.top - 3;
 
@@ -1430,6 +1446,7 @@ function start(T, OrbitControls) {
     syncWeatherMenu();
     parkAudio.setLabel();
     if (activeLandmark) renderLandmark();
+    hudDirty = true;
   });
   el('hide').addEventListener('click', () => setHidden(true));
   el('restore').addEventListener('click', () => setHidden(false));
@@ -1714,6 +1731,7 @@ function start(T, OrbitControls) {
         sway: state.sway,
         snowCover: uniforms.snowCover.value,
         labels: labels.length,
+        labelLayoutPasses,
         audio: parkAudio.diagnostics()
       })
     });

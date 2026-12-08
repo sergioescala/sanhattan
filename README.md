@@ -30,6 +30,7 @@ Incluye climas dinámicos, audio procedimental y eventos con relato por fases: *
 
 ![Parque O'Higgins en pantalla móvil con controles visibles](capturas/parque-ohiggins-V-5.2026.12.08.08.06-movil.webp)
 
+- **Parque O'Higgins V-6.2026.12.08.08.34**: recalcula los rótulos solo cuando cambia la cámara, la proyección o la interfaz; con el encuadre fijo se midieron 0 pasadas de cálculo en 2 s (antes, 11 en escritorio y 15 en el viewport móvil de prueba). Conserva el comportamiento de los rótulos al cambiar de vista y no implica una mejora medida en FPS.
 - **Parque O'Higgins V-5.2026.12.08.08.06**: evita que la tabla accesible ensanche el encuadre móvil y saque los controles de pantalla, compacta la barra inferior y limita las actualizaciones del reloj a cambios de minuto. Verificado en panorámica y Laguna a 1100 × 700 y 393 × 852, con el reloj sincronizado.
 - **Parque O'Higgins V-4.2026.12.07.22.38**: actualización de versión y caché de módulos ES en GitHub Pages sobre la base optimizada de V-3.
 - **Parque O'Higgins V-3.2026.12.07.22.26**: consolidación masiva con `InstancedMesh` (de 756 a 335 draw calls, verificado en CI con `drawCalls <= 350`), corrección definitiva del parpadeo en la Laguna (borde extruido + `polygonOffset`), lobby vidriado iluminado en Ejército Bicentenario, galería superior y marcador central en Club Hípico, remates de azoteas urbanas, tanques Leopard y público en Parada Militar, público en explanada para Noche de Concierto y botón *Ver el Sol* en Eclipse solar.
