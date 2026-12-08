@@ -225,7 +225,6 @@ export function buildTransitAndLife(T, scene, mat, uniforms, helpers) {
   for (const side of [-1, 1]) {
     for (let rz = -40; rz <= 40; rz += 16) stLightEntries.push([side * 6.8, trenchY + 6.72, rz, 0.7, 0.12, 8.5, 0]);
   }
-  imesh(B, stationLightMat, stLightEntries, { shadow: false, receive: false, parent: stationGroup });
 
   const metroSignTex = makeMetroSignTex("PARQUE O'HIGGINS", 'L2');
   const metroSignMat = new T.MeshStandardMaterial({
@@ -241,6 +240,14 @@ export function buildTransitAndLife(T, scene, mat, uniforms, helpers) {
   box(canopyGlass, 0, passY + 1.45, -3.6, 94, 2.3, 0.16, stationGroup);
   box(canopyGlass, 0, passY + 1.45, 3.6, 94, 2.3, 0.16, stationGroup);
   box(canopyMetal, 0, passY + 3.4, 0, 96, 0.35, 8.4, stationGroup, true);
+  // The pedestrian overpass shares the platform's warm interior lighting.
+  // Omit the middle span, where the concourse already covers the crossing.
+  for (const side of [-1, 1]) {
+    for (const x of [-40, -30, -20, 20, 30, 40]) {
+      stLightEntries.push([x, passY + 2.44, side * 2.65, 5.4, 0.13, 0.25, 0]);
+    }
+  }
+  imesh(B, stationLightMat, stLightEntries, { shadow: false, receive: false, parent: stationGroup });
   box(M('#e5e3dc', { roughness: 0.6 }), 0, passY + 1.9, 0, 22, 4.4, 15.5, stationGroup, true);
   box(metroRed, 0, passY + 4.15, 0, 22.6, 0.55, 16.0, stationGroup);
 
@@ -390,7 +397,7 @@ export function buildTransitAndLife(T, scene, mat, uniforms, helpers) {
 
     const darkAmt = Math.max(nightVal, eclipseAmt * 0.8);
     trainWinMat.emissiveIntensity = (0.18 + darkAmt * 1.15) * (0.25 + 0.75 * powerLevel);
-    stationLightMat.color.set('#fff2d2').multiplyScalar(0.32 + 0.68 * powerLevel);
+    stationLightMat.color.set('#fff2d2').multiplyScalar((0.30 + 0.76 * darkAmt) * (0.12 + 0.88 * powerLevel));
     metroSignMat.emissiveIntensity = (0.22 + darkAmt * 0.75) * (0.2 + 0.8 * powerLevel);
     signSouthMat.emissiveIntensity = (0.12 + darkAmt * 0.42) * powerLevel;
     signNorthMat.emissiveIntensity = (0.12 + darkAmt * 0.42) * powerLevel;
