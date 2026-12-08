@@ -1,6 +1,6 @@
-import { LANDMARK_INFO, MENU_VIEW_KEYS, SCENE_SHORTCUTS, VIEW_I18N, WEATHER_I18N } from './config.js?v=24.1732';
+import { LANDMARK_INFO, MENU_VIEW_KEYS, SCENE_SHORTCUTS, VIEW_I18N, WEATHER_I18N } from './config.js?v=25.1803';
 import { applyTranslations, browserLang, getLang, setLang, t, translations } from './i18n.js?v=12.1111';
-import { buildShareUrl, loadPrefs, parseUrlState, savePrefs } from './state.js?v=24.1732';
+import { buildShareUrl, loadPrefs, parseUrlState, savePrefs } from './state.js?v=25.1803';
 import { createParkAudio } from './audio.js?v=24.1732';
 import { getStoryBeat } from './story.js?v=4.2238';
 import { buildSkyAndTerrain } from './skyAndAndes.js?v=4.2238';
@@ -306,7 +306,10 @@ function start(T, OrbitControls) {
     },
     militar: { eye: [-185, 62, -135], look: [-15, 14, -308], fov: 46 },
     laguna: { eye: [-226, 26, 134], look: [-142, 5, 48], fov: 46 },
-    pueblito: { eye: [24, 30, 212], look: [112, 9, 114], fov: 46 },
+    pueblito: {
+      eye: [24, 30, 212], look: [112, 9, 114], fov: 46,
+      portrait: { eye: [150, 93, 38], look: [113, 4, 148], fov: 48, minHfov: 38 }
+    },
     street: { eye: [152, 5.8, -14], look: [68, 14, -62], fov: 50 },
     skyline: { eye: [0, 185, 800], look: [495, 117, -620], fov: 31 },
     andes: { eye: [-440, 146, 75], look: [360, 62, -16], fov: 40 }

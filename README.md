@@ -40,6 +40,10 @@ Incluye climas dinámicos, audio procedimental y eventos con relato por fases: *
 
 ![Metro Parque O’Higgins y su pasarela antes y después del ajuste nocturno](capturas/parque-ohiggins-V-23.2026.12.08.17.01-metro-nocturno.webp)
 
+![Pueblito del Parque O'Higgins: vista móvil vertical antes y después](capturas/parque-ohiggins-V-25.2026.12.08.18.03-pueblito.webp)
+
+- **Parque O'Higgins V-25.2026.12.08.18.03**: en móvil vertical, el encuadre del Pueblito muestra los seis pabellones, la pérgola y el acceso al patio. Mantiene la vista anterior en horizontal. [Abrir Pueblito](https://sergioescala.github.io/sanhattan/parque-ohiggins.html?view=pueblito&lang=es).
+
 - **Parque O'Higgins V-24.2026.12.08.17.32**: el audio de la montaña rusa sigue al tren de Fantasilandia en estéreo y pierde presencia y brillo con la distancia. Se silencia cuando la atracción no está en movimiento. [Vista Fantasilandia](https://sergioescala.github.io/sanhattan/parque-ohiggins.html?view=fantasilandia&lang=es).
 - **Parque O'Higgins V-23.2026.12.08.17.01**: iluminación interior cálida en la pasarela del Metro L2, más tenue de día y más visible de noche. Las luminarias comparten el mismo grupo de dibujo de los andenes. [Ver a las 21:30](https://sergioescala.github.io/sanhattan/parque-ohiggins.html?view=metro&hour=21.5&lang=es). La [fotografía de Ariel Cruz Pizarro, publicada por Metro de Santiago](https://www.flickr.com/photos/metrodesantiago/3340566665/) muestra la estación real; la iluminación de la maqueta es interpretativa.
 
