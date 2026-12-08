@@ -1,6 +1,6 @@
-import { LANDMARK_INFO, MENU_VIEW_KEYS, SCENE_SHORTCUTS, VIEW_I18N, WEATHER_I18N } from './config.js?v=25.1803';
+import { LANDMARK_INFO, MENU_VIEW_KEYS, SCENE_SHORTCUTS, VIEW_I18N, WEATHER_I18N } from './config.js?v=26.1832';
 import { applyTranslations, browserLang, getLang, setLang, t, translations } from './i18n.js?v=12.1111';
-import { buildShareUrl, loadPrefs, parseUrlState, savePrefs } from './state.js?v=25.1803';
+import { buildShareUrl, loadPrefs, parseUrlState, savePrefs } from './state.js?v=26.1832';
 import { createParkAudio } from './audio.js?v=24.1732';
 import { getStoryBeat } from './story.js?v=4.2238';
 import { buildSkyAndTerrain } from './skyAndAndes.js?v=4.2238';
@@ -399,6 +399,7 @@ function start(T, OrbitControls) {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'label';
+    btn.setAttribute('aria-haspopup', 'dialog');
     btn.hidden = true;
     btn.textContent = name;
     document.body.append(btn);
@@ -427,6 +428,7 @@ function start(T, OrbitControls) {
     landmarkOrigin = l.el;
     el('landmarkCard').hidden = false;
     renderLandmark();
+    el('landmarkNear').focus({ preventScroll: true });
     hudDirty = true;
   }
   function closeLandmark(clear) {
@@ -467,7 +469,9 @@ function start(T, OrbitControls) {
 
   el('landmarkClose').addEventListener('click', () => {
     closeLandmark(false);
-    if (landmarkOrigin && !landmarkOrigin.hidden) landmarkOrigin.focus({ preventScroll: true });
+    if (landmarkOrigin?.hidden) updateLabels(true);
+    const focusTarget = landmarkOrigin && !landmarkOrigin.hidden ? landmarkOrigin : viewSummary;
+    focusTarget.focus({ preventScroll: true });
   });
   el('landmarkNear').addEventListener('click', () => {
     if (!activeLandmark) return;
@@ -492,6 +496,7 @@ function start(T, OrbitControls) {
     landmarkBookmark = null;
     restorePose(p);
     renderLandmark();
+    el('landmarkNear').focus({ preventScroll: true });
   });
 
   // 3D raycast picking
@@ -1099,9 +1104,9 @@ function start(T, OrbitControls) {
     hudDirty = false;
   }
 
-  function updateLabels() {
+  function updateLabels(force = false) {
     const now = performance.now();
-    if (now - labelClock < 68) return;
+    if (!force && now - labelClock < 68) return;
     labelClock = now;
     const show = state.labels && !state.hidden && !state.cin && activeEvent?.key !== 'eclipse';
     if (!show) {
@@ -1339,7 +1344,7 @@ function start(T, OrbitControls) {
   });
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
-    if (activeLandmark) { el('landmarkClose').click(); return; }
+    if (activeLandmark) { e.preventDefault(); el('landmarkClose').click(); return; }
     for (const m of dockMenus) {
       if (m.open) {
         m.open = false;

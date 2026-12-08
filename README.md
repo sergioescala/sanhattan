@@ -40,6 +40,10 @@ Incluye climas dinámicos, audio procedimental y eventos con relato por fases: *
 
 ![Metro Parque O’Higgins y su pasarela antes y después del ajuste nocturno](capturas/parque-ohiggins-V-23.2026.12.08.17.01-metro-nocturno.webp)
 
+![Ficha de Torre Entel con el foco de teclado sobre Acercarme](capturas/parque-ohiggins-V-26.2026.12.08.18.32-ficha-teclado.webp)
+
+- **Parque O'Higgins V-26.2026.12.08.18.32**: las fichas de los hitos anuncian su título y descripción a tecnologías de asistencia. Con teclado, el foco pasa a **Acercarme** al abrir la ficha y vuelve al rótulo al cerrarla con **Escape**. [Probar con Torre Entel](https://sergioescala.github.io/sanhattan/parque-ohiggins.html?view=skyline&lang=es).
+
 ![Pueblito del Parque O'Higgins: vista móvil vertical antes y después](capturas/parque-ohiggins-V-25.2026.12.08.18.03-pueblito.webp)
 
 - **Parque O'Higgins V-25.2026.12.08.18.03**: en móvil vertical, el encuadre del Pueblito muestra los seis pabellones, la pérgola y el acceso al patio. Mantiene la vista anterior en horizontal. [Abrir Pueblito](https://sergioescala.github.io/sanhattan/parque-ohiggins.html?view=pueblito&lang=es).
