@@ -37,8 +37,12 @@ export function buildExtraLandmarks(T, scene, mat, uniforms, helpers) {
   jIsland.receiveShadow = true;
   jardin.add(jIsland);
 
-  const pagodaRed = M('#b8252a', { roughness: 0.52 });
+  const pagodaRed = M('#b8252a', { roughness: 0.52, emissive: new C('#c45b40'), emissiveIntensity: 0 });
   const pagodaGold = M('#e3b23c', { metalness: 0.45, roughness: 0.35 });
+  // The pavilion has its own trim material so its lighting stays local.
+  const jardinGold = pagodaGold.clone();
+  jardinGold.emissive.set('#ffb95f');
+  jardinGold.emissiveIntensity = 0;
   const pagodaRoof = M('#35483e', { roughness: 0.72 });
   const pagodaWhite = M('#ece6d9', { roughness: 0.78 });
 
@@ -55,7 +59,7 @@ export function buildExtraLandmarks(T, scene, mat, uniforms, helpers) {
 
   // Octagonal eaves: the silhouette lifts at the corner of each roof facet.
   // Vertex tones suggest ceramic tile ribs without extra draw calls or texture assets.
-  const roofMat = M('#3b5148', { roughness: 0.72, vertexColors: true, side: T.DoubleSide });
+  const roofMat = M('#3b5148', { roughness: 0.72, vertexColors: true, side: T.DoubleSide, emissive: new C('#72705b'), emissiveIntensity: 0 });
   function pavilionRoof(radius, base, rise, curb = false) {
     const positions = [], colors = [], indices = [], edge = [];
     const rimSegments = 40;
@@ -97,7 +101,7 @@ export function buildExtraLandmarks(T, scene, mat, uniforms, helpers) {
     roof.castShadow = true;
     jardin.add(roof);
     if (curb) {
-      const trim = new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(edge, true, 'centripetal'), 48, 0.15, 5, true), pagodaGold);
+      const trim = new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(edge, true, 'centripetal'), 48, 0.15, 5, true), jardinGold);
       jardin.add(trim);
     }
   }
@@ -105,8 +109,8 @@ export function buildExtraLandmarks(T, scene, mat, uniforms, helpers) {
   pavilionRoof(8.2, 4.9, 2.6, true);
   mesh(new T.CylinderGeometry(3.2, 3.4, 2.3, 8), pagodaRed, 0, 7.8, 0, 1, 1, 1, jardin, true);
   pavilionRoof(5.6, 8.86, 2.6);
-  mesh(cylinder, pagodaGold, 0, 12.1, 0, 0.25, 2.0, 0.25, jardin);
-  mesh(icoLite, pagodaGold, 0, 13.1, 0, 0.55, 0.55, 0.55, jardin);
+  mesh(cylinder, jardinGold, 0, 12.1, 0, 0.25, 2.0, 0.25, jardin);
+  mesh(icoLite, jardinGold, 0, 13.1, 0, 0.55, 0.55, 0.55, jardin);
 
   // Curved vermilion arched bridge + Paifang gate posts (1 InstancedMesh!)
   const jBridgeEntries = [
@@ -125,7 +129,7 @@ export function buildExtraLandmarks(T, scene, mat, uniforms, helpers) {
   }
   imesh(B, pagodaRed, jBridgeEntries, { shadow: true, parent: jardin });
   box(pagodaRoof, 21, 6.5, 0, 1.6, 0.75, 8.8, jardin, true);
-  box(pagodaGold, 21, 5.4, 0, 0.5, 0.7, 6.4, jardin);
+  box(jardinGold, 21, 5.4, 0, 0.5, 0.7, 6.4, jardin);
 
   // Stone lantern pillars, glowing bulbs & lotus pads (3 InstancedMeshes total)
   const jPillarEntries = [];
@@ -395,6 +399,11 @@ export function buildExtraLandmarks(T, scene, mat, uniforms, helpers) {
     const eve = Math.max(sm(17.8, 19.0, lightClock), eclipseAmt * 0.85) * powerLevel;
 
     jCoreMat.emissiveIntensity = (0.06 + eve * 0.95) * powerLevel;
+    // A hint of bounced lantern light retains the roof and bridge silhouettes.
+    // This uses existing surfaces only, and follows the same power/dusk fade.
+    roofMat.emissiveIntensity = eve * 0.16;
+    jardinGold.emissiveIntensity = eve * 0.24;
+    pagodaRed.emissiveIntensity = eve * 0.14;
     jLanternInst.visible = eve > 0.05;
     jLanternMat.color.set('#ffbd59').multiplyScalar(0.5 + 0.5 * eve);
 
