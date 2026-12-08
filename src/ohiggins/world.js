@@ -855,26 +855,51 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
   // Organic kidney-shaped lagoon geometry
   const lagunaShape = new T.Shape();
   const lagPts = 42;
+  const shoreline = [];
   for (let i = 0; i < lagPts; i++) {
     const a = (i / lagPts) * TAU;
     const rMod = 1 + 0.14 * Math.sin(2 * a + 0.6) - 0.09 * Math.cos(3 * a - 0.4);
     const lx = Math.cos(a) * 48 * rMod;
     const lz = Math.sin(a) * 41 * rMod;
+    shoreline.push([a, lx, -lz]);
     if (i === 0) lagunaShape.moveTo(lx, lz);
     else lagunaShape.lineTo(lx, lz);
   }
   lagunaShape.closePath();
 
-  // Thickened stone rim cleanly above grass (matches waterGeo orientation, eliminates z-fighting)
-  const rimGeo = new T.ExtrudeGeometry(lagunaShape, { depth: 0.22, bevelEnabled: false, curveSegments: 24 });
-  rimGeo.rotateX(-PI / 2);
-  const rimMat = mat.concrete.clone();
-  rimMat.polygonOffset = true;
-  rimMat.polygonOffsetFactor = -1;
-  rimMat.polygonOffsetUnits = -1;
-  const lagunaRim = new T.Mesh(rimGeo, rimMat);
-  lagunaRim.scale.set(1.06, 1, 1.06);
-  lagunaRim.position.y = 0.02;
+  // One mesh for the wet interior and gently irregular gravel/stone bank.
+  // The inner ring starts below the water; its crest masks the edge of the water polygon.
+  const shoreVertices = [], shoreColors = [];
+  const shorePalette = [new T.Color('#514c3a'), new T.Color('#8c826a'), new T.Color('#716c46')];
+  const rings = shoreline.map(([a, x, z]) => {
+    const irregular = 0.5 + 0.3 * Math.sin(a * 5 + 0.4) + 0.2 * Math.sin(a * 13);
+    const crest = 0.49 + 0.23 * irregular;
+    const width = 1.035 + 0.036 * irregular;
+    const tones = [0.92 + 0.16 * irregular, 0.88 + 0.26 * irregular, 0.9 + 0.16 * irregular];
+    return [
+      [x * 0.984, 0.22, z * 0.984],
+      [x * 1.004, crest, z * 1.004],
+      [x * width, 0.045, z * width],
+    ].map((position, k) => ({ position, color: shorePalette[k].clone().multiplyScalar(tones[k]) }));
+  });
+  function shoreTriangle(a, b, c) {
+    for (const vertex of [a, b, c]) {
+      shoreVertices.push(...vertex.position);
+      shoreColors.push(vertex.color.r, vertex.color.g, vertex.color.b);
+    }
+  }
+  for (let i = 0; i < rings.length; i++) {
+    const a = rings[i], b = rings[(i + 1) % rings.length];
+    for (let k = 0; k < 2; k++) {
+      shoreTriangle(a[k], a[k + 1], b[k]);
+      shoreTriangle(b[k], a[k + 1], b[k + 1]);
+    }
+  }
+  const rimGeo = new T.BufferGeometry();
+  rimGeo.setAttribute('position', new T.Float32BufferAttribute(shoreVertices, 3));
+  rimGeo.setAttribute('color', new T.Float32BufferAttribute(shoreColors, 3));
+  rimGeo.computeVertexNormals();
+  const lagunaRim = new T.Mesh(rimGeo, M('#ffffff', { vertexColors: true, roughness: 0.95 }));
   lagunaRim.receiveShadow = true;
   lagunaGroup.add(lagunaRim);
 

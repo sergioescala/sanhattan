@@ -30,6 +30,9 @@ Incluye climas dinámicos, audio procedimental y eventos con relato por fases: *
 
 ![Parque O'Higgins en pantalla móvil con controles visibles](capturas/parque-ohiggins-V-5.2026.12.08.08.06-movil.webp)
 
+![Borde de la Laguna con relieve y tonos de piedra](capturas/parque-ohiggins-V-8.2026.12.08.09.30-laguna.webp)
+
+- **Parque O'Higgins V-8.2026.12.08.09.30**: la Laguna tiene un borde de piedra menos uniforme, con variaciones de color, ancho y altura y una franja húmeda al nivel del agua. Conserva los recorridos de los botes y usa una sola malla para toda la orilla. [Referencia histórica de la Laguna](https://culturadigital.udp.cl/fotografia/chile-santiago-parque-cousino-8/).
 - **Parque O'Higgins V-7.2026.12.08.09.01**: carga el codificador GIF solo al exportar. El arranque del parque evita 2 solicitudes de JavaScript (8.055 bytes de código sin comprimir). La exportación GIF (480 × 270, 32 fotogramas) y PNG se conservan.
 - **Parque O'Higgins V-6.2026.12.08.08.34**: recalcula los rótulos solo cuando cambia la cámara, la proyección o la interfaz; con el encuadre fijo se midieron 0 pasadas de cálculo en 2 s (antes, 11 en escritorio y 15 en el viewport móvil de prueba). Conserva el comportamiento de los rótulos al cambiar de vista y no implica una mejora medida en FPS.
 - **Parque O'Higgins V-5.2026.12.08.08.06**: evita que la tabla accesible ensanche el encuadre móvil y saque los controles de pantalla, compacta la barra inferior y limita las actualizaciones del reloj a cambios de minuto. Verificado en panorámica y Laguna a 1100 × 700 y 393 × 852, con el reloj sincronizado.
