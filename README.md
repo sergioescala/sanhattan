@@ -32,6 +32,9 @@ Incluye climas dinámicos, audio procedimental y eventos con relato por fases: *
 
 ![Borde de la Laguna con relieve y tonos de piedra](capturas/parque-ohiggins-V-8.2026.12.08.09.30-laguna.webp)
 
+![Cubierta del estadio techado con juntas de paneles visibles](capturas/parque-ohiggins-V-11.2026.12.08.11.01-arena.webp)
+
+- **Parque O'Higgins V-11.2026.12.08.11.01**: la cúpula del Arena incorpora paneles metálicos y juntas sobre la misma geometría; por la noche conserva su iluminación perimetral y reserva los haces de luz para el concierto. [Referencia fotográfica del MOP](https://concesiones.mop.gob.cl/uploads/sites/4/2025/02/Diptico_ETPO_2018_10.pdf#page=1).
 - **Parque O'Higgins V-10.2026.12.08.10.30**: reduce el ruido de autopista a distancia, suaviza el siseo de lluvia y baja ambos fondos al pasar cerca un tren, para que se distingan mejor el motor y la campanilla del Metro. Conserva el silencio y los controles existentes.
 - **Parque O'Higgins V-9.2026.12.08.10.01**: simplifica el cálculo de las ondas de la Laguna usando la misma fórmula de diferencias, con tres evaluaciones trigonométricas variables por fragmento en lugar de repetir tres muestras completas de la ola. No modifica el aspecto buscado ni cambia la geometría.
 - **Parque O'Higgins V-8.2026.12.08.09.30**: la Laguna tiene un borde de piedra menos uniforme, con variaciones de color, ancho y altura y una franja húmeda al nivel del agua. Conserva los recorridos de los botes y usa una sola malla para toda la orilla. [Referencia histórica de la Laguna](https://culturadigital.udp.cl/fotografia/chile-santiago-parque-cousino-8/).

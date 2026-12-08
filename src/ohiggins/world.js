@@ -108,7 +108,7 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
   // Stepped concrete drum base & illuminated glass concourse
   const arenaConcrete = M('#b2afa6', { roughness: 0.78 });
   const arenaDarkMetal = M('#384752', { metalness: 0.58, roughness: 0.36 });
-  const arenaTitanium = M('#b8c3ca', { metalness: 0.62, roughness: 0.32 });
+  const arenaTitanium = M('#c8d0d4', { metalness: 0.38, roughness: 0.58 });
   const arenaGlass = M('#294557', {
     metalness: 0.5,
     roughness: 0.25,
@@ -153,7 +153,35 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
   arenaLedRing.position.y = 10.65;
   arenaGroup.add(arenaLedRing);
 
-  // Iconic ribbed geodesic dome shell
+  // Painted sheet-metal courses on the existing dome shell, not extra geometry.
+  const roofCanvas = document.createElement('canvas');
+  roofCanvas.width = 512;
+  roofCanvas.height = 256;
+  const roofPaint = roofCanvas.getContext('2d');
+  const courseHeight = 32;
+  const bayWidth = roofCanvas.width / 18;
+  for (let row = 0; row < 8; row++) {
+    const y = row * courseHeight;
+    const offset = row % 2 ? bayWidth / 2 : 0;
+    for (let bay = -1; bay < 18; bay++) {
+      const x = bay * bayWidth + offset;
+      const wrappedBay = (bay + 18) % 18;
+      const shade = 228 + ((row * 11 + wrappedBay * 7) % 22);
+      roofPaint.fillStyle = `rgb(${shade},${shade},${shade})`;
+      roofPaint.fillRect(x, y, bayWidth + 0.5, courseHeight);
+      roofPaint.fillStyle = '#aab3bb';
+      roofPaint.fillRect(x, y, 1, courseHeight);
+    }
+    roofPaint.fillStyle = '#aab3bb';
+    roofPaint.fillRect(0, y, roofCanvas.width, 1);
+    roofPaint.fillStyle = '#f8fafb';
+    roofPaint.fillRect(0, y + 1, roofCanvas.width, 1);
+  }
+  const roofTexture = new T.CanvasTexture(roofCanvas);
+  roofTexture.colorSpace = T.SRGBColorSpace;
+  roofTexture.wrapS = T.RepeatWrapping;
+  roofTexture.anisotropy = 4;
+  arenaTitanium.map = roofTexture;
   const domeGeo = new T.SphereGeometry(47.6, 36, 18, 0, TAU, 0, PI * 0.48);
   const domeMesh = new T.Mesh(domeGeo, arenaTitanium);
   domeMesh.scale.set(1, 0.49, 1);
@@ -1307,7 +1335,7 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
     arenaGlass.emissiveIntensity = (0.04 + eve * 0.42 + concertLevel * 0.5) * pwr;
     arenaSignMat.emissiveIntensity = (0.2 + eve * 0.85) * pwr;
 
-    const beamVis = (concertLevel > 0.02 || (eve > 0.45 && festivalLevel < 0.1)) && pwr > 0.15;
+    const beamVis = concertLevel > 0.02 && pwr > 0.15;
     arenaBeamsGroup.visible = beamVis;
     if (beamVis) {
       const baseOp = concertLevel > 0.02 ? (0.36 + 0.24 * concertLevel) : 0.12 * eve;

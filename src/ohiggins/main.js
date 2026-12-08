@@ -1,10 +1,10 @@
-import { LANDMARK_INFO, MENU_VIEW_KEYS, SCENE_SHORTCUTS, VIEW_I18N, WEATHER_I18N } from './config.js?v=10.1030';
-import { applyTranslations, browserLang, getLang, setLang, t, translations } from './i18n.js?v=10.1030';
+import { LANDMARK_INFO, MENU_VIEW_KEYS, SCENE_SHORTCUTS, VIEW_I18N, WEATHER_I18N } from './config.js?v=11.1101';
+import { applyTranslations, browserLang, getLang, setLang, t, translations } from './i18n.js?v=11.1101';
 import { buildShareUrl, loadPrefs, parseUrlState, savePrefs } from './state.js?v=4.2238';
 import { createParkAudio } from './audio.js?v=10.1030';
 import { getStoryBeat } from './story.js?v=4.2238';
 import { buildSkyAndTerrain } from './skyAndAndes.js?v=4.2238';
-import { buildParkWorld } from './world.js?v=10.1030';
+import { buildParkWorld } from './world.js?v=11.1101';
 import { buildExtraLandmarks } from './landmarks.js?v=4.2238';
 import { buildTransitAndLife } from './transit.js?v=4.2238';
 import { buildEventsScene } from './eventsScene.js?v=4.2238';
