@@ -1,4 +1,4 @@
-import { APP_VERSION } from './config.js?v=11.1101';
+import { APP_VERSION } from './config.js?v=12.1111';
 
 export const translations = {
   eventsMenu: ['Eventos', 'Events'],
@@ -88,6 +88,7 @@ export const translations = {
   lagunaView: ['Laguna', 'Lagoon'],
   pueblitoView: ['Pueblito', 'Pueblito'],
   street: ['Nivel calle', 'Street level'],
+  skylineView: ['Skyline · Torres', 'Skyline · Towers'],
   andes: ['Cordillera', 'Andes panorama'],
   filmStart: ['Iniciar recorrido', 'Start tour'],
   filmStop: ['Detener recorrido', 'Stop tour'],

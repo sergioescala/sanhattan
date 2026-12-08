@@ -352,34 +352,8 @@ export function buildExtraLandmarks(T, scene, mat, uniforms, helpers) {
   box(M('#b8b4aa'), -14, 30.4, -18, 37, 0.9, 59, beauchef);
   swayGroups.push({ g: beauchef, height: 30, id: 9, kind: 'beauchef' });
 
-  // =========================================================================
-  // 7. HORIZONTE NORTE / NORORIENTE: TORRE ENTEL + GRAN TORRE SANTIAGO
-  // =========================================================================
-  const entel = new T.Group();
-  entel.position.set(245, 0, -860);
-  extraRoot.add(entel);
-  mesh(cylinder, M('#b8b3a8'), 0, 54, 0, 4.4, 108, 4.4, entel);
-  box(M('#ccc7bd'), 0, 110, 0, 17, 13, 17, entel);
-  box(M('#2d4759', { emissive: new C('#88cfff'), emissiveIntensity: 0.35 }), 0, 112, 0, 17.6, 4.2, 17.6, entel);
-  mesh(cylinder, M('#d43c3c'), 0, 129, 0, 0.95, 28, 0.95, entel);
-  const entelBeaconMat = new T.MeshBasicMaterial({ color: '#ff3b30' });
-  const entelBeacon = new T.Mesh(icoLite, entelBeaconMat);
-  entelBeacon.scale.setScalar(2.1);
-  entelBeacon.position.set(0, 144, 0);
-  entel.add(entelBeacon);
-
-  const costaneraFar = new T.Group();
-  costaneraFar.position.set(1480, 0, -1950);
-  extraRoot.add(costaneraFar);
-  mesh(new T.CylinderGeometry(16, 26, 285, 8), M('#6f8ea1', { metalness: 0.4, roughness: 0.45 }), 0, 142, 0, 1, 1, 1, costaneraFar);
-  const costaBeaconMat = new T.MeshBasicMaterial({ color: '#ff3b30' });
-  const costaBeacon = new T.Mesh(icoLite, costaBeaconMat);
-  costaBeacon.scale.setScalar(2.6);
-  costaBeacon.position.set(0, 288, 0);
-  costaneraFar.add(costaBeacon);
-
   function updateExtraLandmarks(t, simDt, stateInfo) {
-    const { nightVal, lightClock, powerLevel, eclipseAmt = 0, reducedMotion } = stateInfo;
+    const { lightClock, powerLevel, eclipseAmt = 0, reducedMotion } = stateInfo;
     const eve = Math.max(sm(17.8, 19.0, lightClock), eclipseAmt * 0.85) * powerLevel;
 
     jCoreMat.emissiveIntensity = (0.06 + eve * 0.95) * powerLevel;
@@ -406,9 +380,7 @@ export function buildExtraLandmarks(T, scene, mat, uniforms, helpers) {
       }
     }
 
-    const blink = 0.25 + 0.75 * Math.pow(0.5 + 0.5 * Math.sin(t * 2.7), 4);
-    entelBeaconMat.color.set('#ff3b30').multiplyScalar(nightVal > 0.08 || eclipseAmt > 0.3 ? blink : 0.35);
-    costaBeaconMat.color.set('#ff3b30').multiplyScalar(nightVal > 0.08 || eclipseAmt > 0.3 ? blink : 0.35);
+
   }
 
   return { jardin, piscina, hipico, ejercito, museo, beauchef, updateExtraLandmarks };

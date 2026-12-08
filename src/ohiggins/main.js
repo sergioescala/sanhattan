@@ -1,11 +1,12 @@
-import { LANDMARK_INFO, MENU_VIEW_KEYS, SCENE_SHORTCUTS, VIEW_I18N, WEATHER_I18N } from './config.js?v=11.1101';
-import { applyTranslations, browserLang, getLang, setLang, t, translations } from './i18n.js?v=11.1101';
-import { buildShareUrl, loadPrefs, parseUrlState, savePrefs } from './state.js?v=4.2238';
+import { LANDMARK_INFO, MENU_VIEW_KEYS, SCENE_SHORTCUTS, VIEW_I18N, WEATHER_I18N } from './config.js?v=12.1111';
+import { applyTranslations, browserLang, getLang, setLang, t, translations } from './i18n.js?v=12.1111';
+import { buildShareUrl, loadPrefs, parseUrlState, savePrefs } from './state.js?v=12.1111';
 import { createParkAudio } from './audio.js?v=10.1030';
 import { getStoryBeat } from './story.js?v=4.2238';
 import { buildSkyAndTerrain } from './skyAndAndes.js?v=4.2238';
-import { buildParkWorld } from './world.js?v=11.1101';
-import { buildExtraLandmarks } from './landmarks.js?v=4.2238';
+import { SKYLINE_TOWERS } from './skyline.js?v=12.1111';
+import { buildParkWorld } from './world.js?v=12.1111';
+import { buildExtraLandmarks } from './landmarks.js?v=12.1111';
 import { buildTransitAndLife } from './transit.js?v=4.2238';
 import { buildEventsScene } from './eventsScene.js?v=4.2238';
 
@@ -301,6 +302,7 @@ function start(T, OrbitControls) {
     laguna: { eye: [-226, 26, 134], look: [-142, 5, 48], fov: 46 },
     pueblito: { eye: [24, 30, 212], look: [112, 9, 114], fov: 46 },
     street: { eye: [152, 5.8, -14], look: [68, 14, -62], fov: 50 },
+    skyline: { eye: [0, 185, 800], look: [495, 117, -620], fov: 31 },
     andes: { eye: [-440, 146, 75], look: [360, 62, -16], fov: 40 }
   };
 
@@ -340,7 +342,10 @@ function start(T, OrbitControls) {
     if (!p) return;
     state.view = key;
     syncViewMenu();
-    flyTo(p.eye, p.look, p.fov, 1.05, instant, (key === 'street' ? 0.499 : 0.487) * PI);
+    const fov = key === 'skyline'
+      ? Math.max(p.fov, 360 / PI * Math.atan(Math.tan(p.fov * PI / 360) / camera.aspect))
+      : p.fov;
+    flyTo(p.eye, p.look, fov, 1.05, instant, (key === 'street' ? 0.499 : 0.487) * PI);
   }
 
   function updateCamera(dt) {
@@ -361,6 +366,7 @@ function start(T, OrbitControls) {
   // FLOATING LANDMARK LABELS & INFO CARDS
   // =========================================================================
   const labelSpecs = [
+    ...SKYLINE_TOWERS.map(({ name, x, z, height }) => [name, new V(x, height + 9, z), 'skyline']),
     ['Movistar Arena', new V(58, 39, -66), 'arena'],
     ['Fantasilandia', new V(-152, 56, -156), 'fantasilandia'],
     ["Metro Parque O'Higgins · L2", new V(228, 17, -14), 'metro'],
@@ -1073,9 +1079,10 @@ function start(T, OrbitControls) {
     const collide = (a, b) => a.left < b.right + 3 && a.right > b.left - 3 && a.top < b.bottom + 3 && a.bottom > b.top - 3;
 
     for (const l of labels) {
+      if ((state.view === 'skyline') !== (l.preset === 'skyline')) { l.el.hidden = true; continue; }
       projection.copy(l.at).project(camera);
       const dist = camera.position.distanceTo(l.at);
-      const ons = dist > 45 && dist < 2100 && Math.abs(projection.x) < 0.97 && Math.abs(projection.y) < 0.95 && projection.z > -1 && projection.z < 1;
+      const ons = dist > 45 && dist < (l.preset === 'skyline' ? 3350 : 2100) && Math.abs(projection.x) < 0.97 && Math.abs(projection.y) < 0.95 && projection.z > -1 && projection.z < 1;
       l.el.hidden = !ons;
       if (!ons) continue;
       const half = (l.width ??= l.el.offsetWidth / 2 + 8);

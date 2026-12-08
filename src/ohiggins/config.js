@@ -1,4 +1,4 @@
-export const APP_VERSION = 'V-11.2026.12.08.11.01';
+export const APP_VERSION = 'V-12.2026.12.08.11.11';
 
 export const VIEW_META = [
   { key: 'park', i18n: 'parkView' },
@@ -13,6 +13,7 @@ export const VIEW_META = [
   { key: 'laguna', i18n: 'lagunaView' },
   { key: 'pueblito', i18n: 'pueblitoView' },
   { key: 'street', i18n: 'street' },
+  { key: 'skyline', i18n: 'skylineView' },
   { key: 'andes', i18n: 'andes' }
 ];
 
@@ -37,6 +38,9 @@ export const SCENE_SHORTCUTS = {
 };
 
 export const LANDMARK_INFO = [
+  ['Torre Entel', 26, 122, 'Torre de telecomunicaciones reconocible por su fuste de hormigón, anillos y antena. La maqueta recrea el emblema azul y naranja.', 'Telecommunications tower with a concrete shaft, stacked rings and antenna. The model recreates its blue and orange emblem.'],
+  ['Torre Telefónica', 47, 132, 'También conocida como Torre Movistar, su silueta en Plaza Baquedano recuerda a un celular de los noventa.', 'Also known as the Movistar Tower, its silhouette by Plaza Baquedano evokes a 1990s mobile phone.'],
+  ['Gran Torre Santiago', 57, 277, 'Torre en el complejo Costanera Center, con muros vidriados que se estrechan y una corona abierta.', 'The Costanera Center tower, with narrowing glass walls and an open crown.'],
   ['Movistar Arena', 64, 38, 'La cúpula geodésica más emblemática de Santiago para conciertos y espectáculos, conectada directo al acceso oriente del parque.', "Santiago's iconic ribbed dome for concerts and live shows, linked directly to the park's eastern promenade."],
   ['Fantasilandia', 76, 58, 'El clásico parque de diversiones en el borde norponiente: montaña rusa con loop, Rueda de la Fortuna, Xtreme Fall, Evolution y luces nocturnas.', 'The classic amusement park on the northwest corner: looping roller coaster, Ferris wheel, Xtreme Fall drop tower, pendulum ride and night lights.'],
   ["Metro Parque O'Higgins", 44, 18, 'Estación de la Línea 2 a cielo abierto en el bandejón central de la Autopista Central, unida al parque mediante pasarela peatonal.', 'Open-air Line 2 station in the Autopista Central median, connected to the park via an elevated pedestrian overpass.'],

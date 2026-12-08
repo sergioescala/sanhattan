@@ -1,3 +1,5 @@
+import { buildSantiagoSkyline, SKYLINE_TOWERS } from './skyline.js?v=12.1111';
+
 export function buildParkWorld(T, scene, mat, uniforms, helpers) {
   const { Vector3: V, Color: C } = T;
   const PI = Math.PI;
@@ -1280,7 +1282,10 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
       bldEntries.push([gx + (rand() - 0.5) * 6, h * 0.5, gz + (rand() - 0.5) * 6, w, h, d, 0, urbanPalette[Math.floor(rand() * urbanPalette.length)]]);
     }
   }
-  const cityBuildings = imesh(B, cityMat, bldEntries, { shadow: false });
+  const skyline = buildSantiagoSkyline(T, scene, imesh);
+  const skylineClearance = ([x, , z, width, , depth]) => SKYLINE_TOWERS.every(tower =>
+    Math.abs(x - tower.x) > width / 2 + 30 || Math.abs(z - tower.z) > depth / 2 + 27);
+  const cityBuildings = imesh(B, cityMat, bldEntries.filter(skylineClearance), { shadow: false });
   // Second instanced pass for rooftop penthouses, mechanical boxes & stepped crowns (1 draw call!)
   const roofEntries = [];
   for (const [bx, by, bz, bw, bh, bd] of bldEntries) {
@@ -1290,7 +1295,7 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
     const rh = 1.6 + rand() * 3.4;
     roofEntries.push([bx + (rand() - 0.5) * bw * 0.14, bh + rh * 0.5, bz + (rand() - 0.5) * bd * 0.14, rw, rh, rd, 0, rand() < 0.5 ? '#8b9296' : '#a8a298']);
   }
-  const cityRoofs = imesh(B, M('#ffffff', { roughness: 0.85 }), roofEntries, { shadow: false });
+  const cityRoofs = imesh(B, M('#ffffff', { roughness: 0.85 }), roofEntries.filter(skylineClearance), { shadow: false });
   swayGroups.push({ g: cityBuildings, height: 32, id: 4, kind: 'city' });
   swayGroups.push({ g: cityRoofs, height: 34, id: 11, kind: 'city' });
 
@@ -1305,6 +1310,7 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
   let lastFwBurst = -1;
 
   function updateLandmarks(t, simDt, stateInfo) {
+    skyline.update(stateInfo);
     const {
       nightVal,
       powerLevel,
