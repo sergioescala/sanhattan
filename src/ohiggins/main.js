@@ -1,6 +1,6 @@
-import { LANDMARK_INFO, MENU_VIEW_KEYS, SCENE_SHORTCUTS, VIEW_I18N, WEATHER_I18N } from './config.js?v=12.1111';
+import { LANDMARK_INFO, MENU_VIEW_KEYS, SCENE_SHORTCUTS, VIEW_I18N, WEATHER_I18N } from './config.js?v=13.1201';
 import { applyTranslations, browserLang, getLang, setLang, t, translations } from './i18n.js?v=12.1111';
-import { buildShareUrl, loadPrefs, parseUrlState, savePrefs } from './state.js?v=12.1111';
+import { buildShareUrl, loadPrefs, parseUrlState, savePrefs } from './state.js?v=13.1201';
 import { createParkAudio } from './audio.js?v=10.1030';
 import { getStoryBeat } from './story.js?v=4.2238';
 import { buildSkyAndTerrain } from './skyAndAndes.js?v=4.2238';
@@ -293,7 +293,7 @@ function start(T, OrbitControls) {
     park: { eye: [-344, 152, 208], look: [10, 14, -18], fov: 44 },
     air: { eye: [-185, 415, 360], look: [-30, 0, -10], fov: 46 },
     arena: { eye: [-34, 42, 30], look: [58, 16, -66], fov: 44 },
-    fantasilandia: { eye: [-36, 52, -36], look: [-152, 20, -152], fov: 46 },
+    fantasilandia: { eye: [-94, 73, 24], look: [-155, 18, -149], fov: 41, minHfov: 34 },
     metro: { eye: [148, 34, 86], look: [228, 4, -14], fov: 45 },
     elipse: { eye: [-176, 62, 232], look: [-14, 10, 132], fov: 46 },
     jardin: { eye: [-12, 24, 92], look: [-52, 6, 44], fov: 44 },
@@ -342,8 +342,10 @@ function start(T, OrbitControls) {
     if (!p) return;
     state.view = key;
     syncViewMenu();
-    const fov = key === 'skyline'
-      ? Math.max(p.fov, 360 / PI * Math.atan(Math.tan(p.fov * PI / 360) / camera.aspect))
+    // Keep the rides together in the portrait preset without widening other views.
+    const minHfov = key === 'skyline' ? p.fov : p.minHfov;
+    const fov = minHfov
+      ? Math.max(p.fov, 360 / PI * Math.atan(Math.tan(minHfov * PI / 360) / camera.aspect))
       : p.fov;
     flyTo(p.eye, p.look, fov, 1.05, instant, (key === 'street' ? 0.499 : 0.487) * PI);
   }

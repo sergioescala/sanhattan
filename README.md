@@ -36,6 +36,10 @@ Incluye climas dinámicos, audio procedimental y eventos con relato por fases: *
 
 ![Skyline del parque con las torres Entel, Telefónica y Costanera](capturas/parque-ohiggins-V-12.2026.12.08.11.11-torres.webp)
 
+![Fantasilandia: nuevo encuadre en pantalla móvil y escritorio](capturas/parque-ohiggins-V-13.2026.12.08.12.01-fantasilandia.webp)
+
+- **Parque O'Higgins V-13.2026.12.08.12.01**: reencuadra **Fantasilandia** para mostrar juntos la rueda, el loop de la montaña rusa y la torre de caída. En vertical protege el ancho de la escena para que la rueda no tape las demás atracciones. Mantiene la órbita y las vistas restantes. [Abrir Fantasilandia](https://sergioescala.github.io/sanhattan/parque-ohiggins.html?view=fantasilandia&lang=es).
+
 - **Parque O'Higgins V-12.2026.12.08.11.11**: vista **Skyline · Torres** con Torre Entel (anillos y emblema azul/naranja), Torre Telefónica o Movistar (silueta de celular) y Gran Torre Santiago (fachadas vidriadas y corona abierta). Los edificios reciben la luz ambiental y encienden ventanas, coronas o letreros al anochecer. La distancia urbana está comprimida en la maqueta. Referencias: [Entel](https://informacioncorporativa.entel.cl/recorrido-virtual-torre-entel), [Universidad de Chile](https://repositorio.uchile.cl/bitstream/handle/2250/183705/arquitectura-e-imagen.pdf?isAllowed=y&sequence=1#page=60) y [Pelli Clarke & Partners](https://pcparch.com/es/work/gran-torre-santiago).
 - **Parque O'Higgins V-11.2026.12.08.11.01**: la cúpula del Arena incorpora paneles metálicos y juntas sobre la misma geometría; por la noche conserva su iluminación perimetral y reserva los haces de luz para el concierto. [Referencia fotográfica del MOP](https://concesiones.mop.gob.cl/uploads/sites/4/2025/02/Diptico_ETPO_2018_10.pdf#page=1).
 - **Parque O'Higgins V-10.2026.12.08.10.30**: reduce el ruido de autopista a distancia, suaviza el siseo de lluvia y baja ambos fondos al pasar cerca un tren, para que se distingan mejor el motor y la campanilla del Metro. Conserva el silencio y los controles existentes.
