@@ -1103,6 +1103,32 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
     [-5.5, 1.7, 7.5, 0.4, 3.4, 0.4, 0], [5.5, 1.7, 7.5, 0.4, 3.4, 0.4, 0]
   ], { shadow: false, parent: pueblitoGroup });
 
+  // Small courtyard-facing lights: two batches, no additional scene lights or shadows.
+  const lanterns = [
+    [-22, -16.3, -22, -13.5], [16, -18.8, 16, -15.8],
+    [-17.8, 1, -14.8, 1], [15.3, 4, 12.3, 4],
+    [-10, 22.3, -10, 19.3], [20, 23.8, 20, 20.8],
+    [-5.3, 7.5, -5.1, 7.5], [5.3, -3.5, 5.1, -3.5]
+  ];
+  const pueblitoLampMat = new T.MeshBasicMaterial({ color: '#ffd29b' });
+  const pueblitoLampTint = pueblitoLampMat.color.clone();
+  const pueblitoLampBatch = imesh(B, pueblitoLampMat, lanterns.map(([x, z]) =>
+    [x, 2.8, z, 0.42, 0.65, 0.42, 0]), { receive: false, parent: pueblitoGroup });
+
+  const pueblitoPoolGeo = new T.CircleGeometry(1, 20);
+  pueblitoPoolGeo.rotateX(-PI / 2);
+  const poolColors = new Float32Array(pueblitoPoolGeo.attributes.position.count * 3);
+  // A bright center interpolates to a zero-contribution rim.
+  poolColors.fill(1, 0, 3);
+  pueblitoPoolGeo.setAttribute('color', new T.BufferAttribute(poolColors, 3));
+  const pueblitoPoolMat = new T.MeshBasicMaterial({
+    color: '#ffb66b', vertexColors: true, toneMapped: false,
+    transparent: true, opacity: 0, blending: T.AdditiveBlending, depthWrite: false
+  });
+  const pueblitoPoolBatch = imesh(pueblitoPoolGeo, pueblitoPoolMat, lanterns.map(([, , x, z]) =>
+    [x, 0.156, z, 6, 1, 6, 0]), { receive: false, parent: pueblitoGroup });
+  pueblitoLampBatch.visible = pueblitoPoolBatch.visible = false;
+
   // =========================================================================
   // 6. SKATEPARK & MULTICANCHAS (x = -28, z = -176)
   // =========================================================================
@@ -1336,6 +1362,13 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
     } = stateInfo;
 
     const pwr = powerLevel;
+    const courtyardGlow = Math.max(sm(18.4, 20.1, stateInfo.lightClock), eclipseAmt * 0.65) * pwr;
+    pueblitoLampBatch.visible = pueblitoPoolBatch.visible = courtyardGlow > 0.045;
+    if (pueblitoPoolBatch.visible) {
+      pueblitoLampMat.color.copy(pueblitoLampTint).multiplyScalar(courtyardGlow);
+      pueblitoPoolMat.opacity = 0.31 * courtyardGlow;
+    }
+
     const eve = Math.max(sm(17.7, 19.0, stateInfo.lightClock), eclipseAmt * 0.85) * pwr;
 
     // 1. Movistar Arena ring, glass, plaza crowd & soft volumetric concert beams

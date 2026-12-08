@@ -40,6 +40,10 @@ Incluye climas dinámicos, audio procedimental y eventos con relato por fases: *
 
 ![Metro Parque O’Higgins y su pasarela antes y después del ajuste nocturno](capturas/parque-ohiggins-V-23.2026.12.08.17.01-metro-nocturno.webp)
 
+![Patio y pérgola del Pueblito, antes y después a las 21:30](capturas/parque-ohiggins-V-30.2026.12.08.20.30-pueblito-nocturno.webp)
+
+- **Parque O'Higgins V-30.2026.12.08.20.30**: luces cálidas en el interior del patio y junto a la pérgola del Pueblito. Se encienden de forma gradual al anochecer y responden al apagón. La vista diurna no cambia. La iluminación se dibuja en dos grupos de bajo costo, sin sumar focos dinámicos ni sombras. Es una interpretación de la escena, no una reconstrucción de la iluminación del recinto. [Ver el Pueblito a las 21:30](https://sergioescala.github.io/sanhattan/parque-ohiggins.html?view=pueblito&lang=es&hour=21.5).
+
 ![Pueblito: cubiertas planas anteriores y techos a dos aguas en la maqueta](capturas/parque-ohiggins-V-29.2026.12.08.20.01-techos-pueblito.webp)
 
 - **Parque O'Higgins V-29.2026.12.08.20.01**: la maqueta del Pueblito cambia los bloques planos por cubiertas a dos aguas, con aleros y cumbreras orientadas a lo largo de cada pabellón. Mantiene un único grupo de dibujo para los techos. Es una interpretación, no un levantamiento del recinto actual. [Fotografía histórica del Pueblito, Archivo Zig-Zag/Quimantú](https://www.fotografiapatrimonial.cl/Fotografia/Detalle/3580) · [Ver el Pueblito en 3D](https://sergioescala.github.io/sanhattan/parque-ohiggins.html?view=pueblito&lang=es).
