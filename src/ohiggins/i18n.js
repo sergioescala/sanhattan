@@ -1,17 +1,22 @@
-import { APP_VERSION } from './config.js?v=1.1500';
+import { APP_VERSION } from './config.js?v=2.1700';
 
 export const translations = {
   eventsMenu: ['Eventos', 'Events'],
   eventView: ['Cámara del evento', 'Event camera'],
   eventHere: ['Desde aquí', 'From here'],
   eventGuided: ['Vista recomendada', 'Recommended view'],
+  paradeEvent: ['Parada Militar · 19 de Sept.', 'Military Parade · Sept. 19'],
   concertEvent: ['Noche de Concierto · Arena', 'Concert Night · Arena'],
   fondasEvent: ['Fondas del 18 · Elipse', 'Sept. 18 Fondas · Elipse'],
   festivalEvent: ['Festival en la Elipse', 'Elipse Music Festival'],
   rushEvent: ['Hora punta · Metro L2', 'Rush Hour · Metro L2'],
   sunsetRun: ['Atardecer acelerado', 'Sunset time-lapse'],
-  quakeEvent: ['Sismo fuerte · Santiago', 'Strong Earthquake · Santiago'],
+  eclipse: ['Eclipse solar', 'Solar eclipse'],
+  quake27f: ['Sismo fuerte · 27F (noche)', 'Strong earthquake · 27F (night)'],
+  quakeDay: ['Sismo fuerte · Día', 'Strong earthquake · Day'],
   blackout: ['Apagón por sectores', 'Rolling blackout'],
+  eclipseLook: ['Ver el Sol', 'Look at the Sun'],
+  eclipseBack: ['Volver al encuadre', 'Return to previous view'],
   landmarkNear: ['Acercarme', 'Get closer'],
   landmarkBack: ['Volver a mi encuadre', 'Back to my framing'],
   landmarkGeneric: ["Hito de la maqueta del Parque O'Higgins.", "Landmark in the Parque O'Higgins model."],
@@ -77,6 +82,9 @@ export const translations = {
   fantasilandiaView: ['Fantasilandia', 'Fantasilandia'],
   metroView: ['Metro L2', 'Metro Line 2'],
   elipseView: ['Elipse', 'Elipse'],
+  jardinView: ['Jardín Chino', 'Chinese Garden'],
+  hipicoView: ['Club Hípico', 'Club Hípico'],
+  militarView: ['Eje Militar', 'Military Axis'],
   lagunaView: ['Laguna', 'Lagoon'],
   pueblitoView: ['Pueblito', 'Pueblito'],
   street: ['Nivel calle', 'Street level'],
@@ -96,7 +104,7 @@ export const translations = {
   lost: ['El navegador perdió el contexto gráfico. Vuelve a cargar la página.', 'The graphics context was lost. Reload the page.'],
   loading_scene: ['Preparando la escena 3D.', 'Preparing the 3D scene.'],
   viewportLabel: ["Maqueta 3D del Parque O'Higgins", "3D model of Parque O'Higgins"],
-  canvasLabel: ["Escena 3D interactiva del Parque O'Higgins, Movistar Arena, Fantasilandia y Metro Línea 2", "Interactive 3D scene of Parque O'Higgins, Movistar Arena, Fantasilandia and Metro Line 2"],
+  canvasLabel: ["Escena 3D interactiva del Parque O'Higgins, Movistar Arena, Fantasilandia, Club Hípico y Metro Línea 2", "Interactive 3D scene of Parque O'Higgins, Movistar Arena, Fantasilandia, Club Hípico and Metro Line 2"],
   srCaption: ['Hitos de la maqueta', 'Landmarks in the model'],
   pageTitle: [`Parque O'Higgins · Santiago en 3D · ${APP_VERSION}`, `Parque O'Higgins · Santiago in 3D · ${APP_VERSION}`]
 };

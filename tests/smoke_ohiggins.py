@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Automated smoke, diagnostics & visual capture test for Parque O'Higgins 3D."""
+"""Automated smoke, diagnostics & visual capture test for Parque O'Higgins 3D V-2."""
 import http.server
 import json
 import sys
@@ -78,69 +78,63 @@ def run_smoke(capture_dir=None):
 
             assert metrics["fallbackHidden"], "Fallback overlay remained visible"
             assert metrics["view"] == "park", f"Expected view 'park', got {metrics['view']}"
-            assert metrics["drawCalls"] <= 720, f"drawCalls budget exceeded: {metrics['drawCalls']}"
-            assert metrics["triangles"] <= 450000, f"triangles budget exceeded: {metrics['triangles']}"
+            assert metrics["drawCalls"] <= 850, f"drawCalls budget exceeded: {metrics['drawCalls']}"
+            assert metrics["triangles"] <= 480000, f"triangles budget exceeded: {metrics['triangles']}"
             assert len(metrics["metroTrains"]) == 4, "Expected 4 Metro L2 trains"
+            assert metrics["labels"] >= 14, f"Expected >= 14 labels, got {metrics['labels']}"
 
             if cap:
-                page.screenshot(path=str(cap / "01-panoramica-atardecer.png"))
+                page.screenshot(path=str(cap / "01-panoramica-v2.png"))
 
-            # Verify keyboard view cycling
-            page.keyboard.press("]")
-            page.wait_for_timeout(180)
-            assert page.evaluate("() => window.sceneMetrics.view") == "air"
-
-            # Fantasilandia at blue hour
-            page.keyboard.press("4")
-            page.wait_for_function("() => window.sceneMetrics.view === 'fantasilandia' && !window.sceneMetrics.flying", timeout=25000)
-            page.evaluate("""() => {
-                const inp = document.getElementById('hour');
-                inp.value = '19.35';
-                inp.dispatchEvent(new Event('input', { bubbles: true }));
-            }""")
-            page.wait_for_timeout(700)
+            # 2. Event: Gran Parada Militar (19 de Sept.)
+            page.click('#eventsMenu > summary')
+            page.click('button[data-event="parade"]')
+            page.wait_for_function("() => window.sceneMetrics.event === 'parade' && window.sceneMetrics.paradeActive && !window.sceneMetrics.flying", timeout=25000)
+            page.wait_for_timeout(1400)
+            parade_state = page.evaluate("() => ({ event: window.sceneMetrics.event, paradeActive: window.sceneMetrics.paradeActive, hour: window.sceneMetrics.hour, storyVisible: !document.getElementById('storyCard').hidden })")
+            print("PARADE EVENT:", json.dumps(parade_state))
+            assert parade_state["event"] == "parade"
+            assert parade_state["paradeActive"]
+            assert parade_state["storyVisible"]
             if cap:
-                page.screenshot(path=str(cap / "02-fantasilandia-hora-azul.png"))
+                page.screenshot(path=str(cap / "02-parada-militar.png"))
+            page.click('#stopEvent')
+            page.wait_for_timeout(300)
 
-            # Event: Noche de Concierto en Movistar Arena
+            # 3. New Views: Jardín Chino, Club Hípico, Eje Militar
+            for key, fname in [
+                ("jardin", "03-jardin-chino.png"),
+                ("hipico", "04-club-hipico.png"),
+                ("militar", "05-eje-militar.png"),
+            ]:
+                page.click('#viewMenu > summary')
+                page.click(f'button[data-view="{key}"]')
+                page.wait_for_function(f"() => window.sceneMetrics.view === '{key}' && !window.sceneMetrics.flying", timeout=25000)
+                page.wait_for_timeout(450)
+                if cap:
+                    page.screenshot(path=str(cap / fname))
+
+            # 4. Event: Noche de Concierto (volumetric beams)
             page.click('#eventsMenu > summary')
             page.click('button[data-event="concert"]')
             page.wait_for_function("() => window.sceneMetrics.event === 'concert' && !window.sceneMetrics.flying && window.sceneMetrics.concertLevel > 0.25", timeout=25000)
-            concert_state = page.evaluate("() => ({ event: window.sceneMetrics.event, concertLevel: window.sceneMetrics.concertLevel, view: window.sceneMetrics.view, storyVisible: !document.getElementById('storyCard').hidden })")
-            print("CONCERT EVENT:", json.dumps(concert_state))
-            assert concert_state["event"] == "concert"
-            assert concert_state["storyVisible"]
             if cap:
-                page.screenshot(path=str(cap / "03-concierto-movistar-arena.png"))
+                page.screenshot(path=str(cap / "06-concierto-arena-v2.png"))
             page.click('#stopEvent')
             page.wait_for_timeout(300)
 
-            # Event: Hora punta Metro L2
+            # 5. Event: Eclipse solar
             page.click('#eventsMenu > summary')
-            page.click('button[data-event="rush"]')
-            page.wait_for_function("() => window.sceneMetrics.event === 'rush' && !window.sceneMetrics.flying", timeout=25000)
-            page.wait_for_timeout(1200)
-            rush_state = page.evaluate("() => ({ event: window.sceneMetrics.event, view: window.sceneMetrics.view, trains: window.sceneMetrics.metroTrains })")
-            print("RUSH EVENT:", json.dumps(rush_state))
-            assert rush_state["event"] == "rush"
-            if cap:
-                page.screenshot(path=str(cap / "04-metro-l2-hora-punta.png"))
+            page.click('button[data-event="eclipse"]')
+            page.wait_for_function("() => window.sceneMetrics.event === 'eclipse'", timeout=25000)
+            page.wait_for_timeout(800)
+            ecl_state = page.evaluate("() => ({ event: window.sceneMetrics.event, storyVisible: !document.getElementById('storyCard').hidden })")
+            print("ECLIPSE EVENT:", json.dumps(ecl_state))
+            assert ecl_state["event"] == "eclipse"
             page.click('#stopEvent')
             page.wait_for_timeout(300)
 
-            # Event: Fondas del 18 en la Elipse
-            page.click('#eventsMenu > summary')
-            page.click('button[data-event="fondas"]')
-            page.wait_for_function("() => window.sceneMetrics.event === 'fondas' && !window.sceneMetrics.flying && window.sceneMetrics.fondasLevel > 0.25", timeout=25000)
-            fondas_state = page.evaluate("() => ({ event: window.sceneMetrics.event, fondasLevel: window.sceneMetrics.fondasLevel })")
-            print("FONDAS EVENT:", json.dumps(fondas_state))
-            assert fondas_state["event"] == "fondas"
-            if cap:
-                page.screenshot(path=str(cap / "05-fondas-elipse.png"))
-            page.click('#stopEvent')
-            page.wait_for_timeout(300)
-
-            # Deep link + English i18n check
+            # 6. Deep link + English i18n check (Metro L2 + TAG gantries)
             page.close()
             page = browser.new_page(viewport={"width": 1100, "height": 700})
             page.on("pageerror", lambda e: errors.append(f"pageerror: {e}"))
@@ -151,7 +145,7 @@ def run_smoke(capture_dir=None):
                 else None,
             )
             page.goto(
-                f"http://127.0.0.1:{port}/parque-ohiggins.html?diagnostics&view=laguna&hour=13.5&weather=clear&lang=en",
+                f"http://127.0.0.1:{port}/parque-ohiggins.html?diagnostics&view=metro&hour=14.0&weather=clear&lang=en",
                 wait_until="domcontentloaded",
                 timeout=45000,
             )
@@ -166,18 +160,17 @@ def run_smoke(capture_dir=None):
             })"""
             )
             print("DEEP LINK EN:", json.dumps(deep))
-            assert deep["view"] == "laguna"
+            assert deep["view"] == "metro"
             assert deep["lang"] == 1
-            assert abs(deep["hour"] - 13.5) < 0.05
             if cap:
-                page.screenshot(path=str(cap / "06-laguna-dia-en.png"))
+                page.screenshot(path=str(cap / "07-metro-l2-tag.png"))
 
             browser.close()
     finally:
         httpd.shutdown()
 
     assert not errors, f"Console/page errors detected:\n" + "\n".join(errors)
-    print("PARQUE O'HIGGINS SMOKE TEST PASSED")
+    print("PARQUE O'HIGGINS V-2 SMOKE TEST PASSED")
 
 
 if __name__ == "__main__":

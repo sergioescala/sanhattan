@@ -201,25 +201,44 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
     arenaGroup.add(portal);
   }
 
-  // Concert searchlight beams anchored around the Movistar Arena crown
+  // Concert searchlight beams anchored around the Movistar Arena crown (soft volumetric fade shader)
   const arenaBeamsGroup = new T.Group();
   arenaGroup.add(arenaBeamsGroup);
   const arenaBeams = [];
-  const beamGeo = new T.ConeGeometry(9.5, 115, 14, 1, true);
-  beamGeo.translate(0, 57.5, 0);
+  const beamGeo = new T.ConeGeometry(10.5, 118, 16, 1, true);
+  beamGeo.translate(0, 59, 0);
   const beamColors = ['#29c7ff', '#ff4dd2', '#64f0ff', '#a970ff', '#29c7ff', '#ffd166'];
   for (let i = 0; i < 6; i++) {
     const a = (i / 6) * TAU;
-    const bm = new T.MeshBasicMaterial({
-      color: beamColors[i],
+    const bm = new T.ShaderMaterial({
       transparent: true,
-      opacity: 0.0,
-      side: T.DoubleSide,
       depthWrite: false,
-      blending: T.AdditiveBlending
+      side: T.DoubleSide,
+      blending: T.AdditiveBlending,
+      uniforms: {
+        uColor: { value: new C(beamColors[i]) },
+        uOpacity: { value: 0.0 }
+      },
+      vertexShader: `varying vec2 vUv; varying vec3 vNorm; varying vec3 vView;
+        void main(){
+          vUv=uv;
+          vec4 mv=modelViewMatrix*vec4(position,1.);
+          vNorm=normalize(normalMatrix*normal);
+          vView=normalize(-mv.xyz);
+          gl_Position=projectionMatrix*mv;
+        }`,
+      fragmentShader: `varying vec2 vUv; varying vec3 vNorm; varying vec3 vView;
+        uniform vec3 uColor; uniform float uOpacity;
+        void main(){
+          float edge=pow(abs(dot(vNorm,vView)),1.35);
+          float vert=smoothstep(0.,.14,vUv.y)*pow(1.-vUv.y,1.65);
+          float alpha=edge*vert*uOpacity;
+          if(alpha<.004)discard;
+          gl_FragColor=vec4(uColor,alpha);
+        }`
     });
     const cone = new T.Mesh(beamGeo, bm);
-    cone.position.set(Math.cos(a) * 32, 22, Math.sin(a) * 32);
+    cone.position.set(Math.cos(a) * 14, 33.8, Math.sin(a) * 14);
     arenaBeamsGroup.add(cone);
     arenaBeams.push({ mesh: cone, mat: bm, baseAngle: a, phase: i * 1.13 });
   }
@@ -496,16 +515,67 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
   box(fantaGold, -5.2, -7.8, 0, 2.2, 1.2, 2.8, piratePivot);
   box(fantaGold, 5.2, -7.8, 0, 2.2, 1.2, 2.8, piratePivot);
 
-  // 2E. CASTILLO ENCANTADO + colorful park booths & festoon lights
+  // 2E. CASTILLO ENCANTADO + XTREME FALL (58m drop tower) + colorful park booths & festoon lights
   const castle = new T.Group();
   castle.position.set(-200, 0, -106);
   fantaGroup.add(castle);
   const castleWall = M('#807994', { roughness: 0.78 });
-  const castleRoof = M('#4c3975', { roughness: 0.55 });
+  const castleRoof = M('#4c3975', { roughness: 0.55, emissive: new C('#381e6b'), emissiveIntensity: 0.14 });
   box(castleWall, 0, 5.2, 0, 14, 10.4, 12, castle, true);
   for (const [tx, tz, th] of [[-7, -6, 14], [7, -6, 14], [-7, 6, 12.5], [7, 6, 12.5], [0, 0, 17]]) {
     mesh(cylinder, castleWall, tx, th * 0.5, tz, 2.2, th, 2.2, castle, true);
     mesh(new T.ConeGeometry(2.8, 4.8, 8), castleRoof, tx, th + 2.3, tz, 1, 1, 1, castle);
+  }
+
+  // 2F. XTREME FALL (iconic 58m vertical drop tower at x = -188, z = -172)
+  const xtremeGroup = new T.Group();
+  xtremeGroup.position.set(-188, 0, -172);
+  fantaGroup.add(xtremeGroup);
+  box(fantaRed, 0, 1.2, 0, 9.5, 2.4, 9.5, xtremeGroup, true);
+  // Tall red-and-white striped tower mast
+  for (let seg = 0; seg < 7; seg++) {
+    box(seg % 2 === 0 ? fantaRed : M('#eceae4', { roughness: 0.45 }), 0, 6.2 + seg * 7.6, 0, 2.6, 7.6, 2.6, xtremeGroup, true);
+  }
+  // Crown head & aviation strobe
+  box(fantaGold, 0, 57.2, 0, 4.4, 2.8, 4.4, xtremeGroup, true);
+  const xtremeBeaconMat = new T.MeshBasicMaterial({ color: '#ff3b30' });
+  const xtremeBeacon = new T.Mesh(icoLite, xtremeBeaconMat);
+  xtremeBeacon.scale.setScalar(0.85);
+  xtremeBeacon.position.set(0, 59.5, 0);
+  xtremeGroup.add(xtremeBeacon);
+  // Animated drop gondola ring
+  const xtremeRingMat = new T.MeshStandardMaterial({
+    color: '#38e8ff',
+    emissive: new C('#00d4ff'),
+    emissiveIntensity: 0.75,
+    roughness: 0.3
+  });
+  const xtremeCar = new T.Group();
+  const xRing = new T.Mesh(new T.TorusGeometry(3.2, 0.55, 8, 20), xtremeRingMat);
+  xRing.rotation.x = PI / 2;
+  xtremeCar.add(xRing);
+  for (let s = 0; s < 8; s++) {
+    const a = (s / 8) * TAU;
+    box(fantaGold, Math.cos(a) * 3.2, -0.45, Math.sin(a) * 3.2, 0.95, 1.1, 0.95, xtremeCar);
+  }
+  xtremeCar.position.y = 14;
+  xtremeGroup.add(xtremeCar);
+  swayGroups.push({ g: xtremeGroup, height: 58, id: 10, kind: 'xtreme' });
+
+  // Warm ground glow pools inside Fantasilandia for night ambiance
+  const fantaPoolMat = new T.MeshBasicMaterial({
+    color: '#ffbf69',
+    transparent: true,
+    opacity: 0.0,
+    blending: T.AdditiveBlending,
+    depthWrite: false
+  });
+  const fantaPoolGeo = new T.CircleGeometry(18, 20);
+  fantaPoolGeo.rotateX(-PI / 2);
+  for (const [px, pz] of [[-114, -114], [-145, -104], [-176, -114], [-188, -172], [-128, -156], [-95, -140]]) {
+    const pl = new T.Mesh(fantaPoolGeo, fantaPoolMat);
+    pl.position.set(px, 0.19, pz);
+    fantaGroup.add(pl);
   }
 
   // Colorful booths / carousels along Fantasilandia midway
@@ -954,6 +1024,10 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
     if (x > -66 && x < 10 && z > -216 && z < -138) return false;
     // Clear of Laguna (full kidney-shape rim margin)
     if (((x + 152) / 66) ** 2 + ((z - 48) / 57) ** 2 < 1) return false;
+    // Clear of Jardín Chino (-52, 44)
+    if (Math.hypot(x + 52, z - 44) < 29) return false;
+    // Clear of Piscina Municipal (-168, 168)
+    if (x > -202 && x < -134 && z > 126 && z < 210) return false;
     // Clear of Elipse + Tribuna
     if (((x + 14) / 86) ** 2 + ((z - 138) / 56) ** 2 < 1) return false;
     // Clear of Teatro La Cúpula
@@ -997,15 +1071,38 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
       leafEntries.push([x, 5.6, z, 2.5, 2.6, 2.5, 0, leafColors[Math.abs(z) % leafColors.length]]);
     }
   }
+  // Chilean Palms (Jubaea chilensis) framing Elipse, Jardín Chino & Pueblito
+  const palmCoords = [
+    [-82, 82], [-66, 82], [-44, 82], [22, 82], [44, 82], [68, 92],
+    [-80, 32], [-22, 32], [84, 96], [84, 128], [84, 162], [156, 128],
+    [130, -24], [152, -24], [130, -4], [152, -4]
+  ];
+  const palmCrownEntries = [];
+  for (const [px, pz] of palmCoords) {
+    trunkEntries.push([px, 6.0, pz, 0.52, 12.0, 0.52, 0]);
+    palmCrownEntries.push([px, 12.6, pz, 3.6, 1.35, 3.6, rand() * TAU, '#57733c']);
+    palmCrownEntries.push([px, 13.4, pz, 2.6, 1.1, 2.6, rand() * TAU, '#6a8748']);
+  }
   imesh(cylinder, mat.trunk, trunkEntries, { shadow: false });
-  imesh(ico, M('#ffffff', { roughness: 0.92 }), leafEntries, { shadow: true });
+  imesh(ico, M('#ffffff', { roughness: 0.92 }), [...leafEntries, ...palmCrownEntries], { shadow: true });
   imesh(new T.ConeGeometry(1, 1.8, 7), M('#ffffff', { roughness: 0.92 }), pineEntries, { shadow: true });
 
+  // Park wooden benches along main promenades
+  const benchEntries = [];
+  for (let z = -180; z <= 190; z += 34) {
+    if (Math.abs(z + 12) < 18) continue;
+    benchEntries.push([-66.2, 0.52, z, 0.9, 0.55, 2.6, 0]);
+  }
+  for (let x = -170; x <= 140; x += 36) {
+    if (Math.abs(x + 72) < 16) continue;
+    benchEntries.push([x, 0.52, -6.2, 2.6, 0.55, 0.9, 0]);
+  }
+  imesh(B, M('#7d5a3b', { roughness: 0.85 }), benchEntries, { shadow: false });
+
   // =========================================================================
-  // 8. SURROUNDING URBAN CONTEXT (Beauchef, Av. Matta, Santiago Centro, Torre Entel)
+  // 8. SURROUNDING URBAN CONTEXT (Barrio Beauchef, Av. Matta, Santiago Centro)
   // =========================================================================
   const cityMat = M('#ffffff', { roughness: 0.76, metalness: 0.12 });
-  // Custom night window glow injected into urban buildings!
   cityMat.onBeforeCompile = shader => {
     Object.assign(shader.uniforms, {
       uNight: uniforms.night,
@@ -1046,30 +1143,21 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
   const urbanPalette = ['#c6b8a6', '#b8aca0', '#a9a49c', '#d0c4b2', '#9ca7b0', '#c0a994', '#8f98a0'];
   const beauchefGlass = ['#7e99ac', '#8aa2b2', '#b9c4cc'];
 
-  // Barrio Beauchef (West of Av. Beauchef: x ∈ [-760, -264])
-  // Highlight: Facultad de Ingeniería U. de Chile (Beauchef 850 / 851) right across from Fantasilandia!
-  const beauchefBlocks = [
-    [-286, -165, 34, 24, 58, '#8da4b5'],
-    [-286, -98, 30, 18, 46, '#c8beb0'],
-    [-335, -155, 36, 28, 44, '#7d96a8'],
-    [-335, -95, 32, 16, 42, '#bfb4a4']
-  ];
-  for (const [bx, bz, bw, bh, bd, col] of beauchefBlocks) {
-    bldEntries.push([bx, bh * 0.5, bz, bw, bh, bd, 0, col]);
-  }
-  for (let gx = -720; gx <= -280; gx += 46) {
+  // West of Av. Beauchef (excluding detailed Campus Beauchef & Club Hípico footprints!)
+  for (let gx = -760; gx <= -280; gx += 46) {
     for (let gz = -660; gz <= 640; gz += 48) {
-      if (gx > -365 && gz > -210 && gz < -60) continue; // keep Beauchef campus clean
+      if (gx > -375 && gz > -235 && gz < -60) continue; // Campus Beauchef 850/851
+      if (gx > -680 && gx < -365 && gz > -78 && gz < 312) continue; // Club Hípico de Santiago
       if (Math.abs(gz + 256) < 24 || Math.abs(gz - 264) < 24) continue;
       if (rand() < 0.16) continue;
       const w = 18 + rand() * 19;
       const d = 18 + rand() * 19;
-      const h = 8 + rand() * 26 + (rand() < 0.14 ? 22 : 0);
+      const h = 8 + rand() * 24 + (rand() < 0.14 ? 20 : 0);
       bldEntries.push([gx + (rand() - 0.5) * 8, h * 0.5, gz + (rand() - 0.5) * 8, w, h, d, 0, urbanPalette[Math.floor(rand() * urbanPalette.length)]]);
     }
   }
 
-  // Barrio Av. Matta / Santiago Centro (East of Autopista Central: x ∈ [292, 920])
+  // East of Autopista Central (Barrio Av. Matta / Santiago Centro)
   for (let gx = 298; gx <= 880; gx += 46) {
     for (let gz = -720; gz <= 680; gz += 48) {
       if (Math.abs(gz + 182) < 25 || Math.abs(gz + 256) < 22 || Math.abs(gz - 264) < 24) continue;
@@ -1083,9 +1171,10 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
     }
   }
 
-  // North of Av. Tupper & South of Av. Rondizzoni (x ∈ [-240, 170])
+  // North of Av. Tupper (excluding Ejército Bicentenario & Museo Histórico Militar!) & South of Rondizzoni
   for (let gx = -225; gx <= 165; gx += 46) {
     for (let gz = -740; gz <= -290; gz += 46) {
+      if (gz > -365 && gx > -210 && gx < 155) continue; // Eje Militar: Ejército Bicentenario + Museo Histórico Militar
       if (rand() < 0.16) continue;
       const w = 18 + rand() * 18;
       const d = 18 + rand() * 18;
@@ -1102,19 +1191,6 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
   }
   const cityBuildings = imesh(B, cityMat, bldEntries, { shadow: false });
   swayGroups.push({ g: cityBuildings, height: 32, id: 4, kind: 'city' });
-
-  // Distant Santiago Centro skyline highlight: Torre Entel silhouette to the North (+X=+250, -Z=-860)!
-  const entel = new T.Group();
-  entel.position.set(245, 0, -860);
-  scene.add(entel);
-  mesh(cylinder, M('#b8b3a8'), 0, 52, 0, 4.2, 104, 4.2, entel);
-  box(M('#c8c4ba'), 0, 108, 0, 16, 12, 16, entel);
-  mesh(cylinder, M('#d43c3c'), 0, 125, 0, 0.9, 26, 0.9, entel);
-  const entelBeaconMat = new T.MeshBasicMaterial({ color: '#ff3b30' });
-  const entelBeacon = new T.Mesh(icoLite, entelBeaconMat);
-  entelBeacon.scale.setScalar(1.8);
-  entelBeacon.position.set(0, 139, 0);
-  entel.add(entelBeacon);
 
   // =========================================================================
   // ANIMATION UPDATERS
@@ -1133,14 +1209,15 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
       concertLevel,
       fondasLevel,
       festivalLevel,
+      eclipseAmt = 0,
       reducedMotion,
       onFirework
     } = stateInfo;
 
     const pwr = powerLevel;
-    const eve = sm(17.7, 19.0, stateInfo.lightClock) * pwr;
+    const eve = Math.max(sm(17.7, 19.0, stateInfo.lightClock), eclipseAmt * 0.85) * pwr;
 
-    // 1. Movistar Arena ring, glass & concert beams
+    // 1. Movistar Arena ring, glass & soft volumetric concert beams
     const showPulse = concertLevel > 0.01 ? 0.5 + 0.5 * Math.sin(t * 4.2) : 0;
     const hueShift = concertLevel > 0.01 ? (t * 0.16) % 1 : 0.56;
     if (concertLevel > 0.01) {
@@ -1158,17 +1235,16 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
     const beamVis = (concertLevel > 0.02 || (eve > 0.45 && festivalLevel < 0.1)) && pwr > 0.15;
     arenaBeamsGroup.visible = beamVis;
     if (beamVis) {
-      const baseOp = concertLevel > 0.02 ? (0.14 + 0.12 * concertLevel) : 0.045 * eve;
+      const baseOp = concertLevel > 0.02 ? (0.36 + 0.24 * concertLevel) : 0.12 * eve;
       for (const b of arenaBeams) {
-        b.mat.opacity = baseOp * pwr;
-        const sway = reducedMotion ? 0.22 : Math.sin(t * (0.75 + concertLevel * 0.85) + b.phase) * (0.35 + concertLevel * 0.25);
-        b.mesh.rotation.set(sway, b.baseAngle + (reducedMotion ? 0 : t * 0.22), Math.cos(t * 0.62 + b.phase) * 0.28);
+        b.mat.uniforms.uOpacity.value = baseOp * pwr;
+        const sway = reducedMotion ? 0.22 : Math.sin(t * (0.75 + concertLevel * 0.85) + b.phase) * (0.34 + concertLevel * 0.22);
+        b.mesh.rotation.set(sway, b.baseAngle + (reducedMotion ? 0 : t * 0.22), Math.cos(t * 0.62 + b.phase) * 0.26);
       }
     }
 
     // 2. Fantasilandia rides & twinkling lights
     if (!reducedMotion && pwr > 0.1) {
-      // Roller coaster train speed modulates with height (energy conservation feel!)
       const uHead = ((t * 0.068) % 1 + 1) % 1;
       coasterCurve.getPointAt(uHead, coasterPos);
       coasterSpeedNorm = clamp(1.18 - (coasterPos.y - 4) / 28, 0.28, 1.0);
@@ -1186,27 +1262,40 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
         car.lookAt(coasterLook);
       }
 
-      // Ferris wheel smooth spin with upright gondolas
       const wheelAngle = t * 0.24;
       wheelRotor.rotation.z = wheelAngle;
       for (const g of wheelGondolas) {
         g.rotation.z = -wheelAngle + Math.sin(t * 1.4) * 0.03;
       }
 
-      // Evolution pendulum swing + star rotation
       evoArm.rotation.z = Math.sin(t * 0.92) * 1.18;
       evoStar.rotation.y = t * 1.85;
-
-      // Pirate ship rocking
       piratePivot.rotation.z = Math.sin(t * 1.25) * 0.72;
+
+      // Xtreme Fall cycle (14s): slow climb (0..7.5s), suspense pause (7.5..10s), thrilling free-fall (10..11.4s), rest
+      const xCycle = t % 14;
+      let xY = 5.5;
+      if (xCycle < 7.5) xY = mix(5.5, 53.5, xCycle / 7.5);
+      else if (xCycle < 10.0) xY = 53.5;
+      else if (xCycle < 11.4) {
+        const f = (xCycle - 10.0) / 1.4;
+        xY = mix(53.5, 5.5, f * f);
+      }
+      xtremeCar.position.y = xY;
     }
 
     // Fantasilandia night lighting
     const fantaGlow = (0.12 + eve * 1.1) * pwr;
     wheelRimMat.emissiveIntensity = fantaGlow;
     evoRingMat.emissiveIntensity = fantaGlow * 1.1;
+    xtremeRingMat.emissiveIntensity = (0.25 + eve * 1.1) * pwr;
     trackRailMat.emissiveIntensity = (0.06 + eve * 0.72) * pwr;
     fantaSignMat.emissiveIntensity = (0.2 + eve * 0.9) * pwr;
+    castleRoof.emissiveIntensity = (0.04 + eve * 0.42) * pwr;
+    fantaPoolMat.opacity = 0.14 * eve;
+    const xBlink = 0.25 + 0.75 * Math.pow(0.5 + 0.5 * Math.sin(t * 3.1), 4);
+    xtremeBeaconMat.color.set('#ff3b30').multiplyScalar(nightVal > 0.08 || eclipseAmt > 0.3 ? xBlink : 0.35);
+
     for (const l of wheelLights) {
       const pulse = eve > 0.05 ? 0.55 + 0.45 * Math.sin(t * 3.8 + l.phase) : 0.25;
       l.mat.color.copy(l.base).multiplyScalar((0.35 + pulse * 0.9) * pwr);
@@ -1278,10 +1367,6 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
         b.g.lookAt(nx - 152, 0.12, nz + 48);
       }
     }
-
-    // 5. Distant Torre Entel aviation beacon
-    const blink = 0.25 + 0.75 * Math.pow(0.5 + 0.5 * Math.sin(t * 2.7), 4);
-    entelBeaconMat.color.set('#ff3b30').multiplyScalar(nightVal > 0.1 ? blink : 0.3);
   }
 
   return {

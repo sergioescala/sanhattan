@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="ohiggins-version" content="V-1.2026.12.07.15.00">
+<meta name="ohiggins-version" content="V-2.2026.12.07.17.00">
 <meta name="theme-color" content="#111d23">
-<meta name="description" content="Parque O'Higgins en 3D: maqueta interactiva con Movistar Arena, Fantasilandia, la Elipse, la laguna, Metro Línea 2 en Autopista Central y la cordillera de los Andes.">
-<title>Parque O'Higgins · Santiago en 3D · V-1.2026.12.07.15.00</title>
+<meta name="description" content="Parque O'Higgins en 3D: maqueta interactiva con Movistar Arena, Fantasilandia, Club Hípico, Jardín Chino, Eje Militar, Parada Militar, Metro Línea 2 y la cordillera de los Andes.">
+<title>Parque O'Higgins · Santiago en 3D · V-2.2026.12.07.17.00</title>
 <link rel="stylesheet" href="styles/app.css?v=38.1115">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
 </head>
@@ -65,7 +65,7 @@
           </p>
         </div>
       </details>
-      <div class="build-info"><span data-i="buildInfo">Versión</span><span class="build-version">V-1.2026.12.07.15.00</span></div>
+      <div class="build-info"><span data-i="buildInfo">Versión</span><span class="build-version">V-2.2026.12.07.17.00</span></div>
     </div>
   </details>
 </div>
@@ -80,6 +80,9 @@
       <button type="button" data-view="fantasilandia" data-i="fantasilandiaView" aria-pressed="false">Fantasilandia</button>
       <button type="button" data-view="metro" data-i="metroView" aria-pressed="false">Metro L2</button>
       <button type="button" data-view="elipse" data-i="elipseView" aria-pressed="false">Elipse</button>
+      <button type="button" data-view="jardin" data-i="jardinView" aria-pressed="false">Jardín Chino</button>
+      <button type="button" data-view="hipico" data-i="hipicoView" aria-pressed="false">Club Hípico</button>
+      <button type="button" data-view="militar" data-i="militarView" aria-pressed="false">Eje Militar</button>
       <button type="button" data-view="laguna" data-i="lagunaView" aria-pressed="false">Laguna</button>
       <button type="button" data-view="pueblito" data-i="pueblitoView" aria-pressed="false">Pueblito</button>
       <button type="button" data-view="street" data-i="street" aria-pressed="false">Nivel calle</button>
@@ -131,12 +134,15 @@
         </div>
       </div>
       <div class="event-grid">
+        <button type="button" data-event="parade" aria-pressed="false"><span data-i="paradeEvent">Parada Militar · 19 de Sept.</span><small>44 s</small></button>
         <button type="button" data-event="concert" aria-pressed="false"><span data-i="concertEvent">Noche de Concierto · Arena</span><small>36 s</small></button>
         <button type="button" data-event="fondas" aria-pressed="false"><span data-i="fondasEvent">Fondas del 18 · Elipse</span><small>36 s</small></button>
         <button type="button" data-event="festival" aria-pressed="false"><span data-i="festivalEvent">Festival en la Elipse</span><small>36 s</small></button>
         <button type="button" data-event="rush" aria-pressed="false"><span data-i="rushEvent">Hora punta · Metro L2</span><small>32 s</small></button>
         <button type="button" data-event="sunset" aria-pressed="false"><span data-i="sunsetRun">Atardecer acelerado</span><small>30 s</small></button>
-        <button type="button" data-event="quake" aria-pressed="false"><span data-i="quakeEvent">Sismo fuerte · Santiago</span><small>34 s</small></button>
+        <button type="button" data-event="eclipse" aria-pressed="false"><span data-i="eclipse">Eclipse solar</span><small>24 s</small></button>
+        <button type="button" data-event="quake27f" aria-pressed="false"><span data-i="quake27f">Sismo fuerte · 27F (noche)</span><small>44 s</small></button>
+        <button type="button" data-event="quakeDay" aria-pressed="false"><span data-i="quakeDay">Sismo fuerte · Día</span><small>44 s</small></button>
         <button type="button" data-event="blackout" aria-pressed="false"><span data-i="blackout">Apagón por sectores</span><small>24 s</small></button>
       </div>
     </div>
@@ -190,6 +196,7 @@
     <div class="story-bar" aria-hidden="true"><span id="storyFill"></span></div>
   </div>
   <div id="phenomenon-status" class="mini" role="status" hidden></div>
+  <button id="lookSun" type="button" hidden></button>
   <button id="stopEvent" type="button" data-i="endEvent" hidden>Terminar</button>
 </div>
 
@@ -197,8 +204,8 @@
 <button type="button" class="restore" id="restore" data-i="restore" hidden>Mostrar interfaz</button>
 <div class="toast" id="toast" hidden role="status"></div>
 <div class="fallback" id="fallback" role="status"><strong data-i="loading">Cargando Parque O'Higgins…</strong><span id="fallbackMsg" data-i="loading_scene">Preparando la escena 3D.</span></div>
-<table class="sr"><caption id="srLandmarksCaption">Hitos de la maqueta</caption><tr><td>Movistar Arena</td><td>Fantasilandia</td><td>Metro Parque O'Higgins · Línea 2</td><td>Elipse del Parque O'Higgins</td><td>Laguna Parque O'Higgins</td><td>Pueblito Parque O'Higgins</td></tr></table>
+<table class="sr"><caption id="srLandmarksCaption">Hitos de la maqueta</caption><tr><td>Movistar Arena</td><td>Fantasilandia</td><td>Club Hípico de Santiago</td><td>Jardín Chino</td><td>Edificio Ejército Bicentenario</td><td>Museo Histórico Militar</td><td>Metro Parque O'Higgins · Línea 2</td><td>Elipse del Parque O'Higgins</td></tr></table>
 
-<script type="module" src="src/ohiggins/main.js?v=1.1500"></script>
+<script type="module" src="src/ohiggins/main.js?v=2.1700"></script>
 </body>
 </html>

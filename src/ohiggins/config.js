@@ -1,4 +1,4 @@
-export const APP_VERSION = 'V-1.2026.12.07.15.00';
+export const APP_VERSION = 'V-2.2026.12.07.17.00';
 
 export const VIEW_META = [
   { key: 'park', i18n: 'parkView' },
@@ -7,6 +7,9 @@ export const VIEW_META = [
   { key: 'fantasilandia', i18n: 'fantasilandiaView' },
   { key: 'metro', i18n: 'metroView' },
   { key: 'elipse', i18n: 'elipseView' },
+  { key: 'jardin', i18n: 'jardinView' },
+  { key: 'hipico', i18n: 'hipicoView' },
+  { key: 'militar', i18n: 'militarView' },
   { key: 'laguna', i18n: 'lagunaView' },
   { key: 'pueblito', i18n: 'pueblitoView' },
   { key: 'street', i18n: 'street' },
@@ -35,13 +38,17 @@ export const SCENE_SHORTCUTS = {
 
 export const LANDMARK_INFO = [
   ['Movistar Arena', 64, 38, 'La cúpula geodésica más emblemática de Santiago para conciertos y espectáculos, conectada directo al acceso oriente del parque.', "Santiago's iconic ribbed dome for concerts and live shows, linked directly to the park's eastern promenade."],
-  ['Fantasilandia', 72, 34, 'El clásico parque de diversiones en el borde norponiente: montaña rusa con loop, Rueda de la Fortuna, Evolution y luces nocturnas.', "The classic amusement park on the northwest corner: looping roller coaster, Ferris wheel, pendulum ride and night lights."],
+  ['Fantasilandia', 76, 58, 'El clásico parque de diversiones en el borde norponiente: montaña rusa con loop, Rueda de la Fortuna, Xtreme Fall, Evolution y luces nocturnas.', 'The classic amusement park on the northwest corner: looping roller coaster, Ferris wheel, Xtreme Fall drop tower, pendulum ride and night lights.'],
   ["Metro Parque O'Higgins", 44, 18, 'Estación de la Línea 2 a cielo abierto en el bandejón central de la Autopista Central, unida al parque mediante pasarela peatonal.', 'Open-air Line 2 station in the Autopista Central median, connected to the park via an elevated pedestrian overpass.'],
-  ['Elipse', 95, 22, 'La gran explanada ovalada del parque, escenario de la Parada Militar, las fondas dieciocheras y festivales musicales.', 'The grand oval esplanade hosting the Military Parade, Fiestas Patrias fondas and major music festivals.'],
-  ['Laguna', 56, 14, 'Laguna navegable con botes a pedal, embarcadero de madera e islote central arbolado.', 'Boating lagoon with pedal boats, wooden jetty and tree-lined central island.'],
+  ['Elipse', 95, 22, 'La gran explanada ovalada del parque, escenario de la Parada Militar del 19 de septiembre, las fondas dieciocheras y festivales musicales.', 'The grand oval esplanade hosting the Sept. 19 Military Parade, Fiestas Patrias fondas and major music festivals.'],
+  ['Jardín Chino', 34, 15, 'Pabellón de la Amistad Chino-Chilena dentro del parque: pagoda roja de doble alero, estanque reflectante y puente curvo.', 'Chinese-Chilean Friendship Pavilion inside the park: double-eaved red pagoda, reflecting pond and arched bridge.'],
+  ['Club Hípico', 110, 32, 'Histórico hipódromo de 1869 al poniente del parque, con su edificio patrimonial neoclásico de tres cúpulas y gran pista de césped.', 'Historic 1869 racecourse west of the park, featuring its French neoclassical three-domed grandstand and grand turf oval.'],
+  ['Ejército Bicentenario', 85, 30, 'Edificio corporativo del Ejército de Chile sobre el eje Blanco Encalada / Tupper, con fachada rítmica de piedra y cristal.', 'Chilean Army Bicentenario headquarters on Av. Blanco Encalada / Tupper, with a rhythmic stone-and-glass facade.'],
+  ['Museo Histórico Militar', 64, 22, 'Ex Escuela Militar de arquitectura neoclásica en Av. Blanco Encalada, frente al borde norte del parque.', 'Former Military Academy of neoclassical brick-and-stone architecture on Av. Blanco Encalada, facing the northern edge of the park.'],
+  ['Campus Beauchef', 56, 30, 'Facultad de Ciencias Físicas y Matemáticas (U. de Chile): edificio patrimonial Beauchef 850 y complejo acristalado Beauchef 851.', 'University of Chile Engineering campus: historic Beauchef 850 building paired with the modern glazed Beauchef 851 complex.'],
+  ['Piscina Municipal', 44, 12, 'Tradicional piscina olímpica de verano en el sector surponiente del Parque O’Higgins, junto a la Elipse y la Laguna.', 'Classic summer Olympic swimming pool in the southwestern quadrant of Parque O’Higgins, beside the Elipse and Lagoon.'],
+  ['Laguna', 56, 14, 'Laguna navegable con botes a pedal, embarcadero de madera, puente curvo e islote central arbolado.', 'Boating lagoon with pedal boats, wooden jetty, curved footbridge and tree-lined central island.'],
   ['Pueblito', 48, 16, 'Conjunto de patios, tejas coloniales, artesanía y restaurantes tradicionales en el sector suroriente del parque.', 'Cluster of colonial tiled pavilions, crafts and traditional restaurants in the southeastern park sector.'],
   ['Teatro La Cúpula', 34, 18, 'Pabellón escénico de cúpula blanca junto a los senderos oriente y el Pueblito.', 'Distinctive white domed theater pavilion beside the eastern paths and Pueblito.'],
-  ['Autopista Central', 42, 16, 'Eje Ruta 5 Sur en trinchera abierta bordeando el parque, flanqueando las vías de la Línea 2 del Metro.', 'Ruta 5 South expressway in an open trench bordering the park alongside Metro Line 2 tracks.'],
-  ['Estación Rondizzoni', 36, 16, 'Estación vecina hacia el sur en la Línea 2, junto al puente de Av. Rondizzoni.', 'Neighboring Line 2 station to the south, beside the Av. Rondizzoni overpass.'],
-  ['Barrio Beauchef', 48, 28, 'Campus Beauchef de la Facultad de Ingeniería (U. de Chile) y entorno urbano al poniente de Fantasilandia.', 'Beauchef engineering campus (University of Chile) and urban blocks west of Fantasilandia.']
+  ['Autopista Central', 42, 16, 'Eje Ruta 5 Sur en trinchera abierta con pórticos TAG y señalética aérea, flanqueando las vías de la Línea 2 del Metro.', 'Ruta 5 South expressway in an open trench with TAG toll gantries and overhead signage flanking Metro Line 2 tracks.']
 ];

@@ -103,6 +103,8 @@ export function createParkAudio({
     const coasterAir = noiseLayer('bandpass', 430, 1.1, true);
     const quake = noiseLayer('lowpass', 70, 0.95);
     const crowd = noiseLayer('bandpass', 620, 0.8, true);
+    const rotor = noiseLayer('bandpass', 112, 1.15);
+    const jetRoar = noiseLayer('bandpass', 360, 0.75);
 
     const metroMotor = toneBus(ctx, master, 118, 'triangle', 1.98, 0.24);
     const metroChime = toneBus(ctx, master, 587, 'sine', 1.25, 0.2);
@@ -119,6 +121,8 @@ export function createParkAudio({
       coasterAir,
       quake,
       crowd,
+      rotor,
+      jetRoar,
       metroMotor,
       metroChime,
       stageBass,
@@ -171,7 +175,7 @@ export function createParkAudio({
     camera.getWorldDirection(forward);
     const sim = state.real;
     const info = getAudioState();
-    const hush = 1 - 0.35 * (info.blackout || 0);
+    const hush = (1 - 0.35 * (info.blackout || 0)) * (1 - 0.42 * (info.eclipse || 0));
     const close = 1 - sm(15, 290, p.y);
 
     // 1. Autopista Central highway wash (x ≈ 228)
@@ -205,7 +209,6 @@ export function createParkAudio({
       audio.metroMotor.hz.setTargetAtTime(pitch, now, 0.06);
       audio.metroMotor.high.setTargetAtTime(pitch * 1.98, now, 0.06);
 
-      // Door chime pulse while dwelling
       const chimeActive = tr.chime > 0.01 && near > 0.08;
       panTo(audio.metroChime, dx, dz, now);
       const note = tr.chime > 0.5 ? 659.25 : 523.25;
@@ -228,8 +231,8 @@ export function createParkAudio({
     audio.coasterAir.gain.setTargetAtTime(0.095 * fcNear * coasterSpd, now, 0.1);
     audio.coasterAir.filter.setTargetAtTime(260 + coasterSpd * 420, now, 0.12);
 
-    // 5. Concert / Festival / Fondas crowd + bass
-    const show = info.showIntensity || 0;
+    // 5. Concert / Festival / Fondas / Parada Militar crowd + bass/march
+    const show = Math.max(info.showIntensity || 0, info.marchStrength || 0);
     if (show > 0.01 && !state.paused) {
       const sx = info.showX - p.x;
       const sz = info.showZ - p.z;
@@ -237,11 +240,11 @@ export function createParkAudio({
       const sNear = 1 - sm(30, 420, sd);
       panTo(audio.crowd, sx, sz, now);
       panTo(audio.stageBass, sx, sz, now);
-      const bpm = info.showKind === 'fondas' ? 2.8 : info.showKind === 'festival' ? 2.15 : 1.95;
+      const bpm = info.marchStrength > 0.05 ? 2.0 : info.showKind === 'fondas' ? 2.8 : info.showKind === 'festival' ? 2.15 : 1.95;
       const beat = Math.pow(0.5 + 0.5 * Math.sin(sim * 2 * PI * bpm), 4);
       audio.crowd.gain.setTargetAtTime(0.065 * show * sNear * hush, now, 0.14);
       audio.stageBass.gain.setTargetAtTime((0.025 + 0.055 * beat) * show * sNear * hush, now, 0.04);
-      const baseHz = info.showKind === 'fondas' ? 74 + 12 * Math.floor((sim * 1.4) % 3) : 55 + 8 * Math.floor((sim * 0.5) % 4);
+      const baseHz = info.marchStrength > 0.05 ? 68 : info.showKind === 'fondas' ? 74 + 12 * Math.floor((sim * 1.4) % 3) : 55 + 8 * Math.floor((sim * 0.5) % 4);
       audio.stageBass.hz.setTargetAtTime(baseHz, now, 0.04);
       audio.stageBass.high.setTargetAtTime(baseHz * 2, now, 0.04);
     } else {
@@ -249,7 +252,15 @@ export function createParkAudio({
       audio.stageBass.gain.setTargetAtTime(0, now, 0.12);
     }
 
-    // 6. Seismic rumble
+    // 6. Helicopter rotor beat & Fighter jet flyover roar (Parada Militar & 27F)
+    const heliAmt = info.heliStrength || 0;
+    const chop = 0.5 + 0.5 * Math.sin(sim * 2 * PI * 14.5);
+    audio.rotor.gain.setTargetAtTime(heliAmt * 0.22 * chop, now, 0.04);
+    const jetAmt = info.jetStrength || 0;
+    audio.jetRoar.gain.setTargetAtTime(jetAmt * 0.26, now, 0.08);
+    audio.jetRoar.filter.setTargetAtTime(280 + jetAmt * 520, now, 0.1);
+
+    // 7. Seismic rumble
     const sway = clamp((state.sway || 0) * 0.65, 0, 1);
     audio.quake.gain.setTargetAtTime(sway * 0.32, now, 0.1);
     audio.quake.filter.setTargetAtTime(50 + sway * 42, now, 0.1);

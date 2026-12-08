@@ -18,7 +18,7 @@ export function buildSkyAndTerrain(T, scene, uniforms) {
     return g;
   }
 
-  // Sky dome shader matching Sanhattan's atmospheric palette, stars, sun & moon
+  // Sky dome shader matching Sanhattan's atmospheric palette, solar eclipse corona, stars & moon
   const skyMat = new T.ShaderMaterial({
     side: T.BackSide,
     depthWrite: false,
@@ -32,7 +32,10 @@ export function buildSkyAndTerrain(T, scene, uniforms) {
       cloudiness: uniforms.cloudiness,
       sec: uniforms.sec,
       night: uniforms.night,
-      lunarDir: uniforms.lunarDir
+      lunarDir: uniforms.lunarDir,
+      eclipseAmount: uniforms.eclipseAmount,
+      eclipseActive: uniforms.eclipseActive,
+      moonDir: uniforms.moonDir
     },
     vertexShader: `varying vec3 vPos; void main(){
       vPos=position;
@@ -40,8 +43,8 @@ export function buildSkyAndTerrain(T, scene, uniforms) {
       gl_Position.z=gl_Position.w*.999999;
     }`,
     fragmentShader: `varying vec3 vPos;
-      uniform vec3 skyTop,skyLine,skyWarm,sunDir,lunarDir;
-      uniform float sec,cloudiness,night;
+      uniform vec3 skyTop,skyLine,skyWarm,sunDir,moonDir,lunarDir;
+      uniform float sec,cloudiness,night,eclipseAmount,eclipseActive;
       float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
       float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}
       float fb(vec2 p){return .55*n(p)+.25*n(p*2.04)+.13*n(p*4.23)+.065*n(p*8.53);}
@@ -58,11 +61,30 @@ export function buildSkyAndTerrain(T, scene, uniforms) {
         }
         vec3 cloudTone=mix(vec3(.81,.86,.96),vec3(.95,.73,.63),anti*.32);
         col=mix(col,mix(cloudTone,skyLine,.42)*mix(1.,.29,night),cloud*(.18+.68*cloudiness));
-        col+=vec3(1.,.74,.41)*smoothstep(.99952,.99982,sd)*(1.-night)*(1.-.8*cloudiness)*2.;
-        if(night>0.&&h>.05&&cloudiness<.96){
+        vec3 normalGlow=vec3(1.,.74,.41)*smoothstep(.99952,.99982,sd)*(1.-night)*(1.-.8*cloudiness)*2.;
+        if(eclipseActive>0.){
+          float dSun=length(d-sunDir), dMoon=length(d-moonDir), radius=.0127;
+          float aa=max(.0009,.55*fwidth(dSun));
+          float disk=1.-smoothstep(radius-aa,radius+aa,dSun);
+          float occl=1.-smoothstep(radius*1.015-aa,radius*1.015+aa,dMoon);
+          float crescent=disk*(1.-occl);
+          float corona=exp(-abs(dSun-radius)*155.)*(.24+.27*pow(max(0.,sin(atan(d.x-sunDir.x,d.y-sunDir.y)*7.)),7.));
+          float halo=exp(-dSun*42.);
+          float twilight=pow(eclipseAmount,2.1)*smoothstep(.015,.31,h);
+          vec3 eclipsedSky=mix(col*(1.-.54*eclipseAmount),vec3(.016,.029,.059),twilight*.81);
+          eclipsedSky+=vec3(.62,.77,1.)*(corona*.9+halo*.18)*pow(eclipseAmount,3.);
+          eclipsedSky+=vec3(.22,.084,.042)*eclipseAmount*exp(-h*22.);
+          eclipsedSky=mix(eclipsedSky,vec3(.005,.008,.016),occl*pow(eclipseAmount,2.5));
+          eclipsedSky+=vec3(1.,.79,.50)*crescent*(1.-.61*cloudiness)*3.6;
+          col=mix(col+normalGlow,eclipsedSky,eclipseActive);
+        }else{
+          col+=normalGlow;
+        }
+        float starVis=max(night,pow(eclipseAmount,2.4)*.85);
+        if(starVis>0.&&h>.05&&cloudiness<.96){
           vec2 sa=floor(vec2(atan(d.z,d.x),asin(d.y))*370.);
           float stars=step(.993,hash(sa))*.42;
-          col+=vec3(.30,.39,.56)*stars*night*smoothstep(.05,.33,h)*(1.-cloud)*(1.-smoothstep(.13,.96,cloudiness));
+          col+=vec3(.30,.39,.56)*stars*starVis*smoothstep(.05,.33,h)*(1.-cloud)*(1.-smoothstep(.13,.96,cloudiness));
         }
         float lunarDistance=length(d-lunarDir);
         float lunarAA=clamp(fwidth(lunarDistance)*.62,.0007,.004);
@@ -151,7 +173,54 @@ export function buildSkyAndTerrain(T, scene, uniforms) {
     mat.customProgramCacheKey = () => `${cache}-po-surface-${kind}`;
   }
 
-  // Procedural Cordillera de los Andes (to the east, +X) matching Sanhattan's signature silhouette
+  // Sanhattan-inspired architectural glass curtain-wall shader for Beauchef 851 & Ejército Bicentenario
+  function makeGlassFacade(color, seed, rows, cols) {
+    const m = new T.MeshStandardMaterial({ color, metalness: 0.45, roughness: 0.36 });
+    m.onBeforeCompile = shader => {
+      Object.assign(shader.uniforms, {
+        uNight: uniforms.night,
+        uLightClock: uniforms.cityLightClock,
+        blackoutClock: uniforms.blackoutClock,
+        uSkyLine: uniforms.skyLine,
+        uSkyTop: uniforms.skyTop,
+        uRows: { value: rows },
+        uCols: { value: cols },
+        uSeed: { value: seed }
+      });
+      shader.vertexShader = 'varying vec2 vGlUV; varying vec3 vGlW;\n' + shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvGlUV=uv; vGlW=(modelMatrix*vec4(position,1.)).xyz;');
+      shader.fragmentShader = `varying vec2 vGlUV; varying vec3 vGlW;
+        uniform float uNight,uLightClock,blackoutClock,uRows,uCols,uSeed;
+        uniform vec3 uSkyLine,uSkyTop;
+        float glHash(vec2 q){return fract(sin(dot(q,vec2(127.1,311.7))+uSeed)*43758.5453);}
+        float glPow(vec2 p){
+          if(blackoutClock<0.||blackoutClock>=1.)return 1.;
+          float zone=clamp(floor((p.x+420.)/220.),0.,4.);
+          float trip=.10+(4.-zone)*.075, back=.62+zone*.065;
+          return 1.-.97*smoothstep(trip,trip+.05,blackoutClock)*(1.-smoothstep(back,back+.06,blackoutClock));
+        }\n` + shader.fragmentShader
+        .replace('#include <color_fragment>', `#include <color_fragment>
+          vec2 cell=vGlUV*vec2(uCols,uRows); vec2 part=fract(cell); vec2 cid=floor(cell);
+          float frame=step(.92,part.x)+step(.88,part.y);
+          float pane=glHash(cid);
+          diffuseColor.rgb*=mix(.90,1.10,pane);
+          diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*.45,clamp(frame,0.,1.)*.75);
+        `)
+        .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+          vec2 gCell=vGlUV*vec2(uCols,uRows); vec2 gPart=fract(gCell); vec2 gId=floor(gCell);
+          float fr=pow(1.-max(0.,dot(normalize(vViewPosition),normal)),2.4);
+          vec3 skyRef=mix(uSkyLine,uSkyTop,.45)*fr*.34*(1.-.6*uNight);
+          float litSeed=glHash(gId+vec2(3.1,7.4));
+          float officeOn=step(.56,litSeed)*smoothstep(18.0+litSeed*.6,18.45+litSeed*.6,uLightClock)*glPow(vGlW.xz);
+          float glassBox=step(.12,gPart.x)*step(gPart.x,.88)*step(.18,gPart.y)*step(gPart.y,.82);
+          vec3 officeCol=mix(vec3(1.,.86,.62),vec3(.78,.91,1.),step(.65,glHash(gId*1.9)));
+          totalEmissiveRadiance+=skyRef+officeCol*glassBox*officeOn*.72;
+        `);
+    };
+    m.customProgramCacheKey = () => `po-glass-${color}-${seed}-${rows}-${cols}`;
+    return m;
+  }
+
+  // Procedural Cordillera de los Andes (+X)
   function noise(x, y) {
     const a = Math.floor(x), b = Math.floor(y);
     const u = sm(0, 1, x - a), v = sm(0, 1, y - b);
@@ -286,5 +355,5 @@ export function buildSkyAndTerrain(T, scene, uniforms) {
   const sanCristobal = new T.Mesh(geometry(hillPos, null, hillIdx, hillCol), terrainMat);
   scene.add(sanCristobal);
 
-  return { skies, cordillera, addSnow, addSurfaceGrain, geometry };
+  return { skies, cordillera, addSnow, addSurfaceGrain, makeGlassFacade, geometry };
 }
