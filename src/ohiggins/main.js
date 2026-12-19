@@ -1,6 +1,6 @@
 import { LANDMARK_INFO, MENU_VIEW_KEYS, SCENE_SHORTCUTS, VIEW_I18N, WEATHER_I18N } from './config.js?v=30.2030';
-import { applyTranslations, browserLang, getLang, setLang, t, translations } from './i18n.js?v=12.1111';
-import { buildShareUrl, loadPrefs, parseUrlState, savePrefs } from './state.js?v=30.2030';
+import { applyTranslations, getLang, setLang, t, translations } from './i18n.js?v=12.1111';
+import { buildShareUrl, loadPrefs, parseUrlState, savePrefs } from './state.js?v=30.2030.en1';
 import { createParkAudio } from './audio.js?v=24.1732';
 import { getStoryBeat } from './story.js?v=4.2238';
 import { buildSkyAndTerrain } from './skyAndAndes.js?v=4.2238';
@@ -13,8 +13,7 @@ import { buildEventsScene } from './eventsScene.js?v=4.2238';
 const el = id => document.getElementById(id);
 const savedPrefs = loadPrefs();
 const urlState = parseUrlState();
-let manualLang = urlState.lang !== undefined || savedPrefs.lang !== undefined;
-let lang = setLang(urlState.lang ?? savedPrefs.lang ?? browserLang());
+let lang = setLang(urlState.lang ?? savedPrefs.lang ?? 1);
 let canvasEl = null;
 
 function tr() {
@@ -97,13 +96,6 @@ function start(T, OrbitControls) {
   el('viewport').append(renderer.domElement);
   tr();
 
-  addEventListener('languagechange', () => {
-    if (!manualLang) {
-      setLang(browserLang());
-      tr();
-      hudDirty = true;
-    }
-  });
   renderer.domElement.tabIndex = 0;
 
   let contextLost = false;
@@ -1507,7 +1499,6 @@ function start(T, OrbitControls) {
   el('pause').addEventListener('click', () => togglePause(!state.paused));
   el('film').addEventListener('click', () => toggleFilm(!state.cin));
   el('language').addEventListener('click', () => {
-    manualLang = true;
     setLang(1 - getLang());
     savePrefs({ lang: getLang() });
     tr();

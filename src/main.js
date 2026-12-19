@@ -1,8 +1,8 @@
 import { shopWindows, cockpit } from './street-detail.js';
 import { createExplorer } from './explore.js';
 import { LANDMARK_INFO, MENU_VIEW_KEYS, SCENE_SHORTCUTS, VIEW_I18N, WEATHER_I18N } from './config.js?v=38.1115';
-import { applyTranslations, browserLang, getLang, setLang, t, translations } from './i18n.js?v=38.1115.2';
-import { buildShareUrl, loadPrefs, parseUrlState, savePrefs } from './state.js?v=38.1115';
+import { applyTranslations, getLang, setLang, t, translations } from './i18n.js?v=38.1115.2';
+import { buildShareUrl, loadPrefs, parseUrlState, savePrefs } from './state.js?v=38.1115.en1';
 import { createCityAudio } from './audio.js?v=38.1115';
 import { createGifSession } from './gif.js?v=38.1115';
 import { getStoryBeat } from './story.js?v=38.1115';
@@ -10,8 +10,7 @@ import { getStoryBeat } from './story.js?v=38.1115';
 const el = id => document.getElementById(id);
 const savedPrefs = loadPrefs();
 const urlState = parseUrlState();
-let manualLang = urlState.lang !== undefined || savedPrefs.lang !== undefined;
-let lang = setLang(urlState.lang ?? savedPrefs.lang ?? browserLang());
+let lang = setLang(urlState.lang ?? savedPrefs.lang ?? 1);
 let canvasEl = null;
 
 function tr() {
@@ -64,7 +63,6 @@ renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
 canvasEl=renderer.domElement;
 el('viewport').append(renderer.domElement);
 tr();
-addEventListener('languagechange',()=>{if(!manualLang){setLang(browserLang());tr();}});
 renderer.domElement.tabIndex=0;
 let contextLost=false;
 renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();contextLost=true;blocker('lost');});
@@ -4193,7 +4191,7 @@ el('labelsBtn').addEventListener('click',()=>{state.labels=!state.labels;savePre
 el('cycle').addEventListener('click',()=>{state.running=!state.running;press('cycle',state.running)});
 el('pause').addEventListener('click',()=>togglePause(!state.paused));
 el('film').addEventListener('click',()=>toggleFilm(!state.cin));
-el('language').addEventListener('click',()=>{manualLang=true;setLang(1-getLang());savePrefs({lang:getLang()});tr();if(activeLandmark)renderLandmark();});
+el('language').addEventListener('click',()=>{setLang(1-getLang());savePrefs({lang:getLang()});tr();if(activeLandmark)renderLandmark();});
 el('hide').addEventListener('click',()=>setHidden(true));
 el('restore').addEventListener('click',()=>setHidden(false));
 el('full').addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{showToast('nofull')}});

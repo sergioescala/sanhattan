@@ -71,6 +71,6 @@ export function buildShareUrl({ view, clock, weather, haze, density, lang }) {
   url.searchParams.set('weather', weather);
   url.searchParams.set('haze', String(Math.round(haze * 100)));
   url.searchParams.set('density', String(Math.round(density * 100)));
-  if (lang) url.searchParams.set('lang', 'en');
+  url.searchParams.set('lang', lang ? 'en' : 'es');
   return url.toString();
 }
