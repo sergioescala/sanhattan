@@ -335,3 +335,14 @@ Todo el contenido propio está en `index.html`: estilos, iluminación, cielo, ag
 La ciudad tiene geometría reproducible con semilla fija. Los vehículos siguen carriles y reaccionan a semáforos; el tráfico es estilizado y no reproduce condiciones reales. La escena agrupa objetos repetidos en instancias, limita la densidad de píxeles y ajusta resolución, sombras y lluvia según la carga. El rendimiento depende del dispositivo. Para medir la escena, se puede añadir `?diagnostics` a la URL y consultar `sceneMetrics` en la consola.
 
 Para probar en local, sirve esta carpeta por HTTP (por ejemplo con `python -m http.server 8000`) y abre `http://localhost:8000`. Para publicar el proyecto, en [Settings → Pages](https://github.com/sergioescala/sanhattan/settings/pages) selecciona **Deploy from a branch → main → / (root)**. Véase la [documentación de GitHub Pages](https://docs.github.com/es/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
+
+## Recorridos en primera persona
+
+Abre el selector de vistas y elige **A pie** para recorrer el sendero del Mapocho o **Al volante** para seguir la avenida en un auto de la simulación. Las rutas están delimitadas.
+
+- **W / S** o **↑ / ↓** permiten avanzar y retroceder a pie. En el auto aumentan o reducen la velocidad deseada. El indicador muestra la velocidad efectiva y la deseada en km/h. Si hay luz roja o vehículos delante, el auto frena automáticamente. El carril es fijo.
+- **A / D** o **← / →** giran la mirada. Arrastra sobre la escena para mirar también hacia arriba y abajo.
+- En pantalla táctil mantén pulsadas las flechas. Usa **Esc**, **×** o el selector de vistas para salir.
+- La pausa detiene el tráfico. El paseo a pie y el giro de cámara siguen disponibles.
+
+Las instalaciones del parque son ilustrativas. El nivel de detalle depende de la distancia y la calidad seleccionada.

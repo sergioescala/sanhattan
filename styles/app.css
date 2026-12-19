@@ -512,3 +512,22 @@ body:has(#scenesMenu[open], #settings[open], #exportGear[open], #weatherMenu[ope
   .scene-section .section-label, .scene-section .group-title { font-size: .62rem; margin: .08rem .18rem .16rem; }
   .views > .scene-menu > .list button { min-height: 25px; padding: .22rem .25rem; font-size: .7rem; }
 }
+
+#explorer:not([hidden]){
+ position:fixed;bottom:max(88px,calc(74px + env(safe-area-inset-bottom)));left:50%;transform:translateX(-50%);z-index:21;
+ display:flex;align-items:center;gap:4px;padding:6px;border:1px solid #fff3;
+ background:#112129ef;color:#fff5df;border-radius:14px;box-shadow:0 5px 22px #0003;
+}
+#explorer button{min-width:35px;height:36px;padding:0 8px;touch-action:none;background:#ffffff12;color:inherit;border:0;border-radius:9px;font-size:18px}
+#explorer button:active{background:#ffc077;color:#122029}
+#explorer output{font:600 12px monospace;white-space:nowrap;padding:0 4px}
+#explorer small{padding:0 8px;font-size:12px}
+@media(max-width:800px){#explorer small{display:none}#explorer:not([hidden]){bottom:calc(104px + env(safe-area-inset-bottom))}}
+body:has(.views details[open]) #explorer{display:none}
+#explorer[data-mode="drive"]:not([hidden]){
+ bottom:auto;top:max(82px,calc(68px + env(safe-area-inset-top)));left:auto;right:20px;transform:none;
+}
+@media(max-width:940px){#explorer[data-mode="drive"] small{display:none}}
+@media(max-width:640px){
+ #explorer[data-mode="drive"]:not([hidden]){right:50%;transform:translateX(50%);top:calc(124px + env(safe-area-inset-top))}
+}
