@@ -1,4 +1,4 @@
-import { APP_VERSION } from './config.js?v=46.2026.12.19.13.42';
+import { APP_VERSION } from './config.js?v=47.2026.12.19.13.49';
 
 export const translations = {
   liveOn: ['Sincronizar con Santiago', 'Sync with Santiago'],
@@ -113,7 +113,6 @@ export const translations = {
   full: ['Pantalla completa', 'Fullscreen'],
   reset: ['Restablecer', 'Reset'],
   hide: ['Ocultar interfaz', 'Hide interface'],
-  navMove: ['Mover', 'Move'],
   navOrbit: ['Girar', 'Look'],
   touchHint: ['Desliza un dedo para moverte. Con dos dedos, desliza en vertical para inclinar, gira para rotar o pellizca para ajustar el zoom. Toca dos veces para acercarte.', 'Drag one finger to move. With two fingers, slide vertically to tilt, twist to rotate or pinch to zoom. Double-tap to move closer.'],
   mouseHint: ['Arrastra para moverte. Mantén el botón derecho para mirar alrededor. Usa la rueda sobre el punto que quieras explorar o haz doble clic para acercarte.', 'Drag to move. Right-drag to look around. Scroll over a point to zoom or double-click to move closer.'],

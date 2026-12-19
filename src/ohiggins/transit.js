@@ -1,7 +1,7 @@
-import { spine, across, perimeter } from './paths.js?v=37.2026.12.19.13.42';
-import { mobility } from './mobility.js?v=37.2026.12.19.13.42';
-import { people } from './people.js?v=37.2026.12.19.13.42';
-import { vehicleBatch } from './vehicles.js?v=37.2026.12.19.13.42';
+import { spine, across, perimeter } from './paths.js?v=38.2026.12.19.13.49';
+import { mobility } from './mobility.js?v=38.2026.12.19.13.49';
+import { people } from './people.js?v=38.2026.12.19.13.49';
+import { vehicleBatch } from './vehicles.js?v=38.2026.12.19.13.49';
 export function buildTransitAndLife(T, scene, mat, uniforms, helpers) {
   const { Color: C } = T;
   const PI = Math.PI;

@@ -10,7 +10,7 @@ El segundo comando aumenta los dos números y usa la hora de America/Santiago. R
 
 ## Escenas y controles
 
-src/engine contiene animación, tráfico, reflejos, audio, pavimento, calidad y gestión del detalle. src/explore.js controla las cámaras a pie y al volante. Los modos comunes conservan la navegación de la V-45 mediante src/gestures.js. El botón izquierdo desplaza en Mover y rota en Girar. El derecho gira. La rueda controla el acercamiento. En primera persona, W y S ajustan marcha o velocidad, A y D giran la mirada y Escape sale.
+src/engine contiene animación, tráfico, reflejos, audio, pavimento, calidad y gestión del detalle. src/explore.js controla las cámaras a pie y al volante. Los modos comunes conservan la navegación de la V-45 mediante src/gestures.js. Girar queda activo desde el inicio. Ambos botones laterales del mouse giran la cámara y el central desplaza. La rueda controla el acercamiento. En primera persona, W y S ajustan marcha o velocidad, A y D giran la mirada y Escape sale.
 
 ## Preparación para la ciudad continua
 

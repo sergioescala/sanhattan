@@ -1,4 +1,4 @@
-import {aggregate,slabs} from '../engine/paving.js?v=46.2026.12.19.13.42';
+import {aggregate,slabs} from '../engine/paving.js?v=47.2026.12.19.13.49';
 export function buildSkyAndTerrain(T, scene, uniforms) {
   const { Color: C } = T;
   const clamp = T.MathUtils.clamp;

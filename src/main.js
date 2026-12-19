@@ -1,22 +1,22 @@
-import {adaptiveLevel} from './engine/quality.js?v=46.2026.12.19.13.42';
-import {connectDistrict,seasonOf,seasons} from './engine/districts.js?v=46.2026.12.19.13.42';
-import {aggregate,slabs} from './engine/paving.js?v=46.2026.12.19.13.42';
-import { people } from './engine/people.js?v=46.2026.12.19.13.42';
-import { dogWalks } from './engine/dogs.js?v=46.2026.12.19.13.42';
-import { lakeMirror } from './engine/reflections.js?v=46.2026.12.19.13.42';
-import { cellCulling } from './engine/detail.js?v=46.2026.12.19.13.42';
-import { approachSpeed,connectLoop } from './engine/traffic.js?v=46.2026.12.19.13.42';
-import { shopWindows, cockpit } from './street-detail.js?v=46.2026.12.19.13.42';
-import { createExplorer } from './explore.js?v=46.2026.12.19.13.42';
-import { fingerPair, gestureDelta, navigationProfile, wheelTravel } from './gestures.js?v=46.2026.12.19.13.42';
-import { fetchConditions, santiagoTime } from './santiago.js?v=46.2026.12.19.13.42';
-import { createTracks, tours } from './tours.js?v=46.2026.12.19.13.42';
-import { LANDMARK_INFO, MENU_VIEW_KEYS, SCENE_SHORTCUTS, VIEW_I18N, WEATHER_I18N } from './config.js?v=46.2026.12.19.13.42';
-import { applyTranslations, getLang, setLang, t, translations } from './i18n.js?v=46.2026.12.19.13.42';
-import { buildShareUrl, loadPrefs, parseUrlState, savePrefs } from './state.js?v=46.2026.12.19.13.42';
-import { createCityAudio } from './audio.js?v=46.2026.12.19.13.42';
-import { createGifSession } from './gif.js?v=46.2026.12.19.13.42';
-import { getStoryBeat } from './story.js?v=46.2026.12.19.13.42';
+import {adaptiveLevel} from './engine/quality.js?v=47.2026.12.19.13.49';
+import {connectDistrict,seasonOf,seasons} from './engine/districts.js?v=47.2026.12.19.13.49';
+import {aggregate,slabs} from './engine/paving.js?v=47.2026.12.19.13.49';
+import { people } from './engine/people.js?v=47.2026.12.19.13.49';
+import { dogWalks } from './engine/dogs.js?v=47.2026.12.19.13.49';
+import { lakeMirror } from './engine/reflections.js?v=47.2026.12.19.13.49';
+import { cellCulling } from './engine/detail.js?v=47.2026.12.19.13.49';
+import { approachSpeed,connectLoop } from './engine/traffic.js?v=47.2026.12.19.13.49';
+import { shopWindows, cockpit } from './street-detail.js?v=47.2026.12.19.13.49';
+import { createExplorer } from './explore.js?v=47.2026.12.19.13.49';
+import { defaultLook, fingerPair, gestureDelta, navigationProfile, wheelTravel } from './gestures.js?v=47.2026.12.19.13.49';
+import { fetchConditions, santiagoTime } from './santiago.js?v=47.2026.12.19.13.49';
+import { createTracks, tours } from './tours.js?v=47.2026.12.19.13.49';
+import { LANDMARK_INFO, MENU_VIEW_KEYS, SCENE_SHORTCUTS, VIEW_I18N, WEATHER_I18N } from './config.js?v=47.2026.12.19.13.49';
+import { applyTranslations, getLang, setLang, t, translations } from './i18n.js?v=47.2026.12.19.13.49';
+import { buildShareUrl, loadPrefs, parseUrlState, savePrefs } from './state.js?v=47.2026.12.19.13.49';
+import { createCityAudio } from './audio.js?v=47.2026.12.19.13.49';
+import { createGifSession } from './gif.js?v=47.2026.12.19.13.49';
+import { getStoryBeat } from './story.js?v=47.2026.12.19.13.49';
 
 const el = id => document.getElementById(id);
 const savedPrefs = loadPrefs();
@@ -4940,18 +4940,8 @@ document.addEventListener('pointermove',e=>{
 // OrbitControls handles one finger and rebases it when the second lifts.
 ctr.touches.TWO=-1;
 ctr.touches.ONE=T.TOUCH.PAN;
-function navigationMode(orbit){
- if(explorer.active)selectView(state.view);
- ctr.mouseButtons.LEFT=orbit?T.MOUSE.ROTATE:T.MOUSE.PAN;
- ctr.mouseButtons.RIGHT=T.MOUSE.ROTATE;
-
- renderer.domElement.style.cursor=orbit?'grab':'move';
- press('navMove',!orbit);
- press('navOrbit',orbit);
-}
-navigationMode(false);
-el('navMove').addEventListener('click',()=>navigationMode(false));
-el('navOrbit').addEventListener('click',()=>navigationMode(true));
+defaultLook(T,ctr);
+ el('navOrbit').addEventListener('click',()=>{if(explorer.active)selectView(state.view)});
 let manualCamera=false;
 const lastEye=new V(),lastFocus=new V(),travel=new V();
 function rememberCamera(){

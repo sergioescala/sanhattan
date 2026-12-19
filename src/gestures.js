@@ -36,3 +36,9 @@ export function navigationProfile(touch,height,distance,viewportHeight){
   tilt:2.5/Math.max(550,viewportHeight)
  };
 }
+
+export function defaultLook(T,ctr){
+  ctr.mouseButtons.LEFT=T.MOUSE.ROTATE;
+  ctr.mouseButtons.RIGHT=T.MOUSE.ROTATE;
+  ctr.domElement.style.cursor='grab';
+}

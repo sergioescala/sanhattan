@@ -1,5 +1,5 @@
-import {fetchConditions,santiagoTime} from '../santiago.js?v=46.2026.12.19.13.42';
-import {districts,seasonOf,seasons} from '../engine/districts.js?v=46.2026.12.19.13.42';
+import {fetchConditions,santiagoTime} from '../santiago.js?v=47.2026.12.19.13.49';
+import {districts,seasonOf,seasons} from '../engine/districts.js?v=47.2026.12.19.13.49';
 export function parkClimate({el,state,scene,applyEventEnv,scheduleDraw,press,t,blocked}){
  const season=el('season'),button=el('syncPark'),status=el('parkWeather');
  const initial=new URLSearchParams(location.search).get('season');

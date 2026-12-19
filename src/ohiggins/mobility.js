@@ -1,6 +1,6 @@
-import { crossingTravel } from './streets.js?v=37.2026.12.19.13.42';
-import { batch } from './activity.js?v=37.2026.12.19.13.42';
-import { people } from './people.js?v=37.2026.12.19.13.42';
+import { crossingTravel } from './streets.js?v=38.2026.12.19.13.49';
+import { batch } from './activity.js?v=38.2026.12.19.13.49';
+import { people } from './people.js?v=38.2026.12.19.13.49';
 
 export const stops = [
   [-239, -208],
@@ -11,7 +11,7 @@ export const stops = [
   [190, 121],
   [190, 213],
 ];
-import {rightTurn,arcPose,approachSpeed} from '../engine/traffic.js?v=46.2026.12.19.13.42';
+import {rightTurn,arcPose,approachSpeed} from '../engine/traffic.js?v=47.2026.12.19.13.49';
 export {rightTurn,arcPose,approachSpeed};
 export function mobility(T, scene, lanes, fleet) {
   const lights = batch(T, scene, new T.BoxGeometry(), fleet.length * 3, new T.MeshBasicMaterial());

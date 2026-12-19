@@ -1,16 +1,16 @@
-import {shopWindows} from '../street-detail.js?v=46.2026.12.19.13.42';
-import { amenities, parkLife } from './visitors.js?v=37.2026.12.19.13.42';
-import { pedalFleet, rideClock, splashRide, batch } from './activity.js?v=37.2026.12.19.13.42';
-import { pave, onPath, spine, across } from './paths.js?v=37.2026.12.19.13.42';
-import { theatre, bleachers, parkBenches } from './buildings.js?v=37.2026.12.19.13.42';
-import { streets } from './streets.js?v=37.2026.12.19.13.42';
-import { dailyLife, picnics } from './daily.js?v=37.2026.12.19.13.42';
-import { arenaDetail, rides } from './venues.js?v=37.2026.12.19.13.42';
-import { pondLife } from './lagoon.js?v=37.2026.12.19.13.42';
-import { audience } from './people.js?v=37.2026.12.19.13.42';
-import { buildMidway } from './midway.js?v=37.2026.12.19.13.42';
-import { groves } from './groves.js?v=37.2026.12.19.13.42';
-import { buildSantiagoSkyline, SKYLINE_TOWERS } from './skyline.js?v=37.2026.12.19.13.42';
+import {shopWindows} from '../street-detail.js?v=47.2026.12.19.13.49';
+import { amenities, parkLife } from './visitors.js?v=38.2026.12.19.13.49';
+import { pedalFleet, rideClock, splashRide, batch } from './activity.js?v=38.2026.12.19.13.49';
+import { pave, onPath, spine, across } from './paths.js?v=38.2026.12.19.13.49';
+import { theatre, bleachers, parkBenches } from './buildings.js?v=38.2026.12.19.13.49';
+import { streets } from './streets.js?v=38.2026.12.19.13.49';
+import { dailyLife, picnics } from './daily.js?v=38.2026.12.19.13.49';
+import { arenaDetail, rides } from './venues.js?v=38.2026.12.19.13.49';
+import { pondLife } from './lagoon.js?v=38.2026.12.19.13.49';
+import { audience } from './people.js?v=38.2026.12.19.13.49';
+import { buildMidway } from './midway.js?v=38.2026.12.19.13.49';
+import { groves } from './groves.js?v=38.2026.12.19.13.49';
+import { buildSantiagoSkyline, SKYLINE_TOWERS } from './skyline.js?v=38.2026.12.19.13.49';
 
 export function buildParkWorld(T, scene, mat, uniforms, helpers) {
   const { Vector3: V, Color: C } = T;

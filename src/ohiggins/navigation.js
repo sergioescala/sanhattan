@@ -1,4 +1,4 @@
-import { fingerPair, gestureDelta, navigationProfile, wheelTravel } from '../gestures.js?v=46.2026.12.19.13.42';
+import { defaultLook, fingerPair, gestureDelta, navigationProfile, wheelTravel } from '../gestures.js?v=47.2026.12.19.13.49';
 
 export function installNavigation(T, camera, ctr, ctx) {
   const { scheduleDraw, pickBuilding, reducedMotion, el, press } = ctx;
@@ -211,17 +211,7 @@ export function installNavigation(T, camera, ctr, ctx) {
   // OrbitControls handles one finger and rebases it when the second lifts.
   ctr.touches.TWO = -1;
   ctr.touches.ONE = T.TOUCH.PAN;
-  function navigationMode(orbit) {
-    ctr.mouseButtons.LEFT = orbit ? T.MOUSE.ROTATE : T.MOUSE.PAN;
-    ctr.mouseButtons.RIGHT = T.MOUSE.ROTATE;
-
-    ctr.domElement.style.cursor = orbit ? 'grab' : 'move';
-    press('navMove', !orbit);
-    press('navOrbit', orbit);
-  }
-  navigationMode(false);
-  el('navMove').addEventListener('click', () => navigationMode(false));
-  el('navOrbit').addEventListener('click', () => navigationMode(true));
+  defaultLook(T,ctr);
   let manualCamera = false;
   const lastEye = new V(),
     lastFocus = new V(),
