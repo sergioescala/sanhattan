@@ -1,4 +1,4 @@
-export { lakeMirror } from '../engine/reflections.js?v=47.2026.12.19.13.49';
+export { lakeMirror } from '../engine/reflections.js?v=48.2026.12.19.13.52';
 export function pondLife(T, parent, helpers, boats) {
   const { M, imesh, icoLite } = helpers;
   const duckParts = [],

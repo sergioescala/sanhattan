@@ -1,4 +1,4 @@
-import { defaultLook, fingerPair, gestureDelta, navigationProfile, wheelTravel } from '../gestures.js?v=47.2026.12.19.13.49';
+import { defaultLook, fingerPair, gestureDelta, navigationProfile, wheelTravel } from '../gestures.js?v=48.2026.12.19.13.52';
 
 export function installNavigation(T, camera, ctr, ctx) {
   const { scheduleDraw, pickBuilding, reducedMotion, el, press } = ctx;

@@ -1,7 +1,9 @@
-import { spine, across, perimeter } from './paths.js?v=38.2026.12.19.13.49';
-import { mobility } from './mobility.js?v=38.2026.12.19.13.49';
-import { people } from './people.js?v=38.2026.12.19.13.49';
-import { vehicleBatch } from './vehicles.js?v=38.2026.12.19.13.49';
+import {parkPlan,crossPosition} from '../engine/signals.js?v=48.2026.12.19.13.52';
+import {footways} from './streets.js?v=39.2026.12.19.13.52';
+import { spine, across, perimeter } from './paths.js?v=39.2026.12.19.13.52';
+import { mobility } from './mobility.js?v=39.2026.12.19.13.52';
+import { people } from './people.js?v=39.2026.12.19.13.52';
+import { vehicleBatch } from './vehicles.js?v=39.2026.12.19.13.52';
 export function buildTransitAndLife(T, scene, mat, uniforms, helpers) {
   const { Color: C } = T;
   const PI = Math.PI;
@@ -630,6 +632,9 @@ export function buildTransitAndLife(T, scene, mat, uniforms, helpers) {
     peds.push({kind:'rim',dir,u:(i+rand()*.55)/56,speed:(1.12+rand()*.51)/perimeter.length,
       lateral:dir*(.43+rand()*.32),color:pedColors[i%pedColors.length]});
   }
+  for(const [i,way] of footways.entries())for(const side of [-1,1]){
+    peds.push({kind:'cross',way,side,color:pedColors[(i+(side+1)*2)%pedColors.length],speed:1.53+.07*(i%4)});
+  }
   const walkers = people(T, scene, peds.length, 14);
   const lastPedEye = new T.Vector3();
   let lastPedTime;
@@ -644,7 +649,12 @@ export function buildTransitAndLife(T, scene, mat, uniforms, helpers) {
       const p = peds[i];
       let x = 0, y = .145, z = 0, heading = 0, distance = 0;
       const isBike = p.kind === 'bikeNS' || p.kind === 'bikeEW';
-      if (p.kind === 'metro') {
+      if(p.kind==='cross'){
+        const {width}=p.way;
+        const {dir,progress,moving}=crossPosition(t,parkPlan,2*width,p.speed,p.side===1?.24:.9,p.side);
+        x=p.way.x+dir*width*(2*progress-1);z=p.way.z+p.side*.64;
+        p.dir=dir;heading=PI/2;distance=moving?1:0;
+      }else if (p.kind === 'metro') {
         p.u = (p.u + p.dir * p.speed * boost * simDt + 1) % 1;
         if (p.u < 0.52) {
           const f = p.u / 0.52;
@@ -690,10 +700,10 @@ export function buildTransitAndLife(T, scene, mat, uniforms, helpers) {
         y = trenchY + 1.9;
         z = -14 + p.z;
       }
-      const waiting = p.kind === 'platform';
+      const waiting = p.kind === 'platform'||(p.kind==='cross'&&!distance);
       const metro = p.kind === 'metro';
       if (metro) distance=175*boost;
-      const yaw = waiting ? -p.side * PI / 2 : (p.dir < 0 ? PI : 0) +
+      const yaw = p.kind==='cross'?p.dir*PI/2:waiting ? -p.side * PI / 2 : (p.dir < 0 ? PI : 0) +
         (metro ? -PI / 2 - .44 * sm(.62,.66,p.u) : heading);
 
       p.stride = (p.stride ?? i) + (p.speed || 0) * distance * simDt * TAU / (isBike ? 4.3 : 1.52);

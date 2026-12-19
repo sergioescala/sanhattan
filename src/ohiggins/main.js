@@ -1,24 +1,24 @@
-import {connectDistrict,cameraPath} from '../engine/districts.js?v=47.2026.12.19.13.49';
-import {parkClimate} from './climate.js?v=38.2026.12.19.13.49';
-import {batchProps} from '../engine/batches.js?v=47.2026.12.19.13.49';
-import {createExplorer} from '../explore.js?v=47.2026.12.19.13.49';
-import {cockpit} from '../street-detail.js?v=47.2026.12.19.13.49';
-import {spine as walkingPath} from './paths.js?v=38.2026.12.19.13.49';
-import { cellCulling, detailGroups } from './detail.js?v=38.2026.12.19.13.49';
-import { lakeMirror } from './lagoon.js?v=38.2026.12.19.13.49';
-import { installNavigation } from './navigation.js?v=38.2026.12.19.13.49';
-import { adaptiveLevel, levels } from './quality.js?v=38.2026.12.19.13.49';
-import { LANDMARK_INFO, MENU_VIEW_KEYS, SCENE_SHORTCUTS, VIEW_I18N, WEATHER_I18N } from './config.js?v=38.2026.12.19.13.49';
-import { applyTranslations, getLang, setLang, t, translations } from './i18n.js?v=38.2026.12.19.13.49';
-import { buildShareUrl, loadPrefs, parseUrlState, savePrefs } from './state.js?v=38.2026.12.19.13.49';
-import { createParkAudio } from './audio.js?v=38.2026.12.19.13.49';
-import { getStoryBeat } from './story.js?v=38.2026.12.19.13.49';
-import { buildSkyAndTerrain } from './skyAndAndes.js?v=38.2026.12.19.13.49';
-import { SKYLINE_TOWERS } from './skyline.js?v=38.2026.12.19.13.49';
-import { buildParkWorld } from './world.js?v=38.2026.12.19.13.49';
-import { buildExtraLandmarks } from './landmarks.js?v=38.2026.12.19.13.49';
-import { buildTransitAndLife } from './transit.js?v=38.2026.12.19.13.49';
-import { buildEventsScene } from './eventsScene.js?v=38.2026.12.19.13.49';
+import {connectDistrict,cameraPath} from '../engine/districts.js?v=48.2026.12.19.13.52';
+import {parkClimate} from './climate.js?v=39.2026.12.19.13.52';
+import {batchProps} from '../engine/batches.js?v=48.2026.12.19.13.52';
+import {createExplorer} from '../explore.js?v=48.2026.12.19.13.52';
+import {cockpit} from '../street-detail.js?v=48.2026.12.19.13.52';
+import {spine as walkingPath} from './paths.js?v=39.2026.12.19.13.52';
+import { cellCulling, detailGroups } from './detail.js?v=39.2026.12.19.13.52';
+import { lakeMirror } from './lagoon.js?v=39.2026.12.19.13.52';
+import { installNavigation } from './navigation.js?v=39.2026.12.19.13.52';
+import { adaptiveLevel, levels } from './quality.js?v=39.2026.12.19.13.52';
+import { LANDMARK_INFO, MENU_VIEW_KEYS, SCENE_SHORTCUTS, VIEW_I18N, WEATHER_I18N } from './config.js?v=39.2026.12.19.13.52';
+import { applyTranslations, getLang, setLang, t, translations } from './i18n.js?v=39.2026.12.19.13.52';
+import { buildShareUrl, loadPrefs, parseUrlState, savePrefs } from './state.js?v=39.2026.12.19.13.52';
+import { createParkAudio } from './audio.js?v=39.2026.12.19.13.52';
+import { getStoryBeat } from './story.js?v=39.2026.12.19.13.52';
+import { buildSkyAndTerrain } from './skyAndAndes.js?v=39.2026.12.19.13.52';
+import { SKYLINE_TOWERS } from './skyline.js?v=39.2026.12.19.13.52';
+import { buildParkWorld } from './world.js?v=39.2026.12.19.13.52';
+import { buildExtraLandmarks } from './landmarks.js?v=39.2026.12.19.13.52';
+import { buildTransitAndLife } from './transit.js?v=39.2026.12.19.13.52';
+import { buildEventsScene } from './eventsScene.js?v=39.2026.12.19.13.52';
 
 const el = id => document.getElementById(id);
 const savedPrefs = loadPrefs();
@@ -1715,7 +1715,7 @@ function start(T, OrbitControls) {
     let outcome = 'gifSaved';
     try {
       // Save the encoder and worker requests for users who actually export.
-      const { createGifSession } = await import('../gif.js?v=47.2026.12.19.13.49');
+      const { createGifSession } = await import('../gif.js?v=48.2026.12.19.13.52');
       if (stopExport) throw new Error('cancel');
       gifSession = createGifSession(w, h, delay);
       renderer.setPixelRatio(1);

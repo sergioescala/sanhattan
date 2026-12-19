@@ -1,6 +1,6 @@
-import { crossingTravel } from './streets.js?v=38.2026.12.19.13.49';
-import { batch } from './activity.js?v=38.2026.12.19.13.49';
-import { people } from './people.js?v=38.2026.12.19.13.49';
+import { crossingTravel } from './streets.js?v=39.2026.12.19.13.52';
+import { batch } from './activity.js?v=39.2026.12.19.13.52';
+import { people } from './people.js?v=39.2026.12.19.13.52';
 
 export const stops = [
   [-239, -208],
@@ -11,7 +11,7 @@ export const stops = [
   [190, 121],
   [190, 213],
 ];
-import {rightTurn,arcPose,approachSpeed} from '../engine/traffic.js?v=47.2026.12.19.13.49';
+import {rightTurn,arcPose,approachSpeed} from '../engine/traffic.js?v=48.2026.12.19.13.52';
 export {rightTurn,arcPose,approachSpeed};
 export function mobility(T, scene, lanes, fleet) {
   const lights = batch(T, scene, new T.BoxGeometry(), fleet.length * 3, new T.MeshBasicMaterial());
@@ -86,7 +86,7 @@ export function mobility(T, scene, lanes, fleet) {
         limit = Math.min(limit, Math.max(0, gap));
         target = Math.min(target, Math.max(0, gap * 0.95));
       }
-    const signalGap = crossingTravel(l.coord, v.p, l.dir, v.len, 32, time, l.axis);
+    const signalGap = crossingTravel(l.coord, v.p, l.dir, v.len, 32, time, l.axis, limit);
     if (signalGap < 32) limit = Math.min(limit, signalGap);
     target = Math.min(target, Math.sqrt(8 * limit));
     const old = v.velocity;

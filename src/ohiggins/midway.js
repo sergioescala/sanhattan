@@ -1,4 +1,4 @@
-import { audience } from './people.js?v=38.2026.12.19.13.49';
+import { audience } from './people.js?v=39.2026.12.19.13.52';
 // Local landscaping stays deterministic without consuming the city's random stream.
 export function buildMidway(T, parent, helpers, booths) {
   const { B, icoLite, cylinder, imesh, M } = helpers;

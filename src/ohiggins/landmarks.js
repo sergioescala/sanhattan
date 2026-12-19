@@ -1,6 +1,6 @@
-import { waterSurface, poolDeck, gardenDetail } from './water.js?v=38.2026.12.19.13.49';
-import { district, grandstand, infield } from './buildings.js?v=38.2026.12.19.13.49';
-import { buildRace, club } from './race.js?v=38.2026.12.19.13.49';
+import { waterSurface, poolDeck, gardenDetail } from './water.js?v=39.2026.12.19.13.52';
+import { district, grandstand, infield } from './buildings.js?v=39.2026.12.19.13.52';
+import { buildRace, club } from './race.js?v=39.2026.12.19.13.52';
 export function buildExtraLandmarks(T, scene, mat, uniforms, helpers) {
   const { Color: C } = T;
   const PI = Math.PI;

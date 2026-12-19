@@ -1,5 +1,5 @@
-import { airshow } from './airshow.js?v=38.2026.12.19.13.49';
-import { people } from './people.js?v=38.2026.12.19.13.49';
+import { airshow } from './airshow.js?v=39.2026.12.19.13.52';
+import { people } from './people.js?v=39.2026.12.19.13.52';
 export function buildEventsScene(T, scene, mat, helpers) {
   const { Vector3: V, Color: C } = T;
   const PI = Math.PI;

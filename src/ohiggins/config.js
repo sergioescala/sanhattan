@@ -1,4 +1,4 @@
-export const APP_VERSION = 'V-38.2026.12.19.13.49';
+export const APP_VERSION = 'V-39.2026.12.19.13.52';
 
 export const VIEW_META = [
   { key: 'park', i18n: 'parkView' },

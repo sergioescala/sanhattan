@@ -1,22 +1,23 @@
-import {adaptiveLevel} from './engine/quality.js?v=47.2026.12.19.13.49';
-import {connectDistrict,seasonOf,seasons} from './engine/districts.js?v=47.2026.12.19.13.49';
-import {aggregate,slabs} from './engine/paving.js?v=47.2026.12.19.13.49';
-import { people } from './engine/people.js?v=47.2026.12.19.13.49';
-import { dogWalks } from './engine/dogs.js?v=47.2026.12.19.13.49';
-import { lakeMirror } from './engine/reflections.js?v=47.2026.12.19.13.49';
-import { cellCulling } from './engine/detail.js?v=47.2026.12.19.13.49';
-import { approachSpeed,connectLoop } from './engine/traffic.js?v=47.2026.12.19.13.49';
-import { shopWindows, cockpit } from './street-detail.js?v=47.2026.12.19.13.49';
-import { createExplorer } from './explore.js?v=47.2026.12.19.13.49';
-import { defaultLook, fingerPair, gestureDelta, navigationProfile, wheelTravel } from './gestures.js?v=47.2026.12.19.13.49';
-import { fetchConditions, santiagoTime } from './santiago.js?v=47.2026.12.19.13.49';
-import { createTracks, tours } from './tours.js?v=47.2026.12.19.13.49';
-import { LANDMARK_INFO, MENU_VIEW_KEYS, SCENE_SHORTCUTS, VIEW_I18N, WEATHER_I18N } from './config.js?v=47.2026.12.19.13.49';
-import { applyTranslations, getLang, setLang, t, translations } from './i18n.js?v=47.2026.12.19.13.49';
-import { buildShareUrl, loadPrefs, parseUrlState, savePrefs } from './state.js?v=47.2026.12.19.13.49';
-import { createCityAudio } from './audio.js?v=47.2026.12.19.13.49';
-import { createGifSession } from './gif.js?v=47.2026.12.19.13.49';
-import { getStoryBeat } from './story.js?v=47.2026.12.19.13.49';
+import {cityPlan,phase as cyclePhase,vehicleLight,pedestrianGreen,canStart,crossPosition} from './engine/signals.js?v=48.2026.12.19.13.52';
+import {adaptiveLevel} from './engine/quality.js?v=48.2026.12.19.13.52';
+import {connectDistrict,seasonOf,seasons} from './engine/districts.js?v=48.2026.12.19.13.52';
+import {aggregate,slabs} from './engine/paving.js?v=48.2026.12.19.13.52';
+import { people } from './engine/people.js?v=48.2026.12.19.13.52';
+import { dogWalks } from './engine/dogs.js?v=48.2026.12.19.13.52';
+import { lakeMirror } from './engine/reflections.js?v=48.2026.12.19.13.52';
+import { cellCulling } from './engine/detail.js?v=48.2026.12.19.13.52';
+import { approachSpeed,connectLoop } from './engine/traffic.js?v=48.2026.12.19.13.52';
+import { shopWindows, cockpit } from './street-detail.js?v=48.2026.12.19.13.52';
+import { createExplorer } from './explore.js?v=48.2026.12.19.13.52';
+import { defaultLook, fingerPair, gestureDelta, navigationProfile, wheelTravel } from './gestures.js?v=48.2026.12.19.13.52';
+import { fetchConditions, santiagoTime } from './santiago.js?v=48.2026.12.19.13.52';
+import { createTracks, tours } from './tours.js?v=48.2026.12.19.13.52';
+import { LANDMARK_INFO, MENU_VIEW_KEYS, SCENE_SHORTCUTS, VIEW_I18N, WEATHER_I18N } from './config.js?v=48.2026.12.19.13.52';
+import { applyTranslations, getLang, setLang, t, translations } from './i18n.js?v=48.2026.12.19.13.52';
+import { buildShareUrl, loadPrefs, parseUrlState, savePrefs } from './state.js?v=48.2026.12.19.13.52';
+import { createCityAudio } from './audio.js?v=48.2026.12.19.13.52';
+import { createGifSession } from './gif.js?v=48.2026.12.19.13.52';
+import { getStoryBeat } from './story.js?v=48.2026.12.19.13.52';
 
 const el = id => document.getElementById(id);
 const savedPrefs = loadPrefs();
@@ -2950,10 +2951,10 @@ for(let i=0;i<wheelGeo.attributes.position.count;i++){
 wheelGeo.setAttribute('color',new T.Float32BufferAttribute(wheelColors,3));
 const tires=new T.InstancedMesh(wheelGeo,rubber,fleet.length*4);
 const pendHeads=[],pedestrians=[];
-const crossingTiming=86, walkStart=54, walkClose=78;
+const {period:crossingTiming,walk:walkStart}=cityPlan;
 // Coordinate eastbound greens at 43 km/h. Anchor the cycle at Vitacura.
 const signalTime=(t,i,r)=>t+12+r*1.7+(173-crossing[i])/12;
-const walkPhase=(t,i,r)=>((signalTime(t,i,r)%crossingTiming)+crossingTiming)%crossingTiming;
+const walkPhase=(t,i,r)=>cyclePhase(signalTime(t,i,r),cityPlan);
 function crossFoot(i,r,side){
  const pivot=crossing[i],x=wing(pivot,roadZ(pivot,r))+side*9.6;
  return { x,z:roadZ(x,r),half:roads[r].half };
@@ -2993,14 +2994,14 @@ const pedSigns=imesh(pedGeo,pedMat,pedLightData.map(s=>[s.x,s.y,s.z,.41,.48,1,s.
 function lightSignals(t){
  signals.forEach((s,j)=>{
   const pwr=cityPowerLevel(s.x,s.z);
-  const k=pwr<.22?-1:pwr<.55?(Math.floor(t*2)%2===0?1:-1):status(t,s.intersection,s.street,s.cross?1:0);
+  const k=pwr<.22?-1:pwr<.55?(Math.floor(t*2)%2===0?1:-1):status(t,s.intersection,s.street,s.cross?0:1);
   for(let i=0;i<3;i++)signalBatch.setColorAt(j*3+i,(i===k?signalColors:signalDim)[i]);
  });
  signalBatch.instanceColor.needsUpdate=true;
  for(const [k,p] of pedLightData.entries()){
   const pwr=cityPowerLevel(p.x,p.z);
   const q=walkPhase(t,p.i,p.r);
-  pedBits.setX(k,pwr>=.35&&q>=walkStart&&q<walkClose?1:0);
+  pedBits.setX(k,pwr>=.35&&pedestrianGreen(q,cityPlan)?1:0);
  }
  pedBits.needsUpdate=true;
 }
@@ -3128,8 +3129,8 @@ function pose(o,i,x,y,z,w,h,d,aa=0,rx=0,rz=0){
 }
 function status(t,idx,r,direction){
  const q=walkPhase(t,idx,r);
- if(direction===0)return q<20?2:q<23?1:0;
- return q>=29&&q<45?2:q>=45&&q<48?1:0;
+ const color=vehicleLight(q,cityPlan,direction===1);
+ return color==='green'?2:color==='amber'?1:0;
 }
 // Stop lines are fixed. Evaluate the signal once per lane, not per vehicle.
 for(const lane of lanes){
@@ -3185,7 +3186,9 @@ function updateFleet(dt,t,density,detail){
     }
    }
    for(const light of lights){
-    if(!light.stop)continue;
+    // Enter only if there is room for the rear bumper beyond the far zebra.
+    const clearance=(cross?2*(roads[light.r].half+6.35):27.3)+v.len+1;
+    if(!light.stop&&gap>=(light.p-v.p)*dir-v.len*.5+clearance)continue;
     const d=(light.p-v.p)*dir-v.len*.5;
     if(d>=-.05&&d<gap)gap=Math.min(gap,Math.max(0,d)+.43);
    }
@@ -3488,12 +3491,31 @@ function progressBikeWalk(dt,t,detail){
 }
 function camDensity(detail,i,n){return detail||i<n*.75?1:0}
 function pedestrianPose(p,t){
- const q=walkPhase(t,p.ix,p.r),foot=crossFoot(p.ix,p.r,p.side);
- const dir=(Math.floor(signalTime(t,p.ix,p.r)/crossingTiming)%2?1:-1)*p.side;
- const walkLength=2*(foot.half+2.5),departure=walkStart+.12+p.bias/86;
- const travel=walkLength/(1.66+p.speed*.14);
- const u=clamp((q-departure)/travel,0,1);
- return {x:foot.x,z:foot.z+dir*(foot.half+2.5)*(1-2*u),center:foot.z,half:foot.half,dir,active:u>0&&u<1};
+ const foot=crossFoot(p.ix,p.r,p.side),edge=foot.half+2.5;
+ const {dir,progress,moving}=crossPosition(signalTime(t,p.ix,p.r),cityPlan,2*edge,1.66+p.speed*.14,.12+p.bias/86,p.side);
+ return {x:foot.x,z:foot.z+dir*edge*(1-2*progress),center:foot.z,half:foot.half,dir,active:moving};
+}
+// Sidewalk traffic also crosses side streets. Wait on the curb unless
+// there is enough time to reach the opposite sidewalk in the same phase.
+function alongSidewalk(p,t){
+ const dt=Math.max(0,t-(p.lastTime??t));
+ p.lastTime=t;
+ const speed=Math.max(1.12,p.speed),dir=p.side;
+ let x=p.at??p.x,advance=speed*dt;
+ for(let i=0;i<crossing.length;i++){
+  const cx=crossing[i];
+  if(Math.abs(cx-x)>48)continue;
+  const center=wing(cx,roadZ(cx,p.r)+dir*(roads[p.r].half+2.7+(p.lateral||0)));
+  const gap=(center-x)*dir-8.3;
+  if(gap<0&&gap> -16.6&&p.at===undefined)x=center-dir*8.3;
+  if(gap>=-.0001&&gap<=advance&&!canStart(walkPhase(t,i,p.r),cityPlan,16.6/speed))
+   advance=Math.max(0,gap);
+ }
+ p.at=x+dir*advance;
+ if(p.at>710)p.at=-650;
+ if(p.at< -650)p.at=710;
+ p.distance=(p.distance||0)+advance;
+ return {x:p.at,moving:advance>0};
 }
 function updatePeople(t,detail){
  for(let i=0;i<pedestrians.length;i++){
@@ -3505,7 +3527,8 @@ function updatePeople(t,detail){
   y=mix(.29,.09,1-sm(p2.half-.45,p2.half+1.9,Math.abs(z-p2.center)));
   moving=p2.active;step=(p2.half+2.5-p2.dir*(z-p2.center))*TAU/1.52;
  }else{
-  x=-650+((p.x+650+(p.side===1?t:-t)*p.speed+13000)%1310);
+  ({x,moving}=alongSidewalk(p,t));
+  step=p.distance*TAU/1.52+p.seed;
   z=roadZ(x,p.r)+p.side*(roads[p.r].half+2.7+(p.lateral||0));angle=Math.atan2(2*p.side,p.side*(roadZ(x+1,p.r)-roadZ(x-1,p.r)));
    if(redMain&&p.r===redMain.L.ri&&p.side===redMain.L.dir){
     // Through movement goes behind the waiting zone, never through the bus.
@@ -4861,7 +4884,7 @@ function draw(timestamp){
   updateFleet(simDt,state.real,state.density,qualityDetail);updateStopPassengers(state.real);updatePeople(state.real,qualityDetail);progressBikeWalk(simDt,state.real,qualityDetail);updateCable(state.real);
   flushBatches();speedDt=1;
  }
- const signalKey=Math.floor(state.real*4);
+ const signalKey=state.real;
  if(signalKey!==lastSignal){lastSignal=signalKey;
   lightSignals(state.real);}
  rain(state.real);
@@ -5079,8 +5102,9 @@ async function exportViewGIF(){
  const settings=el('gif-build'),status=el('gif-status');settings.hidden=false;el('gif-cancel').hidden=false;el('gif').disabled=true;el('shot').disabled=true;
  const sleep=()=>new Promise(r=>setTimeout(r,0));
  const last=state.real, particlesClock=sec.value;
+ const savedWalk=pedestrians.map(p=>[p.at,p.lastTime,p.distance]);
  const saved=fleet.map(v=>[v.p,v.vel,v.dwell,v.stopServed,v.dock]),savedStops=redStops.map(s=>[s.active,s.served,s.lastServed,s.visitorStart]),savedPark=parkPeds.map(v=>[v.p,v.phase]),savedBikes=parkBikes.map(v=>[v.p,v.v]);
- function restoreFleet(){fleet.forEach((v,i)=>{[v.p,v.vel,v.dwell,v.stopServed,v.dock]=saved[i]});redStops.forEach((s,i)=>{[s.active,s.served,s.lastServed,s.visitorStart]=savedStops[i]});parkPeds.forEach((v,i)=>{[v.p,v.phase]=savedPark[i]});parkBikes.forEach((v,i)=>{v.p=savedBikes[i][0];v.v=savedBikes[i][1];});}
+ function restoreFleet(){pedestrians.forEach((p,i)=>{[p.at,p.lastTime,p.distance]=savedWalk[i]});fleet.forEach((v,i)=>{[v.p,v.vel,v.dwell,v.stopServed,v.dock]=saved[i]});redStops.forEach((s,i)=>{[s.active,s.served,s.lastServed,s.visitorStart]=savedStops[i]});parkPeds.forEach((v,i)=>{[v.p,v.phase]=savedPark[i]});parkBikes.forEach((v,i)=>{v.p=savedBikes[i][0];v.v=savedBikes[i][1];});}
  const gifSession=createGifSession(w,h,delay);
  let outcome='gifSaved';
  try{

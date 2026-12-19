@@ -1,4 +1,4 @@
-import { VIEW_I18N, WEATHER_I18N } from './config.js?v=38.2026.12.19.13.49';
+import { VIEW_I18N, WEATHER_I18N } from './config.js?v=39.2026.12.19.13.52';
 
 const STORAGE_KEY = 'ohiggins.prefs.v1';
 

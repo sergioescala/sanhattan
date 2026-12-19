@@ -1,4 +1,4 @@
-import { people } from './people.js?v=38.2026.12.19.13.49';
+import { people } from './people.js?v=39.2026.12.19.13.52';
 
 export function arenaDetail(T, arena, helpers, signTexture) {
   const { imesh, B, M } = helpers;

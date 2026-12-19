@@ -25,3 +25,27 @@ for(const l of loop){
  }
 }
 console.log('Engine checks passed');
+
+import {cityPlan,parkPlan,vehicleLight,pedestrianGreen,crossPosition,phase,canStart} from '../src/engine/signals.js';
+import {crossingTravel,signal} from '../src/ohiggins/streets.js';
+for(const plan of [parkPlan,cityPlan]){
+ for(let tick=-100*plan.period;tick<200*plan.period;tick++){
+  const t=tick/100,q=phase(t,plan);
+  const first=vehicleLight(q,plan),second=vehicleLight(q,plan,true);
+  assert.ok(first==='red'||second==='red');
+  if(pedestrianGreen(q,plan))assert.ok(first==='red'&&second==='red');
+  const p=crossPosition(t,plan,plan===cityPlan?35:16.6,1.6,.9,1);
+  if(p.moving)assert.ok(pedestrianGreen(q,plan));
+  if(plan===parkPlan){
+   assert.equal(signal(t,'z'),first);
+   assert.equal(signal(t,'x'),second);
+   assert.equal(crossingTravel(190,50,1,4,1,t),first==='green'?1:0);
+   assert.equal(crossingTravel(-253,-257,1,4,1,t,'x'),second==='green'?1:0);
+  }
+ }
+ assert.ok(!canStart(plan.close-2,plan,10));
+ assert.ok(canStart(plan.walk,plan,10));
+}
+assert.equal(crossingTravel(190,50,1,4,1,1,'z',5),0);
+assert.equal(crossingTravel(190,55,1,4,1,45),1);
+console.log('Traffic phases, pedestrian clearance and stop lines passed');

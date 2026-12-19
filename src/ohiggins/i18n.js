@@ -1,4 +1,4 @@
-import { APP_VERSION } from './config.js?v=38.2026.12.19.13.49';
+import { APP_VERSION } from './config.js?v=39.2026.12.19.13.52';
 
 export const translations = {
   liveOn: ['Sincronizar con Santiago', 'Sync with Santiago'],

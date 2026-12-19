@@ -1,4 +1,5 @@
-const crossings = [
+import {parkPlan,phase,vehicleLight,pedestrianGreen} from '../engine/signals.js?v=48.2026.12.19.13.52';
+export const crossings = [
   [-242, -12, 'AV. BEAUCHEF'],
   [190, 56, 'AV. VIEL'],
   [-242, 170, 'AV. BEAUCHEF'],
@@ -9,26 +10,30 @@ export const junctions = [-242, 190, 266].flatMap((x) =>
   (x === -242 ? [-256, 264] : [-256, -182, 264]).map((z) => ({ x, z })),
 );
 
+export const footways=[
+ ...crossings.map(([x,z])=>({x,z,width:x<0?8.3:7})),
+ ...junctions.map(({x,z})=>({x,z:z-11,width:7.4}))
+];
+
 export function signal(time, axis) {
-  const phase = time % 26;
-  if (axis === 'z') return phase < 10 ? 'green' : phase < 12 ? 'amber' : 'red';
-  return phase < 13 ? 'red' : phase < 23 ? 'green' : phase < 25 ? 'amber' : 'red';
+  return vehicleLight(phase(time,parkPlan),parkPlan,axis==='x');
 }
 
 // Stop before the zebra stripes, allowing vehicles past the line to clear the box.
-export function crossingTravel(coord, pos, dir, length, step, time, axis = 'z') {
-  function approach(center, offset) {
+export function crossingTravel(coord, pos, dir, length, step, time, axis = 'z', free = Infinity) {
+  function approach(center, offset, green) {
     const gap = (center - pos) * dir - offset - length * 0.5;
+    if(green && free>=gap+offset*2+length+1)return;
     if (gap >= -1e-6 && gap < 18) step = Math.max(0, Math.min(gap, step * Math.sqrt(gap / 18)));
   }
-  if (axis === 'z' && time % 26 >= 19)
+  if (axis === 'z')
     for (const [street, center] of crossings) {
-      if (Math.abs(street - coord) <= 3) approach(center, 4);
+      if (Math.abs(street - coord) <= 3) approach(center, 4,signal(time,'z')==='green');
     }
-  if (signal(time, axis) !== 'green')
+  const green=signal(time,axis)==='green';
     for (const { x, z } of junctions) {
-      if (axis === 'z' && Math.abs(coord - x) <= 3) approach(z, 14);
-      if (axis === 'x' && Math.abs(coord - z) <= 3) approach(x, 13);
+      if (axis === 'z' && Math.abs(coord - x) <= 3) approach(z, 14,green);
+      if (axis === 'x' && Math.abs(coord - z) <= 3) approach(x, 13,green);
     }
   return step;
 }
@@ -98,6 +103,16 @@ export function streets(T, parent, helpers, signTexture) {
     metal.push([sx, 4.12, z + 3.25, 0.14, 1.13, 0.14, 0]);
     sign(road, 'SANTIAGO', sx, 4.25, z + 3.25, 0);
   }
+  const pedStop=[],pedGo=[];
+  for(const {x,z,width} of footways){
+    for(const side of [-1,1]){
+      const sx=x+side*width,sz=z+2.54;
+      metal.push([sx,1.18,sz,.10,2.36,.10,0],[sx,2.24,sz,.29,.75,.41,0]);
+      pedStop.push([sx-side*.16,2.40,sz,.1,.135,.135,0]);
+      pedGo.push([sx-side*.16,2.08,sz,.1,.135,.135,0]);
+    }
+  }
+  const [stop,go]=[pedStop,pedGo].map(data=>imesh(icoLite,new T.MeshBasicMaterial(),data,{parent}).material);
   const systems = [];
   for (const axis of ['x', 'z']) {
     const lenses = [[], [], []];
@@ -140,9 +155,12 @@ export function streets(T, parent, helpers, signTexture) {
       lights[1].color.set('#ffb21d').multiplyScalar(power * (state === 'amber' ? 1 : 0.055));
       lights[2].color.set('#24ed84').multiplyScalar(power * (state === 'green' ? 1 : 0.055));
     }
-    const phase = t % 26;
-    lamps[0].color.set('#ff2820').multiplyScalar(power * (phase >= 21 ? 1 : 0.08));
-    lamps[1].color.set('#34ee72').multiplyScalar(power * (phase < 19 ? 1 : 0.08));
-    lamps[2].color.set('#ffb921').multiplyScalar(power * (phase >= 19 && phase < 21 ? 1 : 0.08));
+    const walk=pedestrianGreen(phase(t,parkPlan),parkPlan);
+    stop.color.set('#ff3127').multiplyScalar(power*(walk?.06:1));
+    go.color.set('#35ff94').multiplyScalar(power*(walk?1:.06));
+    const color=signal(t,'z');
+    lamps[0].color.set('#ff2820').multiplyScalar(power*(color==='red'?1:.08));
+    lamps[1].color.set('#34ee72').multiplyScalar(power*(color==='green'?1:.08));
+    lamps[2].color.set('#ffb921').multiplyScalar(power*(color==='amber'?1:.08));
   };
 }
