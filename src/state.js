@@ -1,4 +1,4 @@
-import { VIEW_I18N, WEATHER_I18N } from './config.js?v=38.1115';
+import { VIEW_I18N, WEATHER_I18N } from './config.js?v=46.2026.12.19.13.42';
 
 const STORAGE_KEY = 'sanhattan.prefs.v1';
 
@@ -29,6 +29,9 @@ export function parseUrlState(search = location.search) {
   const view = params.get('view');
   if (view && VIEW_I18N[view]) out.view = view;
 
+  const season = params.get('season');
+  if (['auto', 'summer', 'autumn', 'winter', 'spring'].includes(season)) out.season = season;
+  if (params.get('afterRain') === '1' && params.get('weather') === 'clear') out.rainClear = true;
   const weather = params.get('weather');
   if (weather && WEATHER_I18N[weather]) out.weather = weather;
 
@@ -54,7 +57,7 @@ export function parseUrlState(search = location.search) {
   if (langRaw === 'en' || langRaw === 'es') out.lang = langRaw === 'en' ? 1 : 0;
 
   const qualityRaw = params.get('quality');
-  if (['auto', 'low', 'med', 'high'].includes(qualityRaw)) out.quality = qualityRaw;
+  if (['auto', 'low', 'med', 'high', 'ultra'].includes(qualityRaw)) out.quality = qualityRaw;
 
   const labelsRaw = params.get('labels');
   if (labelsRaw === '0' || labelsRaw === 'false') out.labels = false;
@@ -63,12 +66,14 @@ export function parseUrlState(search = location.search) {
   return out;
 }
 
-export function buildShareUrl({ view, clock, weather, haze, density, lang }) {
+export function buildShareUrl({ view, clock, weather, season, rainClear, haze, density, lang }) {
   const url = new URL(location.href);
   url.search = '';
   url.searchParams.set('view', view);
   url.searchParams.set('hour', clock.toFixed(2));
   url.searchParams.set('weather', weather);
+  if (season && season !== 'auto') url.searchParams.set('season', season);
+  if (rainClear && weather === 'clear') url.searchParams.set('afterRain', '1');
   url.searchParams.set('haze', String(Math.round(haze * 100)));
   url.searchParams.set('density', String(Math.round(density * 100)));
   url.searchParams.set('lang', lang ? 'en' : 'es');

@@ -1,3 +1,4 @@
+import {aggregate,slabs} from '../engine/paving.js?v=46.2026.12.19.13.42';
 export function buildSkyAndTerrain(T, scene, uniforms) {
   const { Color: C } = T;
   const clamp = T.MathUtils.clamp;
@@ -54,13 +55,22 @@ export function buildSkyAndTerrain(T, scene, uniforms) {
         vec3 col=mix(skyLine,skyTop,pow(smoothstep(-.04,.76,h),.57));
         float anti=pow(max(0.,dot(d,-sunDir)),3.3);
         col+=skyWarm*(pow(sd,8.)*.42+pow(sd,35.)*.33+(.09+.15*anti)*exp(-pow((h-.09)*9.,2.)))*(1.-night);
-        float cloud=0.;
+        float cloud=0., shade=0.;
         if(h>.022){
           vec2 p=d.xz/max(.16,h+.18)*3.2+vec2(-sec*.002,-sec*.001);
-          cloud=smoothstep(.50-cloudiness*.25,.80-cloudiness*.24,fb(vec2(p.x*.74,p.y*1.15)))*smoothstep(.022,.22,h);
+          // Integrate a thin bank of cloud density along the sightline.
+          for(int i=0;i<5;i++){
+            float layer=float(i)*.25;
+            vec2 sampleP=p*vec2(.74,1.15)*(1.-.068*layer)+layer*.12;
+            float density=smoothstep(.44-cloudiness*.23,.76-cloudiness*.2,fb(sampleP)-.26*abs(layer-.48));
+            float mass=(1.-cloud)*density*.58;
+            shade+=mass*(1.-layer);
+            cloud+=mass;
+          }
+          cloud*=smoothstep(.022,.22,h);
         }
         vec3 cloudTone=mix(vec3(.81,.86,.96),vec3(.95,.73,.63),anti*.32);
-        col=mix(col,mix(cloudTone,skyLine,.42)*mix(1.,.29,night),cloud*(.18+.68*cloudiness));
+        col=mix(col,mix(cloudTone,skyLine,.23)*(1.13-.62*shade+.23*pow(sd,5.))*mix(1.,.29,night),cloud*(.63+.34*cloudiness));
         vec3 normalGlow=vec3(1.,.74,.41)*smoothstep(.99952,.99982,sd)*(1.-night)*(1.-.8*cloudiness)*2.;
         if(eclipseActive>0.){
           float dSun=length(d-sunDir), dMoon=length(d-moonDir), radius=.0127;
@@ -162,11 +172,16 @@ export function buildSkyAndTerrain(T, scene, uniforms) {
         float grain=fract(sin(dot(floor(floorP*6.5),vec2(13.19,77.71)))*4783.8);
         float fine=grain*(1.-smoothstep(.04,.22,length(fwidth(floorP))));
         float broad=.53+.23*sin(floorP.x*.12+sin(floorP.y*.16))+.16*sin(floorP.y*.26+floorP.x*.21);
-        float joints=max(1.-smoothstep(.012,.060,abs(fract(floorP.x*.44)-.5)),1.-smoothstep(.012,.06,abs(fract(floorP.y*.64)-.5)));
-        joints*=1.-smoothstep(.14,.48,length(fwidth(floorP)));
-        float street=(.91+.12*broad+.038*fine)*(1.-.15*pavingWet);
-        float walk=.955+.07*broad+.04*fine-.07*joints;
-        vec3 lawn=mix(vec3(.78,.89,.72),vec3(1.09,1.11,.94),broad+fine*.17);
+        ${aggregate}
+        float street=(.91+.12*broad+.038*fine+.42*grit)*(1.-.15*pavingWet);
+        float walk=.9+.105*broad+.09*fine;
+        ${slabs}
+        vec2 grove=floorP*.042;
+        float patches=.5+.23*sin(grove.x*1.7+sin(grove.y*2.3))+.21*cos(grove.y*3.8+sin(grove.x*4.));
+        broad=clamp(.48*broad+.68*patches+.26*(grain-.5)*(1.-smoothstep(.07,.65,length(fwidth(floorP)))),0.,1.);
+        vec3 lawn=mix(vec3(.46,.68,.57),vec3(1.37,1.19,.88),broad+fine*.17);
+        float worn=1.-smoothstep(.35,2.6,abs(floorP.y+12.+sin(floorP.x*.11)*.32)-5.);
+        lawn=mix(lawn,vec3(1.51,1.03,.69),worn*.36*(1.-smoothstep(-36.,-8.,floorP.x)));
         diffuseColor.rgb*=mix(vec3(mix(street,walk,step(.5,pavingKind))),lawn,step(1.5,pavingKind));
       `);
     };
@@ -268,11 +283,11 @@ export function buildSkyAndTerrain(T, scene, uniforms) {
   }
 
   const range = (x, center, left, right, shape) => Math.exp(-(Math.abs((x - center) / (x < center ? left : right)) ** shape));
-  function andes(x, z) {
+  function andes(x, z, profile) {
     const broad = noise(x * 0.00083, z * 0.00117);
     const fine = noise(x * 0.0078 + 2.0, z * 0.0074);
     const warp = (broad - 0.5) * 260;
-    const [main, h, front, f, far, r] = ridgeProfile(z);
+    const [main, h, front, f, far, r] = profile;
     const pleat = 1 - Math.abs(noise(x * 0.002 + fine * 0.24, z * 0.0042 + x * 0.001 + broad * 0.59) * 2 - 1);
     const flank = noise(x * 0.0033, z * 0.0056 + Math.sin(x * 0.0051) * 0.75) - 0.5;
     const crest = range(x, main + warp, 720, 1100, 1.64);
@@ -284,7 +299,7 @@ export function buildSkyAndTerrain(T, scene, uniforms) {
     const rib = Math.sin(z * 0.0061 - x * 0.00185 + fine * 0.72);
     const trunk = Math.sin(z * 0.0037 + x * 0.0019 + broad * 2.4);
     const folds = 48 * rib + 55 * trunk + 23 * Math.sin(z * 0.019 + x * 0.0053 + fine * 1.6);
-    const high = Math.max(0, h + ravine * 1.2 + folds - 216 * valley) * crest;
+    const high = Math.max(0, h + ravine * 1.65 + folds * 1.34 - 216 * valley) * crest;
     const shoulder = Math.max(0, f + ravine * 0.57 + folds * 0.52 - 112 * valley) * fore;
     const distant = Math.max(0, r + ravine * 0.82 + folds * 0.63 - 146 * valley) * back;
     const wide = (Math.max(high, shoulder, distant) ** 3 + 0.30 * (high ** 3 + shoulder ** 3 + distant ** 3)) ** (1 / 3);
@@ -293,17 +308,35 @@ export function buildSkyAndTerrain(T, scene, uniforms) {
   }
 
   const terrainMat = new T.MeshStandardMaterial({ color: '#ffffff', vertexColors: true, roughness: 1 });
-  const nx = 128, nz = 188, x0 = 700, x1 = 5550, z0 = -6200, z1 = 9200;
+  terrainMat.onBeforeCompile=shader=>{
+    shader.vertexShader='varying vec3 ridge;\n'+shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n ridge=position;');
+    shader.fragmentShader=`varying vec3 ridge;
+      float crag(vec2 p) {
+        vec2 cell=floor(p), t=fract(p);
+        t=t*t*(3.-2.*t);
+        vec4 samples=fract(sin(dot(cell,vec2(17.47,61.21))+vec4(0.,17.47,61.21,78.68))*4731.1);
+        return 2.*mix(mix(samples.x,samples.y,t.x),mix(samples.z,samples.w,t.x),t.y)-1.;
+      }
+    `+shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+      float strata=crag(ridge.zy*vec2(.043,.077)+ridge.x*.019);
+      float gully=crag(ridge.xz*vec2(.011,.023)+strata*.46);
+      float snow=smoothstep(330.,520.,ridge.y+gully*58.+strata*23.);
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.91,.96,1.),snow*.53);
+      diffuseColor.rgb*=.87+.11*gully+.08*strata;
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.36,.46,.61),.31*smoothstep(2400.,5100.,ridge.x));`);
+  };
+  const nx = 100, nz = 156, x0 = 700, x1 = 5550, z0 = -6200, z1 = 9200;
   const pos = [], col = [], idx = [];
   const a = new C(), rock = new C(), white = new C('#eef0eb'), warm = new C('#8d7f73'), green = new C('#666955'), schist = new C('#6c7c8f');
   for (let j = 0; j <= nz; j++) {
+    const z = mix(z0, z1, j / nz);
+    const profile = ridgeProfile(z), next = ridgeProfile(z + 30);
     for (let i = 0; i <= nx; i++) {
       const x = mix(x0, x1, i / nx);
-      const z = mix(z0, z1, j / nz);
-      const y = andes(x, z);
+      const y = andes(x, z, profile);
       const f = noise(x * 0.013, z * 0.012);
-      const dx = andes(x + 30, z) - y;
-      const dz = andes(x, z + 30) - y;
+      const dx = andes(x + 30, z, profile) - y;
+      const dz = andes(x, z + 30, next) - y;
       const slope = Math.hypot(dx, dz) / 30;
       a.copy(green).lerp(warm, sm(0.22, 0.86, f) * 0.65);
       const seam = noise(x * 0.012 + f * 0.64, z * 0.032);
@@ -313,13 +346,13 @@ export function buildSkyAndTerrain(T, scene, uniforms) {
       const grade = sm(150, 515, y);
       rock.set('#666e73').lerp(warm, 0.29 + f * 0.31).lerp(schist, far * 0.36);
       a.lerp(rock, grade).multiplyScalar(clamp(0.89 + (seam - 0.5) * 0.15 + 0.17 * ravine + bare * 0.075, 0.76, 1.14));
-      const threshold = 700 + 275 * (ravine - 0.46) + 108 * (seam - 0.47) + bare * 185 + (z - 900) * 0.011;
+      const threshold = 610 + 275 * (ravine - 0.46) + 108 * (seam - 0.47) + bare * 185 + (z - 900) * 0.011;
       const melt = sm(threshold, threshold + 165, y);
       const striped = sm(0.13, 0.58, ravine + f * 0.24 - bare * 0.28);
       a.lerp(white, melt * (0.47 + 0.53 * striped) * (1 - 0.26 * bare));
       const channel = 0.5 + 0.5 * Math.sin(z * 0.0107 + x * 0.0023 + noise(x * 0.00083, z * 0.00117) * 3.9);
       a.multiplyScalar(0.95 - 0.19 * channel ** 3 + 0.085 * sm(-0.6, 0.62, -dx / 30));
-      pos.push(x + 760, y * 0.49 - 0.2, z);
+      pos.push(x + 760, y * 0.57 - 0.2, z);
       col.push(a.r, a.g, a.b);
       if (i && j) {
         const q = j * (nx + 1) + i;
@@ -327,10 +360,42 @@ export function buildSkyAndTerrain(T, scene, uniforms) {
       }
     }
   }
-  const cordillera = new T.Mesh(geometry(pos, null, idx, col), terrainMat);
-  cordillera.receiveShadow = true;
-  scene.add(cordillera);
-
+function mountainBands(source,nx,nz,alpine){
+ const group=new T.Group(),position=source.attributes.position,point=new T.Vector3();
+ const frustum=new T.Frustum(),projection=new T.Matrix4();
+ const width=Math.ceil(nx/4),rows=4;
+ for(let start=0;start<nx;start+=width){
+  const end=Math.min(nx,start+width),stride=(end-start)*6;
+  const geo=new T.BufferGeometry(),indices=new source.index.array.constructor(stride*nz),boxes=[];
+  for(const [key,attribute] of Object.entries(source.attributes))geo.setAttribute(key,attribute);
+  const extent=new T.Box3();
+  for(let j=0;j<nz;j++){
+   const offset=(j*nx+start)*6;
+   indices.set(source.index.array.subarray(offset,offset+stride),j*stride);
+   if(j%rows)continue;
+   const box=new T.Box3();
+   for(let y=j;y<=Math.min(nz,j+rows);y++)for(let x=start;x<=end;x++){
+    box.expandByPoint(point.fromBufferAttribute(position,y*(nx+1)+x));
+   }
+   boxes.push(box);extent.union(box);
+  }
+  geo.setIndex(new T.BufferAttribute(indices,1));
+  geo.boundingSphere=extent.getBoundingSphere(new T.Sphere());
+  const band=new T.Mesh(geo,alpine);band.receiveShadow=true;group.add(band);
+  band.onBeforeRender=(renderer,scene,cam)=>{
+   projection.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);
+   frustum.setFromProjectionMatrix(projection);
+   let first=0,last=boxes.length-1;
+   while(first<=last&&!frustum.intersectsBox(boxes[first]))first++;
+   while(last>=first&&!frustum.intersectsBox(boxes[last]))last--;
+   const from=Math.min(first*rows,nz);
+   geo.setDrawRange(from*stride,(Math.min((last+1)*rows,nz)-from)*stride);
+  };
+ }
+ scene.add(group);
+ return group;
+}
+  const cordillera = mountainBands(geometry(pos, null, idx, col),nx,nz,terrainMat);
   // Subtle distant Cerro San Cristóbal silhouette to the NNE (+X, -Z)
   const hillPos = [], hillCol = [], hillIdx = [];
   const hnx = 36, hnz = 36;

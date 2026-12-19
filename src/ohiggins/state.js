@@ -1,4 +1,4 @@
-import { VIEW_I18N, WEATHER_I18N } from './config.js?v=30.2030';
+import { VIEW_I18N, WEATHER_I18N } from './config.js?v=37.2026.12.19.13.42';
 
 const STORAGE_KEY = 'ohiggins.prefs.v1';
 
@@ -54,7 +54,7 @@ export function parseUrlState(search = location.search) {
   if (langRaw === 'en' || langRaw === 'es') out.lang = langRaw === 'en' ? 1 : 0;
 
   const qualityRaw = params.get('quality');
-  if (['auto', 'low', 'med', 'high'].includes(qualityRaw)) out.quality = qualityRaw;
+  if (['auto', 'low', 'med', 'high', 'ultra'].includes(qualityRaw)) out.quality = qualityRaw;
 
   const labelsRaw = params.get('labels');
   if (labelsRaw === '0' || labelsRaw === 'false') out.labels = false;
@@ -63,9 +63,10 @@ export function parseUrlState(search = location.search) {
   return out;
 }
 
-export function buildShareUrl({ view, clock, weather, haze, density, lang }) {
+export function buildShareUrl({ view, season, clock, weather, haze, density, lang }) {
   const url = new URL(location.href);
   url.search = '';
+  if(season&&season!=='auto')url.searchParams.set('season',season);
   url.searchParams.set('view', view);
   url.searchParams.set('hour', clock.toFixed(2));
   url.searchParams.set('weather', weather);

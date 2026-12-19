@@ -1,4 +1,4 @@
-export const APP_VERSION = 'V-38.2026.12.07.11.15';
+export const APP_VERSION = 'V-46.2026.12.19.13.42';
 
 export const VIEW_META = [
   { key: 'sky', i18n: 'sky' },
@@ -40,6 +40,7 @@ export const LANDMARK_INFO = [
   ['Estación Tobalaba', 29, 15, 'Terminal del teleférico junto al canal San Carlos, entre Costanera Center y el WTC.', 'Cable-car terminus beside the San Carlos canal, between Costanera Center and the WTC.'],
   ['Parque Titanium', 65, 103, 'Tres torres de oficinas junto al Mapocho, separadas de la Gran Torre.', 'Three office towers beside the Mapocho, separate from Gran Torre.'],
   ['Titanium La Portada', 39, 193, 'Torre de oficinas con helipuerto sobre la coronación.', 'Office tower with a rooftop helipad.'],
+  ['Hotel W Santiago', 40, 113, 'Hotel en el sector de El Golf. La maqueta destaca sus marcos de bronce y el letrero W en la azotea.', 'Hotel in El Golf. The model highlights its bronze frames and rooftop W sign.'],
   ['Torre de la Costanera', 26, 96, 'Una de las dos torres azules del sector Tajamar.', 'One of Tajamar’s two blue towers.'],
   ['Torre de Vitacura', 23, 88, 'Torre azul escalonada de avenida Vitacura, compañera de la Torre de la Costanera.', 'Stepped blue tower on Avenida Vitacura, paired with Torre de la Costanera.'],
   ['Costanera Center', 63, 25, 'El centro comercial a los pies de la Gran Torre Santiago.', 'Shopping center at the foot of Gran Torre Santiago.'],

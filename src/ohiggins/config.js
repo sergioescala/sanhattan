@@ -1,4 +1,4 @@
-export const APP_VERSION = 'V-30.2026.12.08.20.30';
+export const APP_VERSION = 'V-37.2026.12.19.13.42';
 
 export const VIEW_META = [
   { key: 'park', i18n: 'parkView' },
@@ -14,7 +14,11 @@ export const VIEW_META = [
   { key: 'pueblito', i18n: 'pueblitoView' },
   { key: 'street', i18n: 'street' },
   { key: 'skyline', i18n: 'skylineView' },
-  { key: 'andes', i18n: 'andes' }
+  { key: 'andes', i18n: 'andes' },
+  { key: 'piscina', i18n: 'poolView' },
+  { key: 'museo', i18n: 'museumView' },
+  { key: 'cupula', i18n: 'cupulaView' },
+  { key: 'flight', i18n: 'flightView' },
 ];
 
 export const MENU_VIEW_KEYS = VIEW_META.map(v => v.key);

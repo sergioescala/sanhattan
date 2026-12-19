@@ -1,3 +1,7 @@
+import { spine, across, perimeter } from './paths.js?v=37.2026.12.19.13.42';
+import { mobility } from './mobility.js?v=37.2026.12.19.13.42';
+import { people } from './people.js?v=37.2026.12.19.13.42';
+import { vehicleBatch } from './vehicles.js?v=37.2026.12.19.13.42';
 export function buildTransitAndLife(T, scene, mat, uniforms, helpers) {
   const { Color: C } = T;
   const PI = Math.PI;
@@ -79,19 +83,20 @@ export function buildTransitAndLife(T, scene, mat, uniforms, helpers) {
   // 1. AVENUES, AUTOPISTA CENTRAL TRENCH & OVERHEAD TAG GANTRIES
   // =========================================================================
   const roadY = 0.04;
-  const trenchY = -2.2;
+  // Leave clearance for the rail bed, carriage and roof equipment below street decks.
+  const trenchY = -4.75;
 
   // Av. Tupper / Blanco Encalada (North, z = -256)
-  box(mat.roads, -280, roadY, -256, 1080, 0.08, 16, transitRoot);
-  box(mat.roads, 228, 0.35, -256, 78, 0.72, 16.5, transitRoot, true);
-  box(mat.concrete, 228, 0.95, -264.2, 78, 1.1, 0.7, transitRoot);
-  box(mat.concrete, 228, 0.95, -247.8, 78, 1.1, 0.7, transitRoot);
+  box(mat.roads, 0, roadY, -256, 1640, 0.08, 16, transitRoot);
+  box(mat.roads, 228, -0.07, -256, 78, 0.3, 16.5, transitRoot, true);
+  box(mat.concrete, 228, 0.6, -264.2, 62, 1.1, 0.7, transitRoot);
+  box(mat.concrete, 228, 0.6, -247.8, 62, 1.1, 0.7, transitRoot);
 
   // Av. Rondizzoni (South, z = +264)
   box(mat.roads, 20, roadY, 264, 1580, 0.08, 16, transitRoot);
-  box(mat.roads, 228, 0.35, 264, 78, 0.72, 16.5, transitRoot, true);
-  box(mat.concrete, 228, 0.95, 255.8, 78, 1.1, 0.7, transitRoot);
-  box(mat.concrete, 228, 0.95, 272.2, 78, 1.1, 0.7, transitRoot);
+  box(mat.roads, 228, -0.07, 264, 78, 0.3, 16.5, transitRoot, true);
+  box(mat.concrete, 228, 0.6, 255.8, 62, 1.1, 0.7, transitRoot);
+  box(mat.concrete, 228, 0.6, 272.2, 62, 1.1, 0.7, transitRoot);
 
   // Av. Beauchef (West, x = -242), Av. Viel (x = 190) & Caletera Oriente (x = 266)
   box(mat.roads, -242, roadY, 0, 14, 0.08, 1560, transitRoot);
@@ -99,9 +104,9 @@ export function buildTransitAndLife(T, scene, mat, uniforms, helpers) {
   box(mat.roads, 266, roadY, 0, 11.5, 0.08, 1560, transitRoot);
   // Av. Matta (East of Autopista Central, z = -182)
   box(mat.roads, 680, roadY, -182, 830, 0.08, 18, transitRoot);
-  box(mat.roads, 228, 0.35, -182, 78, 0.72, 16.5, transitRoot, true);
-  box(mat.concrete, 228, 0.95, -190.2, 78, 1.1, 0.7, transitRoot);
-  box(mat.concrete, 228, 0.95, -173.8, 78, 1.1, 0.7, transitRoot);
+  box(mat.roads, 228, -0.07, -182, 78, 0.3, 16.5, transitRoot, true);
+  box(mat.concrete, 228, 0.6, -190.2, 62, 1.1, 0.7, transitRoot);
+  box(mat.concrete, 228, 0.6, -173.8, 62, 1.1, 0.7, transitRoot);
 
   // Dashed lane lines
   const dashEntries = [];
@@ -119,13 +124,13 @@ export function buildTransitAndLife(T, scene, mat, uniforms, helpers) {
   for (let x = 285; x <= 980; x += 20) {
     dashEntries.push([x, 0.10, -182, 7.5, 0.03, 0.28, 0]);
   }
-  imesh(B, mat.line, dashEntries, { shadow: false, receive: false });
+  imesh(B, mat.line, dashEntries, { shadow: false, receive: false,range:680 });
 
   // Sunken Autopista Central roadbed & concrete retaining walls
   box(mat.roads, 209, trenchY, 0, 19, 0.12, 1680, transitRoot);
   box(mat.roads, 247, trenchY, 0, 19, 0.12, 1680, transitRoot);
-  box(mat.concrete, 197.2, -0.8, 0, 1.8, 3.0, 1680, transitRoot);
-  box(mat.concrete, 258.8, -0.8, 0, 1.8, 3.0, 1680, transitRoot);
+  box(mat.concrete, 197.2, -2.05, 0, 1.8, 5.6, 1680, transitRoot);
+  box(mat.concrete, 258.8, -2.05, 0, 1.8, 5.6, 1680, transitRoot);
   box(mat.concrete, 219.2, trenchY + 0.65, 0, 1.1, 1.35, 1680, transitRoot);
   box(mat.concrete, 236.8, trenchY + 0.65, 0, 1.1, 1.35, 1680, transitRoot);
 
@@ -189,7 +194,7 @@ export function buildTransitAndLife(T, scene, mat, uniforms, helpers) {
     sleeperEntries.push([224.2, trenchY + 0.50, z, 2.5, 0.12, 0.42, 0]);
     sleeperEntries.push([231.8, trenchY + 0.50, z, 2.5, 0.12, 0.42, 0]);
   }
-  imesh(B, M('#8b867e', { roughness: 0.92 }), sleeperEntries, { shadow: false });
+  const sleepers = imesh(B, M('#8b867e', { roughness: 0.92 }), sleeperEntries, { shadow: false });
 
   // Estación Parque O'Higgins (x = 228, z = -14)
   const stationGroup = new T.Group();
@@ -278,7 +283,7 @@ export function buildTransitAndLife(T, scene, mat, uniforms, helpers) {
 
   const pierEntries = [];
   for (const px of [-31, -10.5, 10.5, 31]) {
-    pierEntries.push([px, 1.5, -3.1, 1.1, 7.6, 1.1, 0], [px, 1.5, 3.1, 1.1, 7.6, 1.1, 0]);
+    pierEntries.push([px, 0.2, -3.1, 1.1, 10.2, 1.1, 0], [px, 0.2, 3.1, 1.1, 10.2, 1.1, 0]);
   }
   imesh(B, mat.concrete, pierEntries, { shadow: false, parent: stationGroup });
   swayGroups.push({ g: stationGroup, height: 12, id: 5, kind: 'station' });
@@ -299,13 +304,13 @@ export function buildTransitAndLife(T, scene, mat, uniforms, helpers) {
   rSign.rotation.y = -PI / 2;
   rondizzoni.add(rSign);
 
-  box(mat.concrete, 228, 1.5, -395, 22, 7.5, 18, transitRoot);
-  box(M('#14181c'), 228, -0.4, -385.8, 15.5, 4.4, 0.6, transitRoot);
+  box(mat.concrete, 228, .25, -395, 22, 10, 18, transitRoot);
+  box(M('#14181c'), 228, -2.05, -385.8, 15.5, 4.4, 0.6, transitRoot);
 
   // =========================================================================
   // 3. DETAILED METRO LÍNEA 2 TRAINS (Instanced 6-car trains -> 10 draw calls each!)
   // =========================================================================
-  const trainBodyMat = M('#9fd2ee', { metalness: 0.42, roughness: 0.34 });
+  const trainBodyMat = M('#c1dbe4', { metalness: 0.42, roughness: 0.34 });
   const trainRoofMat = M('#d4dce2', { metalness: 0.35, roughness: 0.45 });
   const trainCabMat = M('#1f2833', { metalness: 0.3, roughness: 0.35 });
   const bellowsMat = M('#2d3338', { roughness: 0.9 });
@@ -328,14 +333,25 @@ export function buildTransitAndLife(T, scene, mat, uniforms, helpers) {
     const gap = 0.68;
     const totalLen = cars * carLen + (cars - 1) * gap;
     const bodyE = [], stripeE = [], roofE = [], winE = [], bogieE = [], bellowsE = [];
-    const doorStrips = [];
+    const doorStrips = [], doorways = [];
 
     for (let i = 0; i < cars; i++) {
       const cz = -totalLen * 0.5 + carLen * 0.5 + i * (carLen + gap);
+      for (const offset of [-4.4, 0, 4.4]) {
+        const dz = cz + offset;
+        doorways.push([-dir * 1.445, 2.14, dz, .032, 1.62, 1.27, 0]);
+        stripeE.push([0, 2.1, dz, 2.84, 1.88, 1.5, 0]);
+        for (const side of [-1, 1]) {
+          winE.push([0, 2.35, dz + side * .33, 2.865, .89, .53, 0]);
+          winE.push([0, 2.31, dz + side * 1.46, 2.80, 1.04, 1.18, 0]);
+        }
+      }
+      roofE.push([0, 3.62, cz, 1.7, .22, 3.7, 0]);
+      bogieE.push([0, .51, cz, 2.45, .34, 12.9, 0]);
       bodyE.push([0, 1.85, cz, 2.75, 2.95, carLen, 0]);
       stripeE.push([0, 1.25, cz, 2.81, 0.38, carLen + 0.04, 0]);
       roofE.push([0, 3.42, cz, 2.35, 0.26, carLen - 0.5, 0]);
-      winE.push([0, 2.28, cz, 2.80, 1.05, carLen - 1.1, 0]);
+
       bogieE.push([0, 0.38, cz - 4.1, 2.3, 0.62, 2.2, 0], [0, 0.38, cz + 4.1, 2.3, 0.62, 2.2, 0]);
       if (i < cars - 1) bellowsE.push([0, 1.85, cz + carLen * 0.5 + gap * 0.5, 2.25, 2.45, gap + 0.14, 0]);
     }
@@ -346,8 +362,8 @@ export function buildTransitAndLife(T, scene, mat, uniforms, helpers) {
     imesh(B, mat.black, bogieE, { shadow: false, parent: train });
     imesh(B, bellowsMat, bellowsE, { shadow: false, parent: train });
 
-    // Single animated sliding-door strip per train on platform side
-    const door = box(doorGlowMat, dir > 0 ? -1.43 : 1.43, 1.9, 0, 0.08, 1.75, totalLen * 0.78, train);
+    // Each opening expands around its own centre on the platform side only.
+    const door = imesh(B, doorGlowMat, doorways, { parent: train, receive: false });
     door.visible = false;
     doorStrips.push(door);
 
@@ -356,13 +372,16 @@ export function buildTransitAndLife(T, scene, mat, uniforms, helpers) {
     const backZ = -frontZ;
     box(trainCabMat, 0, 2.1, frontZ + dir * 0.04, 2.55, 1.5, 0.2, train);
     box(ledDestMat, 0, 2.96, frontZ + dir * 0.09, 1.65, 0.24, 0.12, train);
-    box(trainHeadMat, 0, 1.05, frontZ + dir * 0.08, 2.1, 0.30, 0.14, train);
-    box(trainCabMat, 0, 2.1, backZ - dir * 0.04, 2.55, 1.5, 0.2, train);
-    box(trainTailMat, 0, 1.05, backZ - dir * 0.08, 2.1, 0.28, 0.14, train);
 
+    box(trainCabMat, 0, 2.1, backZ - dir * 0.04, 2.55, 1.5, 0.2, train);
+    const pair = [-.92, .92];
+    imesh(B, trainHeadMat, pair.map(x => [x, 1.1, frontZ + dir * .09, .41, .23, .15, 0]), {parent:train});
+    imesh(B, trainTailMat, pair.map(x => [x, 1.1, backZ - dir * .09, .41, .23, .15, 0]), {parent:train});
+
+    const fine=train.children.slice(4);
     transitRoot.add(train);
     return {
-      g: train,
+      g: train, fine,
       dir,
       x: dir > 0 ? 224.2 : 231.8,
       z: 0,
@@ -382,7 +401,7 @@ export function buildTransitAndLife(T, scene, mat, uniforms, helpers) {
   ];
   metroTrains[0].z = -240;
   metroTrains[1].z = 260;
-  metroTrains[2].z = 220;
+  metroTrains[2].z = 58;
   metroTrains[3].z = -280;
 
   const stationStopZ = -14;
@@ -396,7 +415,7 @@ export function buildTransitAndLife(T, scene, mat, uniforms, helpers) {
     const accel = 13.5;
 
     const darkAmt = Math.max(nightVal, eclipseAmt * 0.8);
-    trainWinMat.emissiveIntensity = (0.18 + darkAmt * 1.15) * (0.25 + 0.75 * powerLevel);
+    trainWinMat.emissiveIntensity = (0.025 + darkAmt * .62) * (0.25 + 0.75 * powerLevel);
     stationLightMat.color.set('#fff2d2').multiplyScalar((0.30 + 0.76 * darkAmt) * (0.12 + 0.88 * powerLevel));
     metroSignMat.emissiveIntensity = (0.22 + darkAmt * 0.75) * (0.2 + 0.8 * powerLevel);
     signSouthMat.emissiveIntensity = (0.12 + darkAmt * 0.42) * powerLevel;
@@ -413,7 +432,11 @@ export function buildTransitAndLife(T, scene, mat, uniforms, helpers) {
         const openAmt = sm(0.2, 0.9, tr.dwell) * sm(0.2, 0.9, dwellTarget - tr.dwell);
         for (const d of tr.doorStrips) {
           d.visible = openAmt > 0.04;
-          d.scale.z = Math.max(0.05, openAmt);
+          if (d.visible) {
+            const data = d.instanceMatrix;
+            for (let i = 0; i < d.count; i++) data.array[i * 16 + 10] = 1.27 * openAmt;
+            data.needsUpdate = true;
+          }
         }
         tr.chime = (tr.dwell > dwellTarget - 1.1 || (tr.dwell < 1.2 && tr.dwell > 0.4)) ? ((t * 4) % 1) : 0;
       } else {
@@ -422,7 +445,7 @@ export function buildTransitAndLife(T, scene, mat, uniforms, helpers) {
         const distToStop = (stationStopZ - tr.z) * tr.dir;
         let desired = maxSpeed;
         if (!tr.served && distToStop > -2 && distToStop < 125) {
-          desired = Math.sqrt(Math.max(0, 2 * 6.5 * Math.max(0, distToStop)));
+          desired = Math.min(maxSpeed, Math.sqrt(13 * Math.max(0, distToStop)));
           if (distToStop <= 1.2) {
             tr.z = stationStopZ;
             tr.speed = 0;
@@ -451,142 +474,108 @@ export function buildTransitAndLife(T, scene, mat, uniforms, helpers) {
   // 4. MULTI-PART VEHICLES (Chassis + Cabin/Windshield + Red Buses + Emergency)
   // =========================================================================
   const lanes = [
-    { axis: 'z', coord: 204, dir: 1, y: trenchY + 0.08, min: -680, max: 680, speed: 30, highway: true },
-    { axis: 'z', coord: 209, dir: 1, y: trenchY + 0.08, min: -680, max: 680, speed: 35, highway: true },
-    { axis: 'z', coord: 214, dir: 1, y: trenchY + 0.08, min: -680, max: 680, speed: 27, highway: true },
-    { axis: 'z', coord: 242, dir: -1, y: trenchY + 0.08, min: -680, max: 680, speed: 28, highway: true },
-    { axis: 'z', coord: 247, dir: -1, y: trenchY + 0.08, min: -680, max: 680, speed: 35, highway: true },
-    { axis: 'z', coord: 252, dir: -1, y: trenchY + 0.08, min: -680, max: 680, speed: 29, highway: true },
-    { axis: 'z', coord: 190, dir: 1, y: 0.12, min: -560, max: 560, speed: 15, busAllowed: true },
-    { axis: 'z', coord: 266, dir: -1, y: 0.12, min: -560, max: 560, speed: 15, busAllowed: true },
-    { axis: 'z', coord: -245, dir: 1, y: 0.12, min: -520, max: 520, speed: 14, busAllowed: true },
-    { axis: 'z', coord: -239, dir: -1, y: 0.12, min: -520, max: 520, speed: 14, busAllowed: true },
-    { axis: 'x', coord: -259, dir: -1, y: 0.12, min: -520, max: 520, speed: 15, busAllowed: true },
-    { axis: 'x', coord: -253, dir: 1, y: 0.12, min: -520, max: 520, speed: 15, busAllowed: true },
-    { axis: 'x', coord: 261, dir: -1, y: 0.12, min: -520, max: 520, speed: 15, busAllowed: true },
-    { axis: 'x', coord: 267, dir: 1, y: 0.12, min: -520, max: 520, speed: 15, busAllowed: true },
-    { axis: 'x', coord: -185, dir: -1, y: 0.12, min: 278, max: 820, speed: 16, busAllowed: true },
-    { axis: 'x', coord: -179, dir: 1, y: 0.12, min: 278, max: 820, speed: 16, busAllowed: true }
+    { axis: 'z', coord: 204, busAllowed: true, dir: 1, y: trenchY + 0.06, min: -680, max: 680, speed: 30, highway: true },
+    { axis: 'z', coord: 209, dir: 1, y: trenchY + 0.06, min: -680, max: 680, speed: 35, highway: true },
+    { axis: 'z', coord: 214, dir: 1, y: trenchY + 0.06, min: -680, max: 680, speed: 27, highway: true },
+    { axis: 'z', coord: 242, dir: -1, y: trenchY + 0.06, min: -680, max: 680, speed: 28, highway: true },
+    { axis: 'z', coord: 247, dir: -1, y: trenchY + 0.06, min: -680, max: 680, speed: 35, highway: true },
+    { axis: 'z', coord: 252, busAllowed: true, dir: -1, y: trenchY + 0.06, min: -680, max: 680, speed: 29, highway: true },
+    { axis: 'z', coord: 190, dir: 1, y: 0.08, min: -560, max: 560, speed: 15, busAllowed: true },
+    { axis: 'z', coord: 266, dir: -1, y: 0.08, min: -560, max: 560, speed: 15, busAllowed: true },
+    { axis: 'z', coord: -245, dir: 1, y: 0.08, min: -520, max: 520, speed: 14, busAllowed: true },
+    { axis: 'z', coord: -239, dir: -1, y: 0.08, min: -520, max: 520, speed: 14, busAllowed: true },
+    { axis: 'x', coord: -259, dir: -1, y: 0.08, min: -520, max: 520, speed: 15, busAllowed: true },
+    { axis: 'x', coord: -253, dir: 1, y: 0.08, min: -520, max: 520, speed: 15, busAllowed: true },
+    { axis: 'x', coord: 261, dir: -1, y: 0.08, min: -520, max: 520, speed: 15, busAllowed: true },
+    { axis: 'x', coord: 267, dir: 1, y: 0.08, min: -520, max: 520, speed: 15, busAllowed: true },
+    { axis: 'x', coord: -185, dir: -1, y: 0.08, min: 194, max: 820, speed: 16, busAllowed: true },
+    { axis: 'x', coord: -179, dir: 1, y: 0.08, min: 194, max: 820, speed: 16, busAllowed: true }
   ];
 
   const carColors = ['#dce1e6', '#3a4654', '#b83c34', '#2c5c8a', '#7f8992', '#c7a454', '#262b30', '#5a6e5c'];
   const fleet = [];
-  for (const lane of lanes) {
-    const count = lane.highway ? 15 : 7;
+  for (const [laneIndex, lane] of lanes.entries()) {
+    const count = lane.max-lane.min < 800 ? 8 : 16;
     const span = lane.max - lane.min;
+    // Stagger bus positions and preserve gaps in each lane throughout the loop.
+    const offset = lane.coord === 190 ? 582 : (laneIndex * 173) % span;
     for (let i = 0; i < count; i++) {
-      const isBus = !lane.highway && lane.busAllowed && i === 0;
+      const isBus = lane.busAllowed && (i === 0 || i === count/2);
       const isPolice = lane.highway && i === 4;
       fleet.push({
         lane,
-        p: lane.min + (i / count) * span + rand() * 14,
-        speed: lane.speed * (0.85 + rand() * 0.3),
+        p: lane.min + ((i / count) * span + rand() * 14 + offset) % span,
+        speed: lane.speed,
         len: isBus ? 11.4 : 4.25 + rand() * 0.85,
         w: isBus ? 2.48 : 1.86,
         h: isBus ? 3.15 : 1.48 + rand() * 0.32,
         color: isBus ? '#d62828' : isPolice ? '#245638' : carColors[Math.floor(rand() * carColors.length)],
         isBus,
         isPolice,
-        threshold: i / count
+        threshold: trafficRank(i, count)
       });
     }
   }
 
-  const carBodyInst = new T.InstancedMesh(B, M('#ffffff', { roughness: 0.40, metalness: 0.28 }), fleet.length);
-  const carCabinInst = new T.InstancedMesh(B, M('#24384a', { roughness: 0.24, metalness: 0.45 }), fleet.length);
-  const carRoofInst = new T.InstancedMesh(B, M('#ffffff', { roughness: 0.45 }), fleet.length);
-  const carHeadMat = new T.MeshBasicMaterial({ color: '#fff3c4' });
-  const carTailMat = new T.MeshBasicMaterial({ color: '#ff3b30' });
-  const carHeadInst = new T.InstancedMesh(B, carHeadMat, fleet.length);
-  const carTailInst = new T.InstancedMesh(B, carTailMat, fleet.length);
-  scene.add(carBodyInst, carCabinInst, carRoofInst, carHeadInst, carTailInst);
+  // Active vehicles form a contiguous prefix shared by every body part.
+  fleet.sort((a, b) => a.threshold - b.threshold);
+  const signalLanes = lanes.filter(lane => !lane.highway);
+  for (const lane of signalLanes) lane.vehicles = fleet.filter(v => v.lane === lane);
+  const frustum=new T.Frustum(),vp=new T.Matrix4(),previous=new T.Matrix4(),probe=new T.Sphere();
+  let changed=true,level=-1;
+  function prepare(camera,quality){
+    camera.updateMatrixWorld();
+    vp.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);
+    changed=!previous.equals(vp)||level!==quality;
+    previous.copy(vp);level=quality;
+    frustum.setFromProjectionMatrix(vp);
+  }
+  function visible(x,y,z,r){
+    probe.center.set(x,y,z);probe.radius=r;
+    return frustum.intersectsSphere(probe);
+  }
+  const traffic=mobility(T,scene,lanes,fleet);
+  const driver=fleet.find(v=>v.loop) || fleet.find(v=>!v.isBus);
+  const buses = vehicleBatch(T, scene, fleet.filter(v => v.isBus), true);
+  const autos = vehicleBatch(T, scene, fleet.filter(v => !v.isBus), false);
+  let lastDensity, lastCount = 0;
+  const lastEye = new T.Vector3();
 
-  const dummy = new T.Object3D();
-  const colTmp = new C();
-  fleet.forEach((v, i) => {
-    carBodyInst.setColorAt(i, colTmp.set(v.color));
-    carRoofInst.setColorAt(i, colTmp.set(v.isBus || v.isPolice ? '#f2f1eb' : v.color));
-  });
-  if (carBodyInst.instanceColor) carBodyInst.instanceColor.needsUpdate = true;
-  if (carRoofInst.instanceColor) carRoofInst.instanceColor.needsUpdate = true;
-
-  function updateTraffic(simDt, density, speedScale, nightVal) {
-    carHeadMat.color.set('#c7c5bb').lerp(colTmp.set('#fff3bf'), nightVal);
-    carTailMat.color.set('#a3483b').lerp(colTmp.set('#ff3b30'), nightVal);
+  function updateTraffic(simDt, density, speedScale, nightVal, eye) {
+    for(const tr of metroTrains){
+      const close=Math.hypot(eye.x-tr.x,eye.y,eye.z-tr.z)<[145,215,360,750][level];
+      for(const o of tr.fine)if(!tr.doorStrips.includes(o))o.visible=close;
+    }
+    sleepers.visible = Math.abs(eye.x-228)<170 && eye.y<100;
+    buses.illuminate(nightVal);
+    autos.illuminate(nightVal);
+    if (!changed && !simDt && density === lastDensity && eye.equals(lastEye)) return lastCount;
+    lastEye.copy(eye);
+    let busCount = 0, carCount = 0;
+    if(driver.controlled)density=Math.max(density,driver.threshold+.001);
+    lastDensity = density;
     let activeCount = 0;
     for (let i = 0; i < fleet.length; i++) {
       const v = fleet[i];
-      const active = v.threshold <= density;
+      const active = v.threshold < density;
       if (active) {
         activeCount++;
-        v.p += v.lane.dir * v.speed * speedScale * simDt;
-        const span = v.lane.max - v.lane.min;
-        if (v.p > v.lane.max) v.p -= span;
-        if (v.p < v.lane.min) v.p += span;
-
-        let y = v.lane.y;
-        if (v.lane.axis === 'x' && Math.abs(v.p - 228) < 42) y = 0.72;
-
-        const isZ = v.lane.axis === 'z';
-        const x = isZ ? v.lane.coord : v.p;
-        const z = isZ ? v.p : v.lane.coord;
-        const rotY = isZ ? (v.lane.dir > 0 ? 0 : PI) : (v.lane.dir > 0 ? PI / 2 : -PI / 2);
-
-        // 1. Lower vehicle chassis
-        const lowerH = v.isBus ? v.h * 0.48 : v.h * 0.56;
-        dummy.position.set(x, y + 0.24 + lowerH * 0.5, z);
-        dummy.rotation.set(0, rotY, 0);
-        dummy.scale.set(v.w, lowerH, v.len);
-        dummy.updateMatrix();
-        carBodyInst.setMatrixAt(i, dummy.matrix);
-
-        // 2. Dark glass cabin / bus window band
-        const cabH = v.isBus ? v.h * 0.36 : v.h * 0.36;
-        const cabL = v.isBus ? v.len * 0.94 : v.len * 0.54;
-        const cabW = v.isBus ? v.w * 0.96 : v.w * 0.86;
-        dummy.position.set(x, y + 0.24 + lowerH + cabH * 0.5, z);
-        dummy.scale.set(cabW, cabH, cabL);
-        dummy.updateMatrix();
-        carCabinInst.setMatrixAt(i, dummy.matrix);
-
-        // 3. Upper roof cap (white on Red buses & Carabineros)
-        const roofH = v.isBus ? 0.36 : 0.14;
-        dummy.position.set(x, y + 0.24 + lowerH + cabH + roofH * 0.5, z);
-        dummy.scale.set(cabW * 0.96, roofH, cabL * 0.92);
-        dummy.updateMatrix();
-        carRoofInst.setMatrixAt(i, dummy.matrix);
-
-        // 4. Headlights & Taillights
-        const halfL = v.len * 0.5 + 0.05;
-        const fx = isZ ? x : x + v.lane.dir * halfL;
-        const fz = isZ ? z + v.lane.dir * halfL : z;
-        dummy.position.set(fx, y + 0.62, fz);
-        dummy.scale.set(v.w * 0.78, 0.22, 0.14);
-        dummy.updateMatrix();
-        carHeadInst.setMatrixAt(i, dummy.matrix);
-
-        const bx = isZ ? x : x - v.lane.dir * halfL;
-        const bz = isZ ? z - v.lane.dir * halfL : z;
-        dummy.position.set(bx, y + 0.66, bz);
-        dummy.scale.set(v.w * 0.78, 0.22, 0.14);
-        dummy.updateMatrix();
-        carTailInst.setMatrixAt(i, dummy.matrix);
-      } else {
-        dummy.position.set(0, -50, 0);
-        dummy.scale.set(0.01, 0.01, 0.01);
-        dummy.updateMatrix();
-        carBodyInst.setMatrixAt(i, dummy.matrix);
-        carCabinInst.setMatrixAt(i, dummy.matrix);
-        carRoofInst.setMatrixAt(i, dummy.matrix);
-        carHeadInst.setMatrixAt(i, dummy.matrix);
-        carTailInst.setMatrixAt(i, dummy.matrix);
-      }
+        const {x,z,yaw:rotY}=traffic.step(v,simDt,speedScale,uniforms.sec.value,density);
+        if(v===driver){v.pose={x,z,yaw:rotY};if(v.controlled){carCount++;continue;}}
+        const y=v.lane.y;
+        if(!visible(x,y+1,z,v.isBus?8:5)){
+          if(v.isBus)busCount++;else carCount++;
+          continue;
+        }
+        if((eye.x-x)**2+(eye.z-z)**2+eye.y**2<200**2)traffic.illuminate(v,x,z,rotY,uniforms.sec.value);
+        if (v.isBus) buses.place(busCount++, v, x, y, z, rotY, eye);
+        else autos.place(carCount++, v, x, y, z, rotY, eye);
+      } else break;
     }
-    carBodyInst.instanceMatrix.needsUpdate = true;
-    carCabinInst.instanceMatrix.needsUpdate = true;
-    carRoofInst.instanceMatrix.needsUpdate = true;
-    carHeadInst.instanceMatrix.needsUpdate = true;
-    carTailInst.instanceMatrix.needsUpdate = true;
+    traffic.finish(eye,density);
+    buses.finish(busCount);
+    autos.finish(carCount);
+    lastCount = activeCount;
     return activeCount;
   }
 
@@ -600,7 +589,7 @@ export function buildTransitAndLife(T, scene, mat, uniforms, helpers) {
       kind: 'metro',
       u: rand(),
       dir: i % 2 ? 1 : -1,
-      speed: 0.012 + rand() * 0.01,
+      speed: .007 + rand() * .003,
       lateral: (rand() - 0.5) * 4.4,
       color: pedColors[i % pedColors.length]
     });
@@ -610,7 +599,7 @@ export function buildTransitAndLife(T, scene, mat, uniforms, helpers) {
       kind: i % 2 ? 'ns' : 'ew',
       u: rand(),
       dir: i % 3 ? 1 : -1,
-      speed: 0.008 + rand() * 0.009,
+      speed: (1.14 + rand() * .58) / (i % 2 ? spine.length : across.length),
       lateral: (rand() - 0.5) * 5.2,
       color: pedColors[i % pedColors.length]
     });
@@ -628,24 +617,32 @@ export function buildTransitAndLife(T, scene, mat, uniforms, helpers) {
   for (let i = 0; i < 14; i++) {
     peds.push({
       kind: i % 2 ? 'bikeNS' : 'bikeEW',
-      u: rand(),
+      u: (Math.floor(i / 2) + .55 * rand()) / 7,
       dir: i % 2 ? 1 : -1,
-      speed: 0.024 + rand() * 0.014,
-      lateral: (i % 2 ? 3.2 : -3.2),
+      speed: i % 2 ? 5.1 / spine.length : 4.7 / across.length,
+      lateral: (i % 2 ? 3.2 : -3.2) + .4 * rand(),
       color: pedColors[(i + 2) % pedColors.length]
     });
   }
 
-  const pedTorsoInst = new T.InstancedMesh(B, M('#ffffff', { roughness: 0.82 }), peds.length);
-  const pedHeadInst = new T.InstancedMesh(icoLite, M('#c79b7a', { roughness: 0.78 }), peds.length);
-  peds.forEach((p, i) => pedTorsoInst.setColorAt(i, colTmp.set(p.color)));
-  if (pedTorsoInst.instanceColor) pedTorsoInst.instanceColor.needsUpdate = true;
-  scene.add(pedTorsoInst, pedHeadInst);
-
-  function updatePedestrians(simDt, t, boost = 1) {
+  for (let i=0;i<56;i++) {
+    const dir=i%2?1:-1;
+    peds.push({kind:'rim',dir,u:(i+rand()*.55)/56,speed:(1.12+rand()*.51)/perimeter.length,
+      lateral:dir*(.43+rand()*.32),color:pedColors[i%pedColors.length]});
+  }
+  const walkers = people(T, scene, peds.length, 14);
+  const lastPedEye = new T.Vector3();
+  let lastPedTime;
+  function updatePedestrians(simDt, t, boost, eye) {
+    if (!changed && !simDt && lastPedTime === t && lastPedEye.equals(eye)) return;
+    lastPedEye.copy(eye);
+    lastPedTime = t;
+    walkers.reset();
+    const nearby=helpers.walkers;
+    helpers.passing.length=0;
     for (let i = 0; i < peds.length; i++) {
       const p = peds[i];
-      let x = 0, y = 0.05, z = 0;
+      let x = 0, y = .145, z = 0, heading = 0, distance = 0;
       const isBike = p.kind === 'bikeNS' || p.kind === 'bikeEW';
       if (p.kind === 'metro') {
         p.u = (p.u + p.dir * p.speed * boost * simDt + 1) % 1;
@@ -657,41 +654,60 @@ export function buildTransitAndLife(T, scene, mat, uniforms, helpers) {
         } else if (p.u < 0.64) {
           const f = (p.u - 0.52) / 0.12;
           x = mix(181, 165, f);
-          y = mix(passY + 0.35, 0.08, f);
+          y = mix(passY + 0.35, 0.145, f);
           z = -14 + p.lateral;
         } else {
           const f = (p.u - 0.64) / 0.36;
           x = mix(165, 102, f);
-          y = 0.08;
+          y = 0.145;
           z = mix(-14, -44, f) + p.lateral;
         }
-      } else if (p.kind === 'ns' || p.kind === 'bikeNS') {
+      } else if (p.kind !== 'platform') {
+        const route = p.kind==='rim' ? perimeter : p.kind==='ns' || p.kind==='bikeNS' ? spine : across;
+        distance=route.length;
         p.u = (p.u + p.dir * p.speed * simDt + 1) % 1;
-        x = -72 + p.lateral;
-        z = mix(-225, 225, p.u);
-      } else if (p.kind === 'ew' || p.kind === 'bikeEW') {
-        p.u = (p.u + p.dir * p.speed * simDt + 1) % 1;
-        x = mix(-195, 162, p.u);
-        z = -12 + p.lateral;
+        ({x,z,yaw:heading}=route.at(p.u*distance,p.lateral));
+        if(route===perimeter)y=.166;
+        if(!isBike && route!==perimeter){
+          const dx=Math.sin(heading),dz=Math.cos(heading);
+          let offset=0;
+          for(const other of nearby){
+            const X=other.x-x,Z=other.z-z;
+            if(Math.abs(X)>4||Math.abs(Z)>4)continue;
+            const ahead=(X*dx+Z*dz)*p.dir,side=X*dz-Z*dx;
+            if(ahead< -1.1||ahead>3.5||Math.abs(side)>.86)continue;
+            const pressure=Math.min(1,(3.5-ahead)*.5,(ahead+1.1)*1.8);
+            offset+=(side>0?-1:1)*(.89-Math.abs(side))*pressure;
+          }
+          const goal=Math.max(-1.1,Math.min(1.1,offset));
+          p.avoid=(p.avoid||0)+(goal-(p.avoid||0))*(1-Math.exp(-6*simDt));
+          x+=dz*p.avoid;z-=dx*p.avoid;
+          if(route===spine)helpers.passing.push({d:p.u*distance,offset:p.lateral+p.avoid});
+          nearby.push({x,z});
+        }
       } else {
-        x = 228 + p.side * (6.8 + Math.sin(t * 0.7 + p.phase) * 0.55);
+        x = 228 + p.side * (6.8 + Math.sin(p.phase) * .55);
         y = trenchY + 1.9;
         z = -14 + p.z;
       }
-      const bob = isBike ? 0.04 : Math.abs(Math.sin(t * 7.2 + i)) * 0.13;
-      dummy.position.set(x, y + 0.82 + bob, z);
-      dummy.rotation.set(0, 0, 0);
-      dummy.scale.set(isBike ? 0.45 : 0.48, 1.15, isBike ? 1.55 : 0.38);
-      dummy.updateMatrix();
-      pedTorsoInst.setMatrixAt(i, dummy.matrix);
+      const waiting = p.kind === 'platform';
+      const metro = p.kind === 'metro';
+      if (metro) distance=175*boost;
+      const yaw = waiting ? -p.side * PI / 2 : (p.dir < 0 ? PI : 0) +
+        (metro ? -PI / 2 - .44 * sm(.62,.66,p.u) : heading);
 
-      dummy.position.set(x, y + 1.62 + bob, z);
-      dummy.scale.set(0.24, 0.26, 0.24);
-      dummy.updateMatrix();
-      pedHeadInst.setMatrixAt(i, dummy.matrix);
+      p.stride = (p.stride ?? i) + (p.speed || 0) * distance * simDt * TAU / (isBike ? 4.3 : 1.52);
+      if(!visible(x,y+1,z,2.5))continue;
+      const range=(x-eye.x)**2+(z-eye.z)**2+(y-eye.y)**2;
+      if(range>[310,500,720,1050][level]**2)continue;
+      const near=range<(level===0?44:68)**2;
+      if(range>[88,145,225,370][level]**2){
+        walkers.draw(i,x,y,z,yaw,p.color,0,'distant');
+        continue;
+      }
+      walkers.draw(i,x,y,z,yaw,p.color,p.stride,isBike ? 'bike' : waiting ? 'stand' : 'walk',near);
     }
-    pedTorsoInst.instanceMatrix.needsUpdate = true;
-    pedHeadInst.instanceMatrix.needsUpdate = true;
+    walkers.finish();
   }
 
   // =========================================================================
@@ -699,10 +715,12 @@ export function buildTransitAndLife(T, scene, mat, uniforms, helpers) {
   // =========================================================================
   const lampCoords = [];
   for (let z = -220; z <= 220; z += 36) {
-    lampCoords.push([-77, 0, z], [182, 0, z], [260, 0, z]);
+    const lamp=spine.at(z+245,5.6);
+    lampCoords.push([lamp.x, 0, lamp.z], [178, 0, z], [260, 0, z]);
   }
   for (let x = -180; x <= 165; x += 38) {
-    lampCoords.push([x, 0, -17], [x, 0, -246], [x, 0, 254]);
+    const lamp=across.at(x+232,-5.3);
+    lampCoords.push([lamp.x,0,lamp.z],[x,0,-242],[x,0,250]);
   }
   for (let i = 0; i < 12; i++) {
     const a = (i / 12) * TAU;
@@ -720,7 +738,17 @@ export function buildTransitAndLife(T, scene, mat, uniforms, helpers) {
     blending: T.AdditiveBlending,
     depthWrite: false
   });
+  const glowCanvas = document.createElement('canvas');
+  glowCanvas.width = glowCanvas.height = 64;
+  const ctx = glowCanvas.getContext('2d');
+  const gradient = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+  gradient.addColorStop(0, '#fff');
+  gradient.addColorStop(.55, '#ffffff66');
+  gradient.addColorStop(1, '#ffffff00');
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, 64, 64);
   const poolMat = new T.MeshBasicMaterial({
+    map: new T.CanvasTexture(glowCanvas),
     color: '#ffbe66',
     transparent: true,
     opacity: 0.18,
@@ -728,7 +756,7 @@ export function buildTransitAndLife(T, scene, mat, uniforms, helpers) {
     depthWrite: false
   });
   const haloInst = imesh(icoLite, haloMat, lampCoords.map(([x, y, z]) => [x, y + 8.9, z, 0.9, 0.9, 0.9, 0]), { shadow: false, receive: false });
-  const poolGeo = new T.CircleGeometry(5.5, 14);
+  const poolGeo = new T.PlaneGeometry(24, 24);
   poolGeo.rotateX(-PI / 2);
   const poolInst = imesh(poolGeo, poolMat, lampCoords.map(([x, y, z]) => [x, y + 0.18, z, 1, 1, 1, 0]), { shadow: false, receive: false });
 
@@ -736,14 +764,14 @@ export function buildTransitAndLife(T, scene, mat, uniforms, helpers) {
     const glow = Math.max(sm(17.85, 18.85, lightClock), eclipseAmt * 0.72) * powerLevel;
     haloInst.visible = poolInst.visible = glow > 0.02;
     haloMat.opacity = 0.88 * glow;
-    poolMat.opacity = 0.19 * glow;
+    poolMat.opacity = 0.48 * glow;
   }
 
-  return {
+  return {driver,
     metroTrains,
     stationGroup,
     updateMetro,
-    updateTraffic,
+    prepare, updateTraffic,
     updatePedestrians,
     updateLamps,
     getNearestTrain(camPos) {
@@ -759,4 +787,11 @@ export function buildTransitAndLife(T, scene, mat, uniforms, helpers) {
       return best;
     }
   };
+}
+
+// Activate evenly spaced slots first, including both halves of each bus route.
+export function trafficRank(slot,count) {
+  let rank=0;
+  for(let bit=1;bit<count;bit*=2) rank=2*rank+Number(Boolean(slot&bit));
+  return rank/count;
 }

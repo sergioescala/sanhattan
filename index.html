@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%23111d23%27/%3E%3Cpath fill=%27%23ffc077%27 d=%27M5 26V14h5v12zm7 0V6l6-2 2 22zm10 0V10h5v16z%27/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="sanhattan-version" content="V-38.2026.12.07.11.15">
+<meta name="sanhattan-version" content="V-46.2026.12.19.13.42">
 <meta name="theme-color" content="#111d23">
 <meta name="description" content="Sanhattan en 3D: una maqueta interactiva de Santiago, el Mapocho y la cordillera de los Andes.">
-<title>Sanhattan · Santiago en 3D · V-38.2026.12.07.11.15</title>
-<link rel="stylesheet" href="styles/app.css?v=38.1115.2">
+<title>Sanhattan · Santiago en 3D · V-46.2026.12.19.13.42</title>
+<link rel="stylesheet" href="styles/app.css?v=46.2026.12.19.13.42">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
 </head>
 <body>
@@ -17,10 +17,10 @@
   <header class="brand">
     <h1>SANHATTAN</h1>
     <p>Santiago, Chile · 33.4° S, 70.6° W</p>
-    <p class="credit"><span data-i="credit">Hecho con ♥️ en Chile 🇨🇱 por</span> <a href="https://github.com/sergioescala" target="_blank" rel="noopener noreferrer">Sergio</a></p>
+    <p class="credit"><span data-i="credit">Hecho con ♥️ en Chile 🇨🇱 por</span> <a href="https://github.com/sergioescala" target="_blank" rel="noopener noreferrer">Sergio</a> · <a href="/">Portafolio</a></p>
     <div class="scene-meta">
       <div class="scene-time"><span class="clock-mark" aria-hidden="true">◷</span><span id="sceneClockLabel" class="sr" data-i="sceneHour">Hora de la escena</span><output id="sceneClock" aria-labelledby="sceneClockLabel" aria-live="off">17:40</output></div>
-      <a class="sector-link" href="parque-ohiggins.html" data-i="switchOhiggins">Parque O'Higgins →</a>
+      <span class="scene-time" id="liveBadge" hidden></span>
     </div>
   </header>
 </div>
@@ -47,6 +47,7 @@
               <option value="low" data-i="low">Baja</option>
               <option value="med" data-i="med">Media</option>
               <option value="high" data-i="high">Alta</option>
+              <option value="ultra">Ultra</option>
             </select>
           </label>
           <div class="actions">
@@ -56,7 +57,6 @@
             <button type="button" id="hide" data-i="hide">Ocultar interfaz</button>
             <button type="button" id="language" aria-label="Cambiar a español">ES</button>
           </div>
-          <p class="mini" data-i="hint">Arrastra para orbitar. Rueda o pellizca para acercarte. Shift + arrastre para desplazar.</p>
           <p class="shortcuts-hint">
             <strong data-i="shortcutsTitle">Atajos:</strong>
             <kbd>Espacio</kbd> <span data-i="shortcutsPause">pausa</span> ·
@@ -66,9 +66,14 @@
           </p>
         </div>
       </details>
-      <div class="build-info"><span data-i="buildInfo">Versión</span><span class="build-version">V-38.2026.12.07.11.15</span></div>
+      <div class="build-info"><span data-i="buildInfo">Versión</span><span class="build-version">V-46.2026.12.19.13.42</span></div>
     </div>
   </details>
+</div>
+
+<div class="navigation hud">
+  <button type="button" id="navMove" aria-pressed="true"><span aria-hidden="true">✥</span><span data-i="navMove">Mover</span></button>
+  <button type="button" id="navOrbit" aria-pressed="false"><span aria-hidden="true">↻</span><span data-i="navOrbit">Girar</span></button>
 </div>
 
 <div id="explorer" hidden>
@@ -80,6 +85,13 @@
   <output></output><button data-exit aria-label="Esc">×</button>
 </div>
 <div class="views hud">
+  <div id="tourBar" hidden>
+    <div class="split"><strong id="tourName"></strong><output id="tourClock"></output></div>
+    <div class="split">
+      <input id="tourSeek" type="range" min="0" max="1000" value="0" aria-labelledby="tourName">
+      <button type="button" id="tourEnd" data-i="tourEnd">Terminar</button>
+    </div>
+  </div>
   <details class="scene-menu view-menu" id="viewMenu">
     <summary><span class="sr" data-i="view">Vista</span><span id="viewTitle" data-i="sky">Skyline</span></summary>
     <div class="list">
@@ -102,6 +114,17 @@
   <details class="scene-menu" id="scenesMenu">
     <summary data-i="scenes">Escenas</summary>
     <div class="list">
+      <section class="scene-section" aria-labelledby="tourHeading">
+        <div class="group-title" id="tourHeading" data-i="tourHeading">Recorridos de cine</div>
+        <div class="scene-section-grid">
+          <button type="button" data-tour="flight" data-i="tourFlight">Helicóptero</button>
+          <button type="button" data-tour="gold" data-i="tourGold">Hora dorada</button>
+          <button type="button" data-tour="highway" data-i="tourHighway">Costanera Norte</button>
+          <button type="button" data-tour="cable" data-i="tourCable">Teleférico</button>
+          <button type="button" data-tour="night" data-i="tourNight">Santiago nocturno</button>
+          <button type="button" data-tour="storm" data-i="tourStorm">Tormenta</button>
+        </div>
+      </section>
       <section class="scene-section landscapes" aria-labelledby="landscapeHeading">
         <div class="group-title" id="landscapeHeading" data-i="landscapes">Paisajes</div>
         <div class="scene-section-grid">
@@ -117,6 +140,11 @@
   <details class="scene-menu" id="weatherMenu">
     <summary data-i="weather">Clima</summary>
     <div class="list">
+      <section class="scene-section live-weather">
+        <button id="liveToggle" type="button" aria-pressed="false">Sincronizar con Santiago</button>
+        <output id="liveInfo" role="status"></output>
+        <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo ↗</a>
+      </section>
       <section class="scene-section weather-choices" aria-labelledby="weatherHeading">
         <div class="section-label"><span id="weatherHeading" data-i="weather">Clima</span><span id="weatherTitle" data-i="clear">Despejado</span></div>
         <div class="scene-section-grid">
@@ -128,6 +156,16 @@
           <button type="button" data-weather-choice="snow" data-i="snow" aria-pressed="false">Nieve</button>
         </div>
       </section>
+      <label class="split scene-section">
+        <span data-i="season">Estación</span>
+        <select id="season">
+          <option value="auto" data-i="seasonAuto">Automática · Santiago</option>
+          <option value="summer" data-i="summer">Verano</option>
+          <option value="autumn" data-i="autumn">Otoño</option>
+          <option value="winter" data-i="winter">Invierno</option>
+          <option value="spring" data-i="spring">Primavera</option>
+        </select>
+      </label>
     </div>
   </details>
 
@@ -183,6 +221,8 @@
           <button type="button" id="cycle" aria-pressed="false" data-i="cycle">Reloj en marcha</button>
         </div>
       </div>
+      <p class="mini" data-i="touchHint"></p>
+      <p class="mini" data-i="mouseHint"></p>
     </div>
   </details>
 </div>
@@ -214,6 +254,6 @@
 <div class="fallback" id="fallback" role="status"><strong data-i="loading">Cargando Santiago…</strong><span id="fallbackMsg" data-i="loading_scene">Preparando la escena 3D.</span></div>
 <table class="sr"><caption id="srLandmarksCaption">Hitos de la maqueta</caption><tr><td>Gran Torre Santiago</td><td>Titanium La Portada</td><td>Parque Titanium</td><td>Río Mapocho</td><td>Cordillera de los Andes</td></tr></table>
 
-<script type="module" src="src/main.js?v=38.1115.3.en1"></script>
+<script type="module" src="src/main.js?v=46.2026.12.19.13.42"></script>
 </body>
 </html>

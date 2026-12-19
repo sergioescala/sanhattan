@@ -1,14 +1,24 @@
-import { LANDMARK_INFO, MENU_VIEW_KEYS, SCENE_SHORTCUTS, VIEW_I18N, WEATHER_I18N } from './config.js?v=30.2030';
-import { applyTranslations, getLang, setLang, t, translations } from './i18n.js?v=12.1111';
-import { buildShareUrl, loadPrefs, parseUrlState, savePrefs } from './state.js?v=30.2030.en1';
-import { createParkAudio } from './audio.js?v=24.1732';
-import { getStoryBeat } from './story.js?v=4.2238';
-import { buildSkyAndTerrain } from './skyAndAndes.js?v=4.2238';
-import { SKYLINE_TOWERS } from './skyline.js?v=12.1111';
-import { buildParkWorld } from './world.js?v=30.2030';
-import { buildExtraLandmarks } from './landmarks.js?v=17.1403';
-import { buildTransitAndLife } from './transit.js?v=23.1701';
-import { buildEventsScene } from './eventsScene.js?v=4.2238';
+import {connectDistrict,cameraPath} from '../engine/districts.js?v=46.2026.12.19.13.42';
+import {parkClimate} from './climate.js?v=37.2026.12.19.13.42';
+import {batchProps} from '../engine/batches.js?v=46.2026.12.19.13.42';
+import {createExplorer} from '../explore.js?v=46.2026.12.19.13.42';
+import {cockpit} from '../street-detail.js?v=46.2026.12.19.13.42';
+import {spine as walkingPath} from './paths.js?v=37.2026.12.19.13.42';
+import { cellCulling, detailGroups } from './detail.js?v=37.2026.12.19.13.42';
+import { lakeMirror } from './lagoon.js?v=37.2026.12.19.13.42';
+import { installNavigation } from './navigation.js?v=37.2026.12.19.13.42';
+import { adaptiveLevel, levels } from './quality.js?v=37.2026.12.19.13.42';
+import { LANDMARK_INFO, MENU_VIEW_KEYS, SCENE_SHORTCUTS, VIEW_I18N, WEATHER_I18N } from './config.js?v=37.2026.12.19.13.42';
+import { applyTranslations, getLang, setLang, t, translations } from './i18n.js?v=37.2026.12.19.13.42';
+import { buildShareUrl, loadPrefs, parseUrlState, savePrefs } from './state.js?v=37.2026.12.19.13.42';
+import { createParkAudio } from './audio.js?v=37.2026.12.19.13.42';
+import { getStoryBeat } from './story.js?v=37.2026.12.19.13.42';
+import { buildSkyAndTerrain } from './skyAndAndes.js?v=37.2026.12.19.13.42';
+import { SKYLINE_TOWERS } from './skyline.js?v=37.2026.12.19.13.42';
+import { buildParkWorld } from './world.js?v=37.2026.12.19.13.42';
+import { buildExtraLandmarks } from './landmarks.js?v=37.2026.12.19.13.42';
+import { buildTransitAndLife } from './transit.js?v=37.2026.12.19.13.42';
+import { buildEventsScene } from './eventsScene.js?v=37.2026.12.19.13.42';
 
 const el = id => document.getElementById(id);
 const savedPrefs = loadPrefs();
@@ -184,6 +194,8 @@ function start(T, OrbitControls) {
   for (const m of [mat.roads, mat.minor]) addSurfaceGrain(m, 0);
   addSurfaceGrain(mat.concrete, 1);
   addSurfaceGrain(mat.grass, 2);
+  addSurfaceGrain(mat.grass2, 2);
+  addSurfaceGrain(mat.sand, 1);
 
   function mesh(g, m, x = 0, y = 0, z = 0, sx = 1, sy = 1, sz = 1, parent = scene, shadow = false) {
     const o = new T.Mesh(g, m);
@@ -195,12 +207,13 @@ function start(T, OrbitControls) {
     return o;
   }
   const box = (m, x, y, z, w, h, d, p = scene, s = false) => mesh(B, m, x, y, z, w, h, d, p, s);
-  function imesh(geo, ma, entries, { shadow = false, receive = true, parent = scene } = {}) {
+  const cells=cellCulling(T);
+  function imesh(geo, ma, entries, { shadow = false, receive = true, parent = scene, range=0 } = {}) {
     const o = new T.InstancedMesh(geo, ma, entries.length);
     entries.forEach((k, i) => {
       dummy.position.set(k[0], k[1], k[2]);
       dummy.scale.set(k[3], k[4], k[5]);
-      dummy.rotation.set(0, k[6] || 0, 0);
+      dummy.rotation.set(0, k[6] || 0, k[8] || 0, 'YXZ');
       dummy.updateMatrix();
       o.setMatrixAt(i, dummy.matrix);
       if (k[7]) o.setColorAt(i, mixCol.set(k[7]));
@@ -208,17 +221,26 @@ function start(T, OrbitControls) {
     o.castShadow = shadow;
     o.receiveShadow = receive;
     o.computeBoundingSphere();
+    o.userData.packable=!range&&!o.instanceColor&&entries.length<=150;
+    if(range)cells.register(o,entries,range);
     parent.add(o);
     return o;
   }
 
   const swayGroups = [];
-  const helpers = { B, cylinder, ico, icoLite, M, mesh, box, imesh, rand, swayGroups, makeGlassFacade };
+  const scenery = detailGroups(T);
+  const helpers = { walkers:[],passing:[],detail: scenery.detail, B, cylinder, ico, icoLite, M, mesh, box, imesh, rand, swayGroups, makeGlassFacade };
 
   // Build world, extra iconic landmarks, transit & special event scenes
   const world = buildParkWorld(T, scene, mat, uniforms, helpers);
+  const reflectLake = lakeMirror(T, scene, world.lagunaWater, skies);
   const extraLandmarks = buildExtraLandmarks(T, scene, mat, uniforms, helpers);
+  function commute(hour,rush){
+    const peak=Math.max(Math.exp(-((hour-8)**2)/3),Math.exp(-((hour-18.5)**2)/4));
+    return rush?1.3:.94+.42*peak-.34*Math.exp(-((hour-3)**2)/10);
+  }
   const transit = buildTransitAndLife(T, scene, mat, uniforms, helpers);
+  const packProps=batchProps(T,scene,[B,cylinder,ico,icoLite]);
   const eventsScene = buildEventsScene(T, scene, mat, helpers);
 
   // =========================================================================
@@ -284,19 +306,25 @@ function start(T, OrbitControls) {
   const presets = {
     park: { eye: [-344, 152, 208], look: [10, 14, -18], fov: 44 },
     air: { eye: [-185, 415, 360], look: [-30, 0, -10], fov: 46 },
-    arena: { eye: [-34, 42, 30], look: [58, 16, -66], fov: 44 },
+    arena: {
+      eye: [-34, 42, 30], look: [58, 16, -66], fov: 44,
+      portrait: { eye: [-69, 63, 66], look: [58, 14, -66], fov: 47, minHfov: 37 }
+    },
     fantasilandia: { eye: [-94, 73, 24], look: [-155, 18, -149], fov: 41, minHfov: 34 },
     metro: {
       eye: [148, 34, 86], look: [228, 4, -14], fov: 45,
       portrait: { eye: [193, 48, 103], look: [227, 0, -7], fov: 45, minHfov: 29 }
     },
     elipse: { eye: [-176, 62, 232], look: [-14, 10, 132], fov: 46 },
+    piscina: { eye: [-203, 30, 200], look: [-169, 1, 166], fov: 57, minHfov: 55 },
+    cupula: { eye: [78, 17, 79], look: [115, 5, 54], fov: 44, minHfov: 44 },
     jardin: { eye: [-12, 24, 92], look: [-52, 6, 44], fov: 44 },
     hipico: {
-      eye: [-636, 62, 232], look: [-422, 14, 114], fov: 46,
-      portrait: { eye: [-780, 163, 195], look: [-510, 10, 122], fov: 48, minHfov: 29 }
+      eye: [-636, 62, 169], look: [-405, 14, 51], fov: 46,
+      portrait: { eye: [-780, 163, 132], look: [-510, 10, 59], fov: 48, minHfov: 29 }
     },
-    militar: { eye: [-185, 62, -135], look: [-15, 14, -308], fov: 46 },
+    militar: { eye: [-64, 47, -120], look: [-19, 13, -308], fov: 49, minHfov: 61 },
+    museo: { eye: [35, 22, -215], look: [72, 10, -305], fov: 41, minHfov: 55 },
     laguna: { eye: [-226, 26, 134], look: [-142, 5, 48], fov: 46 },
     pueblito: {
       eye: [24, 30, 212], look: [112, 9, 114], fov: 46,
@@ -307,12 +335,14 @@ function start(T, OrbitControls) {
     andes: { eye: [-440, 146, 75], look: [360, 62, -16], fov: 40 }
   };
 
-  const route = ['park', 'arena', 'fantasilandia', 'metro', 'elipse', 'jardin', 'hipico', 'militar', 'laguna', 'andes'];
+  const panorama = ['park', 'arena', 'fantasilandia', 'metro', 'elipse', 'jardin', 'hipico', 'militar', 'laguna', 'andes'];
   let filmAt = 0;
+  let route=panorama;
   let filmIndex = 0;
-  let fly = null;
+  let fly = null, explorer;
 
   function flyTo(eye, look, fov = 45, duration = 1.05, instant = false, polar = 0.487 * PI) {
+    navigation.reset();
     const pos = new V(...eye);
     const target = new V(...look);
     const wantFov = fov * (innerWidth < innerHeight ? 1.12 : 1);
@@ -339,6 +369,7 @@ function start(T, OrbitControls) {
   }
 
   function gotoView(key, instant = false) {
+    explorer?.leave();
     const preset = presets[key];
     if (!preset) return;
     const p = (innerWidth < innerHeight && preset.portrait) || preset;
@@ -349,17 +380,45 @@ function start(T, OrbitControls) {
     const fov = minHfov
       ? Math.max(p.fov, 360 / PI * Math.atan(Math.tan(minHfov * PI / 360) / camera.aspect))
       : p.fov;
-    flyTo(p.eye, p.look, fov, 1.05, instant, (key === 'street' ? 0.499 : 0.487) * PI);
+    flyTo(p.eye, p.look, fov, state.cin?7.8:1.05, instant, (key === 'street' ? 0.499 : 0.487) * PI);
   }
 
   function updateCamera(dt) {
+    if(explorer?.active){fly=null;explorer.update(dt);return;}
+    if (activeEvent?.onBoard) {
+      const plane = eventsScene.flightPlane;
+      // The southern aircraft has a clear view north across the Elipse.
+      plane.visible = false;
+      eventsScene.tricolorSmoke.visible = false;
+      plane.getWorldPosition(camera.position);
+      camera.position.y += 1.3;
+      const progress = activeEvent.elapsed / flightSeconds;
+      ctr.target.set(-93 + 129 * progress, 9, -23 + 95 * progress + 55 * sm(.61, .95, progress));
+      camera.lookAt(ctr.target);
+      const fov = camera.aspect < 1 ? 81 : 55;
+      if (camera.fov !== fov) {
+        camera.fov = fov;
+        camera.updateProjectionMatrix();
+      }
+      skies.position.copy(camera.position);
+      return;
+    }
+    navigation.applyPair();
     if (fly) {
       fly.k = Math.min(1, fly.k + dt / fly.duration);
-      const q = sm(0, 1, fly.k);
-      camera.position.lerpVectors(fly.start, fly.pos, q);
+      const q = fly.quickStart ? fly.k*(2-fly.k) : sm(0, 1, fly.k);
+      if(state.cin){
+        if(!fly.path){
+          const mid=fly.start.clone().lerp(fly.pos,.5);
+          mid.y=Math.max(90,mid.y+55);
+          fly.path=cameraPath(T,[fly.start.toArray(),mid.toArray(),fly.pos.toArray()]);
+        }
+        fly.path.getPointAt(q,camera.position);
+      }else camera.position.lerpVectors(fly.start, fly.pos, q);
       ctr.target.lerpVectors(fly.from, fly.target, q);
       camera.fov = mix(fly.fov, fly.wantFov, q);
       camera.updateProjectionMatrix();
+      if (fly.manualZoom) navigation.rememberCamera();
       if (fly.k >= 1) fly = null;
     }
     ctr.update();
@@ -376,14 +435,14 @@ function start(T, OrbitControls) {
     ["Metro Parque O'Higgins · L2", new V(228, 17, -14), 'metro'],
     ['Elipse del Parque', new V(-14, 15, 138), 'elipse'],
     ['Jardín Chino', new V(-52, 16, 44), 'jardin'],
-    ['Club Hípico de Santiago', new V(-414, 34, 118), 'hipico'],
+    ['Club Hípico de Santiago', new V(-397, 34, 55), 'hipico'],
     ['Ejército Bicentenario', new V(-110, 33, -308), 'militar'],
-    ['Museo Histórico Militar', new V(72, 24, -308), 'militar'],
+    ['Museo Histórico Militar', new V(72, 24, -308), 'museo'],
     ['Campus Beauchef · U. de Chile', new V(-306, 33, -148), 'fantasilandia'],
-    ['Piscina Municipal', new V(-168, 12, 168), 'laguna'],
+    ['Piscina Municipal', new V(-168, 12, 168), 'piscina'],
     ['Laguna', new V(-152, 13, 48), 'laguna'],
     ["Pueblito Parque O'Higgins", new V(114, 14, 148), 'pueblito'],
-    ['Teatro La Cúpula', new V(116, 17, 54), 'pueblito'],
+    ['Teatro La Cúpula', new V(116, 17, 54), 'cupula'],
     ['Autopista Central', new V(212, 11, 112), 'metro']
   ];
 
@@ -442,6 +501,7 @@ function start(T, OrbitControls) {
     polar: ctr.maxPolarAngle
   });
   function restorePose(pose) {
+    navigation.reset();
     const d = ctr.enableDamping;
     ctr.enableDamping = false;
     ctr.update();
@@ -492,7 +552,7 @@ function start(T, OrbitControls) {
   });
 
   // 3D raycast picking
-  const pickMap = new Map();
+
   const ray = new T.Raycaster();
   const pointerPos = new T.Vector2();
   const hitPt = new V();
@@ -501,22 +561,10 @@ function start(T, OrbitControls) {
     const { x, z } = l.at;
     return [l, new T.Box3(new V(x - w * 0.65, 0, z - w * 0.65), new V(x + w * 0.65, h + 4, z + w * 0.65))];
   });
-  renderer.domElement.addEventListener('pointerdown', e => {
-    if (e.button !== 0) return;
-    if (pickMap.size) for (const p of pickMap.values()) p.dragged = true;
-    pickMap.set(e.pointerId, { x: e.clientX, y: e.clientY, t: performance.now(), dragged: pickMap.size > 0 });
-  });
-  renderer.domElement.addEventListener('pointermove', e => {
-    const p = pickMap.get(e.pointerId);
-    if (p && Math.hypot(p.x - e.clientX, p.y - e.clientY) > 8) p.dragged = true;
-  });
-  renderer.domElement.addEventListener('pointercancel', e => pickMap.delete(e.pointerId));
-  renderer.domElement.addEventListener('pointerup', e => {
-    const p = pickMap.get(e.pointerId);
-    pickMap.delete(e.pointerId);
-    if (!p || p.dragged || performance.now() - p.t > 650 || state.hidden) return;
+  function pickBuilding(x,y) {
+    if (state.hidden) return;
     const r = renderer.domElement.getBoundingClientRect();
-    pointerPos.set(((e.clientX - r.left) / r.width) * 2 - 1, 1 - ((e.clientY - r.top) / r.height) * 2);
+    pointerPos.set((x-r.left)/r.width*2-1,1-(y-r.top)/r.height*2);
     ray.setFromCamera(pointerPos, camera);
     let best = null;
     let bestD = Infinity;
@@ -527,7 +575,8 @@ function start(T, OrbitControls) {
     }
     if (best) openLandmark(best);
     else closeLandmark(false);
-  });
+    scheduleDraw();
+  }
 
   // =========================================================================
   // UI HELPERS & CLOCK
@@ -717,6 +766,8 @@ function start(T, OrbitControls) {
   }
 
   function beginCityEvent(key) {
+    stopClimate();
+    explorer?.leave();
     if (exporting || !cityEvents[key]) return;
     finishCityEvent();
     toggleFilm(false);
@@ -787,7 +838,15 @@ function start(T, OrbitControls) {
 
   function advanceCityEvent(dt) {
     if (!activeEvent) return;
-    activeEvent.t += dt;
+    if (activeEvent.onBoard) {
+      if (!state.paused) activeEvent.elapsed += dt;
+      if (activeEvent.elapsed >= flightSeconds) {
+        finishCityEvent();
+        return;
+      }
+      // Replay just the Halcones pass at a slower pace, including the parade below.
+      activeEvent.t = cityEvents.parade.duration * (.612 + .169 * activeEvent.elapsed / flightSeconds);
+    } else activeEvent.t += dt;
     const { key, t, guided } = activeEvent;
     const dur = cityEvents[key].duration;
     const q = clamp(t / dur, 0, 1);
@@ -797,7 +856,7 @@ function start(T, OrbitControls) {
     festivalLevel = key === 'festival' ? sm(0, 0.12, q) : 0;
 
     if (key === 'parade') {
-      paradeAudio = eventsScene.updateParade(true, t, dur, reducedMotion.matches);
+      paradeAudio = eventsScene.updateParade(true, t, dur, reducedMotion.matches, camera.position);
       if (guided && !activeEvent.cut && q >= 0.44) {
         activeEvent.cut = true;
         // Dramatic wide sky & Andes framing as F-16s and Halcones sweep overhead!
@@ -856,7 +915,7 @@ function start(T, OrbitControls) {
       for (const s of swayGroups) s.g.rotation.set(0, 0, 0);
     }
 
-    renderStoryCard(key, t, dur);
+    if (!activeEvent.onBoard) renderStoryCard(key, t, dur);
     if (t >= dur) finishCityEvent(key === 'sunset');
   }
 
@@ -908,9 +967,9 @@ function start(T, OrbitControls) {
   const warmSun = new C('#ffaa60');
   const whiteSun = new C('#fff3e4');
   const blueH = new C('#b8d7f5');
-  const nightH = new C('#37517a');
+  const nightH = new C('#728db4');
   const neutralSoil = new C('#9d8f7d');
-  const nightSoil = new C('#1b273a');
+  const nightSoil = new C('#394361');
   const moonUp = new V(0, 1, 0);
   const moonAxis = new V();
 
@@ -944,6 +1003,7 @@ function start(T, OrbitControls) {
     }
   }
 
+  let settling = false;
   function applyAtmosphere(dt) {
     const hour = state.clock;
     uniforms.cityLightClock.value = hour < 12 ? 25.0 - hour : hour;
@@ -967,11 +1027,15 @@ function start(T, OrbitControls) {
     const daylight = sm(-0.20, 0.22, elevation);
     const warm = 1 - sm(0.03, 0.62, elevation);
     uniforms.night.value = 1 - sm(-0.19, 0.13, elevation);
-    uniforms.wet.value = mix(uniforms.wet.value, rainLevel() ? 0.76 + 0.24 * rainLevel() : state.rainClear ? 0.66 : 0, 1 - Math.exp(-dt * 4.7));
+    const wetTarget = rainLevel() ? 0.76 + 0.24 * rainLevel() : state.rainClear ? 0.66 : 0;
+    uniforms.wet.value = mix(uniforms.wet.value, wetTarget, 1 - Math.exp(-dt * 4.7));
     const wantCloud = rainLevel() ? mix(0.86, 1, rainLevel()) : state.weather === 'snow' ? 0.95 : state.weather === 'cloud' ? 0.75 : state.rainClear ? 0.095 : 0.19;
     uniforms.snowfall.value = mix(uniforms.snowfall.value, state.weather === 'snow' ? 1 : 0, 1 - Math.exp(-dt * 4.1));
     uniforms.cloudiness.value = mix(uniforms.cloudiness.value, wantCloud, 1 - Math.exp(-dt * 4.5));
 
+    settling = Math.abs(wetTarget - uniforms.wet.value) > .001 ||
+      Math.abs(wantCloud - uniforms.cloudiness.value) > .001 ||
+      Math.abs(Number(state.weather === 'snow') - uniforms.snowfall.value) > .001;
     const overcast = sm(0.20, 1, uniforms.cloudiness.value);
     uniforms.skyTop.value.copy(nightTop).lerp(dayTop, daylight).lerp(evenTop, warm * daylight * 0.64).lerp(over, overcast * daylight * 0.52);
     uniforms.skyLine.value.copy(nightLine).lerp(dayLine, daylight).lerp(evenLine, warm * daylight * 0.79).lerp(over, overcast * 0.33);
@@ -980,11 +1044,11 @@ function start(T, OrbitControls) {
     uniforms.skyLine.value.lerp(blueHorizon, blueHour * 0.39);
     uniforms.skyWarm.value.copy(warmSun).lerp(whiteSun, 1 - warm).multiplyScalar(0.92 - overcast * 0.65);
 
-    sun.color.copy(whiteSun).lerp(warmSun, warm * 0.48).lerp(over, overcast * 0.55);
-    sun.intensity = (0.26 + 2.95 * sm(-0.10, 0.24, elevation)) * (1 - 0.76 * overcast) * (1 - 0.90 * ecl);
+    sun.color.copy(whiteSun).lerp(warmSun, warm * 0.75).lerp(over, overcast * 0.55);
+    sun.intensity = (0.34 + 3.25 * sm(-0.10, 0.24, elevation)) * (1 - 0.76 * overcast) * (1 - 0.90 * ecl);
     skyHem.color.copy(nightH).lerp(blueH, daylight * 0.94);
     skyHem.groundColor.copy(neutralSoil).lerp(nightSoil, uniforms.night.value * 0.82);
-    skyHem.intensity = (1.24 + daylight * 0.82) * (1 - 0.56 * ecl) + stormFlash * 0.37;
+    skyHem.intensity = (1.38 + daylight * 0.49) * (1 - 0.56 * ecl) + stormFlash * 0.37;
 
     if (state.weather === 'storm') {
       uniforms.skyTop.value.multiplyScalar(0.68);
@@ -997,6 +1061,7 @@ function start(T, OrbitControls) {
     }
 
     scene.fog.color.copy(uniforms.skyLine.value).lerp(uniforms.skyTop.value, 0.14).multiplyScalar(1 - 0.52 * ecl);
+    scene.fog.color.lerp(mixCol.set('#ffb275'), warm * daylight * .24 * (1 - overcast));
     renderer.setClearColor(scene.fog.color, 1);
     scene.fog.density = (state.rainClear ? 0.000085 : 0.000165) + 0.00038 * state.haze ** 1.35 + overcast * 0.00015 + Math.max(0, rainLevel() - 0.4) * 0.00016;
     world.lagunaWaterMat.uniforms.fogDensity.value = scene.fog.density;
@@ -1030,7 +1095,7 @@ function start(T, OrbitControls) {
     const level = rainLevel();
     rainFx.visible = level > 0 && uniforms.wet.value > 0.015;
     if (rainFx.visible) {
-      const n = Math.min(rainN, Math.round([420, 900, 1400][state.qualityActual] * (0.45 + 0.55 * level)));
+      const n = Math.min(rainN, Math.round([420, 900, 1400, 1800][state.qualityActual] * (0.45 + 0.55 * level)));
       rainMat.opacity = (0.18 + 0.24 * level) * uniforms.wet.value;
       if (particlePositionsChanged(rainPose, t, cx, cy, cz, n, level)) {
         rainGeo.setDrawRange(0, n * 2);
@@ -1056,7 +1121,7 @@ function start(T, OrbitControls) {
 
     snowFx.visible = uniforms.snowfall.value > 0.02;
     if (snowFx.visible) {
-      const n = Math.min(snowN, [350, 680, 1000][state.qualityActual]);
+      const n = Math.min(snowN, [350, 680, 1000, 1300][state.qualityActual]);
       snowMat.opacity = 0.72 * uniforms.snowfall.value;
       if (particlePositionsChanged(snowPose, t, cx, cy, cz, n, 0)) {
         snowGeo.setDrawRange(0, n);
@@ -1092,7 +1157,7 @@ function start(T, OrbitControls) {
   }
 
   function refreshHudRects() {
-    blockedRects = [...document.querySelectorAll('.brand,#settings,.views,#settings[open] > .inner,#landmarkCard:not([hidden])')]
+    blockedRects = [...document.querySelectorAll('.brand,.navigation,#settings,.views,#settings[open] > .inner,#landmarkCard:not([hidden])')]
       .map(n => n.getBoundingClientRect()).filter(r => r.width > 0 && r.height > 0);
     hudDirty = false;
   }
@@ -1101,7 +1166,7 @@ function start(T, OrbitControls) {
     const now = performance.now();
     if (!force && now - labelClock < 68) return;
     labelClock = now;
-    const show = state.labels && !state.hidden && !state.cin && activeEvent?.key !== 'eclipse';
+    const show = !explorer?.active && !activeEvent?.onBoard && state.labels && !state.hidden && !state.cin && activeEvent?.key !== 'eclipse';
     if (!show) {
       if (labelsWereShown) for (const l of labels) setLabelHidden(l, true);
       labelsWereShown = false;
@@ -1171,7 +1236,7 @@ function start(T, OrbitControls) {
   // =========================================================================
   // QUALITY, RESIZE & MAIN LOOP
   // =========================================================================
-  const usableDPR = () => Math.min(devicePixelRatio || 1, [0.85, 1.18, 1.65][state.qualityActual]);
+  const usableDPR = () => Math.min(devicePixelRatio || 1, mobile && state.quality === 'auto' ? 1 : 2, [0.85, 1.18, 1.65, 2][state.qualityActual]);
   function resize(repaint = false) {
     camera.aspect = innerWidth / Math.max(innerHeight, 1);
     camera.updateProjectionMatrix();
@@ -1188,7 +1253,7 @@ function start(T, OrbitControls) {
     state.qualityActual = q;
     renderer.shadowMap.enabled = q > 0;
     sun.castShadow = q > 0;
-    const r = q === 2 ? 2048 : 1024;
+    const r = Math.min(renderer.capabilities.maxTextureSize, q === 3 && !mobile ? 4096 : q >= 2 ? 2048 : 1024);
     if (sun.shadow.mapSize.x !== r) {
       sun.shadow.mapSize.set(r, r);
       sun.shadow.map?.dispose();
@@ -1209,17 +1274,26 @@ function start(T, OrbitControls) {
     if (!rafId && !document.hidden && !contextLost) rafId = requestAnimationFrame(draw);
   }
 
+  let activeSeconds = 0, lastChange = -8;
+  ctr.addEventListener('change', scheduleDraw);
+  for (const event of ['input','click','change','keydown','toggle','pointerdown'])
+    document.addEventListener(event, scheduleDraw, true);
+  window.addEventListener('resize', scheduleDraw);
+  reducedMotion.addEventListener('change', scheduleDraw);
+
   function draw(timestamp) {
     rafId = 0;
     if (document.hidden || contextLost) return;
-    scheduleDraw();
     if (exporting) return;
 
     const ms = lastTs ? Math.min(timestamp - lastTs, 1000) : 16;
     lastTs = timestamp;
     const dt = Math.min(ms / 1000, 0.1);
-    smoothMS = mix(smoothMS, ms, 0.055);
-    perfSec += ms * 0.001;
+    if (!state.paused) {
+      smoothMS = mix(smoothMS, ms, 0.055);
+      perfSec += ms * 0.001;
+      activeSeconds += ms * 0.001;
+    }
 
     let simDt = 0;
     if (!state.paused) {
@@ -1250,6 +1324,7 @@ function start(T, OrbitControls) {
     const rushActive = activeEvent?.key === 'rush' || concertLevel > 0.2 || festivalLevel > 0.2 || activeEvent?.key === 'parade';
 
     world.updateLandmarks(state.real, simDt, {
+      eye: camera.position,
       nightVal: uniforms.night.value,
       lightClock: uniforms.cityLightClock.value,
       powerLevel,
@@ -1278,8 +1353,11 @@ function start(T, OrbitControls) {
     });
 
     const trafficSpeedScale = quakeHold ? 0.16 : state.weather === 'heavy' || state.weather === 'storm' ? 0.72 : 1;
-    activeVehicles = transit.updateTraffic(simDt, state.density, trafficSpeedScale, Math.max(uniforms.night.value, uniforms.eclipseAmount.value * 0.8));
-    transit.updatePedestrians(simDt, state.real, rushActive ? 1.65 : 1);
+    cells.update(camera);
+    transit.prepare(camera,state.qualityActual);
+    const trafficFactor=commute(state.clock,rushActive);
+    activeVehicles = transit.updateTraffic(simDt, state.density*trafficFactor, trafficSpeedScale*(1.5-.6*trafficFactor), Math.max(uniforms.night.value, uniforms.eclipseAmount.value * 0.8), camera.position);
+    transit.updatePedestrians(simDt, state.real, rushActive ? 1.65 : 1, camera.position);
     transit.updateLamps(uniforms.cityLightClock.value, powerLevel, uniforms.eclipseAmount.value);
 
     updateWeatherParticles(state.real, camera);
@@ -1296,13 +1374,28 @@ function start(T, OrbitControls) {
 
     if (perfSec > 0.8) {
       perfSec = 0;
+      if (state.quality === 'auto' && !activeEvent && !fly) {
+        const q = adaptiveLevel(state.qualityActual, 1000 / smoothMS, mobile, activeSeconds, activeSeconds - lastChange);
+        if (q !== state.qualityActual) {
+          renderQuality(q);
+          lastChange = activeSeconds;
+          smoothMS = 19;
+        }
+      }
       reportedFPS = Math.round(Math.min(240, 1000 / smoothMS));
       el('fps').textContent = `${reportedFPS} FPS`;
     }
 
+    scenery.update(camera.position, state.qualityActual);
+    world.updateGroves(camera,state.qualityActual);
+    packProps(camera);
+    reflectLake(renderer, camera, state.qualityActual, state.real);
+    renderCabin(explorer.actor,camera,explorer.heading);
     renderer.render(scene, camera);
     updateLabels();
     syncSceneClock();
+    if (!state.paused || explorer.moving || fly || (activeEvent && !activeEvent.onBoard) || settling) scheduleDraw();
+    if (!rafId) lastTs = 0;
   }
 
   // =========================================================================
@@ -1360,7 +1453,20 @@ function start(T, OrbitControls) {
       b.setAttribute('aria-pressed', String(b.dataset.view === state.view));
     }
   }
+  const flightSeconds = 24;
   function selectView(key) {
+    if (key === 'flight') {
+      if (exporting) return;
+      beginCityEvent('parade');
+      Object.assign(activeEvent, { onBoard: true, guided: false, elapsed: 0 });
+      fly = null;
+      navigation.reset();
+      state.view = key;
+      syncViewMenu();
+      el('storyCard').hidden = true;
+      scheduleDraw();
+      return;
+    }
     if (!presets[key]) return;
     finishCityEvent();
     toggleFilm(false);
@@ -1435,12 +1541,14 @@ function start(T, OrbitControls) {
 
   function togglePause(p) {
     state.paused = !!p;
+    scheduleDraw();
     const b = el('pause');
     b.dataset.i = state.paused ? 'play' : 'pause';
     b.textContent = t(b.dataset.i);
     press('pause', state.paused);
   }
   function toggleFilm(on) {
+    if(!on&&state.cin){fly=null;route=panorama;}
     state.cin = !!on;
     press('film', state.cin);
     el('filmIcon').textContent = state.cin ? 'Ⅱ' : '▶';
@@ -1462,9 +1570,26 @@ function start(T, OrbitControls) {
     hudDirty = true;
   }
 
-  ctr.addEventListener('start', () => {
-    fly = null;
-    if (state.cin) toggleFilm(false);
+  connectDistrict('park',getLang,()=>state.season);
+  const stopClimate=parkClimate({el,state,scene,applyEventEnv,scheduleDraw,press,t,blocked:()=>!!activeEvent||exporting});
+  for(const b of document.querySelectorAll('[data-trip]'))b.onclick=()=>{
+    const gardens=b.dataset.trip==='gardens';
+    finishCityEvent();toggleFilm(false);togglePause(false);
+    state.running=false;press('cycle',false);
+    route=gardens?['jardin','laguna','pueblito','elipse']:['arena','metro','skyline','fantasilandia'];
+    applyEventEnv({hour:gardens?19.4:21.5,weather:'clear',haze:.14});
+    el('scenesMenu').open=false;toggleFilm(true);scheduleDraw();
+  };
+  const renderCabin=cockpit(T,scene,true);
+  explorer=createExplorer({camera,ctr,sky:skies,selectView,state,translate:t,scheduleDraw,route:{path:walkingPath,driver:transit.driver}});
+  for(const id of ['navMove','navOrbit'])el(id)?.addEventListener('click',()=>{if(explorer.active)selectView(state.view)});
+  const navigation = installNavigation(T, camera, ctr, {
+    get fly() { return fly; },
+    set fly(value) { fly = value; },
+    get exporting() { return exporting; },
+    interrupt() { if (activeEvent?.onBoard) finishCityEvent(); fly = null; if (state.cin) toggleFilm(false); },
+    invalidate() { hudDirty = true; },
+    scheduleDraw, pickBuilding, reducedMotion, el, press
   });
   el('hour').addEventListener('input', e => {
     state.clock = +e.target.value;
@@ -1485,7 +1610,7 @@ function start(T, OrbitControls) {
   el('quality').addEventListener('change', e => {
     state.quality = e.target.value;
     savePrefs({ quality: state.quality });
-    renderQuality({ low: 0, med: 1, high: 2, auto: mobile ? 0 : 1 }[state.quality], true);
+    renderQuality(levels[state.quality] ?? (mobile ? 0 : 1), true);
   });
   el('labelsBtn').addEventListener('click', () => {
     state.labels = !state.labels;
@@ -1518,6 +1643,7 @@ function start(T, OrbitControls) {
   });
   el('shareLink')?.addEventListener('click', async () => {
     const url = buildShareUrl({
+      season: state.season,
       view: state.view,
       clock: state.clock,
       weather: state.weather,
@@ -1589,7 +1715,7 @@ function start(T, OrbitControls) {
     let outcome = 'gifSaved';
     try {
       // Save the encoder and worker requests for users who actually export.
-      const { createGifSession } = await import('../gif.js?v=38.1115');
+      const { createGifSession } = await import('../gif.js?v=46.2026.12.19.13.42');
       if (stopExport) throw new Error('cancel');
       gifSession = createGifSession(w, h, delay);
       renderer.setPixelRatio(1);
@@ -1606,6 +1732,7 @@ function start(T, OrbitControls) {
         state.real += step;
         uniforms.sec.value = state.real;
         world.updateLandmarks(state.real, step, {
+          eye: exportCam.position,
           nightVal: uniforms.night.value,
           lightClock: uniforms.cityLightClock.value,
           powerLevel: 1,
@@ -1622,8 +1749,15 @@ function start(T, OrbitControls) {
           reducedMotion: false
         });
         transit.updateMetro(step, state.real, { rushActive: false, quakeHold: false, nightVal: uniforms.night.value, powerLevel: 1 });
-        transit.updateTraffic(step, state.density, 1, uniforms.night.value);
-        transit.updatePedestrians(step, state.real, 1);
+        cells.update(exportCam);
+        transit.prepare(exportCam,state.qualityActual);
+        const factor=commute(state.clock,false);
+        transit.updateTraffic(step, state.density*factor, 1.5-.6*factor, uniforms.night.value, exportCam.position);
+        transit.updatePedestrians(step, state.real, 1, exportCam.position);
+        scenery.update(exportCam.position, state.qualityActual);
+        world.updateGroves(exportCam, state.qualityActual);
+        reflectLake(renderer, exportCam, state.qualityActual, state.real);
+        packProps(exportCam);
         renderer.render(scene, exportCam);
         g.drawImage(renderer.domElement, 0, 0, w, h);
         await gifSession.pushFrame(g.getImageData(0, 0, w, h).data, i);
@@ -1651,6 +1785,7 @@ function start(T, OrbitControls) {
       el('shot').disabled = false;
       statusWrap.hidden = true;
       exporting = false;
+      scheduleDraw();
       lastTs = 0;
       showToast(outcome);
     }
@@ -1767,8 +1902,9 @@ function start(T, OrbitControls) {
   syncWeatherMenu();
 
   resize();
-  renderQuality({ low: 0, med: 1, high: 2, auto: mobile ? 0 : 1 }[state.quality]);
-  gotoView(urlState.view || 'park', true);
+  renderQuality(levels[state.quality] ?? (mobile ? 0 : 1));
+  gotoView(urlState.view === 'flight' ? 'park' : urlState.view || 'park', true);
+  if (urlState.view === 'flight') selectView('flight');
   applyAtmosphere(1);
   togglePause(state.paused);
   el('fallback').hidden = true;
@@ -1776,7 +1912,7 @@ function start(T, OrbitControls) {
   if (new URLSearchParams(location.search).has('diagnostics')) {
     Object.defineProperty(window, 'sceneMetrics', {
       get: () => ({
-        fps: reportedFPS,
+        fps: reportedFPS, quality: state.qualityActual, paused: state.paused,
         drawCalls: renderer.info.render.calls,
         triangles: renderer.info.render.triangles,
         hour: state.clock,

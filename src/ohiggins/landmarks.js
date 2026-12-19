@@ -1,3 +1,6 @@
+import { waterSurface, poolDeck, gardenDetail } from './water.js?v=37.2026.12.19.13.42';
+import { district, grandstand, infield } from './buildings.js?v=37.2026.12.19.13.42';
+import { buildRace, club } from './race.js?v=37.2026.12.19.13.42';
 export function buildExtraLandmarks(T, scene, mat, uniforms, helpers) {
   const { Color: C } = T;
   const PI = Math.PI;
@@ -25,11 +28,10 @@ export function buildExtraLandmarks(T, scene, mat, uniforms, helpers) {
   jCourt.receiveShadow = true;
   jardin.add(jCourt);
 
-  const jPond = new T.Mesh(
-    new T.CylinderGeometry(16.5, 16.5, 0.14, 32),
-    M('#225963', { metalness: 0.35, roughness: 0.18 })
-  );
-  jPond.position.y = 0.12;
+  const jPond = new T.Mesh(new T.CircleGeometry(16.5,64),waterSurface(T,uniforms,false));
+  jPond.rotation.x=-PI/2;
+  jPond.position.y=.19;
+  gardenDetail(T,helpers,helpers.detail(jardin,200));
   jardin.add(jPond);
 
   const jIsland = new T.Mesh(new T.CylinderGeometry(7.2, 7.8, 0.65, 16), M('#d4cec2', { roughness: 0.84 }));
@@ -144,6 +146,13 @@ export function buildExtraLandmarks(T, scene, mat, uniforms, helpers) {
     jLotusEntries.push([Math.cos(a + 0.5) * 11.8, 0.21, Math.sin(a + 0.5) * 11.8, 0.95, 0.04, 0.95, 0]);
   }
   imesh(B, pagodaWhite, jPillarEntries, { shadow: false, parent: jardin });
+  imesh(new T.ConeGeometry(1, 1, 4), M('#374448'),
+    jPillarEntries.map(([x,,z]) => [x, 3, z, .81, .52, .81, PI / 4]), { parent: jardin });
+  const blossoms = Array.from({ length: 57 }, (_, i) => {
+    const a = i * 2.4, r = 22 + 1.6 * Math.sin(i * 7);
+    return [r * Math.cos(a), .68, r * Math.sin(a), 1.8, .9 + .4 * Math.sin(i), 1.35, a];
+  }).filter(([x,,z]) => Math.min(Math.abs(x), Math.abs(z)) > 3);
+  imesh(new T.IcosahedronGeometry(1), M('#849345'), blossoms, { parent: jardin });
   const jLanternMat = new T.MeshBasicMaterial({ color: '#ffbd59' });
   const jLanternInst = imesh(B, jLanternMat, jLanternEntries, { shadow: false, receive: false, parent: jardin });
   imesh(new T.CylinderGeometry(1, 1, 1, 10), M('#4e7d45'), jLotusEntries, { shadow: false, parent: jardin });
@@ -156,13 +165,11 @@ export function buildExtraLandmarks(T, scene, mat, uniforms, helpers) {
   extraRoot.add(piscina);
 
   box(M('#d4cfc4', { roughness: 0.82 }), 0, 0.1, 0, 56, 0.2, 72, piscina);
-  const poolWater = box(
-    M('#1fb8d4', { metalness: 0.25, roughness: 0.16, emissive: new C('#0f6a82'), emissiveIntensity: 0.12 }),
-    -3, 0.16, -2, 26, 0.18, 50, piscina
-  );
-  const laneEntries = [];
-  for (let i = -2; i <= 2; i++) laneEntries.push([-3 + i * 4.4, 0.26, -2, 0.22, 0.05, 48.5, 0]);
-  imesh(B, M('#f4f7f8', { roughness: 0.5 }), laneEntries, { shadow: false, parent: piscina });
+  const poolWater = new T.Mesh(new T.PlaneGeometry(26,50),waterSurface(T,uniforms,true));
+  poolWater.rotation.x=-PI/2;
+  poolWater.position.set(-3,.25,-2);
+  piscina.add(poolWater);
+  poolDeck(T,helpers,helpers.detail(piscina,250));
 
   box(M('#e2dfd7'), -3, 2.5, -29.5, 4.5, 5.0, 2.6, piscina, true);
   box(M('#e2dfd7'), -3, 5.1, -27.2, 2.8, 0.35, 4.8, piscina, true);
@@ -181,13 +188,20 @@ export function buildExtraLandmarks(T, scene, mat, uniforms, helpers) {
   imesh(new T.ConeGeometry(1, 1, 8), M('#ffffff'), paraTopEntries, { shadow: false, parent: piscina });
 
   // =========================================================================
-  // 3. CLUB HÍPICO DE SANTIAGO (-520, 0, 118) · Polished Neoclassical Grandstand
+  // 3. CLUB HÍPICO DE SANTIAGO (-520, 0, 55) · Polished Neoclassical Grandstand
   // =========================================================================
   const hipico = new T.Group();
-  hipico.position.set(-520, 0, 118);
+  hipico.position.set(-520, 0, 55);
   extraRoot.add(hipico);
 
-  box(M('#54733c', { roughness: 0.9 }), 0, 0.02, 0, 275, 0.14, 360, hipico);
+  const grass = M('#54733c', { roughness: .94 });
+  grass.onBeforeCompile=shader=>{
+    shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+      diffuseColor.rgb*=.94+.055*sin(fieldZ*.47);`);
+    shader.vertexShader='varying float fieldZ;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nfieldZ=(modelMatrix*vec4(position,1.)).z;');
+    shader.fragmentShader='varying float fieldZ;\n'+shader.fragmentShader;
+  };
+  box(grass, 0, 0.02, 0, 275, 0.14, club.halfDepth * 2, hipico);
 
   const outerTurf = new T.Mesh(new T.RingGeometry(0.76, 0.96, 64), M('#456b34', { roughness: 0.88 }));
   outerTurf.rotation.x = -PI / 2;
@@ -204,17 +218,24 @@ export function buildExtraLandmarks(T, scene, mat, uniforms, helpers) {
 
   const whiteRail = M('#f4f2eb', { roughness: 0.6 });
   for (const rScale of [0.965, 0.755]) {
-    const rail = new T.Mesh(new T.RingGeometry(rScale - 0.008, rScale + 0.008, 64), whiteRail);
+    const rail = new T.Mesh(new T.RingGeometry(rScale - 0.0015, rScale + 0.0015, 64), whiteRail);
     rail.rotation.x = -PI / 2;
     rail.scale.set(112, 162, 1);
     rail.position.set(-12, 0.22, 0);
+    rail.position.y = 1.15;
     hipico.add(rail);
+    imesh(B, whiteRail, Array.from({ length: 64 }, (_, i) => {
+      const a = TAU * i / 64;
+      return [-12 + 112 * rScale * Math.cos(a), .58, 162 * rScale * Math.sin(a), .16, 1.16, .16, 0];
+    }), { parent: hipico, shadow: false });
   }
 
   // Infield Electronic Tote / Scoreboard (Marcador) & ornamental lagoon pond
-  const infieldPond = new T.Mesh(new T.CylinderGeometry(18, 18, 0.12, 24), M('#2a6875', { metalness: 0.3, roughness: 0.2 }));
-  infieldPond.scale.set(1.2, 1, 1.9);
-  infieldPond.position.set(-18, 0.12, -26);
+  infield(T,helpers,helpers.detail(hipico,370));
+  const infieldPond = new T.Mesh(new T.CircleGeometry(18,48),waterSurface(T,uniforms,false));
+  infieldPond.rotation.x = -PI/2;
+  infieldPond.scale.set(1.2, 1.9, 1);
+  infieldPond.position.set(-18, 0.18, -26);
   hipico.add(infieldPond);
   box(mat.struct, -18, 4.5, 42, 1.2, 9.0, 1.2, hipico);
   box(mat.struct, -18, 4.5, 58, 1.2, 9.0, 1.2, hipico);
@@ -237,7 +258,7 @@ export function buildExtraLandmarks(T, scene, mat, uniforms, helpers) {
 
   // French Neoclassical Grandstand (east straightaway facing track)
   const stand = new T.Group();
-  stand.position.set(106, 0, 0);
+  stand.position.set(club.stand, 0, 0);
   hipico.add(stand);
 
   const neoStone = M('#e6dfd0', { roughness: 0.72 });
@@ -278,19 +299,12 @@ export function buildExtraLandmarks(T, scene, mat, uniforms, helpers) {
     stand.add(dome);
     mesh(cylinder, pagodaGold, dx, dy + dh * 0.85 + domeR * 1.12, dz, 0.35, 3.2, 0.35, stand);
   }
+  grandstand(T,helpers,helpers.detail(stand,340));
   swayGroups.push({ g: stand, height: 34, id: 6, kind: 'hipico' });
 
   // Animated galloping racehorses on the turf oval
-  const raceHorses = [];
-  const horseCols = ['#6b4226', '#3d2817', '#8c5a32', '#26211e', '#a6764c'];
-  const silkCols = ['#e63946', '#1d3557', '#ffb703', '#2a9d8f', '#9b5de5'];
-  for (let i = 0; i < 5; i++) {
-    const h = new T.Group();
-    box(M(horseCols[i]), 0, 1.35, 0, 0.8, 1.15, 2.4, h);
-    box(M(silkCols[i]), 0, 2.25, 0.1, 0.55, 0.8, 0.65, h);
-    hipico.add(h);
-    raceHorses.push({ g: h, angle: i * 0.045, laneOffset: (i - 2) * 2.2, speed: 0.145 + (i % 2) * 0.004 });
-  }
+  const paddock=helpers.detail(hipico,375);
+  const updateRace = buildRace(T,paddock);
 
   // =========================================================================
   // 4. EDIFICIO EJÉRCITO BICENTENARIO (-110, 0, -308) · Glazed Lobby & Instanced Fins
@@ -372,6 +386,7 @@ export function buildExtraLandmarks(T, scene, mat, uniforms, helpers) {
   box(creamStone, 0, 17.6, 9.5, 16, 2.4, 5.2, museo);
   box(creamStone, 0, 19.4, 9.5, 9, 1.6, 5.0, museo);
   box(museWin, 0, 7.6, 8.2, 82, 4.8, 0.5, museo);
+  district(T,helpers,helpers.detail(ejercito,410),helpers.detail(museo,410));
   swayGroups.push({ g: museo, height: 22, id: 8, kind: 'museo' });
 
   // =========================================================================
@@ -410,24 +425,10 @@ export function buildExtraLandmarks(T, scene, mat, uniforms, helpers) {
     standWinMat.emissiveIntensity = (0.08 + eve * 0.85) * powerLevel;
     museWin.emissiveIntensity = (0.06 + eve * 0.72) * powerLevel;
     ejLobbyGlass.emissiveIntensity = (0.14 + eve * 0.92) * powerLevel;
-    toteMat.emissiveIntensity = (0.22 + eve * 0.75) * powerLevel;
-    poolWater.material.emissiveIntensity = (0.08 + eve * 0.42) * powerLevel;
-
-    if (!reducedMotion) {
-      for (const h of raceHorses) {
-        h.angle += h.speed * simDt;
-        const rx = 96 + h.laneOffset;
-        const rz = 144 + h.laneOffset;
-        const hx = -12 + Math.cos(h.angle) * rx;
-        const hz = Math.sin(h.angle) * rz;
-        const nx = -12 + Math.cos(h.angle + 0.04) * rx;
-        const nz = Math.sin(h.angle + 0.04) * rz;
-        h.g.position.set(hx, 0.14 + Math.abs(Math.sin(t * 9.5 + h.laneOffset)) * 0.22, hz);
-        h.g.lookAt(-520 + nx, 0.2, 118 + nz);
-      }
-    }
+    toteMat.emissiveIntensity = (0.012 + eve * 0.17) * powerLevel;
 
 
+    if (paddock.visible && !reducedMotion) updateRace(t);
   }
 
   return { jardin, piscina, hipico, ejercito, museo, beauchef, updateExtraLandmarks };

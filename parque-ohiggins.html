@@ -2,14 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="ohiggins-version" content="V-30.2026.12.08.20.30">
+<meta name="ohiggins-version" content="V-37.2026.12.19.13.42">
 <meta name="theme-color" content="#111d23">
 <meta name="description" content="Parque O'Higgins en 3D: maqueta interactiva con Movistar Arena, Fantasilandia, Club Hípico, Jardín Chino, Eje Militar, Parada Militar, Metro Línea 2 y la cordillera de los Andes.">
-<title>Parque O'Higgins · Santiago en 3D · V-30.2026.12.08.20.30</title>
-<link rel="stylesheet" href="styles/app.css?v=38.1115">
+<title>Parque O'Higgins · Santiago en 3D · V-37.2026.12.19.13.42</title>
+<link rel="stylesheet" href="styles/app.css?v=46.2026.12.19.13.42">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
-<link rel="stylesheet" href="styles/ohiggins.css?v=27.1901">
+<link rel="stylesheet" href="styles/ohiggins.css?v=37.2026.12.19.13.42">
 </head>
 <body class="park-page">
 <div id="viewport" role="region" aria-label="Maqueta 3D del Parque O'Higgins"></div>
@@ -17,10 +18,9 @@
   <header class="brand">
     <h1>PARQUE O'HIGGINS</h1>
     <p>Santiago, Chile · 33.46° S, 70.66° W</p>
-    <p class="credit"><span data-i="credit">Hecho con ♥️ en Chile 🇨🇱 por</span> <a href="https://github.com/sergioescala" target="_blank" rel="noopener noreferrer">Sergio</a></p>
+    <p class="credit"><span data-i="credit">Hecho con ♥️ en Chile 🇨🇱 por</span> <a href="https://github.com/sergioescala" target="_blank" rel="noopener noreferrer">Sergio</a> · <a href="/">Portafolio</a></p>
     <div class="scene-meta">
       <div class="scene-time"><span class="clock-mark" aria-hidden="true">◷</span><span id="sceneClockLabel" class="sr" data-i="sceneHour">Hora de la escena</span><output id="sceneClock" aria-labelledby="sceneClockLabel" aria-live="off">17:45</output></div>
-      <a class="sector-link" href="index.html" data-i="switchSanhattan">← Sanhattan</a>
     </div>
   </header>
 </div>
@@ -47,6 +47,7 @@
               <option value="low" data-i="low">Baja</option>
               <option value="med" data-i="med">Media</option>
               <option value="high" data-i="high">Alta</option>
+              <option value="ultra">Ultra</option>
             </select>
           </label>
           <div class="actions">
@@ -56,7 +57,6 @@
             <button type="button" id="hide" data-i="hide">Ocultar interfaz</button>
             <button type="button" id="language" aria-label="Cambiar a español">ES</button>
           </div>
-          <p class="mini" data-i="hint">Arrastra para orbitar. Rueda o pellizca para acercarte. Shift + arrastre para desplazar.</p>
           <p class="shortcuts-hint">
             <strong data-i="shortcutsTitle">Atajos:</strong>
             <kbd>Espacio</kbd> <span data-i="shortcutsPause">pausa</span> ·
@@ -66,17 +66,33 @@
           </p>
         </div>
       </details>
-      <div class="build-info"><span data-i="buildInfo">Versión</span><span class="build-version">V-30.2026.12.08.20.30</span></div>
+      <div class="build-info"><span data-i="buildInfo">Versión</span><span class="build-version">V-37.2026.12.19.13.42</span></div>
     </div>
   </details>
 </div>
 
+<div class="navigation hud">
+  <button type="button" id="navMove" aria-pressed="true"><span aria-hidden="true">✥</span><span data-i="navMove">Mover</span></button>
+  <button type="button" id="navOrbit" aria-pressed="false"><span aria-hidden="true">↻</span><span data-i="navOrbit">Girar</span></button>
+</div>
+
+<div id="explorer" hidden>
+  <small data-i="exploreHelp">W/S · A/D · Arrastra para mirar</small>
+  <button data-dir="left" aria-label="←">←</button>
+  <button data-dir="up" aria-label="↑">↑</button>
+  <button data-dir="down" aria-label="↓">↓</button>
+  <button data-dir="right" aria-label="→">→</button>
+  <output></output><button data-exit aria-label="Esc">×</button>
+</div>
 <div class="views hud">
   <details class="scene-menu view-menu" id="viewMenu">
     <summary><span class="sr" data-i="view">Vista</span><span id="viewTitle" data-i="parkView">Panorámica</span></summary>
     <div class="list">
+      <button type="button" data-explore="walk" data-i="walk">A pie</button>
+      <button type="button" data-explore="drive" data-i="drive">Al volante</button>
       <button type="button" data-view="park" data-i="parkView" aria-pressed="true">Panorámica</button>
       <button type="button" data-view="air" data-i="aerial" aria-pressed="false">Aérea</button>
+      <button type="button" data-view="flight" data-i="flightView" aria-pressed="false">Desde el avión · Parada Militar</button>
       <button type="button" data-view="arena" data-i="arenaView" aria-pressed="false">Movistar Arena</button>
       <button type="button" data-view="fantasilandia" data-i="fantasilandiaView" aria-pressed="false">Fantasilandia</button>
       <button type="button" data-view="metro" data-i="metroView" aria-pressed="false">Metro L2</button>
@@ -88,6 +104,9 @@
       <button type="button" data-view="pueblito" data-i="pueblitoView" aria-pressed="false">Pueblito</button>
       <button type="button" data-view="street" data-i="street" aria-pressed="false">Nivel calle</button>
       <button type="button" data-view="skyline" data-i="skylineView" aria-pressed="false">Skyline · Torres</button>
+      <button type="button" data-view="piscina" data-i="poolView" aria-pressed="false">Piscina Municipal</button>
+      <button type="button" data-view="museo" data-i="museumView" aria-pressed="false">Museo Histórico Militar</button>
+      <button type="button" data-view="cupula" data-i="cupulaView" aria-pressed="false">Teatro La Cúpula</button>
       <button type="button" data-view="andes" data-i="andes" aria-pressed="false">Cordillera</button>
     </div>
   </details>
@@ -98,6 +117,8 @@
       <section class="scene-section landscapes" aria-labelledby="landscapeHeading">
         <div class="group-title" id="landscapeHeading" data-i="landscapes">Paisajes</div>
         <div class="scene-section-grid">
+          <button type="button" data-trip="gardens" data-i="gardenTour">Jardines al atardecer</button>
+          <button type="button" data-trip="lights" data-i="lightsTour">Luces nocturnas</button>
           <button type="button" data-scene="sunset" data-i="sunsetScene">Atardecer en el Parque</button>
           <button type="button" data-scene="blue" data-i="blueScene">Hora azul · Luces</button>
           <button type="button" data-scene="night" data-i="nightScene">Noche en Movistar Arena</button>
@@ -111,6 +132,19 @@
   <details class="scene-menu" id="weatherMenu">
     <summary data-i="weather">Clima</summary>
     <div class="list">
+      <section class="scene-section climate">
+        <button id="syncPark" data-i="liveOn">Sincronizar con Santiago</button>
+        <output id="parkWeather" aria-live="polite"></output>
+        <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo ↗</a>
+        <label><span data-i="season">Estación</span>
+        <select id="season">
+          <option value="auto" data-i="seasonAuto">Automática · Santiago</option>
+          <option value="summer" data-i="summer">Verano</option>
+          <option value="autumn" data-i="autumn">Otoño</option>
+          <option value="winter" data-i="winter">Invierno</option>
+          <option value="spring" data-i="spring">Primavera</option>
+        </select></label>
+      </section>
       <section class="scene-section weather-choices" aria-labelledby="weatherHeading">
         <div class="section-label"><span id="weatherHeading" data-i="weather">Clima</span><span id="weatherTitle" data-i="clear">Despejado</span></div>
         <div class="scene-section-grid">
@@ -178,6 +212,8 @@
           <button type="button" id="cycle" aria-pressed="false" data-i="cycle">Reloj en marcha</button>
         </div>
       </div>
+      <p class="mini" data-i="touchHint"></p>
+      <p class="mini" data-i="mouseHint"></p>
     </div>
   </details>
 </div>
@@ -208,6 +244,6 @@
 <div class="fallback" id="fallback" role="status"><strong data-i="loading">Cargando Parque O'Higgins…</strong><span id="fallbackMsg" data-i="loading_scene">Preparando la escena 3D.</span></div>
 <div class="sr"><table><caption id="srLandmarksCaption">Hitos de la maqueta</caption><tr><td>Movistar Arena</td><td>Fantasilandia</td><td>Club Hípico de Santiago</td><td>Jardín Chino</td><td>Edificio Ejército Bicentenario</td><td>Museo Histórico Militar</td><td>Metro Parque O'Higgins · Línea 2</td><td>Elipse del Parque O'Higgins</td></tr></table></div>
 
-<script type="module" src="src/ohiggins/main.js?v=30.2030.en1"></script>
+<script type="module" src="src/ohiggins/main.js?v=37.2026.12.19.13.42"></script>
 </body>
 </html>

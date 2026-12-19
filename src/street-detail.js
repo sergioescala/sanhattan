@@ -75,7 +75,7 @@ export function shopWindows(T,scene,night,blackoutClock,powerGridGLSL){
 }
 
 // Local axes follow the car, independently of the driver's gaze.
-export function cockpit(T,scene){
+export function cockpit(T,scene,hood=false){
  const group=new T.Group();scene.add(group);group.visible=false;
  const dark=new T.MeshStandardMaterial({color:0x242933,roughness:.8});
  const trim=new T.MeshStandardMaterial({color:0x879297,metalness:.38,roughness:.43});
@@ -84,6 +84,7 @@ export function cockpit(T,scene){
  function piece(material,x,y,z,w,h,d,rot=0){
   const o=new T.Mesh(box,material);o.position.set(x,y,z);o.scale.set(w,h,d);o.rotation.z=rot;group.add(o);return o;
  }
+ if(hood)piece(trim,0,-.5,-1.55,1.79,.115,1.08);
  piece(dark,0,-.72,-.97,2.7,.63,.45);
  piece(trim,0,-.49,-.74,2.7,.013,.012);
  piece(leather,-.08,-.396,-.91,.61,.145,.36);
@@ -105,7 +106,7 @@ export function cockpit(T,scene){
   group.visible=!!actor;
   if(!actor)return;
   group.position.copy(camera.position);group.rotation.y=-Math.PI/2-angle;
-  const speed=Math.round(actor.vel*3.6);
+  const speed=Math.round((actor.vel??actor.velocity)*3.6);
   if(speed===previous)return;
   previous=speed;
   ctx.fillStyle='#0c141a';ctx.fillRect(0,0,768,192);

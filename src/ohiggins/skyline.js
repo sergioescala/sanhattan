@@ -95,15 +95,37 @@ export function buildSantiagoSkyline(T, scene, imesh) {
   imesh(new T.PlaneGeometry(1, 1), sign, entelSigns, { parent: entel, shadow: false, receive: false });
 
   const telef = mounts.telefonica;
-  telef.rotation.y = -.17;
-  const phoneGlass = glazing(10, 27, ['#51778c','#3c657e','#65879c','#51738b']);
-  imesh(boxGeo, concrete, [[0, 8, 0, 47, 16, 37, 0], [-14, 59, -.3, 3, 102, 25, 0],
-    [14, 59, -.3, 3, 102, 25, 0]], { parent: telef, shadow: false, receive: false });
-  imesh(boxGeo, trim, [[0, 63, 0, 29, 110, 23, 0], [9.5, 121.6, -3, 4.2, 16, 4.6, 0]],
-    { parent: telef, shadow: false, receive: false });
-  box(telef, phoneGlass, 0, 66, 1.2, 24, 100, 22);
-  box(telef, darkMetal, 0, 113, 1, 21, 6, 23.3);
-  box(telef, redLight, 9.5, 130, -3, 1.5, 1.2, 1.5);
+  // Both broad faces sit outside the structural core, including the rear facade.
+  telef.rotation.y = -.29;
+  const phoneGlass = glazing(13, 27, ['#467387','#385c72','#7198a6','#51798e']);
+  const porcelain = material('#e2e3dd', { metalness: .13, roughness: .44 });
+  const shell = [[0, 5, 0, 48, 10, 36, 0], [0, 11, 0, 41, 2, 31, 0]];
+  const mullions = [];
+  box(telef, phoneGlass, 0, 59, 0, 34, 94, 23);
+  for (const side of [-1, 1]) {
+    shell.push([side*16, 58, 0, 2.4, 94, 24.4, 0]);
+    for (let floor=1; floor<27; floor++) {
+      mullions.push([0,12+floor*94/27,side*11.57,30,.29,.23,0]);
+    }
+    for (let k=-2; k<=2; k++) mullions.push([k*5.7,59,side*11.6,.22,94,.32,0]);
+    shell.push([side*17.1,58,0,.58,94,5,0]);
+  }
+  // Chamfered earpiece and the characteristic offset antenna.
+  const profile = new T.Shape();
+  profile.moveTo(-17.2,104);
+  profile.lineTo(-12,113);
+  profile.lineTo(17.2,113);
+  profile.lineTo(17.2,104);
+  profile.closePath();
+  const crown = new T.Mesh(new T.ExtrudeGeometry(profile, { depth:24, bevelEnabled:false }), porcelain);
+  crown.position.z=-12;
+  telef.add(crown);
+  for (let i=0; i<4; i++) box(telef,darkMetal,0,106+i*1.45,0,20,.85,24.3);
+  shell.push([14.1,116,0,6.2,18,9,0], [14.1,127,0,4.4,5,6,0]);
+  imesh(boxGeo, porcelain, shell, { parent:telef });
+  imesh(boxGeo, trim, mullions, { parent:telef, shadow:false });
+  box(telef,darkMetal,14.1,130,0,3.8,1.4,5);
+  box(telef,redLight,14.1,131.3,0,1.2,1.3,1.2);
 
   const cost = mounts.costanera;
   cost.rotation.y = -.28;

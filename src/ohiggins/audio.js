@@ -1,3 +1,4 @@
+import {toneBus as voice} from '../engine/audio.js?v=46.2026.12.19.13.42';
 export function createParkAudio({
   T,
   camera,
@@ -16,43 +17,7 @@ export function createParkAudio({
   let audio = null;
   let wanted = false;
 
-  function toneBus(ctx, master, freq, type = 'sine', harmonic = 1.5, harmonicGain = 0.16) {
-    const osc = ctx.createOscillator();
-    const over = ctx.createOscillator();
-    const mix = ctx.createGain();
-    const filter = ctx.createBiquadFilter();
-    const gain = ctx.createGain();
-    osc.type = type;
-    over.type = 'sine';
-    osc.frequency.value = freq;
-    over.frequency.value = freq * harmonic;
-    mix.gain.value = harmonicGain;
-    filter.type = 'lowpass';
-    filter.frequency.value = 1400;
-    gain.gain.value = 0;
-    osc.connect(filter);
-    over.connect(mix);
-    mix.connect(filter);
-    filter.connect(gain);
-    const panner = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
-    if (panner) {
-      gain.connect(panner);
-      panner.connect(master);
-    } else {
-      gain.connect(master);
-    }
-    osc.start();
-    over.start();
-    return {
-      gain: gain.gain,
-      hz: osc.frequency,
-      high: over.frequency,
-      harmonic,
-      pan: panner?.pan,
-      filter: filter.frequency
-    };
-  }
-
+  const toneBus=(ctx,master,freq,type,harmonic,volume=.16)=>voice(ctx,master,freq,type,harmonic,volume,1400);
   function initSound() {
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     if (!AudioCtx) throw new Error('Web Audio unavailable');

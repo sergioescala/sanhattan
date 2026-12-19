@@ -1,0 +1,15 @@
+export const aggregate=`   float footprint=length(fwidth(floorP));
+   float closeRange=1.-smoothstep(.045,.32,footprint);
+   vec2 stone=floor(floorP*42.);
+   vec3 hash3=fract(stone.xyx*vec3(.1031,.1030,.0973));
+   hash3+=dot(hash3,hash3.yzx+33.33);
+   float grit=fract((hash3.x+hash3.y)*hash3.z)-.5;
+   grit*=1.-smoothstep(.012,.07,footprint);
+`;
+export const slabs=`   vec2 slab=vec2(floorP.x*.84,floorP.y*1.37);
+   slab.x+=.5*mod(floor(slab.y),2.);
+   vec2 seam=abs(fract(slab)-.5);
+   float mortar=smoothstep(.471,.499,max(seam.x,seam.y));
+   float shade=fract(sin(dot(floor(slab),vec2(12.9,71.8)))*1374.);
+   walk+=closeRange*((shade-.5)*.13-.23*mortar)+.18*grit;
+`;

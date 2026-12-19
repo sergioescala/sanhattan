@@ -513,6 +513,68 @@ body:has(#scenesMenu[open], #settings[open], #exportGear[open], #weatherMenu[ope
   .views > .scene-menu > .list button { min-height: 25px; padding: .22rem .25rem; font-size: .7rem; }
 }
 
+#tourBar {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(350px, calc(100vw - 20px));
+  padding: 9px 12px;
+  background: var(--glass);
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  backdrop-filter: blur(14px);
+  font-size: .82rem;
+}
+#tourSeek { flex: 1; min-width: 0; accent-color: var(--accent); }
+#tourEnd { padding: .3rem .55rem; font-size: .76rem; }
+.views:has(details[open]) #tourBar { display: none; }
+#scenesMenu > .list { max-height: 65dvh; overflow-y: auto; }
+
+#weatherMenu > .list { max-height: 65dvh; overflow-y: auto; }
+.live-weather { font-size: .75rem; line-height: 1.45; }
+.live-weather button { display: block; width: 100%; margin-bottom: 4px; }
+.live-weather output { margin-inline: 4px; }
+.live-weather a { color: var(--accent); white-space: nowrap; }
+#liveBadge { color: #b7efd4; }
+
+.navigation {
+  position: fixed;
+  z-index: 2;
+  right: max(12px, env(safe-area-inset-right));
+  top: 50%;
+  translate: 0 -50%;
+  padding: 4px;
+  background: var(--glass);
+  border: 1px solid var(--edge);
+  border-radius: 14px;
+}
+.navigation button {
+  touch-action: manipulation;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  min-height: 48px;
+  padding: 4px 0;
+  font-size: .7rem;
+}
+.navigation button + button { margin-top: 4px; }
+.navigation button span:first-child { font: 21px/1 sans-serif; }
+.navigation button[aria-pressed="true"] { background: #42382e; }
+@media (max-height: 470px) {
+  .navigation:not([hidden]) { display: flex; gap: 4px; top: 35%; }
+  .navigation button + button { margin-top: 0; }
+}
+html[data-input="touch"] .navigation,
+html[data-input="touch"] .shortcuts-hint,
+html[data-input="touch"] [data-i="mouseHint"],
+html:not([data-input="touch"]) [data-i="touchHint"] { display: none; }
+html[data-input="touch"] .views > .scene-menu > summary,
+html[data-input="touch"] .views > #settings > summary,
+html[data-input="touch"] .views > #film { min-height: 44px; }
+html[data-input="touch"] #settings input[type="range"] { min-height: 30px; }
+html[data-input="mouse"] canvas:active { cursor: grabbing !important; }
+
 #explorer:not([hidden]){
  position:fixed;bottom:max(88px,calc(74px + env(safe-area-inset-bottom)));left:50%;transform:translateX(-50%);z-index:21;
  display:flex;align-items:center;gap:4px;padding:6px;border:1px solid #fff3;
@@ -531,3 +593,7 @@ body:has(.views details[open]) #explorer{display:none}
 @media(max-width:640px){
  #explorer[data-mode="drive"]:not([hidden]){right:50%;transform:translateX(50%);top:calc(124px + env(safe-area-inset-top))}
 }
+.view-menu .district,.climate a{display:block;color:inherit;padding:.6rem;text-decoration:underline;text-underline-offset:3px}
+.view-menu .district{grid-column:1/-1}
+.climate label,.climate output{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;padding:.3rem}
+.climate select{max-width:100%;font:inherit;color:inherit;background:#203341;padding:.35rem;border-radius:6px}

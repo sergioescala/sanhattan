@@ -1,4 +1,16 @@
-import { buildSantiagoSkyline, SKYLINE_TOWERS } from './skyline.js?v=12.1111';
+import {shopWindows} from '../street-detail.js?v=46.2026.12.19.13.42';
+import { amenities, parkLife } from './visitors.js?v=37.2026.12.19.13.42';
+import { pedalFleet, rideClock, splashRide, batch } from './activity.js?v=37.2026.12.19.13.42';
+import { pave, onPath, spine, across } from './paths.js?v=37.2026.12.19.13.42';
+import { theatre, bleachers, parkBenches } from './buildings.js?v=37.2026.12.19.13.42';
+import { streets } from './streets.js?v=37.2026.12.19.13.42';
+import { dailyLife, picnics } from './daily.js?v=37.2026.12.19.13.42';
+import { arenaDetail, rides } from './venues.js?v=37.2026.12.19.13.42';
+import { pondLife } from './lagoon.js?v=37.2026.12.19.13.42';
+import { audience } from './people.js?v=37.2026.12.19.13.42';
+import { buildMidway } from './midway.js?v=37.2026.12.19.13.42';
+import { groves } from './groves.js?v=37.2026.12.19.13.42';
+import { buildSantiagoSkyline, SKYLINE_TOWERS } from './skyline.js?v=37.2026.12.19.13.42';
 
 export function buildParkWorld(T, scene, mat, uniforms, helpers) {
   const { Vector3: V, Color: C } = T;
@@ -23,29 +35,7 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
 
   // Parque O'Higgins lush lawn pad
   box(mat.grass, -25, -0.02, 4, 416, 0.14, 502);
-  // Subtle grassy park perimeter mounds/edges
-  box(mat.grass2, -25, 0.06, -242, 412, 0.14, 10);
-  box(mat.grass2, -25, 0.06, 250, 412, 0.14, 10);
-
-  // Paved main park promenades & connecting walks
-  // 1. Main East-West promenade from Metro Parque O'Higgins overpass (x=180, z=-14) to Movistar Arena & heart of park
-  const walkwayMat = mat.concrete;
-  box(walkwayMat, 140, 0.09, -14, 86, 0.06, 13);
-  // Diagonal boulevard from Metro entry toward Movistar Arena plaza
-  const metroDiag = box(walkwayMat, 122, 0.09, -36, 76, 0.06, 12);
-  metroDiag.rotation.y = 0.42;
-  // North-south central avenue inside park between Fantasilandia/Laguna and Movistar Arena/Elipse
-  box(walkwayMat, -72, 0.08, -10, 9.5, 0.06, 460);
-  // East-west central avenue between Movistar/Fantasilandia and Laguna/Elipse
-  box(walkwayMat, -18, 0.08, -12, 375, 0.06, 9);
-  // Path to Pueblito & Teatro La Cúpula
-  box(walkwayMat, 114, 0.08, 95, 8.5, 0.06, 195);
-  box(walkwayMat, 40, 0.08, 54, 150, 0.06, 7.5);
-  // Park perimeter sidewalk
-  box(walkwayMat, -25, 0.08, -246, 420, 0.06, 4.5);
-  box(walkwayMat, -25, 0.08, 254, 420, 0.06, 4.5);
-  box(walkwayMat, -232, 0.08, 4, 4.5, 0.06, 504);
-  box(walkwayMat, 182, 0.08, 4, 5.5, 0.06, 504);
+  pave(T, parkRoot, mat.concrete);
 
   // Helper to build crisp canvas signage
   function makeSignTexture(text, subtext, bg, fg, accent) {
@@ -96,7 +86,7 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
   arenaRingPave.position.y = 0.22;
   arenaGroup.add(arenaRingPave);
 
-  // Concert crowd gathering on the Movistar Arena plaza (1 InstancedMesh, visible during 'concert')
+  // Concert crowd gathering on the Movistar Arena plaza (visible during 'concert')
   const concertCrowdEntries = [];
   const concertCols = ['#f8f9fa', '#ff6b6b', '#4cc9f0', '#ffd166', '#c77dff', '#80ed99'];
   for (let i = 0; i < 160; i++) {
@@ -104,7 +94,7 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
     const r = 51.5 + rand() * 11.5;
     concertCrowdEntries.push([Math.cos(a) * r, 1.02, Math.sin(a) * r, 0.58, 1.65, 0.58, rand() * TAU, concertCols[i % concertCols.length]]);
   }
-  const concertCrowd = imesh(B, M('#ffffff', { roughness: 0.8 }), concertCrowdEntries, { shadow: false, parent: arenaGroup });
+  const concertCrowd = audience(T,arenaGroup,concertCrowdEntries,.23);
   concertCrowd.visible = false;
 
   // Stepped concrete drum base & illuminated glass concourse
@@ -184,7 +174,22 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
   roofTexture.wrapS = T.RepeatWrapping;
   roofTexture.anisotropy = 4;
   arenaTitanium.map = roofTexture;
-  const domeGeo = new T.SphereGeometry(47.6, 36, 18, 0, TAU, 0, PI * 0.48);
+  arenaTitanium.bumpMap = roofTexture;
+  arenaTitanium.bumpScale = .16;
+  arenaTitanium.roughness = .38;
+  const entryGlass=[], mullions=[], awnings=[];
+  for(let i=0;i<96;i++){
+    const a=TAU*i/96,x=Math.cos(a),z=Math.sin(a),yaw=PI/2-a;
+    mullions.push([x*47.6,6.85,z*47.6,.2,4.8,.4,yaw]);
+    if(i%12<4){
+      entryGlass.push([x*50.35,2.28,z*50.35,3.12,3.94,.36,yaw]);
+      awnings.push([x*51,4.53,z*51,3.68,.26,5,yaw]);
+    }
+  }
+  imesh(B,arenaGlass,entryGlass,{parent:arenaGroup});
+  imesh(B,arenaDarkMetal,mullions,{parent:arenaGroup});
+  imesh(B,arenaConcrete,awnings,{parent:arenaGroup,shadow:true});
+  const domeGeo = new T.SphereGeometry(47.6, 72, 28, 0, TAU, 0, PI * 0.48);
   const domeMesh = new T.Mesh(domeGeo, arenaTitanium);
   domeMesh.scale.set(1, 0.49, 1);
   domeMesh.position.y = 10.8;
@@ -198,7 +203,7 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
     const th = (i / 14) * PI * 0.47;
     ribCurvePts.push(new V(Math.sin(th) * 48.1, 10.8 + Math.cos(th) * 47.6 * 0.495, 0));
   }
-  const ribGeo = new T.TubeGeometry(new T.CatmullRomCurve3(ribCurvePts), 14, 0.48, 6, false);
+  const ribGeo = new T.TubeGeometry(new T.CatmullRomCurve3(ribCurvePts), 14, 0.26, 6, false);
   const ribEntries = [];
   for (let i = 0; i < 18; i++) ribEntries.push([0, 0, 0, 1, 1, 1, (i / 18) * TAU]);
   imesh(ribGeo, arenaDarkMetal, ribEntries, { shadow: false, parent: arenaGroup });
@@ -241,6 +246,7 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
   }
   imesh(B, arenaDarkMetal, pCanopies, { shadow: true, parent: arenaGroup });
   imesh(B, arenaConcrete, pCols, { shadow: false, parent: arenaGroup });
+  const lightArena = arenaDetail(T,helpers.detail(arenaGroup,270),helpers,makeSignTexture);
 
   // Concert searchlight beams anchored around the Movistar Arena crown (soft volumetric fade shader)
   const arenaBeamsGroup = new T.Group();
@@ -290,10 +296,6 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
   // =========================================================================
   const fantaGroup = new T.Group();
   parkRoot.add(fantaGroup);
-
-  // Festive colored plaza paving inside Fantasilandia
-  box(M('#87857f', { roughness: 0.85 }), -148, 0.07, -156, 138, 0.10, 148, fantaGroup);
-  box(M('#a99e8f', { roughness: 0.84 }), -142, 0.11, -130, 114, 0.05, 84, fantaGroup);
 
   // Perimeter fence around Fantasilandia
   const fenceMat = M('#32485c', { metalness: 0.45, roughness: 0.5 });
@@ -375,21 +377,55 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
   });
   const supportMat = M('#385978', { metalness: 0.50, roughness: 0.42 });
 
-  const coasterTube = new T.Mesh(new T.TubeGeometry(coasterCurve, 190, 0.52, 7, true), trackSpineMat);
+  const coasterTube = new T.Mesh(new T.TubeGeometry(coasterCurve, 240, 0.26, 7, true), trackSpineMat);
   coasterTube.castShadow = true;
   coasterGroup.add(coasterTube);
 
-  // Parallel top rail highlight
-  const railPts = [];
-  for (let i = 0; i < 120; i++) {
-    const pt = coasterCurve.getPointAt(i / 120);
-    pt.y += 0.62;
-    railPts.push(pt);
+  // Keep both rails, sleepers and cars in the same local frame through the inversion.
+  const count = 240;
+  const sides = [], rails = [[], []];
+  const sleepers = new T.InstancedMesh(B, trackSpineMat, count);
+  const tie = new T.Object3D();
+  const vertical = new V(0, 1, 0);
+  const axle = new V();
+  const up = new V();
+  for (let i = 0; i < count; i++) {
+    const u = i / count;
+    const p = coasterCurve.getPointAt(u);
+    const tangent = coasterCurve.getTangentAt(u);
+    const loop = p.z < -198 && p.x > -173 && p.x < -149;
+    if (loop) {
+      axle.set(0,0,-1);
+      axle.addScaledVector(tangent,-axle.dot(tangent)).normalize();
+    } else axle.crossVectors(vertical,tangent).normalize();
+    up.crossVectors(tangent,axle).normalize();
+    sides.push(axle.clone());
+    tie.position.copy(p).addScaledVector(up,.34);
+    tie.quaternion.setFromUnitVectors(vertical,axle);
+    tie.scale.set(.18,1.72,.18);
+    tie.updateMatrix();
+    sleepers.setMatrixAt(i,tie.matrix);
+    rails[0].push(tie.position.clone().addScaledVector(axle,.72));
+    rails[1].push(tie.position.clone().addScaledVector(axle,-.72));
   }
-  const railCurve = new T.CatmullRomCurve3(railPts, true);
-  const coasterRail = new T.Mesh(new T.TubeGeometry(railCurve, 140, 0.24, 5, true), trackRailMat);
-  coasterGroup.add(coasterRail);
-
+  coasterGroup.add(sleepers);
+  for (const points of rails) {
+    const rail = new T.CatmullRomCurve3(points,true);
+    coasterGroup.add(new T.Mesh(new T.TubeGeometry(rail,count,.115,5,true),trackRailMat));
+  }
+  function placeTrain(head) {
+    for (let i = 0; i < coasterCars.length; i++) {
+      const u = (head - i * 2.83 / coasterCurve.getLength() + 1) % 1;
+      const k = Math.floor(u * count);
+      axle.lerpVectors(sides[k], sides[(k+1)%count], u * count - k).normalize();
+      const car = coasterCars[i];
+      coasterCurve.getPointAt(u,car.position);
+      coasterCurve.getTangentAt(u,coasterNext);
+      car.up.crossVectors(coasterNext,axle).normalize();
+      car.position.addScaledVector(car.up,.34);
+      car.lookAt(coasterLook.copy(car.position).add(coasterNext));
+    }
+  }
   // Steel support columns along the coaster track
   const colEntries = [];
   for (let i = 0; i < 38; i++) {
@@ -402,7 +438,7 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
   imesh(cylinder, supportMat, colEntries, { shadow: true });
 
   // Coaster boarding station roof
-  box(fantaBlue, -128, 5.4, -156, 22, 0.7, 7.6, coasterGroup, true);
+  box(fantaBlue, -128, 6.6, -156, 22, 0.7, 7.6, coasterGroup, true);
   box(arenaConcrete, -128, 1.5, -156, 21, 3.0, 6.2, coasterGroup);
 
   // Animated 5-car roller coaster train
@@ -453,6 +489,14 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
     metalness: 0.45,
     roughness: 0.32
   });
+  const braces=[], diodes=[];
+  for(let i=0;i<64;i++){
+    const a=TAU*i/64,x=wheelR*Math.cos(a),y=wheelR*Math.sin(a);
+    braces.push([x,y,0,.12,.12,2.94]);
+    for(const side of [-1,1])diodes.push([x,y,1.8*side,.32,.32,.26]);
+  }
+  imesh(B,wheelSteel,braces,{parent:wheelRotor});
+  imesh(B,wheelRimMat,diodes,{parent:wheelRotor});
   for (const dz of [-1.45, 1.45]) {
     const outerRim = new T.Mesh(new T.TorusGeometry(wheelR, 0.34, 8, 40), wheelRimMat);
     outerRim.position.z = dz;
@@ -584,12 +628,18 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
   xtremeGroup.position.set(-188, 0, -172);
   fantaGroup.add(xtremeGroup);
   box(fantaRed, 0, 1.2, 0, 9.5, 2.4, 9.5, xtremeGroup, true);
-  const xRedSegs = [], xWhiteSegs = [];
-  for (let seg = 0; seg < 7; seg++) {
-    (seg % 2 === 0 ? xRedSegs : xWhiteSegs).push([0, 6.2 + seg * 7.6, 0, 2.6, 7.6, 2.6, 0]);
+  const guides = [], lattice = [];
+  for (let face=0; face<4; face++) {
+    const a=face*PI/2;
+    const x=Math.sin(a)*1.34, z=Math.cos(a)*1.34;
+    guides.push([x+z,29,z-x,.31,54,.31,a]);
+    for (let j=0;j<20;j++) {
+      lattice.push([x,3.75+2.7*j,z,.19,3.8,.19,a,null,j%2?.785:-.785]);
+      lattice.push([x,2.4+2.7*j,z,2.68,.16,.18,a]);
+    }
   }
-  imesh(B, fantaRed, xRedSegs, { shadow: true, parent: xtremeGroup });
-  imesh(B, M('#eceae4', { roughness: 0.45 }), xWhiteSegs, { shadow: true, parent: xtremeGroup });
+  imesh(B, fantaRed, guides, { shadow:true, parent:xtremeGroup });
+  imesh(B, M('#eee7dc'), lattice, { parent:xtremeGroup });
   box(fantaGold, 0, 57.2, 0, 4.4, 2.8, 4.4, xtremeGroup, false);
   const xtremeBeaconMat = new T.MeshBasicMaterial({ color: '#ff3b30' });
   const xtremeBeacon = new T.Mesh(icoLite, xtremeBeaconMat);
@@ -648,6 +698,7 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
   imesh(B, M('#e5dfd3'), boothBases, { shadow: false, parent: fantaGroup });
   imesh(new T.ConeGeometry(1, 1, 6), M('#ffffff'), boothTops, { shadow: false, parent: fantaGroup });
 
+  buildMidway(T, fantaGroup, helpers, boothBases);
   // Twinkling Fantasilandia string lights (36 bulbs -> 1 InstancedMesh!)
   const fantaLightGeo = new T.SphereGeometry(0.45, 6, 6);
   const stringCols = ['#ffd166', '#ff595e', '#4cc9f0', '#b5179e', '#80ed99'];
@@ -660,8 +711,18 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
   }
   const fantaStringMat = new T.MeshBasicMaterial({ color: '#ffffff' });
   const fantaStringInst = imesh(fantaLightGeo, fantaStringMat, fantaStringEntries, { shadow: false, receive: false, parent: fantaGroup });
+  const rideDetail=helpers.detail(fantaGroup,335);
+  rideDetail.position.set(-150,0,-150);
+  const rideLocal=new T.Group();
+  rideLocal.position.set(150,0,150);
+  rideDetail.add(rideLocal);
+  const lightRides = rides(T,rideLocal,helpers,makeSignTexture,piratePivot,evoStar,xtremeCar);
 
   // =========================================================================
+  const coasterClock=rideClock(coasterCurve);
+  const riders=batch(T,rideLocal,new T.IcosahedronGeometry(1),40);
+  const splash=splashRide(T,rideLocal,helpers);
+
   // 3. ELIPSE DEL PARQUE O'HIGGINS (x = -14, z = 138) + FONDAS & FESTIVAL
   // =========================================================================
   const elipseGroup = new T.Group();
@@ -671,7 +732,7 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
   // Outer grassy amphitheater ring & grand asphalt oval
   const elipseRim = new T.Mesh(new T.CylinderGeometry(1, 1.07, 1.3, 48), mat.grass2);
   elipseRim.scale.set(82, 1, 51);
-  elipseRim.position.y = 0.32;
+  elipseRim.position.y = 0.21;
   elipseRim.receiveShadow = true;
   elipseGroup.add(elipseRim);
 
@@ -688,8 +749,17 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
   ovalTrack.position.y = 1.02;
   elipseGroup.add(ovalTrack);
 
+  const dashes=[],seats=[];
+  for(let i=0;i<96;i++){
+    const a=TAU*i/96;
+    dashes.push([62*Math.cos(a),1.024,36*Math.sin(a),1.85,.025,.19,Math.atan2(-36*Math.cos(a),-62*Math.sin(a))]);
+    if(i%4===0 && Math.sin(a)>-.75)seats.push([78*Math.cos(a),1.3,47*Math.sin(a),3.2,.46,.86,PI/2-a]);
+  }
+  imesh(B,mat.line,dashes,{parent:elipseGroup});
+  parkBenches(T,helpers,helpers.detail(elipseGroup,295),seats);
   // Tribuna Oficial (Grandstand) on north side of Elipse
   const tribuna = new T.Group();
+  bleachers(T,helpers,helpers.detail(tribuna,285));
   tribuna.position.set(0, 1.0, -45);
   elipseGroup.add(tribuna);
   box(mat.concrete, 0, 2.2, 0, 48, 4.4, 11, tribuna, true);
@@ -854,7 +924,7 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
     }
     festivalGroup.add(sg);
   }
-  // Festival crowd dots (instanced)
+  // Festival audience facing the two stages
   const crowdEntries = [];
   const crowdCols = ['#ff6b6b', '#4ecdc4', '#ffe66d', '#c77dff', '#f8f9fa', '#48cae4'];
   for (let i = 0; i < 220; i++) {
@@ -863,18 +933,7 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
     if ((cx / 36) ** 2 + (cz / 28) ** 2 > 1) continue;
     crowdEntries.push([cx, 1.9, cz, 0.65, 1.65, 0.65, rand() * TAU, crowdCols[i % crowdCols.length]]);
   }
-  const festCrowd = new T.InstancedMesh(B, M('#ffffff', { roughness: 0.8 }), crowdEntries.length);
-  const tmpD = new T.Object3D();
-  const tmpC = new C();
-  crowdEntries.forEach((k, i) => {
-    tmpD.position.set(k[0], k[1], k[2]);
-    tmpD.scale.set(k[3], k[4], k[5]);
-    tmpD.rotation.set(0, k[6], 0);
-    tmpD.updateMatrix();
-    festCrowd.setMatrixAt(i, tmpD.matrix);
-    festCrowd.setColorAt(i, tmpC.set(k[7]));
-  });
-  festivalGroup.add(festCrowd);
+  audience(T,festivalGroup,crowdEntries,1.02,true);
 
   // =========================================================================
   // 4. LAGUNA DEL PARQUE O'HIGGINS (x = -152, z = 48) + BOTES A PEDAL
@@ -948,13 +1007,17 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
       fogColor: { value: scene.fog.color },
       fogDensity: { value: scene.fog.density }
     },
-    vertexShader: `varying vec3 wp; void main(){
+    vertexShader: `varying vec3 wp; varying vec2 localWater; void main(){
+      localWater=position.xz;
       wp=(modelMatrix*vec4(position,1.)).xyz;
       gl_Position=projectionMatrix*viewMatrix*vec4(wp,1.);
     }`,
-    fragmentShader: `varying vec3 wp;
+    fragmentShader: `varying vec3 wp; varying vec2 localWater;
       uniform vec3 skyTop,skyLine,sunDir,fogColor;
       uniform float sec,night,fogDensity;
+      uniform sampler2D mirrorMap;
+      uniform mat4 mirrorVP;
+      uniform float mirrorAmount;
       // sin(q+d) - sin(q) = 2*sin(d/2)*cos(q+d/2).
       // The offset is fixed at 0.25 on each axis, so only three cosines vary per fragment.
       vec2 waveDelta(vec2 p){
@@ -967,12 +1030,26 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
       void main(){
         vec3 v=normalize(cameraPosition-wp);
         vec2 g=waveDelta(wp.xz);
+        g+=.009*sin(wp.xz*vec2(3.,6.)+wp.zx*1.3+sec)*cos(wp.zx*2.-sec);
         vec3 n=normalize(vec3(-g.x*.9,.45,-g.y*.9));
-        float fr=.20+.80*pow(1.-max(0.,dot(v,n)),3.4);
+        float fr=.28+.72*pow(1.-max(0.,dot(v,n)),3.4);
         vec3 sky=mix(skyLine,skyTop,clamp(reflect(-v,n).y,0.,1.));
-        vec3 deep=mix(vec3(.045,.14,.145),vec3(.012,.028,.042),night);
+        float a=atan(-localWater.y,localWater.x*.854);
+        float shore=length(localWater/vec2(48.,41.))/(1.+.14*sin(2.*a+.6)-.09*cos(3.*a-.4));
+        float shallow=smoothstep(.76,1.,shore+g.y*.42);
+        vec3 reflected=reflect(-v,n);
+        float line=.23+.09*sin(23.*reflected.x+8.*reflected.z)+.05*sin(51.*reflected.z);
+        sky=mix(sky*vec3(.19,.36,.24),sky,smoothstep(line-.04,line+.04,reflected.y));
+        if(mirrorAmount>0.){
+          vec4 coord=mirrorVP*vec4(wp,1.);
+          vec2 uv=.5+.5*coord.xy/coord.w;
+          vec2 edge=min(uv,1.-uv);
+          vec3 echo=texture2D(mirrorMap,uv+g*.52).rgb;
+          sky=mix(sky,echo,mirrorAmount*smoothstep(.0,.045,min(edge.x,edge.y)));
+        }
+        vec3 deep=mix(mix(vec3(.016,.104,.115),vec3(.19,.28,.17),shallow),vec3(.007,.023,.036),night);
         float gl=pow(max(dot(reflect(-sunDir,n),v),0.),38.)*(1.-night);
-        vec3 col=mix(deep,sky*vec3(.72,.84,.92),fr*mix(.48,.22,night))+vec3(1.,.74,.45)*gl*.55;
+        vec3 col=mix(deep,sky*vec3(.72,.84,.92),fr*mix(.83,.39,night))+vec3(1.,.74,.45)*gl*.55;
         float dist=length(cameraPosition-wp);
         col=mix(col,fogColor,1.-exp(-pow(dist*fogDensity,2.)));
         gl_FragColor=vec4(col,1.);
@@ -985,6 +1062,19 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
   const lagunaWater = new T.Mesh(waterGeo, lagunaWaterMat);
   lagunaWater.position.y = 0.30;
   lagunaGroup.add(lagunaWater);
+
+  const reeds=[], stones=[];
+  for(const [a,x,z] of shoreline){
+    if ((x > 30 && z > 0) || Math.sin(7*a) + Math.cos(13*a) < .18) continue;
+    for(let j=0;j<6;j++){
+      const k=a*14+j*4.4, dx=Math.cos(k),dz=Math.sin(k);
+      reeds.push([x+dx,.64,z+dz,.16,1+.55*dx,.18,a,'#899744',dz*.3]);
+      const size = .58 + .34*Math.sin(k*7);
+      if (j < 3) stones.push([x*1.025+dx, .32, z*1.025+dz, size, size*.8, size*1.2, k]);
+    }
+  }
+  imesh(B,M('#ffffff'),reeds,{parent:lagunaGroup});
+  imesh(icoLite,mat.sand,stones,{parent:lagunaGroup});
 
   // Central green islote + arched wooden footbridge + jetty/embarcadero
   const islote = new T.Mesh(new T.CylinderGeometry(11.5, 13.5, 1.5, 20), mat.grass2);
@@ -1025,29 +1115,19 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
   ], { shadow: false, parent: lagunaGroup });
   box(fantaBlue, 39, 2.78, 24, 6.4, 0.35, 6.8, lagunaGroup);
 
-  // Animated colorful pedal boats gliding smoothly in open water (instanced -> 2 draw calls!)
-  const boats = [];
-  let lastBoatTime = null;
-  const boatColors = ['#f94144', '#f9c74f', '#43aa8b', '#4cc9f0', '#f3722c', '#90be6d', '#e5e5e5'];
-  const boatHullInst = new T.InstancedMesh(B, M('#ffffff', { roughness: 0.42 }), 7);
-  const boatTopInst = new T.InstancedMesh(B, M('#ffffff', { roughness: 0.5 }), 7);
-  const boatD = new T.Object3D();
-  const boatCol = new C();
-  for (let i = 0; i < 7; i++) {
-    boatHullInst.setColorAt(i, boatCol.set(boatColors[i]));
-    boats.push({
-      angle: (i / 7) * TAU,
-      speed: (i % 2 ? 1 : -1) * (0.065 + (i % 3) * 0.018),
-      rx: 21 + (i % 3) * 4.4,
-      rz: 18 + ((i + 1) % 3) * 3.6
-    });
-  }
-  lagunaGroup.add(boatHullInst, boatTopInst);
+  // One shared circuit keeps boats separated and under the bridge's high span.
+  const boats=['#f94144','#f9c74f','#43aa8b','#4cc9f0','#f3722c','#90be6d','#e5e5e5'].map(tint=>({tint,rx:28,rz:20,speed:.065}));
+  const fleetGroup=new T.Group();
+  lagunaGroup.add(fleetGroup);
+  const pedal=pedalFleet(T,fleetGroup,boats);
+  let lastBoatTime;
+  const updateLake = pondLife(T,fleetGroup,helpers,boats);
 
   // =========================================================================
   // 5. TEATRO LA CÚPULA (x = 116, z = 54) & PUEBLITO PARQUE O'HIGGINS (x = 114, z = 148)
   // =========================================================================
   const cupulaGroup = new T.Group();
+  theatre(T,helpers,helpers.detail(cupulaGroup,240));
   cupulaGroup.position.set(116, 0, 54);
   parkRoot.add(cupulaGroup);
   const cupulaWhite = M('#ebe6dc', { roughness: 0.62 });
@@ -1085,8 +1165,12 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
   roofSection.closePath();
   const gabledRoof = new T.ExtrudeGeometry(roofSection, { depth: 1, bevelEnabled: false });
   gabledRoof.translate(0, 0, -0.5);
+  const shops=shopWindows(T,pueblitoGroup,uniforms.night,uniforms.blackoutClock,
+    'uniform float blackoutClock;float cityPower(vec2 p){return 1.-.96*smoothstep(0.,.12,blackoutClock)*(1.-smoothstep(.76,1.,blackoutClock));}');
+  let tenant=0;
   const pWalls = [], pRoofs = [];
   for (const [px, pz, pw, ph, pd] of pueblitoWings) {
+    if(pw>=pd)shops.add(px,pz,0,Math.sign(pz),0,-Math.sign(pz)*(pd/2+.06),pw*.78,tenant++);
     pWalls.push([px, ph * 0.5, pz, pw, ph, pd, 0]);
     // The ridge runs along local Z; turn it to follow each pavilion's length.
     const span = Math.min(pw, pd);
@@ -1094,6 +1178,7 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
     const rise = span * 0.24;
     pRoofs.push([px, ph + rise * 0.5 - 0.1, pz, span + 1.4, rise, depth + 1.4, pw >= pd ? PI / 2 : 0]);
   }
+  shops.build();
   imesh(B, adobeMat, pWalls, { shadow: true, parent: pueblitoGroup });
   imesh(gabledRoof, terracotta, pRoofs, { shadow: false, parent: pueblitoGroup });
   // Central pergola courtyard (instanced!)
@@ -1145,7 +1230,10 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
   // =========================================================================
   // 7. INSTANCED PARK TREES (Cypresses, pines & broad-leaf trees avoiding landmarks!)
   // =========================================================================
+  const updateLife = dailyLife(T,parkRoot,helpers);
+  const updateStreets = streets(T,parkRoot,helpers,makeSignTexture);
   function isClearForTree(x, z) {
+    if(picnics.some(([px,pz])=>Math.hypot(px-x,pz-z)<5))return false;
     // Inside park bounds
     if (x < -226 || x > 176 || z < -238 || z > 246) return false;
     // Clear of Fantasilandia
@@ -1166,12 +1254,7 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
     if (Math.hypot(x - 116, z - 54) < 22) return false;
     // Clear of Pueblito
     if (x > 74 && x < 156 && z > 102 && z < 196) return false;
-    // Clear of main promenades
-    if (Math.abs(x + 72) < 9 || Math.abs(z + 12) < 9) return false;
-    if (x > 92 && Math.abs(z + 14) < 11) return false;
-    if (x > 80 && x < 165 && Math.abs((z + 36) + (x - 122) * 0.45) < 12) return false;
-    if (Math.abs(x - 114) < 8 && z > -10 && z < 200) return false;
-    return true;
+    return !onPath(x,z);
   }
 
   const trunkEntries = [];
@@ -1197,7 +1280,7 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
   }
   // Street trees lining Av. Beauchef, Av. Tupper, Av. Rondizzoni & Av. Matta
   for (let z = -240; z <= 240; z += 22) {
-    for (const x of [-252, -231, 181, 276]) {
+    for (const x of [-252, -227, 176, 276]) {
       if (Math.abs(z + 14) < 14 && x > 150) continue;
       trunkEntries.push([x, 2.2, z, 0.34, 4.4, 0.34, 0]);
       leafEntries.push([x, 5.6, z, 2.5, 2.6, 2.5, 0, leafColors[Math.abs(z) % leafColors.length]]);
@@ -1205,9 +1288,9 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
   }
   // Chilean Palms (Jubaea chilensis) framing Elipse, Jardín Chino & Pueblito
   const palmCoords = [
-    [-82, 82], [-66, 82], [-44, 82], [22, 82], [44, 82], [68, 92],
-    [-80, 32], [-22, 32], [84, 96], [84, 128], [84, 162], [156, 128],
-    [130, -24], [152, -24], [130, -4], [152, -4]
+    [-101, 82], [-66, 82], [-44, 82], [22, 82], [44, 82], [68, 92],
+    [-75, 32], [-22, 32], [82, 96], [84, 128], [84, 162], [156, 128],
+    [130, -43], [152, -32], [130, -4], [152, -4]
   ];
   const palmCrownEntries = [];
   for (const [px, pz] of palmCoords) {
@@ -1215,21 +1298,19 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
     palmCrownEntries.push([px, 12.6, pz, 3.6, 1.35, 3.6, rand() * TAU, '#57733c']);
     palmCrownEntries.push([px, 13.4, pz, 2.6, 1.1, 2.6, rand() * TAU, '#6a8748']);
   }
-  imesh(cylinder, mat.trunk, trunkEntries, { shadow: false });
-  imesh(ico, M('#ffffff', { roughness: 0.92 }), [...leafEntries, ...palmCrownEntries], { shadow: true });
-  imesh(new T.ConeGeometry(1, 1.8, 7), M('#ffffff', { roughness: 0.92 }), pineEntries, { shadow: true });
+  const updateGroves = groves(T, scene, mat, helpers, trunkEntries, leafEntries, palmCrownEntries, pineEntries, uniforms.sec);
 
   // Park wooden benches along main promenades
   const benchEntries = [];
-  for (let z = -180; z <= 190; z += 34) {
-    if (Math.abs(z + 12) < 18) continue;
-    benchEntries.push([-66.2, 0.52, z, 0.9, 0.55, 2.6, 0]);
+  for (const route of [spine, across]) {
+    for (let d = 32; d < route.length - 20; d += 36) {
+      const {x,z,yaw} = route.at(d,route.width/2+2);
+      if (onPath(x,z) || Math.hypot(x-58,z+66)<66) continue;
+      benchEntries.push([x, .52, z, .9, .55, 2.6, yaw]);
+    }
   }
-  for (let x = -170; x <= 140; x += 36) {
-    if (Math.abs(x + 72) < 16) continue;
-    benchEntries.push([x, 0.52, -6.2, 2.6, 0.55, 0.9, 0]);
-  }
-  imesh(B, M('#7d5a3b', { roughness: 0.85 }), benchEntries, { shadow: false });
+  amenities(T,parkRoot,helpers,benchEntries,makeSignTexture);
+  const updateVisitors=parkLife(T,parkRoot,benchEntries,leafEntries);
 
   // =========================================================================
   // 8. SURROUNDING URBAN CONTEXT (Barrio Beauchef, Av. Matta, Santiago Centro)
@@ -1241,15 +1322,16 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
       uLightClock: uniforms.cityLightClock,
       blackoutClock: uniforms.blackoutClock
     });
-    shader.vertexShader = 'varying vec3 vCityW; varying vec3 vCityN;\n' + shader.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+    shader.vertexShader = 'varying vec3 vCityW; varying vec3 vCityN; varying float styleSeed;\n' + shader.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
       vec4 cw=vec4(position,1.);
       #ifdef USE_INSTANCING
+      styleSeed=fract(dot(instanceMatrix[3].xz,vec2(.0365,.0279)));
       cw=instanceMatrix*cw;
       #endif
       vCityW=(modelMatrix*cw).xyz;
       vCityN=normal;
     `);
-    shader.fragmentShader = `varying vec3 vCityW; varying vec3 vCityN; uniform float uNight,uLightClock,blackoutClock;
+    shader.fragmentShader = `varying vec3 vCityW; varying vec3 vCityN; varying float styleSeed; uniform float uNight,uLightClock,blackoutClock;
       float cHash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
       float cityPow(vec2 p){
         if(blackoutClock<0.||blackoutClock>=1.)return 1.;
@@ -1260,10 +1342,18 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
       }\n` + shader.fragmentShader.replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
       if(abs(vCityN.y)<.5&&vCityW.y>2.2){
         float horiz=abs(vCityN.x)>.5?vCityW.z:vCityW.x;
-        vec2 grid=vec2(horiz*.28,vCityW.y*.31);
+        vec2 grid=vec2(horiz*mix(.19,.37,styleSeed),vCityW.y*mix(.275,.33,styleSeed));
         vec2 cid=floor(grid), f=fract(grid);
         float win=step(.18,f.x)*step(f.x,.82)*step(.22,f.y)*step(f.y,.78);
+        if(styleSeed<.29)win=step(.14,f.y)*step(f.y,.89);
+        if(styleSeed>.74)win*=step(.25,fract(cid.x*.25));
         float seed=cHash(cid+floor(vCityW.xz*.02)*17.3);
+        float fade=1.-smoothstep(.38,1.2,length(fwidth(grid)));
+        float band=smoothstep(.1,.2,f.y)*(1.-smoothstep(.77,.9,f.y));
+        vec3 glazing=mix(vec3(.12,.21,.29),vec3(.55,.73,.85),seed*.72+f.y*.28);
+        diffuseColor.rgb*=mix(vec3(1.),glazing,mix(.31,win,fade));
+        diffuseColor.rgb*=1.-fade*(.12+.25*styleSeed)*(1.-band);
+        if(styleSeed>.52) diffuseColor.rgb*=mix(vec3(.76,.83,.88),vec3(1.),step(.09,f.x));
         float on=step(.67,seed)*smoothstep(18.05+seed*.7,18.55+seed*.7,uLightClock)*cityPow(vCityW.xz);
         vec3 warm=mix(vec3(1.,.81,.52),vec3(.78,.89,1.),step(.78,cHash(cid*1.7)));
         totalEmissiveRadiance+=warm*win*on*.54;
@@ -1279,7 +1369,7 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
   for (let gx = -760; gx <= -280; gx += 46) {
     for (let gz = -660; gz <= 640; gz += 48) {
       if (gx > -375 && gz > -235 && gz < -60) continue; // Campus Beauchef 850/851
-      if (gx > -680 && gx < -365 && gz > -78 && gz < 312) continue; // Club Hípico de Santiago
+      if (gx > -680 && gx < -365 && gz > -150 && gz < 260) continue; // Club Hípico de Santiago
       if (Math.abs(gz + 256) < 24 || Math.abs(gz - 264) < 24) continue;
       if (rand() < 0.16) continue;
       const w = 18 + rand() * 19;
@@ -1324,7 +1414,7 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
   const skyline = buildSantiagoSkyline(T, scene, imesh);
   const skylineClearance = ([x, , z, width, , depth]) => SKYLINE_TOWERS.every(tower =>
     Math.abs(x - tower.x) > width / 2 + 30 || Math.abs(z - tower.z) > depth / 2 + 27);
-  const cityBuildings = imesh(B, cityMat, bldEntries.filter(skylineClearance), { shadow: false });
+  const cityBuildings = imesh(B, cityMat, bldEntries.filter(skylineClearance), { shadow: false,range:Infinity });
   // Second instanced pass for rooftop penthouses, mechanical boxes & stepped crowns (1 draw call!)
   const roofEntries = [];
   for (const [bx, by, bz, bw, bh, bd] of bldEntries) {
@@ -1334,17 +1424,18 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
     const rh = 1.6 + rand() * 3.4;
     roofEntries.push([bx + (rand() - 0.5) * bw * 0.14, bh + rh * 0.5, bz + (rand() - 0.5) * bd * 0.14, rw, rh, rd, 0, rand() < 0.5 ? '#8b9296' : '#a8a298']);
   }
-  const cityRoofs = imesh(B, M('#ffffff', { roughness: 0.85 }), roofEntries.filter(skylineClearance), { shadow: false });
+  const cityRoofs = imesh(B, M('#ffffff', { roughness: 0.85 }), roofEntries.filter(skylineClearance), { shadow: false,range:675 });
   swayGroups.push({ g: cityBuildings, height: 32, id: 4, kind: 'city' });
   swayGroups.push({ g: cityRoofs, height: 34, id: 11, kind: 'city' });
 
   // =========================================================================
   // ANIMATION UPDATERS
   // =========================================================================
-  const coasterPos = new V();
+
   const coasterNext = new V();
-  const coasterUp = new V(0, 1, 0);
+
   const coasterLook = new V();
+  placeTrain(0);
   const coasterAudio = { position: coasterCars[2].position, speed: 0 };
   let lastFwBurst = -1;
 
@@ -1370,6 +1461,16 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
     }
 
     const eve = Math.max(sm(17.7, 19.0, stateInfo.lightClock), eclipseAmt * 0.85) * pwr;
+    const localTime=reducedMotion?0:t;
+    const runners=updateLife(localTime,stateInfo.eye);
+    updateVisitors(localTime,stateInfo.eye,runners);
+    updateStreets(t,pwr);
+    lightArena(eve);
+    if(rideDetail.visible){
+      const play=reducedMotion?0:t;
+      lightRides(play,eve);
+      splash(play);
+    }
 
     // 1. Movistar Arena ring, glass, plaza crowd & soft volumetric concert beams
     concertCrowd.visible = concertLevel > 0.02;
@@ -1401,22 +1502,9 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
     // 2. Fantasilandia rides & twinkling lights
     coasterAudio.speed = 0;
     if (!reducedMotion && pwr > 0.1) {
-      const uHead = ((t * 0.068) % 1 + 1) % 1;
-      coasterCurve.getPointAt(uHead, coasterPos);
-      coasterAudio.speed = clamp(1.18 - (coasterPos.y - 4) / 28, 0.28, 1.0);
-      for (let i = 0; i < coasterCars.length; i++) {
-        const u = ((uHead - i * 0.011) % 1 + 1) % 1;
-        const u2 = ((u + 0.005) % 1 + 1) % 1;
-        coasterCurve.getPointAt(u, coasterPos);
-        coasterCurve.getPointAt(u2, coasterNext);
-        const car = coasterCars[i];
-        car.position.copy(coasterPos);
-        car.position.y += 0.48;
-        coasterLook.copy(coasterNext);
-        coasterLook.y += 0.48;
-        car.up.copy(coasterUp);
-        car.lookAt(coasterLook);
-      }
+      const ride=coasterClock(t);
+      coasterAudio.speed=ride.speed/23;
+      placeTrain(ride.u);
 
       const wheelAngle = t * 0.24;
       wheelRotor.rotation.z = wheelAngle;
@@ -1451,8 +1539,20 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
       xtremeCar.position.y = xY;
     }
 
+    if(rideDetail.visible){
+      for(const car of coasterCars){
+        car.updateMatrix();
+        for (const side of [-.34,.34]){
+          riders(car,side>0?'#ff7c3a':'#208cbb',side,1.72,-.12,.205,.32,.18);
+          riders(car,'#d19a6f',side,2.11,-.08,.143,.172,.147);
+          riders(car,'#402f26',side,2.21,-.09,.15,.102,.15);
+          riders(car,'#202a31',side,1.68,.12,.31,.056,.055);
+        }
+      }
+      riders.finish();
+    }
     // Fantasilandia night lighting
-    const fantaGlow = (0.12 + eve * 1.1) * pwr;
+    const fantaGlow = (0.12 + eve * (1.1 + .22*Math.sin(5*t))) * pwr;
     wheelRimMat.emissiveIntensity = fantaGlow;
     evoRingMat.emissiveIntensity = fantaGlow * 1.1;
     xtremeRingMat.emissiveIntensity = (0.25 + eve * 1.1) * pwr;
@@ -1519,40 +1619,23 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
       }
     }
 
-    // 4. Laguna boats: both position and bob are constant while paused.
-    if (t === lastBoatTime && (simDt === 0 || reducedMotion)) return;
-    lastBoatTime = t;
-    for (let i = 0; i < boats.length; i++) {
-      const b = boats[i];
-      if (!reducedMotion) b.angle += b.speed * simDt;
-      const bx = Math.cos(b.angle) * b.rx;
-      const bz = Math.sin(b.angle) * b.rz;
-      const nx = Math.cos(b.angle + Math.sign(b.speed) * 0.05) * b.rx;
-      const nz = Math.sin(b.angle + Math.sign(b.speed) * 0.05) * b.rz;
-      const by = 0.32 + Math.sin(t * 2.4 + b.rx) * 0.03;
-      const yaw = Math.atan2(nx - bx, nz - bz);
-      boatD.position.set(bx, by + 0.24, bz);
-      boatD.rotation.set(0, yaw, 0);
-      boatD.scale.set(1.45, 0.55, 3.1);
-      boatD.updateMatrix();
-      boatHullInst.setMatrixAt(i, boatD.matrix);
-      boatD.position.set(bx - Math.sin(yaw) * 0.2, by + 0.78, bz - Math.cos(yaw) * 0.2);
-      boatD.scale.set(1.2, 0.16, 1.6);
-      boatD.updateMatrix();
-      boatTopInst.setMatrixAt(i, boatD.matrix);
+    fleetGroup.visible=(stateInfo.eye.x+152)**2+(stateInfo.eye.z-48)**2+stateInfo.eye.y**2<590**2;
+    const lakeTime=reducedMotion?0:t;
+    if (fleetGroup.visible && lakeTime!==lastBoatTime) {
+      lastBoatTime=lakeTime;
+      pedal(lakeTime);
+      updateLake(lakeTime);
     }
-    boatHullInst.instanceMatrix.needsUpdate = true;
-    boatTopInst.instanceMatrix.needsUpdate = true;
   }
 
   return {
     arenaGroup,
     fantaGroup,
     elipseGroup,
-    lagunaGroup,
+    lagunaGroup, lagunaWater,
     cupulaGroup,
     pueblitoGroup,
-    lagunaWaterMat,
+    lagunaWaterMat, updateGroves,
     updateLandmarks,
     getCoasterAudioState: () => coasterAudio
   };

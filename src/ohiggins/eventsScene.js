@@ -1,3 +1,5 @@
+import { airshow } from './airshow.js?v=37.2026.12.19.13.42';
+import { people } from './people.js?v=37.2026.12.19.13.42';
 export function buildEventsScene(T, scene, mat, helpers) {
   const { Vector3: V, Color: C } = T;
   const PI = Math.PI;
@@ -59,51 +61,9 @@ export function buildEventsScene(T, scene, mat, helpers) {
   }
 
   // =========================================================================
-  // HELPER: F-16 FIGHTER JET & HALCONES AEROBATIC PLANE BUILDERS
-  // =========================================================================
-  function makeFighterJet(bodyHex = '#6e7c85', accentHex = '#2c3d4f', isHalcon = false) {
-    const g = new T.Group();
-    const hull = M(bodyHex, { metalness: 0.52, roughness: 0.34 });
-    const accent = M(accentHex, { roughness: 0.42 });
-    const canopy = M('#22384c', { metalness: 0.6, roughness: 0.18 });
+  const formation = airshow(T,false);
+  const display = airshow(T,true);
 
-    if (isHalcon) {
-      // Extra 300L aerobatic plane (Escuadrilla Halcones: blue/white/red livery)
-      box(hull, 0, 0, 0, 1.15, 1.05, 6.8, g, true);
-      box(accent, 0, 0, 0.8, 8.6, 0.16, 1.75, g, true); // straight aerobatic wings
-      box(M('#d62828'), 0, 0.1, 0.8, 8.7, 0.18, 0.42, g);
-      box(hull, 0, 0.95, -2.9, 0.18, 1.75, 1.35, g);
-      box(hull, 0, 0.1, -2.9, 3.1, 0.14, 0.9, g);
-      box(canopy, 0, 0.65, 0.4, 0.78, 0.55, 2.2, g);
-      // Spinning propeller disc
-      const prop = new T.Mesh(new T.CylinderGeometry(1.05, 1.05, 0.06, 12), M('#d8dee3', { transparent: true, opacity: 0.45 }));
-      prop.rotation.x = PI / 2;
-      prop.position.z = 3.55;
-      g.add(prop);
-    } else {
-      // F-16 Fighting Falcon delta silhouette
-      box(hull, 0, 0, 0, 1.5, 1.25, 11.2, g, true);
-      box(hull, 0, -0.05, 5.2, 0.85, 0.85, 2.6, g); // nose cone
-      box(canopy, 0, 0.78, 2.4, 0.95, 0.62, 3.2, g);
-      // Swept delta wings (left & right)
-      for (const s of [-1, 1]) {
-        const wing = box(hull, s * 2.9, -0.05, -0.9, 5.2, 0.16, 3.6, g, true);
-        wing.rotation.y = s * 0.42;
-        const hStab = box(accent, s * 1.65, -0.05, -4.6, 2.6, 0.14, 1.5, g);
-        hStab.rotation.y = s * 0.35;
-      }
-      // Tall vertical tail fin
-      box(accent, 0, 1.65, -4.2, 0.22, 3.1, 2.2, g);
-      // Glowing afterburner nozzle
-      const burner = new T.Mesh(new T.ConeGeometry(0.55, 2.6, 8), new T.MeshBasicMaterial({ color: '#ff9f43', transparent: true, opacity: 0.85 }));
-      burner.rotation.x = -PI / 2;
-      burner.position.z = -6.8;
-      g.add(burner);
-    }
-    return g;
-  }
-
-  // =========================================================================
   // 1. GRAN PARADA MILITAR · 19 DE SEPTIEMBRE (centered on Elipse: -14, 0, 138)
   // =========================================================================
   const paradeGroup = new T.Group();
@@ -119,31 +79,21 @@ export function buildEventsScene(T, scene, mat, helpers) {
   ];
   const soldiersPerUnit = 48; // 6 rows x 8 cols
   const totalSoldiers = unitSpecs.length * soldiersPerUnit;
-  const soldierBody = new T.InstancedMesh(B, M('#ffffff', { roughness: 0.72 }), totalSoldiers);
-  const soldierHead = new T.InstancedMesh(icoLite, M('#ffffff', { roughness: 0.65 }), totalSoldiers);
-  paradeGroup.add(soldierBody, soldierHead);
-
-  const tmpD = new T.Object3D();
-  const tmpC = new C();
+  const marchers = people(T,paradeGroup,totalSoldiers,0,true);
   const soldierMeta = [];
   for (let u = 0; u < unitSpecs.length; u++) {
     const spec = unitSpecs[u];
     for (let r = 0; r < 6; r++) {
       for (let c = 0; c < 8; c++) {
         const idx = u * soldiersPerUnit + r * 8 + c;
-        soldierBody.setColorAt(idx, tmpC.set(spec.uniform));
-        soldierHead.setColorAt(idx, tmpC.set(spec.helmet));
         soldierMeta.push({
-          idx,
+          idx, uniform:spec.uniform, hat:spec.helmet,
           baseX: spec.offset - r * 2.4,
           z: 138 + (c - 3.5) * 2.1,
-          phase: (r + c) * 0.35
         });
       }
     }
   }
-  if (soldierBody.instanceColor) soldierBody.instanceColor.needsUpdate = true;
-  if (soldierHead.instanceColor) soldierHead.instanceColor.needsUpdate = true;
 
   // Battalion ceremonial standards (flags carried ahead of each unit)
   const unitStandards = unitSpecs.map(spec => {
@@ -169,28 +119,23 @@ export function buildEventsScene(T, scene, mat, helpers) {
     paradeTanks.push({ g: tk, baseX: -146 - (i % 2) * 14, z: 138 + (i < 2 ? -4.5 : 4.5) });
   }
 
-  // Spectator crowd filling Tribuna Oficial & north/south edges of the Elipse (1 InstancedMesh!)
+  // Spectator crowd filling Tribuna Oficial & north/south edges of the Elipse
   const specEntries = [];
   const specCols = ['#f8f9fa', '#e63946', '#1d3557', '#ffb703', '#457b9d', '#2a9d8f', '#d62828'];
   for (let i = 0; i < 110; i++) {
     const sx = -36 + (i % 22) * 2.1 + (rand() - 0.5) * 0.4;
     const row = Math.floor(i / 22);
-    specEntries.push([sx, 2.6 + row * 0.55, 95.5 - row * 1.4, 0.52, 1.35, 0.48, 0, specCols[i % specCols.length]]);
+    specEntries.push([sx, row < 3 ? 5.41 : 7.11, 97.7 - row * 1.65, 0.52, 1.35, 0.48, 0, specCols[i % specCols.length]]);
   }
   for (let i = 0; i < 90; i++) {
     const a = mix(0.25, PI - 0.25, i / 89);
-    specEntries.push([-14 + Math.cos(a) * 76, 1.75, 138 + Math.sin(a) * 46, 0.55, 1.55, 0.55, 0, specCols[(i + 3) % specCols.length]]);
+    specEntries.push([-14 + Math.cos(a) * 76, .98, 138 + Math.sin(a) * 46, 0.55, 1.55, 0.55, 0, specCols[(i + 3) % specCols.length]]);
   }
-  const paradeSpecsInst = new T.InstancedMesh(B, M('#ffffff', { roughness: 0.8 }), specEntries.length);
-  specEntries.forEach((k, i) => {
-    tmpD.position.set(k[0], k[1], k[2]);
-    tmpD.scale.set(k[3], k[4], k[5]);
-    tmpD.rotation.set(0, k[6], 0);
-    tmpD.updateMatrix();
-    paradeSpecsInst.setMatrixAt(i, tmpD.matrix);
-    paradeSpecsInst.setColorAt(i, tmpC.set(k[7]));
+  const spectators = people(T,paradeGroup,specEntries.length);
+  specEntries.forEach(([x,y,z,,,,,color],i) => {
+    spectators.draw(i,x,y,z,z<138?0:PI,color);
   });
-  paradeGroup.add(paradeSpecsInst);
+  spectators.freeze();
 
   // 1B. Helicopter Formation (6 helicopters in V-formation)
   const paradeHelis = [];
@@ -219,7 +164,7 @@ export function buildEventsScene(T, scene, mat, helpers) {
     [-32, 3.0, 28]
   ];
   for (const [ox, oy, oz] of f16Offsets) {
-    const jet = makeFighterJet('#6e7c85', '#2a3947', false);
+    const jet = formation.clone();
     jet.rotation.y = PI / 2;
     paradeGroup.add(jet);
     f16Jets.push({ g: jet, ox, oy, oz });
@@ -238,7 +183,7 @@ export function buildEventsScene(T, scene, mat, helpers) {
   const smokeCol = new Float32Array(totalSmoke * 3);
   for (let p = 0; p < halconSpecs.length; p++) {
     const sp = halconSpecs[p];
-    const plane = makeFighterJet('#1b499e', '#ffffff', true);
+    const plane = display.clone();
     plane.rotation.y = PI / 2;
     paradeGroup.add(plane);
     halcones.push({ g: plane, ...sp });
@@ -329,18 +274,11 @@ export function buildEventsScene(T, scene, mat, helpers) {
 
   // 18 Evacuees assembling
   const evacPeople = [];
+  const evacuees = people(T, evacGroup, 18);
   const shirtCols = ['#efbe7c', '#b1c6a3', '#c16d5f', '#668eb0', '#dddfd7', '#7b8794'];
   for (let i = 0; i < 18; i++) {
-    const p = new T.Group();
-    p.visible = false;
-    const sMat = M(shirtCols[i % shirtCols.length]);
-    box(sMat, 0, 1.1, 0, 0.36, 0.56, 0.24, p);
-    mesh(icoLite, M('#c29474'), 0, 1.56, 0, 0.17, 0.2, 0.17, p);
-    const legs = [-1, 1].map(side => box(M('#343a40'), side * 0.11, 0.38, 0, 0.13, 0.68, 0.15, p));
-    evacGroup.add(p);
     evacPeople.push({
-      g: p,
-      legs,
+      id: i,
       delay: 18 + (i % 6) * 0.35 + Math.floor(i / 6) * 0.25,
       sx: -36 + (i % 6) * 1.4,
       sz: -5 + Math.floor(i / 6) * 2.5,
@@ -359,7 +297,7 @@ export function buildEventsScene(T, scene, mat, helpers) {
   // =========================================================================
   let paradeAudioInfo = { active: false, heliStrength: 0, jetStrength: 0, marchStrength: 0 };
 
-  function updateParade(active, elapsed, duration, reducedMotion) {
+  function updateParade(active, elapsed, duration, reducedMotion, eye) {
     paradeGroup.visible = active;
     if (!active) {
       paradeAudioInfo = { active: false, heliStrength: 0, jetStrength: 0, marchStrength: 0 };
@@ -370,31 +308,14 @@ export function buildEventsScene(T, scene, mat, helpers) {
 
     // 1. Marching columns moving steadily East (+X) across Elipse
     const marchShift = mix(-14, 152, q);
+    marchers.reset();
     for (const s of soldierMeta) {
       const sx = s.baseX + marchShift;
-      const visible = sx > -82 && sx < 56;
-      const bounce = reducedMotion ? 0 : Math.abs(Math.sin(elapsed * 7.8 + s.phase)) * 0.14;
-      if (visible) {
-        tmpD.position.set(sx, 1.65 + bounce, s.z);
-        tmpD.rotation.set(0, 0, 0);
-        tmpD.scale.set(0.52, 1.25, 0.42);
-        tmpD.updateMatrix();
-        soldierBody.setMatrixAt(s.idx, tmpD.matrix);
-
-        tmpD.position.set(sx, 2.48 + bounce, s.z);
-        tmpD.scale.set(0.26, 0.28, 0.26);
-        tmpD.updateMatrix();
-        soldierHead.setMatrixAt(s.idx, tmpD.matrix);
-      } else {
-        tmpD.position.set(0, -50, 0);
-        tmpD.scale.set(0.01, 0.01, 0.01);
-        tmpD.updateMatrix();
-        soldierBody.setMatrixAt(s.idx, tmpD.matrix);
-        soldierHead.setMatrixAt(s.idx, tmpD.matrix);
+      if (sx > -82 && sx < 56) {
+        marchers.draw(s.idx,sx,1.02,s.z,PI/2,s.uniform,reducedMotion ? 0 : elapsed * 6.48,'march',Math.hypot(eye.x-sx,eye.y,eye.z-s.z)<95,s.hat);
       }
     }
-    soldierBody.instanceMatrix.needsUpdate = true;
-    soldierHead.instanceMatrix.needsUpdate = true;
+    marchers.finish();
 
     for (const st of unitStandards) {
       const sx = st.baseX + marchShift;
@@ -446,6 +367,7 @@ export function buildEventsScene(T, scene, mat, helpers) {
         const py = 68 + h.oy + Math.sin(halPhase * PI) * 8;
         const pz = 136 + h.oz;
         h.g.position.set(px, py, pz);
+        h.g.rotation.z = reducedMotion ? 0 : .14*Math.sin(halPhase*TAU+p*.18);
         for (let k = 0; k < smokePerPlane; k++) {
           const i = (p * smokePerPlane + k) * 3;
           const trailX = px - 4.5 - k * 5.8;
@@ -473,17 +395,15 @@ export function buildEventsScene(T, scene, mat, helpers) {
     if (!active) return { heliStrength: 0 };
 
     if (evacGroup.visible) {
+      evacuees.reset();
       for (const p of evacPeople) {
-        p.g.visible = elapsed >= p.delay;
-        if (!p.g.visible) continue;
-        const prog = clamp((elapsed - p.delay) / 7.5, 0, 1);
-        const w = reducedMotion ? 1 : sm(0, 1, prog);
-        p.g.position.set(mix(p.sx, p.tx, w), 0.05, mix(p.sz, p.tz, w));
-        p.g.rotation.y = prog >= 1 ? 0 : PI / 2;
-        const stride = reducedMotion || prog >= 1 ? 0 : Math.sin((elapsed - p.delay) * 10.5) * 0.35;
-        p.legs[0].rotation.x = stride;
-        p.legs[1].rotation.x = -stride;
+        if (elapsed < p.delay) continue;
+        const w = reducedMotion ? 1 : sm(0, 7.5, elapsed - p.delay);
+        const yaw = w === 1 ? 0 : Math.atan2(p.tx - p.sx, p.tz - p.sz);
+        evacuees.draw(p.id, mix(p.sx, p.tx, w), .1, mix(p.sz, p.tz, w), yaw,
+          shirtCols[p.id % shirtCols.length], w * 112, w === 1 ? 'stand' : 'walk', true);
       }
+      evacuees.finish();
       for (const rv of respVehicles) {
         rv.g.visible = elapsed >= rv.delay;
         if (!rv.g.visible) continue;
@@ -512,6 +432,8 @@ export function buildEventsScene(T, scene, mat, helpers) {
 
   return {
     paradeGroup,
+    flightPlane: halcones[2].g,
+    tricolorSmoke,
     evacGroup,
     updateParade,
     updateQuakeResponse
