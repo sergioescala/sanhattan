@@ -1,16 +1,17 @@
-import {shopWindows} from '../street-detail.js?v=48.2026.12.19.13.52';
-import { amenities, parkLife } from './visitors.js?v=39.2026.12.19.13.52';
-import { pedalFleet, rideClock, splashRide, batch } from './activity.js?v=39.2026.12.19.13.52';
-import { pave, onPath, spine, across } from './paths.js?v=39.2026.12.19.13.52';
-import { theatre, bleachers, parkBenches } from './buildings.js?v=39.2026.12.19.13.52';
-import { streets } from './streets.js?v=39.2026.12.19.13.52';
-import { dailyLife, picnics } from './daily.js?v=39.2026.12.19.13.52';
-import { arenaDetail, rides } from './venues.js?v=39.2026.12.19.13.52';
-import { pondLife } from './lagoon.js?v=39.2026.12.19.13.52';
-import { audience } from './people.js?v=39.2026.12.19.13.52';
-import { buildMidway } from './midway.js?v=39.2026.12.19.13.52';
-import { groves } from './groves.js?v=39.2026.12.19.13.52';
-import { buildSantiagoSkyline, SKYLINE_TOWERS } from './skyline.js?v=39.2026.12.19.13.52';
+import {shopWindows} from '../street-detail.js?v=65.2026.12.19.22.23';
+import {chileanFlagTexture} from '../engine/flags.js?v=65.2026.12.19.22.23';
+import { amenities, parkLife } from './visitors.js?v=56.2026.12.19.22.23';
+import { pedalFleet, rideClock, splashRide, batch } from './activity.js?v=56.2026.12.19.22.23';
+import { pave, onPath, spine, across } from './paths.js?v=56.2026.12.19.22.23';
+import { theatre, bleachers, parkBenches } from './buildings.js?v=56.2026.12.19.22.23';
+import { streets } from './streets.js?v=56.2026.12.19.22.23';
+import { dailyLife, picnics } from './daily.js?v=56.2026.12.19.22.23';
+import { arenaDetail, rides } from './venues.js?v=56.2026.12.19.22.23';
+import { pondLife } from './lagoon.js?v=56.2026.12.19.22.23';
+import { audience } from './people.js?v=56.2026.12.19.22.23';
+import { buildMidway } from './midway.js?v=56.2026.12.19.22.23';
+import { groves } from './groves.js?v=56.2026.12.19.22.23';
+import { buildSantiagoSkyline, SKYLINE_TOWERS } from './skyline.js?v=56.2026.12.19.22.23';
 
 export function buildParkWorld(T, scene, mat, uniforms, helpers) {
   const { Vector3: V, Color: C } = T;
@@ -408,6 +409,7 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
     rails[0].push(tie.position.clone().addScaledVector(axle,.72));
     rails[1].push(tie.position.clone().addScaledVector(axle,-.72));
   }
+  sleepers.computeBoundingSphere();
   coasterGroup.add(sleepers);
   for (const points of rails) {
     const rail = new T.CatmullRomCurve3(points,true);
@@ -544,6 +546,8 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
     wheelGondolaInst.setColorAt(i, gCol.set(colHex));
     wheelBulbEntries.push([gx, gy, 1.75, 0.45, 0.45, 0.45, 0, colHex]);
   }
+  wheelGondolaInst.computeBoundingSphere();
+  wheelGondolaInst.frustumCulled = false;
   wheelRotor.add(wheelGondolaInst);
   const wheelBulbMat = new T.MeshBasicMaterial({ color: '#ffffff' });
   imesh(icoLite, wheelBulbMat, wheelBulbEntries, { shadow: false, receive: false, parent: wheelRotor });
@@ -604,9 +608,11 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
   piratePivot.position.y = 12.6;
   pirateGroup.add(piratePivot);
   box(M('#8f704e'), 0, -4.5, 0, 0.5, 9.0, 0.5, piratePivot);
-  box(M('#7e3d28', { roughness: 0.65 }), 0, -9.2, 0, 11.5, 2.4, 3.4, piratePivot, true);
-  box(fantaGold, -5.2, -7.8, 0, 2.2, 1.2, 2.8, piratePivot);
-  box(fantaGold, 5.2, -7.8, 0, 2.2, 1.2, 2.8, piratePivot);
+  const pirateSimpleHull = new T.Group();
+  piratePivot.add(pirateSimpleHull);
+  box(M('#7e3d28', { roughness: 0.65 }), 0, -9.2, 0, 11.5, 2.4, 3.4, pirateSimpleHull, true);
+  box(fantaGold, -5.2, -7.8, 0, 2.2, 1.2, 2.8, pirateSimpleHull);
+  box(fantaGold, 5.2, -7.8, 0, 2.2, 1.2, 2.8, pirateSimpleHull);
 
   // 2E. CASTILLO ENCANTADO (instanced towers & spires)
   const castle = new T.Group();
@@ -774,7 +780,7 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
   // Flagpoles with animated Chilean tricolor flags on north-east & north-west of Elipse
   const elipseFlags = [];
   const flagPoleE = [];
-  const flagTex = makeSignTexture('★', '', '#0039a6', '#ffffff', '#d52b1e');
+  const flagTex = chileanFlagTexture(T);
   const flagMat = new T.MeshStandardMaterial({ map: flagTex, side: T.DoubleSide, roughness: 0.75 });
   for (const fx of [-30, -22, 22, 30]) {
     flagPoleE.push([fx, 7.2, -43, 0.24, 14.4, 0.24, 0]);
@@ -1165,8 +1171,15 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
   roofSection.closePath();
   const gabledRoof = new T.ExtrudeGeometry(roofSection, { depth: 1, bevelEnabled: false });
   gabledRoof.translate(0, 0, -0.5);
+  const pueblitoTenants = [
+    ['ARTESANÍA · PUEBLITO', '#8e4a2b', '#f0c16c'],
+    ['EMPANADAS Y CHICHA', '#7a2e2e', '#f3cb78'],
+    ['MOTE CON HUESILLO', '#2e5c4e', '#e8c574'],
+    ['TELARES DE CHILOÉ', '#453e59', '#d9a773']
+  ];
   const shops=shopWindows(T,pueblitoGroup,uniforms.night,uniforms.blackoutClock,
-    'uniform float blackoutClock;float cityPower(vec2 p){return 1.-.96*smoothstep(0.,.12,blackoutClock)*(1.-smoothstep(.76,1.,blackoutClock));}');
+    'uniform float blackoutClock;float cityPower(vec2 p){return 1.-.96*smoothstep(0.,.12,blackoutClock)*(1.-smoothstep(.76,1.,blackoutClock));}',
+    pueblitoTenants);
   let tenant=0;
   const pWalls = [], pRoofs = [];
   for (const [px, pz, pw, ph, pd] of pueblitoWings) {
@@ -1282,6 +1295,7 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
   for (let z = -240; z <= 240; z += 22) {
     for (const x of [-252, -227, 176, 276]) {
       if (Math.abs(z + 14) < 14 && x > 150) continue;
+      if (x === 276 && Math.abs(z + 182) < 12) continue;
       trunkEntries.push([x, 2.2, z, 0.34, 4.4, 0.34, 0]);
       leafEntries.push([x, 5.6, z, 2.5, 2.6, 2.5, 0, leafColors[Math.abs(z) % leafColors.length]]);
     }
@@ -1466,6 +1480,8 @@ export function buildParkWorld(T, scene, mat, uniforms, helpers) {
     updateVisitors(localTime,stateInfo.eye,runners);
     updateStreets(t,pwr);
     lightArena(eve);
+    pirateSimpleHull.visible = !rideDetail.visible;
+    if (piratePivot.userData.detailHull) piratePivot.userData.detailHull.visible = rideDetail.visible;
     if(rideDetail.visible){
       const play=reducedMotion?0:t;
       lightRides(play,eve);

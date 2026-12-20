@@ -1,4 +1,4 @@
-export { lakeMirror } from '../engine/reflections.js?v=48.2026.12.19.13.52';
+export { lakeMirror } from '../engine/reflections.js?v=65.2026.12.19.22.23';
 export function pondLife(T, parent, helpers, boats) {
   const { M, imesh, icoLite } = helpers;
   const duckParts = [],
@@ -6,9 +6,9 @@ export function pondLife(T, parent, helpers, boats) {
     flowers = [];
   for (let i = 0; i < 44; i++) {
     const angle = i * 2.4,
-      r = 1 + Math.sqrt(i) * 0.57;
-    const x = -29 + r * Math.cos(angle),
-      z = 9 + r * Math.sin(angle);
+      r = 0.8 + Math.sqrt(i) * 0.45;
+    const x = -33 + r * Math.cos(angle),
+      z = 6 + r * Math.sin(angle);
     pads.push([x, 0.328 + i * 0.0005, z, 0.52, 0.016, 0.42, angle, i % 2 ? '#609243' : '#4b793b']);
     if (i % 6 === 0) flowers.push([x, 0.44, z, 0.2, 0.15, 0.2, angle, '#ffc0b9']);
   }
@@ -36,7 +36,6 @@ export function pondLife(T, parent, helpers, boats) {
   const d = new T.Object3D();
   return (t) => {
     const a = t * 0.075;
-    ducks.rotation.z = 0.041 * Math.sin(t * 3);
     for (let i = 0; i < 6; i++) {
       const [x, , z] = duckParts[i * 3];
       const scale = i ? 0.73 : 1,

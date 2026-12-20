@@ -1,5 +1,5 @@
-import { airshow } from './airshow.js?v=39.2026.12.19.13.52';
-import { people } from './people.js?v=39.2026.12.19.13.52';
+import { airshow } from './airshow.js?v=56.2026.12.19.22.23';
+import { people } from './people.js?v=56.2026.12.19.22.23';
 export function buildEventsScene(T, scene, mat, helpers) {
   const { Vector3: V, Color: C } = T;
   const PI = Math.PI;
@@ -214,7 +214,7 @@ export function buildEventsScene(T, scene, mat, helpers) {
   // 2. RESPUESTA 27F / SISMO DÍA EN LA ELIPSE (-14, 0.9, 108)
   // =========================================================================
   const evacGroup = new T.Group();
-  evacGroup.position.set(-14, 0.92, 114);
+  evacGroup.position.set(-14, 1.015, 114);
   evacGroup.visible = false;
   eventsRoot.add(evacGroup);
 
@@ -266,8 +266,18 @@ export function buildEventsScene(T, scene, mat, helpers) {
     box(M(rs.color, { roughness: 0.45 }), 0, rs.h * 0.5, 0, rs.w, rs.h * 0.72, rs.d, v, true);
     box(M('#25394a', { roughness: 0.3 }), 0, rs.h * 0.82, rs.d * 0.22, rs.w * 0.86, rs.h * 0.32, rs.d * 0.44, v);
     box(M(rs.stripe), 0, rs.h * 0.48, 0, rs.w + 0.06, 0.22, rs.d * 0.88, v);
-    const beaconMat = new T.MeshBasicMaterial({ color: rs.type === 'police' ? '#38bdf8' : '#ff4d4d' });
+    const beaconMat = new T.MeshBasicMaterial({ color: rs.type === 'police' ? '#38bdf8' : '#ff4d4d', toneMapped: false });
     box(beaconMat, 0, rs.h * 1.05, rs.d * 0.1, rs.w * 0.65, 0.22, 0.36, v);
+    const wheelGeo = new T.CylinderGeometry(0.38, 0.38, 0.26, 12);
+    wheelGeo.rotateZ(Math.PI / 2);
+    const wheelMat = M('#1b1d22', { roughness: 0.92 });
+    for (const sx of [-1, 1]) {
+      for (const sz of [-1, 1]) {
+        const w = new T.Mesh(wheelGeo, wheelMat);
+        w.position.set(sx * (rs.w * 0.5 + 0.04), 0.38, sz * (rs.d * 0.31));
+        v.add(w);
+      }
+    }
     evacGroup.add(v);
     respVehicles.push({ g: v, beaconMat, ...rs, startX: 48 });
   }
@@ -323,8 +333,8 @@ export function buildEventsScene(T, scene, mat, helpers) {
       st.g.position.set(sx, 1.0, st.z);
     }
     for (const tk of paradeTanks) {
-      const tx = tk.baseX + marchShift * 1.15;
-      tk.g.visible = tx > -84 && tx < 56;
+      const tx = tk.baseX + marchShift;
+      tk.g.visible = tx > -86 && tx < 58;
       tk.g.position.set(tx, 1.0, tk.z);
     }
 

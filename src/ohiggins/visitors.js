@@ -1,6 +1,6 @@
-import { batch } from './activity.js?v=39.2026.12.19.13.52';
-import { people } from './people.js?v=39.2026.12.19.13.52';
-import { spine, across } from './paths.js?v=39.2026.12.19.13.52';
+import { batch } from './activity.js?v=56.2026.12.19.22.23';
+import { people } from './people.js?v=56.2026.12.19.22.23';
+import { spine, across } from './paths.js?v=56.2026.12.19.22.23';
 
 export function amenities(T, parent, helpers, benches, label) {
   const { B, M, cylinder, imesh } = helpers;

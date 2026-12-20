@@ -1,4 +1,4 @@
-import {cameraPath} from './engine/districts.js?v=48.2026.12.19.13.52';
+import {cameraPath} from './engine/districts.js?v=65.2026.12.19.22.23';
 // Lens and camera tracks are sampled by normalized distance for live playback and GIFs.
 export const tours = {
   flight: { title: 'tourFlight', duration: 32, hour: 15, weather: 'clear', haze: .13 },

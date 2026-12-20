@@ -5,7 +5,7 @@ const clock = new Intl.DateTimeFormat('en-GB', {
   timeZone: 'America/Santiago', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
 });
 
-export function santiagoTime(date) {
+export function santiagoTime(date, location = { lat, lon }) {
   const [hour, minute] = clock.format(date).split(':').map(Number);
   // NOAA fractional-year approximation. Solar time is calculated directly in UTC
   // so the daylight saving rules for the civil clock are never applied twice.
@@ -19,12 +19,24 @@ export function santiagoTime(date) {
   const dec = .006918 - .399912*Math.cos(g) + .070257*Math.sin(g)
     - .006758*Math.cos(2*g) + .000907*Math.sin(2*g)
     - .002697*Math.cos(3*g) + .00148*Math.sin(3*g);
-  const phi = lat*radians;
-  const angle = ((day%1)*360 + correction/4 + lon - 180)*radians;
+  const phi = location.lat*radians;
+  const angle = ((day%1)*360 + correction/4 + location.lon - 180)*radians;
   const east = -Math.cos(dec)*Math.sin(angle);
   const north = Math.cos(phi)*Math.sin(dec) - Math.sin(phi)*Math.cos(dec)*Math.cos(angle);
   const up = Math.sin(phi)*Math.sin(dec) + Math.cos(phi)*Math.cos(dec)*Math.cos(angle);
   return { hour: hour + minute/60, direction: [east, up, -north] };
+}
+
+// Compute solar direction for a local Santiago clock hour (0..24) in a given season index (0=summer..3=spring).
+const SEASON_DAY_UTC = [
+  Date.UTC(2026, 11, 21, 3, 0), // Summer solstice (CLDT UTC-3)
+  Date.UTC(2026, 2, 21, 3, 0),  // Autumn equinox (CLDT UTC-3)
+  Date.UTC(2026, 5, 21, 4, 0),  // Winter solstice (CLST UTC-4)
+  Date.UTC(2026, 8, 21, 3, 0),  // Spring equinox (CLDT UTC-3)
+];
+export function seasonalSunDirection(hour, seasonIndex = 0, location = { lat, lon }) {
+  const base = SEASON_DAY_UTC[Math.max(0, Math.min(3, seasonIndex))];
+  return santiagoTime(new Date(base + hour * 3600000), location).direction;
 }
 
 export function currentConditions(current, now = Date.now()) {

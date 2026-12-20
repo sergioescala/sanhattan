@@ -122,7 +122,8 @@ export function dogWalks(T, parent, M, route, moving, colors) {
       root.scale.setScalar(size);
       root.updateMatrix();
       bodies.boundingSphere.center.copy(root.position);
-      bodies.geometry = eye.distanceToSquared(root.position) < 65 ** 2 ? close : far;
+      const near = eye.distanceToSquared(root.position) < 65 ** 2;
+      bodies.geometry = near ? close : far;
       shadow(0, 0.045, 0.183, 0.488);
       const sway = 0.016 * Math.cos(phase),
         hip = 0.445 + 0.014 * Math.sin(2 * phase);
@@ -135,37 +136,39 @@ export function dogWalks(T, parent, M, route, moving, colors) {
         nod = 0.015 * Math.cos(2 * phase) - 0.064 * Math.max(0, Math.sin(0.97 * dist + i)) ** 6;
       const head = 0.708 + nod - sniff * (0.506 + 0.021 * Math.sin(12 * time));
       link(coat, -sway, shoulder, 0.205, glance, head, 0.378, 0.122);
-      oval(band, glance * 0.55, 0.595 + nod * 0.5 - 0.25 * sniff, 0.3, 0.136, 0.036, 0.13, 0.56);
       oval(coat, glance, head, 0.389, 0.146, 0.147, 0.159);
       oval(bib, glance, head - 0.044 - 0.039 * sniff, 0.523, 0.096, 0.078, 0.12);
-      oval('#201c1b', glance, head - 0.013 - 0.09 * sniff, 0.626, 0.055, 0.04, 0.036);
-      for (const side of [-1, 1]) {
-        oval('#201b16', glance + side * 0.075, head + 0.015, 0.52, 0.022, 0.025, 0.021);
-        oval(
-          ear,
-          glance + side * 0.128,
-          head + (i === 1 ? 0.111 : -0.028),
-          0.356,
-          0.049,
-          0.119,
-          0.075,
-          (i === 1 ? 0.32 : -0.24) + 0.14 * Math.sin(phase * 2),
-        );
-      }
-      // The tail bends more at the tip and wags independently of foot cadence.
-      let tx = sway,
-        ty = hip + 0.065,
-        tz = -0.322;
-      for (let j = 0; j < 5; j++) {
-        const yaw = (0.32 + 0.1 * j) * Math.sin(time * 6.8 + i - j * 0.38);
-        const pitch = 0.19 + 0.13 * j + 0.18 * Math.cos(time * 3.4 + i);
-        const x = tx + 0.086 * Math.sin(yaw),
-          y = ty + 0.086 * Math.sin(pitch),
-          z = tz - 0.086 * Math.cos(yaw) * Math.cos(pitch);
-        link(j === 4 ? bib : coat, tx, ty, tz, x, y, z, 0.05 - j * 0.006);
-        tx = x;
-        ty = y;
-        tz = z;
+      if (near) {
+        oval(band, glance * 0.55, 0.595 + nod * 0.5 - 0.25 * sniff, 0.3, 0.136, 0.036, 0.13, 0.56);
+        oval('#201c1b', glance, head - 0.013 - 0.09 * sniff, 0.626, 0.055, 0.04, 0.036);
+        for (const side of [-1, 1]) {
+          oval('#201b16', glance + side * 0.075, head + 0.015, 0.52, 0.022, 0.025, 0.021);
+          oval(
+            ear,
+            glance + side * 0.128,
+            head + (i === 1 ? 0.111 : -0.028),
+            0.356,
+            0.049,
+            0.119,
+            0.075,
+            (i === 1 ? 0.32 : -0.24) + 0.14 * Math.sin(phase * 2),
+          );
+        }
+        // The tail bends more at the tip and wags independently of foot cadence.
+        let tx = sway,
+          ty = hip + 0.065,
+          tz = -0.322;
+        for (let j = 0; j < 5; j++) {
+          const yaw = (0.32 + 0.1 * j) * Math.sin(time * 6.8 + i - j * 0.38);
+          const pitch = 0.19 + 0.13 * j + 0.18 * Math.cos(time * 3.4 + i);
+          const x = tx + 0.086 * Math.sin(yaw),
+            y = ty + 0.086 * Math.sin(pitch),
+            z = tz - 0.086 * Math.cos(yaw) * Math.cos(pitch);
+          link(j === 4 ? bib : coat, tx, ty, tz, x, y, z, 0.05 - j * 0.006);
+          tx = x;
+          ty = y;
+          tz = z;
+        }
       }
       for (let leg = 0; leg < 4; leg++) {
         const front = leg >= 2,
@@ -196,32 +199,35 @@ export function dogWalks(T, parent, M, route, moving, colors) {
         shadow(px, pz + 0.028, 0.055 - 0.021 * lift, 0.086 - 0.03 * lift);
         oval(bib, px, py, pz + 0.028, 0.049, 0.038, 0.078);
       }
-      // Local leash endpoints follow the actual hand and the back of the collar.
-      hand
-        .sub(root.position)
-        .applyQuaternion(part.quaternion.copy(root.quaternion).invert())
-        .divideScalar(size);
-      collar.set(glance * 0.55, 0.67 + nod * 0.5 - 0.25 * sniff, 0.214);
-      const sag =
-        Math.min(0.31, 0.45 * Math.sqrt(Math.max(0, 1.87 ** 2 - (size * hand.distanceTo(collar)) ** 2))) /
-        size;
-      let x = collar.x,
-        y = collar.y,
-        z = collar.z;
-      for (let j = 1; j <= 9; j++) {
-        const t = j / 9;
-        delta.lerpVectors(collar, hand, t);
-        const X = delta.x,
-          Y = delta.y - 4 * t * (1 - t) * sag,
-          Z = delta.z;
-        link('#3f3029', x, y, z, X, Y, Z, 0.013 / size);
-        x = X;
-        y = Y;
-        z = Z;
+      if (near) {
+        // Local leash endpoints follow the actual hand and the back of the collar.
+        hand
+          .sub(root.position)
+          .applyQuaternion(part.quaternion.copy(root.quaternion).invert())
+          .divideScalar(size);
+        collar.set(glance * 0.55, 0.67 + nod * 0.5 - 0.25 * sniff, 0.214);
+        const sag =
+          Math.min(0.31, 0.45 * Math.sqrt(Math.max(0, 1.87 ** 2 - (size * hand.distanceTo(collar)) ** 2))) /
+          size;
+        let x = collar.x,
+          y = collar.y,
+          z = collar.z;
+        for (let j = 1; j <= 9; j++) {
+          const t = j / 9;
+          delta.lerpVectors(collar, hand, t);
+          const X = delta.x,
+            Y = delta.y - 4 * t * (1 - t) * sag,
+            Z = delta.z;
+          link('#3f3029', x, y, z, X, Y, Z, 0.013 / size);
+          x = X;
+          y = Y;
+          z = Z;
+        }
       }
       bodies.count = count;
       bodies.instanceMatrix.needsUpdate = true;
     }
+    shadows.count = shadowCount;
     shadows.instanceMatrix.needsUpdate = true;
     paint = false;
   };

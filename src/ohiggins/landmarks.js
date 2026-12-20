@@ -1,6 +1,7 @@
-import { waterSurface, poolDeck, gardenDetail } from './water.js?v=39.2026.12.19.13.52';
-import { district, grandstand, infield } from './buildings.js?v=39.2026.12.19.13.52';
-import { buildRace, club } from './race.js?v=39.2026.12.19.13.52';
+import { waterSurface, poolDeck, gardenDetail } from './water.js?v=56.2026.12.19.22.23';
+import { chileanFlagTexture } from '../engine/flags.js?v=65.2026.12.19.22.23';
+import { district, grandstand, infield } from './buildings.js?v=56.2026.12.19.22.23';
+import { buildRace, club } from './race.js?v=56.2026.12.19.22.23';
 export function buildExtraLandmarks(T, scene, mat, uniforms, helpers) {
   const { Color: C } = T;
   const PI = Math.PI;
@@ -354,8 +355,12 @@ export function buildExtraLandmarks(T, scene, mat, uniforms, helpers) {
     [0, 8.2, 29, 0.24, 16.4, 0.24, 0],
     [14, 7.5, 29, 0.22, 15, 0.22, 0]
   ], { shadow: false, parent: ejercito });
-  box(M('#0039a6'), 1.8, 15.2, 29, 3.4, 2.0, 0.14, ejercito);
-  box(M('#d52b1e'), 1.8, 14.5, 29, 3.4, 0.85, 0.16, ejercito);
+  const ejFlag = new T.Mesh(
+    new T.PlaneGeometry(3.4, 2.2),
+    new T.MeshStandardMaterial({ map: chileanFlagTexture(T), side: T.DoubleSide, roughness: 0.75 }),
+  );
+  ejFlag.position.set(1.8, 15.1, 29);
+  ejercito.add(ejFlag);
   swayGroups.push({ g: ejercito, height: 30, id: 7, kind: 'ejercito' });
 
   // =========================================================================

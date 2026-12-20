@@ -1,14 +1,14 @@
 // A single atlas keeps all street-level displays in one draw call.
-export function shopWindows(T,scene,night,blackoutClock,powerGridGLSL){
+const DEFAULT_TENANTS=[
+ ['CAFÉ  ·  EL GOLF','#225650','#e7ae6e'],
+ ['LIBRERÍA  SUR','#913f30','#e7cb91'],
+ ['PAN  DE  BARRIO','#654738','#ffba59'],
+ ['FLORERÍA  ALBA','#324556','#a7ba85']
+];
+export function shopWindows(T,scene,night,blackoutClock,powerGridGLSL,tenants=DEFAULT_TENANTS){
  const canvas=document.createElement('canvas');
  canvas.width=1024;canvas.height=2048;
  const ctx=canvas.getContext('2d');
- const tenants=[
-  ['CAFÉ  ·  EL GOLF','#225650','#e7ae6e'],
-  ['LIBRERÍA  SUR','#913f30','#e7cb91'],
-  ['PAN  DE  BARRIO','#654738','#ffba59'],
-  ['FLORERÍA  ALBA','#324556','#a7ba85']
- ];
  const pos=[],uv=[],index=[];
  function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h);}
  tenants.forEach(([name,paint,accent],row)=>{
@@ -101,14 +101,24 @@ export function cockpit(T,scene,hood=false){
  texture.colorSpace=T.SRGBColorSpace;
  const panel=new T.Mesh(new T.PlaneGeometry(.52,.13),new T.MeshBasicMaterial({map:texture,toneMapped:false}));
  panel.position.set(-.08,-.392,-.719);group.add(panel);
- let previous=-1;
+ let previous=-1, prevGear='', prevAngle=null, steerSmooth=0;
  return function update(actor,camera,angle){
   group.visible=!!actor;
-  if(!actor)return;
+  if(!actor){prevAngle=null;steerSmooth=0;return;}
   group.position.copy(camera.position);group.rotation.y=-Math.PI/2-angle;
+  if(prevAngle!==null){
+   let dAngle=angle-prevAngle;
+   while(dAngle>Math.PI)dAngle-=Math.PI*2;
+   while(dAngle<-Math.PI)dAngle+=Math.PI*2;
+   const targetSteer=Math.max(-1.1,Math.min(1.1,-dAngle*18));
+   steerSmooth+=(targetSteer-steerSmooth)*.22;
+   wheel.rotation.z=steerSmooth;
+  }
+  prevAngle=angle;
   const speed=Math.round((actor.vel??actor.velocity)*3.6);
-  if(speed===previous)return;
-  previous=speed;
+  const gear=speed===0?'P':'D';
+  if(speed===previous&&gear===prevGear)return;
+  previous=speed;prevGear=gear;
   ctx.fillStyle='#0c141a';ctx.fillRect(0,0,768,192);
   ctx.textAlign='center';ctx.font='bold 93px monospace';ctx.fillStyle='#f7f8ee';ctx.fillText(String(speed),384,108);
   ctx.font='28px sans-serif';ctx.fillStyle='#8fcfca';ctx.fillText('km/h',384,149);
@@ -118,7 +128,7 @@ export function cockpit(T,scene,hood=false){
     ctx.strokeStyle=k<speed/3?'#77ded1':'#456075';
     ctx.lineWidth=6;ctx.beginPath();ctx.arc(x,102,79,a,a+.085);ctx.stroke();
    }
-   ctx.fillStyle='#eedebf';ctx.fillText(x<384?'D':'AUTO',x,114);
+   ctx.fillStyle='#eedebf';ctx.fillText(x<384?gear:'AUTO',x,114);
   }
   texture.needsUpdate=true;
  };

@@ -1,7 +1,7 @@
-const loop = [-239, -253, 190, 261];
-export function rightTurn(lane) {
+const defaultLoop = [-239, -253, 190, 261];
+export function rightTurn(lane, loop = defaultLoop) {
   const i = loop.indexOf(lane.coord);
-  return i < 0 ? null : loop[(i + 1) % 4];
+  return i < 0 ? null : loop[(i + 1) % loop.length];
 }
 export function arcPose(lane, exit, progress) {
   const axisZ = lane.axis === 'z',
@@ -12,8 +12,14 @@ export function arcPose(lane, exit, progress) {
     across = lane.coord + (axisZ ? -dir : dir) * 7 * (1 - Math.cos(a));
   return { x: axisZ ? across : along, z: axisZ ? along : across, yaw: yaw - a };
 }
-export function approachSpeed(speed, target, dt) {
-  return speed + Math.max(-5.8 * dt, Math.min(2.6 * dt, target - speed));
+export const vehicleProfiles = {
+  bike: { accel: 1.9, decel: 4.5 },
+  car: { accel: 2.6, decel: 5.8 },
+  bus: { accel: 1.4, decel: 4.1 },
+  emergency: { accel: 3.4, decel: 6.8 },
+};
+export function approachSpeed(speed, target, dt, profile = vehicleProfiles.car) {
+  return speed + Math.max(-profile.decel * dt, Math.min(profile.accel * dt, target - speed));
 }
 
 // Join lane centrelines even when the two roads aren't perpendicular.

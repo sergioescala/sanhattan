@@ -1,23 +1,23 @@
-import {cityPlan,phase as cyclePhase,vehicleLight,pedestrianGreen,canStart,crossPosition} from './engine/signals.js?v=48.2026.12.19.13.52';
-import {adaptiveLevel} from './engine/quality.js?v=48.2026.12.19.13.52';
-import {connectDistrict,seasonOf,seasons} from './engine/districts.js?v=48.2026.12.19.13.52';
-import {aggregate,slabs} from './engine/paving.js?v=48.2026.12.19.13.52';
-import { people } from './engine/people.js?v=48.2026.12.19.13.52';
-import { dogWalks } from './engine/dogs.js?v=48.2026.12.19.13.52';
-import { lakeMirror } from './engine/reflections.js?v=48.2026.12.19.13.52';
-import { cellCulling } from './engine/detail.js?v=48.2026.12.19.13.52';
-import { approachSpeed,connectLoop } from './engine/traffic.js?v=48.2026.12.19.13.52';
-import { shopWindows, cockpit } from './street-detail.js?v=48.2026.12.19.13.52';
-import { createExplorer } from './explore.js?v=48.2026.12.19.13.52';
-import { defaultLook, fingerPair, gestureDelta, navigationProfile, wheelTravel } from './gestures.js?v=48.2026.12.19.13.52';
-import { fetchConditions, santiagoTime } from './santiago.js?v=48.2026.12.19.13.52';
-import { createTracks, tours } from './tours.js?v=48.2026.12.19.13.52';
-import { LANDMARK_INFO, MENU_VIEW_KEYS, SCENE_SHORTCUTS, VIEW_I18N, WEATHER_I18N } from './config.js?v=48.2026.12.19.13.52';
-import { applyTranslations, getLang, setLang, t, translations } from './i18n.js?v=48.2026.12.19.13.52';
-import { buildShareUrl, loadPrefs, parseUrlState, savePrefs } from './state.js?v=48.2026.12.19.13.52';
-import { createCityAudio } from './audio.js?v=48.2026.12.19.13.52';
-import { createGifSession } from './gif.js?v=48.2026.12.19.13.52';
-import { getStoryBeat } from './story.js?v=48.2026.12.19.13.52';
+import {cityPlan,phase as cyclePhase,vehicleLight,pedestrianGreen,pedestrianVisible,canStart,crossPosition} from './engine/signals.js?v=65.2026.12.19.22.23';
+import {adaptiveLevel} from './engine/quality.js?v=65.2026.12.19.22.23';
+import {connectDistrict,seasonOf,seasons} from './engine/districts.js?v=65.2026.12.19.22.23';
+import {aggregate,slabs} from './engine/paving.js?v=65.2026.12.19.22.23';
+import { people } from './engine/people.js?v=65.2026.12.19.22.23';
+import { dogWalks } from './engine/dogs.js?v=65.2026.12.19.22.23';
+import { lakeMirror } from './engine/reflections.js?v=65.2026.12.19.22.23';
+import { cellCulling } from './engine/detail.js?v=65.2026.12.19.22.23';
+import { approachSpeed,connectLoop } from './engine/traffic.js?v=65.2026.12.19.22.23';
+import { shopWindows, cockpit } from './street-detail.js?v=65.2026.12.19.22.23';
+import { createExplorer } from './explore.js?v=65.2026.12.19.22.23';
+import { defaultLook, fingerPair, gestureDelta, navigationProfile, wheelTravel } from './gestures.js?v=65.2026.12.19.22.23';
+import { fetchConditions, santiagoTime } from './santiago.js?v=65.2026.12.19.22.23';
+import { createTracks, tours } from './tours.js?v=65.2026.12.19.22.23';
+import { LANDMARK_INFO, MENU_VIEW_KEYS, SCENE_SHORTCUTS, VIEW_I18N, WEATHER_I18N } from './config.js?v=65.2026.12.19.22.23';
+import { applyTranslations, getLang, setLang, t, translations } from './i18n.js?v=65.2026.12.19.22.23';
+import { buildShareUrl, loadPrefs, parseUrlState, savePrefs } from './state.js?v=65.2026.12.19.22.23';
+import { createCityAudio } from './audio.js?v=65.2026.12.19.22.23';
+import { createGifSession } from './gif.js?v=65.2026.12.19.22.23';
+import { getStoryBeat } from './story.js?v=65.2026.12.19.22.23';
 
 const el = id => document.getElementById(id);
 const savedPrefs = loadPrefs();
@@ -214,7 +214,11 @@ function addSnow(ma,asphalt=false,strength=1){
    snowWorld=instanceMatrix*snowWorld;
    #endif
    sanhSnowPos=(modelMatrix*snowWorld).xyz;
-   sanhSnowUp=max(0.,normal.y);
+   vec3 snowN=normal;
+   #ifdef USE_INSTANCING
+   snowN=mat3(instanceMatrix)*snowN;
+   #endif
+   sanhSnowUp=max(0.,normalize(mat3(modelMatrix)*snowN).y);
   `);
   shader.fragmentShader='varying vec3 sanhSnowPos;varying float sanhSnowUp;uniform float sanhSnow,sanhSnowRoad,sanhSnowStrength;\n'+shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
    if(sanhSnow>.001&&sanhSnowUp>.08){
@@ -931,7 +935,8 @@ function glass(color,seed,rows,columns,tone=.74,crown=0){
   vec2 room=vec2(fract(cell.x*.5),part.y);
   vec3 sight=normalize(vViewPosition);
   vec3 roomAxis=normalize(cross((mat3(viewMatrix)*vec3(0.,1.,0.)),normal)+vec3(.00001));
-  vec2 back=room-vec2(dot(sight,roomAxis)*.32,worldRay.y*.54)/max(.32,dot(sight,normal));
+  float sightY=-(transpose(mat3(viewMatrix))*sight).y;
+  vec2 back=room-vec2(dot(sight,roomAxis)*.32,sightY*.54)/max(.32,dot(sight,normal));
   float walls=step(.04,back.x)*step(back.x,.96)*step(.04,back.y)*step(back.y,.80);
   float divider=step(.94,fract(back.x*3.+tenant));
   float deskY=.16+.09*tenant;
@@ -1735,9 +1740,37 @@ for(const cx of crossing){
    paintedStops.push([wing(cx,stop)-dir*3.21,.135,stop,5.91,.019,.26,ang,'#e1ded1']);
   }
  for(let a=-5;a<=5;a++)for(const side of [-1,1])zebra.push([xx+a*1.02,0.135,z+side*(half+1),.47,.023,3.1,ang]);
- for(const side of [-1,1]){const px=xx+side*8.7,pz=z+side*(half+3.4);
- stems.push([px,2.8,pz,.22,5.6,.22]);crossbars.push([px-side*3.8,5.55,pz,8.05,.25,.25]);
- roadPos.push({x:px-side*7.6,z:pz,sign:side,intersection:crossing.indexOf(cx),street:ri,cross:false},{x:px,z:pz-side*.27,sign:side,intersection:crossing.indexOf(cx),street:ri,cross:true});
+ // Yellow diagonal box-junction grid ("no bloquear cruce") inside each intersection
+ const boxW=13.2,boxD=half*2;
+ for(let d=-boxW-boxD;d<=boxW+boxD;d+=3.2){
+  for(const s of [-1,1]){
+   const pts=[];
+   for(const [xa,za] of [[-boxW/2,s*(-boxW/2-d)],[boxW/2,s*(boxW/2-d)],[d-s*boxD/2,-boxD/2],[d+s*boxD/2,boxD/2]]){
+    if(xa>=-boxW/2-.01&&xa<=boxW/2+.01&&za>=-boxD/2-.01&&za<=boxD/2+.01){
+     if(!pts.some(([px,pz])=>Math.hypot(px-xa,pz-za)<.05))pts.push([xa,za]);
+    }
+   }
+   if(pts.length===2){
+    const [[x1,z1],[x2,z2]]=pts,cl=Math.hypot(x2-x1,z2-z1);
+    if(cl>.8)paintedStops.push([xx+(x1+x2)/2,.128,z+(z1+z2)/2,.18,.016,cl,Math.atan2(x2-x1,z2-z1),'#dfc438']);
+   }
+  }
+ }
+ // Rotational pinwheel mast-arm signals: 1 clean galvanized pole per corner extending over the oncoming lane
+ for(const sx of [-1,1])for(const sz of [-1,1]){
+  const px=xx+sx*8.4,pz=z+sz*(half+2.8);
+  const isNS=sx*sz<0; // NE(+1,-1) arm West facing +Z; SW(-1,+1) arm East facing -Z; SE arm North facing -X; NW arm South facing +X
+  stems.push([px,2.82,pz,.11,5.74,.11]);
+  crossbars.push([px,.34,pz,.38,.12,.38,0,'#2b3136']);
+  if(isNS){
+   const armLen=5.1,hx=px-sx*(armLen-0.25);
+   crossbars.push([px-sx*(armLen*0.5),5.55,pz,armLen,.15,.15,0,'#9aa3a8'],[hx,5.28,pz,.08,.48,.08,0,'#9aa3a8']);
+   roadPos.push({x:hx,z:pz,y:4.78,sign:sz,intersection:crossing.indexOf(cx),street:ri,cross:true});
+  }else{
+   const armLen=6.2,hz=pz-sz*(armLen-0.3);
+   crossbars.push([px,5.55,pz-sz*(armLen*0.5),.15,.15,armLen,0,'#9aa3a8'],[px,5.28,hz,.08,.48,.08,0,'#9aa3a8']);
+   roadPos.push({x:px,z:hz,y:4.78,sign:sx,intersection:crossing.indexOf(cx),street:ri,cross:false});
+  }
  }
  }
 }
@@ -2010,14 +2043,33 @@ const roofGeo=geometry(
  [-.5,0,-.5,.5,0,-.5,.5,0,.5,-.5,0,.5,-.29,.57,0,.29,.57,0],
  null,[0,4,1,1,4,5,1,5,2,2,5,3,3,5,4,3,4,0]
 );
-function signage(text,x,z,angle=0,parent=scene){
- const canvas=document.createElement('canvas');canvas.width=512;canvas.height=80;
- const g=canvas.getContext('2d');g.fillStyle='#15537a';g.fillRect(0,0,512,80);g.strokeStyle='#ebf1ed';g.lineWidth=4;g.strokeRect(5,5,502,70);g.fillStyle='#faf6ec';g.font='600 44px system-ui';g.textAlign='center';g.textBaseline='middle';g.fillText(text,256,41);
+function signage(text,x,z,angle=0,parent=scene,overhead=false){
+ const canvas=document.createElement('canvas');canvas.width=512;canvas.height=88;
+ const g=canvas.getContext('2d');
+ g.fillStyle='#15537a';g.fillRect(0,0,512,88);
+ g.strokeStyle='#ebf1ed';g.lineWidth=4;g.strokeRect(5,5,502,78);
+ g.fillStyle='#faf6ec';g.font='600 42px system-ui';g.textAlign='center';g.textBaseline='middle';
+ g.fillText(text,256,45,472);
  const tx=new T.CanvasTexture(canvas);tx.colorSpace=T.SRGBColorSpace;tx.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());
- const plate=mesh(new T.PlaneGeometry(9.6,1.52),new T.MeshBasicMaterial({map:tx,side:T.DoubleSide}),x,5.25,z,1,1,1,parent);plate.rotation.y=angle;
- box(mat.struct,x+4.6*Math.cos(angle),2.55,z-4.6*Math.sin(angle),.15,5.1,.17,parent);
+ const holder=new T.Group();holder.position.set(x,0,z);holder.rotation.y=angle;parent.add(holder);
+ const faceMat=new T.MeshBasicMaterial({map:tx});
+ const w=overhead?6.4:4.6,h=overhead?1.12:.80,y=overhead?6.35:4.15;
+ // Backing plate + front and back readable faces (never mirrored)
+ box(mat.struct,0,y,0,w+.08,h+.08,.08,holder);
+ mesh(new T.PlaneGeometry(w,h),faceMat,0,y,.045,1,1,1,holder);
+ const back=mesh(new T.PlaneGeometry(w,h),faceMat,0,y,-.045,1,1,1,holder);back.rotation.y=PI;
+ if(overhead){
+  for(const s of [-1,1])box(mat.struct,s*4.55,3.45,0,.24,7.0,.24,holder);
+  box(mat.struct,0,y,0,9.3,.20,.20,holder);
+ }else{
+  box(mat.struct,0,y*.5-.025,0,.14,y+.05,.14,holder);
+  box(mat.signal,0,.33,0,.26,.10,.26,holder);
+ }
 }
-for(const [i,x] of [[0,12],[0,262],[1,63],[1,289],[2,-90],[2,182]])signage(roadName[i],x,roadZ(x,i)+(roads[i].half+2.35),.03);
+for(const [i,x] of [[0,-80],[0,240],[1,85],[1,390],[2,-100],[2,235]]){
+ const ang=-Math.atan2(roadZ(x+2,i)-roadZ(x-2,i),4);
+ signage(roadName[i],x,roadZ(x,i)+(roads[i].half+2.55),ang);
+}
 function batchBins(es,geo,ma,size=300,cast=false){
  const bins=new Map();
  for(const e of es){const key=Math.floor(e[0]/size)+','+Math.floor(e[2]/size);if(!bins.has(key))bins.set(key,[]);bins.get(key).push(e)}
@@ -2257,7 +2309,7 @@ const streetLeafFar=batchBins(streetLeaves,ico,mat.leaf,180);streetLeafFar.forEa
 const terrainLOD=[...canopiesHi.map((o,i)=>[o,canopiesLow[i],o.boundingSphere.center.clone(),false]),...streetLeafClose.map((o,i)=>[o,streetLeafFar[i],o.boundingSphere.center.clone(),true])];batchBins(trunks,cylinder,mat.trunk,350);
 batchBins(lampPosts,cylinder,mat.metal,430);
 imesh(B,mat.metal,sideFurniture);imesh(B,mat.glassRoof,stopGlass);imesh(B,mat.struct,chairs);
-imesh(cylinder,mat.signal,stems);imesh(B,mat.signal,crossbars);
+imesh(cylinder,M('#9aa3a8',{metalness:.45,roughness:.42}),stems);imesh(B,M('#ffffff',{metalness:.42,roughness:.45}),crossbars);
 const switchAttrib=(entries,instanced)=>new (instanced?T.InstancedBufferAttribute:T.Float32BufferAttribute)(new Float32Array(entries.map(s=>s[8])),1);
 const bulbMat=new T.MeshBasicMaterial({color:'#ffffff',toneMapped:false});
 bulbMat.customProgramCacheKey=()=>'sanh-lamp-bulb';
@@ -2299,9 +2351,9 @@ const redMat=new T.MeshBasicMaterial({color:'#9c2728'}), greenMat=new T.MeshBasi
 const signals=[];
 const signalGlass=new T.SphereGeometry(1,5,4);
 for(const s of roadPos){
- const {x,z,sign}=s;box(mat.signal,x,5.07,z,.49,1.02,.42);
- const lens=(m,y)=>s.cross?mesh(signalGlass,m,x-sign*.26,y,z,.085,.138,.137):mesh(signalGlass,m,x,y,z-sign*.24,.137,.138,.08);
- signals.push({...s,lamps:[lens(redMat,5.38),lens(goldMat,5.07),lens(greenMat,4.77)]});
+ const {x,z,sign,y:sy=4.78}=s;box(mat.signal,x,sy,z,s.cross?.46:.34,1.16,s.cross?.34:.46);
+ const lens=(m,dy)=>s.cross?mesh(signalGlass,m,x,sy+dy,z-sign*.19,.135,.135,.075):mesh(signalGlass,m,x-sign*.19,sy+dy,z,.075,.135,.135);
+ signals.push({...s,lamps:[lens(redMat,.34),lens(goldMat,0),lens(greenMat,-.34)]});
 }
 const signalColors=['#ff5146','#ffbe44','#65ffac'].map(x=>new C(x));
 const signalDim=['#4e2223','#453821','#26543b'].map(x=>new C(x));
@@ -2653,7 +2705,7 @@ const responseRoof=new T.InstancedMesh(B,M('#d8e0dc',{metalness:.38,roughness:.3
 const responseMark=new T.InstancedMesh(B,M('#fef8e0'),responders.length*4);
 const responseBumper=new T.InstancedMesh(B,M('#374147',{roughness:.55}),responders.length*5);
 const responseHardware=new T.InstancedMesh(B,M('#aab9bb',{metalness:.35,roughness:.44}),responders.length*6);
-const responseBeacon=new T.InstancedMesh(B,new T.MeshBasicMaterial({color:'#ffffff'}),responders.length*2);
+const responseBeacon=new T.InstancedMesh(B,new T.MeshBasicMaterial({color:'#ffffff',toneMapped:false}),responders.length*2);
 const responseRed=new C('#bc312e');
 const responseHot=[new C('#ff5852'),new C('#27a5ff')],responseCold=new C('#492935');
 responders.forEach((v,i)=>{for(let s=0;s<2;s++){
@@ -2964,44 +3016,48 @@ for(const [i,cx] of crossing.entries())for(const [r,{half}] of roads.entries())f
  const q=crossFoot(i,r,side);
  for(const bank of [-1,1]){
   const x=q.x+side*2.62,z=q.z+bank*(half+2.75),a=bank===1?PI:0;
-  crossingArms.push([x,1.28,z,.09,2.56,.09,0,'#566064'],[x,2.45,z,.44,.55,.19,0,'#2e3437']);
-  pedLightData.push({x,y:2.45,z:z-bank*.105,a,i,r});
+  crossingArms.push([x,1.35,z,.10,2.80,.10,0,'#566064'],[x,.31,z,.20,.08,.20,0,'#3b4347'],[x,2.45,z,.44,.55,.19,0,'#2e3437']);
+  pedLightData.push({x,y:2.45,z:z-bank*.105,a,i,r,second:true});
+  crossingArms.push([x,2.45,z,.19,.55,.44,0,'#2e3437']);
+  pedLightData.push({x:x-side*.105,y:2.45,z,a:side===1?-PI/2:PI/2,i,r,second:false});
  }
 }
 imesh(B,mat.metal,crossingArms);
-const pedCanvas=document.createElement('canvas');pedCanvas.width=128;pedCanvas.height=64;
+const pedCanvas=document.createElement('canvas');pedCanvas.width=192;pedCanvas.height=64;
 const pxCtx=pedCanvas.getContext('2d');
 function pictogram(x,paint,walking){
- pxCtx.fillStyle='#171d20';pxCtx.fillRect(x,0,64,64);pxCtx.strokeStyle=paint;pxCtx.fillStyle=paint;
+ pxCtx.fillStyle='#171d20';pxCtx.fillRect(x,0,64,64);if(!paint)return;pxCtx.strokeStyle=paint;pxCtx.fillStyle=paint;
  pxCtx.beginPath();pxCtx.arc(x+32,14,5.5,0,TAU);pxCtx.fill();pxCtx.lineWidth=5;pxCtx.lineCap='round';pxCtx.lineJoin='round';
  const path=(p)=>{pxCtx.beginPath();p.forEach(([xx,y],k)=>k?pxCtx.lineTo(x+xx,y):pxCtx.moveTo(x+xx,y));pxCtx.stroke();};
  if(walking){path([[17,39],[25,26],[33,25],[42,33],[48,34]]);path([[33,26],[30,39],[39,46],[48,53]]);path([[30,39],[23,50],[15,53]]);}
  else{path([[21,38],[23,26],[31,24],[40,26],[42,38]]);path([[31,24],[31,39],[25,52]]);path([[31,39],[38,52]]);}
 }
-pictogram(0,'#fc514e',false);pictogram(64,'#79fcb1',true);
+pictogram(0,'#fc514e',false);pictogram(64,'#79fcb1',true);pictogram(128,null,false);
 const pedTex=new T.CanvasTexture(pedCanvas);pedTex.colorSpace=T.SRGBColorSpace;
 const pedGeo=new T.PlaneGeometry(1,1);
 const pedBits=new T.InstancedBufferAttribute(new Float32Array(pedLightData.length),1);pedGeo.setAttribute('pedState',pedBits);
 const pedMat=new T.MeshBasicMaterial({map:pedTex,toneMapped:false});
-pedMat.customProgramCacheKey=()=>'sanh-ped-signal';
+pedMat.customProgramCacheKey=()=>'sanh-ped-signal-v2';
 pedMat.onBeforeCompile=shader=>{
  shader.vertexShader='attribute float pedState;varying float vPed;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvPed=pedState;');
  shader.fragmentShader='varying float vPed;\n'+shader.fragmentShader.replace('#include <map_fragment>',`#ifdef USE_MAP
- diffuseColor *= texture2D(map,vec2((vMapUv.x+vPed)*.5,vMapUv.y));
+ diffuseColor *= texture2D(map,vec2((vMapUv.x+vPed)/3.,vMapUv.y));
  #endif`);
 };
 const pedSigns=imesh(pedGeo,pedMat,pedLightData.map(s=>[s.x,s.y,s.z,.41,.48,1,s.a]));
 function lightSignals(t){
  signals.forEach((s,j)=>{
   const pwr=cityPowerLevel(s.x,s.z);
-  const k=pwr<.22?-1:pwr<.55?(Math.floor(t*2)%2===0?1:-1):status(t,s.intersection,s.street,s.cross?0:1);
+  const k=pwr<.22?-1:pwr<.55?(Math.floor(t*2)%2===0?1:-1):status(t,s.intersection,s.street,s.cross?1:0);
   for(let i=0;i<3;i++)signalBatch.setColorAt(j*3+i,(i===k?signalColors:signalDim)[i]);
  });
  signalBatch.instanceColor.needsUpdate=true;
  for(const [k,p] of pedLightData.entries()){
   const pwr=cityPowerLevel(p.x,p.z);
+  if(pwr<.35){pedBits.setX(k,2);continue;}
   const q=walkPhase(t,p.i,p.r);
-  pedBits.setX(k,pwr>=.35&&pedestrianGreen(q,cityPlan)?1:0);
+  const vis=pedestrianVisible(t,q,cityPlan,p.second);
+  pedBits.setX(k,vis==='green'?1:vis==='off'?2:0);
  }
  pedBits.needsUpdate=true;
 }
@@ -3186,6 +3242,9 @@ function updateFleet(dt,t,density,detail){
     }
    }
    for(const light of lights){
+    const lx=cross?cx:light.p,lz=cross?light.p:roadZ(lx,ri)+offset;
+    const pwr=cityPowerLevel(lx,lz);
+    if(pwr<.22||v.response)continue;
     // Enter only if there is room for the rear bumper beyond the far zebra.
     const clearance=(cross?2*(roads[light.r].half+6.35):27.3)+v.len+1;
     if(!light.stop&&gap>=(light.p-v.p)*dir-v.len*.5+clearance)continue;
@@ -3446,7 +3505,10 @@ function progressBikeWalk(dt,t,detail){
  });
  riverBirds(t,detail);
  const span=cycleMax-cycleMin;
- for(const stop of roadStops)stop.red=status(t,stop.i,0,0)!==2;
+ for(const stop of roadStops){
+  const pwr=cityPowerLevel(stop.walk,riverZ(stop.walk));
+  stop.red=pwr>=.22&&status(t,stop.i,0,0)!==2;
+ }
  const getStop=(p,dir,fn)=>{
   let near=Infinity;
   for(const stop of roadStops){
@@ -3492,7 +3554,7 @@ function progressBikeWalk(dt,t,detail){
 function camDensity(detail,i,n){return detail||i<n*.75?1:0}
 function pedestrianPose(p,t){
  const foot=crossFoot(p.ix,p.r,p.side),edge=foot.half+2.5;
- const {dir,progress,moving}=crossPosition(signalTime(t,p.ix,p.r),cityPlan,2*edge,1.66+p.speed*.14,.12+p.bias/86,p.side);
+ const {dir,progress,moving}=crossPosition(signalTime(t,p.ix,p.r),cityPlan,2*edge,1.66+p.speed*.14,.12+p.bias/86,p.side,true);
  return {x:foot.x,z:foot.z+dir*edge*(1-2*progress),center:foot.z,half:foot.half,dir,active:moving};
 }
 // Sidewalk traffic also crosses side streets. Wait on the curb unless
@@ -3505,10 +3567,11 @@ function alongSidewalk(p,t){
  for(let i=0;i<crossing.length;i++){
   const cx=crossing[i];
   if(Math.abs(cx-x)>48)continue;
-  const center=wing(cx,roadZ(cx,p.r)+dir*(roads[p.r].half+2.7+(p.lateral||0)));
+  const pz=roadZ(cx,p.r)+dir*(roads[p.r].half+2.7+(p.lateral||0));
+  const center=wing(cx,pz);
   const gap=(center-x)*dir-8.3;
   if(gap<0&&gap> -16.6&&p.at===undefined)x=center-dir*8.3;
-  if(gap>=-.0001&&gap<=advance&&!canStart(walkPhase(t,i,p.r),cityPlan,16.6/speed))
+  if(gap>=-.0001&&gap<=advance&&cityPowerLevel(center,pz)>=.22&&!canStart(walkPhase(t,i,p.r),cityPlan,16.6/speed,false))
    advance=Math.max(0,gap);
  }
  p.at=x+dir*advance;
@@ -3750,7 +3813,7 @@ function buildCarriageway(){
   });
   group.add(batch);
  }
- signage('Costanera Norte  ↑',-150,northRoad(-150),-PI/2,group);
+ signage('Costanera Norte  ↑',-150,northRoad(-150),-PI/2-Math.atan((northRoad(-148)-northRoad(-152))/4),group,true);
  const portal=new T.Group();group.add(portal);
  portal.position.set(143,0,northRoad(143));
  portal.rotation.y=-Math.atan((northRoad(144)-northRoad(142))/2);
@@ -3761,7 +3824,7 @@ function buildCarriageway(){
   const car=new T.Group(),body=M(color,{metalness:.27,roughness:.31});
   group.add(car);
   box(body,0,.58,0,1.84,.74,4.3,car,true);
-  mesh(windshield,mat.busGlass,0,1.09,-.12,1.63,.52,2.2,car);
+  mesh(glassShape,mat.busGlass,0,1.09,-.12,1.63,.52,2.2,car);
   box(body,0,1.37,-.12,1.5,.09,1.9,car);
   for(const side of [-1,1]){
    box(rearGlow,side*.61,.69,-2.16,.4,.17,.035,car);
@@ -4863,14 +4926,14 @@ function draw(timestamp){
  sec.value=state.real;
  if(heliStart!==null){
   if(isQuake(state.phenomenon)){cancelRooftopFlight();}
-  else if(!flightMotion.matches){heliElapsed+=dt;if(heliElapsed>=heliDuration)cancelRooftopFlight();}
+  else if(!flightMotion.matches){heliElapsed+=simDt;if(heliElapsed>=heliDuration)cancelRooftopFlight();}
  }
  poseAircraft(state.real,heliStart===null?null:heliElapsed);
  if(live.on)syncLive();
  updateStorm(state.real);
- updateSunset(dt);
- advanceCityEvent(dt);
- progressPhenomenon(dt);
+ updateSunset(simDt);
+ advanceCityEvent(simDt);
+ progressPhenomenon(simDt);
  applyAtmosphere(dt);
  updateCamera(dt);camera.updateMatrixWorld();
  const carX=camera.position.x;
@@ -4884,7 +4947,7 @@ function draw(timestamp){
   updateFleet(simDt,state.real,state.density,qualityDetail);updateStopPassengers(state.real);updatePeople(state.real,qualityDetail);progressBikeWalk(simDt,state.real,qualityDetail);updateCable(state.real);
   flushBatches();speedDt=1;
  }
- const signalKey=state.real;
+ const signalKey=Math.floor(state.real*4)+':'+Math.round(blackoutClock.value*100);
  if(signalKey!==lastSignal){lastSignal=signalKey;
   lightSignals(state.real);}
  rain(state.real);
@@ -4912,7 +4975,9 @@ function draw(timestamp){
    if(q!==state.qualityActual){renderQuality(q);perfLast=timestamp;smoothMS=19;}
   }
  }
- mirrorRiver(renderer,camera,state.qualityActual>=2&&!explorer.actor?state.qualityActual:0,state.real);
+ const hadBeads=beads.visible;beads.visible=false;
+ mirrorRiver(renderer,camera,state.qualityActual>=2?(explorer.actor?2:state.qualityActual):0,state.real);
+ beads.visible=hadBeads;
  renderer.render(scene,camera);updateLabels();
  if(state.running&&!state.paused){el('hour').value=state.clock;el('hourOut').value=clockText(state.clock);}
  syncSceneClock();

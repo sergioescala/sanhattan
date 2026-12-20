@@ -1,4 +1,4 @@
-import { createGifBuilder } from './gif-worker.js?v=48.2026.12.19.13.52';
+import { createGifBuilder } from './gif-worker.js?v=65.2026.12.19.22.23';
 
 export function createGifSession(w, h, delayCs = 17) {
   let worker = null;
@@ -6,7 +6,7 @@ export function createGifSession(w, h, delayCs = 17) {
 
   if (typeof Worker !== 'undefined') {
     try {
-      worker = new Worker(new URL('./gif-worker.js?v=48.2026.12.19.13.52', import.meta.url), { type: 'module' });
+      worker = new Worker(new URL('./gif-worker.js?v=65.2026.12.19.22.23', import.meta.url), { type: 'module' });
       worker.postMessage({ type: 'init', w, h, delayCs });
     } catch {
       worker = null;

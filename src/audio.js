@@ -1,4 +1,4 @@
-import {toneBus} from './engine/audio.js?v=48.2026.12.19.13.52';
+import {toneBus} from './engine/audio.js?v=65.2026.12.19.22.23';
 export function createCityAudio({
   T,
   camera,
@@ -36,10 +36,14 @@ export function createCityAudio({
     compressor.connect(ctx.destination);
     const buf = ctx.createBuffer(1, Math.round(ctx.sampleRate * 4), ctx.sampleRate);
     const a = buf.getChannelData(0);
-    let r = 32985;
+    let r = 32985, b0 = 0, b1 = 0, b2 = 0;
     for (let i = 0; i < a.length; i++) {
       r = (Math.imul(r, 1664525) + 1013904223) >>> 0;
-      a[i] = (r / 2147483648 - 1) * 0.85;
+      const white = (r / 2147483648 - 1) * 0.85;
+      b0 = 0.99765 * b0 + white * 0.099046;
+      b1 = 0.963 * b1 + white * 0.2965164;
+      b2 = 0.57 * b2 + white * 1.0526913;
+      a[i] = Math.max(-0.95, Math.min(0.95, (b0 + b1 + b2 + white * 0.1848) * 0.28));
     }
 
     function layer(type, hz, q, spatial = false) {
@@ -72,11 +76,19 @@ export function createCityAudio({
     const wind = layer('bandpass', 520, 1.35);
     const quake = layer('lowpass', 72, 0.9);
     const rotor = layer('bandpass', 110, 1.1);
+    const rotorLfo = ctx.createOscillator();
+    const rotorDepth = ctx.createGain();
+    rotorLfo.type = 'sine';
+    rotorLfo.frequency.value = 14.5;
+    rotorDepth.gain.value = 0;
+    rotorLfo.connect(rotorDepth);
+    rotorDepth.connect(rotor.gain);
+    rotorLfo.start();
     const engine = toneBus(ctx, master, 94, 'triangle', 2.15, 0.36);
     const siren = toneBus(ctx, master, 690, 'triangle');
     const horn = toneBus(ctx, master, 385, 'triangle');
     const alarm = toneBus(ctx, master, 820, 'sine');
-    return { ctx, master, buf, rumble, rolling, wash, pass, wind, quake, rotor, engine, siren, horn, alarm, sirenType: null, nextMix: 0 };
+    return { ctx, master, buf, rumble, rolling, wash, pass, wind, quake, rotor, rotorLfo, rotorDepth, engine, siren, horn, alarm, sirenType: null, nextMix: 0 };
   }
 
   function setLabel() {
@@ -183,10 +195,11 @@ export function createCityAudio({
     quake.filter.setTargetAtTime(52 + swayAmt * 42 + 12 * Math.sin(sim * 5.2), now, 0.10);
 
     // Helicopter rotor beat (Titanium helipad or 27F aerial support)
-    const heliAmt = ev.heliStrength || 0;
+    const heliAmt = state.paused ? 0 : (ev.heliStrength || 0);
     const bladeHz = ev.heliIdle ? 7.5 : 14.5;
-    const chop = 0.52 + 0.48 * Math.sin(sim * 2 * PI * bladeHz);
-    rotor.gain.setTargetAtTime(heliAmt * 0.19 * chop, now, 0.04);
+    citySound.rotorLfo.frequency.setTargetAtTime(bladeHz, now, 0.12);
+    citySound.rotorDepth.gain.setTargetAtTime(heliAmt * 0.09, now, 0.06);
+    rotor.gain.setTargetAtTime(heliAmt * 0.11, now, 0.06);
     rotor.filter.setTargetAtTime(ev.heliIdle ? 88 : 132, now, 0.12);
 
     if (bestEmergency) {

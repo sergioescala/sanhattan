@@ -1,4 +1,4 @@
-import { people } from './people.js?v=39.2026.12.19.13.52';
+import { people } from './people.js?v=56.2026.12.19.22.23';
 
 export function arenaDetail(T, arena, helpers, signTexture) {
   const { imesh, B, M } = helpers;
@@ -128,8 +128,11 @@ export function rides(T, parent, helpers, signTexture, ship, rotor, drop) {
     for (const s of [-1, 1])
       ports.push([i * 0.81, y + 0.6, s * (1.95 - 0.68 * f ** 4), 0.135, 0.135, 0.12, 0]);
   }
-  imesh(B, paint, hull, { parent: ship });
-  imesh(icoLite, bulbs, ports, { parent: ship });
+  const hullGroup = new T.Group();
+  ship.add(hullGroup);
+  ship.userData.detailHull = hullGroup;
+  imesh(B, paint, hull, { parent: hullGroup });
+  imesh(icoLite, bulbs, ports, { parent: hullGroup });
   for (const [pivot, radius] of [
     [rotor, 4.4],
     [drop, 3.2],

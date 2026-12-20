@@ -101,6 +101,7 @@ export function groves(T, scene, mat, helpers, trunks, leaves, palms, pines, clo
   blade.computeVertexNormals();
   const palmMat = foliage.clone();
   palmMat.onBeforeCompile = foliage.onBeforeCompile;
+  palmMat.customProgramCacheKey = () => 'palm-foliage-v1';
   palmMat.side = T.DoubleSide;
   imesh(
     blade,
@@ -196,13 +197,14 @@ export function groves(T, scene, mat, helpers, trunks, leaves, palms, pines, clo
   );
   const groups = [];
   for (const group of bins.values()) {
-    if (!group.leaves.length) continue;
-    const base = imesh(crown, foliage, group.leaves, { shadow: true });
-    const extra = imesh(distant, foliage, group.extras);
-    const forks = imesh(bark, mat.trunk, group.forks);
-    const bounds = base.boundingSphere.clone();
+    if (!group.leaves.length && !group.extras.length) continue;
+    const base = group.leaves.length ? imesh(crown, foliage, group.leaves, { shadow: true }) : null;
+    const extra = group.extras.length ? imesh(distant, foliage, group.extras) : null;
+    const forks = group.forks.length ? imesh(bark, mat.trunk, group.forks) : null;
+    const ref = base || extra;
+    const bounds = ref.boundingSphere.clone();
     bounds.radius += 3;
-    base.boundingSphere.copy(bounds);
+    ref.boundingSphere.copy(bounds);
     groups.push({ base, extra, forks, bounds });
   }
   return (camera, quality) => {
@@ -211,9 +213,9 @@ export function groves(T, scene, mat, helpers, trunks, leaves, palms, pines, clo
     shrubs.visible = quality > 0 && camera.position.y < 125;
     for (const { base, extra, forks, bounds } of groups) {
       const d = bounds.distanceToPoint(camera.position);
-      base.geometry = d < [0, 82, 155, 270][quality] ? fine : d > 235 ? distant : crown;
-      extra.visible = quality > 0 && d < [0, 66, 135, 275][quality];
-      forks.visible = extra.visible && d < 50;
+      if (base) base.geometry = d < [0, 82, 155, 270][quality] ? fine : d > 235 ? distant : crown;
+      if (extra) extra.visible = quality > 0 && d < [0, 66, 135, 275][quality];
+      if (forks) forks.visible = Boolean(extra?.visible) && d < 50;
     }
   };
 }

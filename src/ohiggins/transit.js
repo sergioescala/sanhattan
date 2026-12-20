@@ -1,9 +1,9 @@
-import {parkPlan,crossPosition} from '../engine/signals.js?v=48.2026.12.19.13.52';
-import {footways} from './streets.js?v=39.2026.12.19.13.52';
-import { spine, across, perimeter } from './paths.js?v=39.2026.12.19.13.52';
-import { mobility } from './mobility.js?v=39.2026.12.19.13.52';
-import { people } from './people.js?v=39.2026.12.19.13.52';
-import { vehicleBatch } from './vehicles.js?v=39.2026.12.19.13.52';
+import {parkPlan,crossPosition} from '../engine/signals.js?v=65.2026.12.19.22.23';
+import {footways} from './streets.js?v=56.2026.12.19.22.23';
+import { spine, across, perimeter } from './paths.js?v=56.2026.12.19.22.23';
+import { mobility } from './mobility.js?v=56.2026.12.19.22.23';
+import { people } from './people.js?v=56.2026.12.19.22.23';
+import { vehicleBatch } from './vehicles.js?v=56.2026.12.19.22.23';
 export function buildTransitAndLife(T, scene, mat, uniforms, helpers) {
   const { Color: C } = T;
   const PI = Math.PI;
@@ -521,8 +521,7 @@ export function buildTransitAndLife(T, scene, mat, uniforms, helpers) {
 
   // Active vehicles form a contiguous prefix shared by every body part.
   fleet.sort((a, b) => a.threshold - b.threshold);
-  const signalLanes = lanes.filter(lane => !lane.highway);
-  for (const lane of signalLanes) lane.vehicles = fleet.filter(v => v.lane === lane);
+  for (const lane of lanes) lane.vehicles = fleet.filter(v => v.lane === lane);
   const frustum=new T.Frustum(),vp=new T.Matrix4(),previous=new T.Matrix4(),probe=new T.Sphere();
   let changed=true,level=-1;
   function prepare(camera,quality){
@@ -543,7 +542,7 @@ export function buildTransitAndLife(T, scene, mat, uniforms, helpers) {
   let lastDensity, lastCount = 0;
   const lastEye = new T.Vector3();
 
-  function updateTraffic(simDt, density, speedScale, nightVal, eye) {
+  function updateTraffic(simDt, density, speedScale, nightVal, eye, power = 1) {
     for(const tr of metroTrains){
       const close=Math.hypot(eye.x-tr.x,eye.y,eye.z-tr.z)<[145,215,360,750][level];
       for(const o of tr.fine)if(!tr.doorStrips.includes(o))o.visible=close;
@@ -562,7 +561,7 @@ export function buildTransitAndLife(T, scene, mat, uniforms, helpers) {
       const active = v.threshold < density;
       if (active) {
         activeCount++;
-        const {x,z,yaw:rotY}=traffic.step(v,simDt,speedScale,uniforms.sec.value,density);
+        const {x,z,yaw:rotY}=traffic.step(v,simDt,speedScale,uniforms.sec.value,density,power);
         if(v===driver){v.pose={x,z,yaw:rotY};if(v.controlled){carCount++;continue;}}
         const y=v.lane.y;
         if(!visible(x,y+1,z,v.isBus?8:5)){
@@ -726,7 +725,7 @@ export function buildTransitAndLife(T, scene, mat, uniforms, helpers) {
   const lampCoords = [];
   for (let z = -220; z <= 220; z += 36) {
     const lamp=spine.at(z+245,5.6);
-    lampCoords.push([lamp.x, 0, lamp.z], [178, 0, z], [260, 0, z]);
+    lampCoords.push([lamp.x, 0, lamp.z], [178, 0, z], [274, 0, z]);
   }
   for (let x = -180; x <= 165; x += 38) {
     const lamp=across.at(x+232,-5.3);

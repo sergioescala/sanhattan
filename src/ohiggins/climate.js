@@ -1,5 +1,5 @@
-import {fetchConditions,santiagoTime} from '../santiago.js?v=48.2026.12.19.13.52';
-import {districts,seasonOf,seasons} from '../engine/districts.js?v=48.2026.12.19.13.52';
+import {fetchConditions,santiagoTime} from '../santiago.js?v=65.2026.12.19.22.23';
+import {districts,seasonOf,seasons} from '../engine/districts.js?v=65.2026.12.19.22.23';
 export function parkClimate({el,state,scene,applyEventEnv,scheduleDraw,press,t,blocked}){
  const season=el('season'),button=el('syncPark'),status=el('parkWeather');
  const initial=new URLSearchParams(location.search).get('season');
@@ -14,9 +14,14 @@ export function parkClimate({el,state,scene,applyEventEnv,scheduleDraw,press,t,b
  function label(node,key){node.dataset.i=key;node.textContent=t(key)}
  function stop(){
   controller?.abort();controller=null;clearTimeout(refresh);clearInterval(clock);
+  state.liveSunDir=null;
   label(button,'liveOn');status.textContent='';delete status.dataset.i;
  }
- function tick(){applyEventEnv({hour:santiagoTime(new Date()).hour});scheduleDraw()}
+ function tick(){
+  const now=santiagoTime(new Date(),districts.park);
+  state.liveSunDir=now.direction;
+  applyEventEnv({hour:now.hour});scheduleDraw();
+ }
  async function sync(){
   if(blocked()){stop();return}
   const request=controller=new AbortController();

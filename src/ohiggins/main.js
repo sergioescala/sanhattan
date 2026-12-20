@@ -1,24 +1,25 @@
-import {connectDistrict,cameraPath} from '../engine/districts.js?v=48.2026.12.19.13.52';
-import {parkClimate} from './climate.js?v=39.2026.12.19.13.52';
-import {batchProps} from '../engine/batches.js?v=48.2026.12.19.13.52';
-import {createExplorer} from '../explore.js?v=48.2026.12.19.13.52';
-import {cockpit} from '../street-detail.js?v=48.2026.12.19.13.52';
-import {spine as walkingPath} from './paths.js?v=39.2026.12.19.13.52';
-import { cellCulling, detailGroups } from './detail.js?v=39.2026.12.19.13.52';
-import { lakeMirror } from './lagoon.js?v=39.2026.12.19.13.52';
-import { installNavigation } from './navigation.js?v=39.2026.12.19.13.52';
-import { adaptiveLevel, levels } from './quality.js?v=39.2026.12.19.13.52';
-import { LANDMARK_INFO, MENU_VIEW_KEYS, SCENE_SHORTCUTS, VIEW_I18N, WEATHER_I18N } from './config.js?v=39.2026.12.19.13.52';
-import { applyTranslations, getLang, setLang, t, translations } from './i18n.js?v=39.2026.12.19.13.52';
-import { buildShareUrl, loadPrefs, parseUrlState, savePrefs } from './state.js?v=39.2026.12.19.13.52';
-import { createParkAudio } from './audio.js?v=39.2026.12.19.13.52';
-import { getStoryBeat } from './story.js?v=39.2026.12.19.13.52';
-import { buildSkyAndTerrain } from './skyAndAndes.js?v=39.2026.12.19.13.52';
-import { SKYLINE_TOWERS } from './skyline.js?v=39.2026.12.19.13.52';
-import { buildParkWorld } from './world.js?v=39.2026.12.19.13.52';
-import { buildExtraLandmarks } from './landmarks.js?v=39.2026.12.19.13.52';
-import { buildTransitAndLife } from './transit.js?v=39.2026.12.19.13.52';
-import { buildEventsScene } from './eventsScene.js?v=39.2026.12.19.13.52';
+import {connectDistrict,cameraPath,districts,seasonOf} from '../engine/districts.js?v=65.2026.12.19.22.23';
+import {seasonalSunDirection} from '../santiago.js?v=65.2026.12.19.22.23';
+import {parkClimate} from './climate.js?v=56.2026.12.19.22.23';
+import {batchProps} from '../engine/batches.js?v=65.2026.12.19.22.23';
+import {createExplorer} from '../explore.js?v=65.2026.12.19.22.23';
+import {cockpit} from '../street-detail.js?v=65.2026.12.19.22.23';
+import {spine as walkingPath} from './paths.js?v=56.2026.12.19.22.23';
+import { cellCulling, detailGroups } from './detail.js?v=56.2026.12.19.22.23';
+import { lakeMirror } from './lagoon.js?v=56.2026.12.19.22.23';
+import { installNavigation } from './navigation.js?v=56.2026.12.19.22.23';
+import { adaptiveLevel, levels } from './quality.js?v=56.2026.12.19.22.23';
+import { LANDMARK_INFO, MENU_VIEW_KEYS, SCENE_SHORTCUTS, VIEW_I18N, WEATHER_I18N } from './config.js?v=56.2026.12.19.22.23';
+import { applyTranslations, getLang, setLang, t, translations } from './i18n.js?v=56.2026.12.19.22.23';
+import { buildShareUrl, loadPrefs, parseUrlState, savePrefs } from './state.js?v=56.2026.12.19.22.23';
+import { createParkAudio } from './audio.js?v=56.2026.12.19.22.23';
+import { getStoryBeat } from './story.js?v=56.2026.12.19.22.23';
+import { buildSkyAndTerrain } from './skyAndAndes.js?v=56.2026.12.19.22.23';
+import { SKYLINE_TOWERS } from './skyline.js?v=56.2026.12.19.22.23';
+import { buildParkWorld } from './world.js?v=56.2026.12.19.22.23';
+import { buildExtraLandmarks } from './landmarks.js?v=56.2026.12.19.22.23';
+import { buildTransitAndLife } from './transit.js?v=56.2026.12.19.22.23';
+import { buildEventsScene } from './eventsScene.js?v=56.2026.12.19.22.23';
 
 const el = id => document.getElementById(id);
 const savedPrefs = loadPrefs();
@@ -246,7 +247,7 @@ function start(T, OrbitControls) {
   // =========================================================================
   // WEATHER EFFECTS (Rain, Storm Lightning & Snowflakes)
   // =========================================================================
-  const rainN = 1400;
+  const rainN = 1800;
   const rainData = new Float32Array(rainN * 6);
   const rainInfo = [];
   for (let i = 0; i < rainN; i++) rainInfo.push([rand() * 2 - 1, rand(), rand() * 2 - 1, rand()]);
@@ -258,13 +259,23 @@ function start(T, OrbitControls) {
   rainFx.visible = false;
   scene.add(rainFx);
 
-  const snowN = 1000;
+  const snowN = 1300;
   const snowData = new Float32Array(snowN * 3);
   const snowInfo = [];
   for (let i = 0; i < snowN; i++) snowInfo.push([rand() * 2 - 1, rand(), rand() * 2 - 1, 0.5 + rand() * 0.9]);
   const snowGeo = new T.BufferGeometry();
   snowGeo.setAttribute('position', new T.BufferAttribute(snowData, 3));
-  const snowMat = new T.PointsMaterial({ color: '#f2f7fa', size: 1.15, transparent: true, opacity: 0.72, depthWrite: false });
+  const snowCv = document.createElement('canvas');
+  snowCv.width = 32; snowCv.height = 32;
+  const snowCtx = snowCv.getContext('2d');
+  const sg = snowCtx.createRadialGradient(16, 16, 1, 16, 16, 15);
+  sg.addColorStop(0, 'rgba(255,255,255,1)');
+  sg.addColorStop(0.55, 'rgba(242,247,250,0.65)');
+  sg.addColorStop(1, 'rgba(242,247,250,0)');
+  snowCtx.fillStyle = sg;
+  snowCtx.fillRect(0, 0, 32, 32);
+  const snowTex = new T.CanvasTexture(snowCv);
+  const snowMat = new T.PointsMaterial({ color: '#f2f7fa', map: snowTex, size: 1.45, transparent: true, opacity: 0.78, depthWrite: false });
   const snowFx = new T.Points(snowGeo, snowMat);
   snowFx.frustumCulled = false;
   snowFx.visible = false;
@@ -389,7 +400,6 @@ function start(T, OrbitControls) {
       const plane = eventsScene.flightPlane;
       // The southern aircraft has a clear view north across the Elipse.
       plane.visible = false;
-      eventsScene.tricolorSmoke.visible = false;
       plane.getWorldPosition(camera.position);
       camera.position.y += 1.3;
       const progress = activeEvent.elapsed / flightSeconds;
@@ -899,8 +909,10 @@ function start(T, OrbitControls) {
     if (key === 'quake27f' || key === 'quakeDay') {
       const shake = reducedMotion.matches ? 0 : sm(0.05, 0.14, q) * (1 - sm(0.36, 0.49, q)) * (0.72 + 0.28 * Math.sin(t * 2.2) ** 2);
       state.sway = shake;
-      for (const { g, height, id } of swayGroups) {
-        const k = shake * mix(0.008, 0.018, sm(12, 55, height));
+      for (const { g, height, id, kind } of swayGroups) {
+        if (kind === 'city') continue;
+        const wide = kind === 'ejercito' || kind === 'station' ? 0.25 : 1;
+        const k = shake * wide * mix(0.008, 0.018, sm(12, 55, height));
         g.rotation.x = k * Math.sin(t * 4.2 + id * 0.7);
         g.rotation.z = k * 0.85 * Math.sin(t * 3.7 + id * 1.1);
       }
@@ -1003,17 +1015,21 @@ function start(T, OrbitControls) {
     }
   }
 
-  let settling = false;
+  let settling = false, shadowTick = 0;
   function applyAtmosphere(dt) {
     const hour = state.clock;
-    uniforms.cityLightClock.value = hour < 12 ? 25.0 - hour : hour;
-    const a = ((hour - 6.2) / 24) * TAU;
-    const elevation = Math.sin(a);
-    if (hour !== shadowHour) {
-      const phi = (hour - 12) * 0.15;
-      uniforms.sunDir.value.set(-Math.sin(phi) * 0.86, elevation * 0.82, -0.47 - Math.cos(phi) * 0.34).normalize();
+    const dir = state.liveSunDir || seasonalSunDirection(hour, seasonOf(state.season || 'auto'), districts.park);
+    const elevation = dir[1];
+    // Twilight-driven city light clock so lamps follow true seasonal sunrise/sunset.
+    uniforms.cityLightClock.value = elevation > 0.08 ? 12 : (hour < 12 ? 24 - hour : hour);
+    const sunKey = hour.toFixed(3) + ':' + (state.season || 'auto') + ':' + (state.liveSunDir ? 'L' : 'M');
+    if (sunKey !== shadowHour) {
+      uniforms.sunDir.value.set(dir[0], dir[1], dir[2]).normalize();
       sun.position.copy(sun.target.position).addScaledVector(uniforms.sunDir.value, 1020);
-      shadowHour = hour;
+      shadowHour = sunKey;
+      sun.shadow.needsUpdate = true;
+    } else if (!state.paused && state.qualityActual >= 1 && (shadowTick += dt) > 0.25) {
+      shadowTick = 0;
       sun.shadow.needsUpdate = true;
     }
     moonAxis.crossVectors(uniforms.sunDir.value, moonUp).normalize();
@@ -1314,7 +1330,7 @@ function start(T, OrbitControls) {
     uniforms.sec.value = state.real;
 
     updateStorm(state.real, dt);
-    advanceCityEvent(dt);
+    advanceCityEvent(simDt);
     applyAtmosphere(dt);
     updateCamera(dt);
     camera.updateMatrixWorld();
@@ -1356,7 +1372,7 @@ function start(T, OrbitControls) {
     cells.update(camera);
     transit.prepare(camera,state.qualityActual);
     const trafficFactor=commute(state.clock,rushActive);
-    activeVehicles = transit.updateTraffic(simDt, state.density*trafficFactor, trafficSpeedScale*(1.5-.6*trafficFactor), Math.max(uniforms.night.value, uniforms.eclipseAmount.value * 0.8), camera.position);
+    activeVehicles = transit.updateTraffic(simDt, state.density*trafficFactor, trafficSpeedScale*(1.5-.6*trafficFactor), Math.max(uniforms.night.value, uniforms.eclipseAmount.value * 0.8), camera.position, powerLevel);
     transit.updatePedestrians(simDt, state.real, rushActive ? 1.65 : 1, camera.position);
     transit.updateLamps(uniforms.cityLightClock.value, powerLevel, uniforms.eclipseAmount.value);
 
@@ -1715,7 +1731,7 @@ function start(T, OrbitControls) {
     let outcome = 'gifSaved';
     try {
       // Save the encoder and worker requests for users who actually export.
-      const { createGifSession } = await import('../gif.js?v=48.2026.12.19.13.52');
+      const { createGifSession } = await import('../gif.js?v=65.2026.12.19.22.23');
       if (stopExport) throw new Error('cancel');
       gifSession = createGifSession(w, h, delay);
       renderer.setPixelRatio(1);

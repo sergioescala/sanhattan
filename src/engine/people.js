@@ -182,11 +182,12 @@ export function people(T, parent, capacity, bikes = 0, ceremonial = false) {
       if (bike) put(wheels, shoes, 0, 0.337, side * 0.555, 1, 1, 1);
     }
     if (bike) {
-      link(shirt, 0, 0.337, -0.555, 0.87, -0.055, 0.035);
+      const frame = '#36404a';
+      link(frame, 0, 0.337, -0.555, 0.87, -0.055, 0.035);
       link(shoes, 0, 0.337, -0.555, 0.37, 0.095, 0.03);
       link(shoes, 0, 0.87, -0.055, 0.37, 0.095, 0.04);
-      link(shirt, 0, 0.37, 0.095, 0.81, 0.43, 0.044);
-      link(shirt, 0, 0.81, 0.43, 0.87, -0.055, 0.034);
+      link(frame, 0, 0.37, 0.095, 0.81, 0.43, 0.044);
+      link(frame, 0, 0.81, 0.43, 0.87, -0.055, 0.034);
       link(shoes, 0, 0.337, 0.555, 0.81, 0.43, 0.036);
       link(shoes, 0, 0.81, 0.43, 1.09, 0.56, 0.029);
       put(round, shoes, 0, 0.915, -0.05, 0.135, 0.062, 0.17);

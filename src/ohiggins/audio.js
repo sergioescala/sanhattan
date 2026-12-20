@@ -1,4 +1,4 @@
-import {toneBus as voice} from '../engine/audio.js?v=48.2026.12.19.13.52';
+import {toneBus as voice} from '../engine/audio.js?v=65.2026.12.19.22.23';
 export function createParkAudio({
   T,
   camera,
@@ -234,15 +234,16 @@ export function createParkAudio({
     }
 
     // 6. Helicopter rotor beat & Fighter jet flyover roar (Parada Militar & 27F)
-    const heliAmt = info.heliStrength || 0;
+    const active = state.paused ? 0 : 1;
+    const heliAmt = (info.heliStrength || 0) * active;
     const chop = 0.5 + 0.5 * Math.sin(sim * 2 * PI * 14.5);
     audio.rotor.gain.setTargetAtTime(heliAmt * 0.22 * chop, now, 0.04);
-    const jetAmt = info.jetStrength || 0;
+    const jetAmt = (info.jetStrength || 0) * active;
     audio.jetRoar.gain.setTargetAtTime(jetAmt * 0.26, now, 0.08);
     audio.jetRoar.filter.setTargetAtTime(280 + jetAmt * 520, now, 0.1);
 
     // 7. Seismic rumble
-    const sway = clamp((state.sway || 0) * 0.65, 0, 1);
+    const sway = clamp((state.sway || 0) * 0.65, 0, 1) * active;
     audio.quake.gain.setTargetAtTime(sway * 0.32, now, 0.1);
     audio.quake.filter.setTargetAtTime(50 + sway * 42, now, 0.1);
   }

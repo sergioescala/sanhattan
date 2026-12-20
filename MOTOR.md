@@ -3,6 +3,7 @@
 El archivo release.json identifica las dos versiones y la huella conjunta del contenido visible. Antes de publicar desde main, ejecutar en este directorio
 
     node scripts/engine-test.mjs
+    node --test tests/*.test.mjs
     node scripts/release.mjs
     node scripts/release.mjs --check
 
@@ -16,4 +17,4 @@ src/engine contiene animación, tráfico, reflejos, audio, pavimento, calidad y 
 
 Registrar cada distrito en src/engine/districts.js con identificador, página, centro meteorológico y vecinos recíprocos. El menú Vista carga solo la página elegida y transmite idioma y estación. Los centros son aproximados. Los modelos mantienen sus coordenadas y escalas locales.
 
-Para conectar las escenas sin recargar, primero calibrar al menos dos referencias geográficas por distrito y definir transformaciones, entradas de calles y senderos. Separar después el montaje y desmontaje de cada escena del renderer, los listeners, el audio y el reloj comunes. Cargar zonas vecinas por proximidad y liberar geometrías y texturas al salir. Comprobar continuidad de cámara, tráfico y memoria antes de activar una conexión física.
+Para conectar las escenas sin recargar, primero calibrar al menos dos referencias geográficas por distrito y definir transformaciones (apoyadas en `geoToLocal` / `localToGeo` en `src/engine/districts.js`), entradas de calles y senderos. Separar después el montaje y desmontaje de cada escena (`disposeObject3D`) del renderer, los listeners, el audio y el reloj comunes. Cargar zonas vecinas por proximidad y liberar geometrías y texturas al salir. Comprobar continuidad de cámara, tráfico (`vehicleProfiles` en `src/engine/traffic.js`), banderas (`src/engine/flags.js`), sol estacional (`seasonalSunDirection` en `src/santiago.js`) y memoria antes de activar una conexión física.

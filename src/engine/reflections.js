@@ -1,5 +1,5 @@
 // Reflect a second camera across the lake and clip everything below the surface.
-export function lakeMirror(T, scene, water, skies, locate) {
+export function lakeMirror(T, scene, water, skies, locate, exclude = []) {
   const camera = new T.PerspectiveCamera(),
     target = new T.Vector3(),
     plane = new T.Plane();
@@ -10,7 +10,7 @@ export function lakeMirror(T, scene, water, skies, locate) {
     center = new T.Vector3(),
     frustum = new T.Frustum();
   const u = water.material.uniforms;
-  const buffer = new T.WebGLRenderTarget(512, 320);
+  const buffer = new T.WebGLRenderTarget(512, 320, { type: T.HalfFloatType || T.UnsignedByteType });
   u.mirrorMap = { value: buffer.texture };
   u.mirrorVP = { value: projection };
   u.mirrorAmount = { value: 0 };
@@ -33,7 +33,7 @@ export function lakeMirror(T, scene, water, skies, locate) {
     u.mirrorAmount.value = Math.min(1, (245 - distance) / 80);
     if (
       quality === level &&
-      (time !== last || lastSky.equals(u.skyTop.value)) &&
+      lastSky.equals(u.skyTop.value) &&
       lastPose.equals(eye.matrixWorld) &&
       lastProjection.equals(eye.projectionMatrix) &&
       Math.abs(time - last) < 0.12
@@ -67,6 +67,8 @@ export function lakeMirror(T, scene, water, skies, locate) {
     projection.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
     const prev = renderer.getRenderTarget(),
       shadows = renderer.shadowMap.autoUpdate;
+    const prevVis = exclude.map(o => o.visible);
+    for (const o of exclude) o.visible = false;
     water.visible = false;
     renderer.shadowMap.autoUpdate = false;
     try {
@@ -78,6 +80,7 @@ export function lakeMirror(T, scene, water, skies, locate) {
       skies.position.copy(eye.position);
       renderer.shadowMap.autoUpdate = shadows;
       water.visible = true;
+      for (let i = 0; i < exclude.length; i++) exclude[i].visible = prevVis[i];
     }
   };
 }

@@ -1,6 +1,6 @@
-import { crossingTravel } from './streets.js?v=39.2026.12.19.13.52';
-import { batch } from './activity.js?v=39.2026.12.19.13.52';
-import { people } from './people.js?v=39.2026.12.19.13.52';
+import { crossingTravel } from './streets.js?v=56.2026.12.19.22.23';
+import { batch } from './activity.js?v=56.2026.12.19.22.23';
+import { people } from './people.js?v=56.2026.12.19.22.23';
 
 export const stops = [
   [-239, -208],
@@ -8,10 +8,11 @@ export const stops = [
   [-239, 121],
   [-239, 213],
   [190, -208],
+  [190, -76],
   [190, 121],
   [190, 213],
 ];
-import {rightTurn,arcPose,approachSpeed} from '../engine/traffic.js?v=48.2026.12.19.13.52';
+import {rightTurn,arcPose,approachSpeed} from '../engine/traffic.js?v=65.2026.12.19.22.23';
 export {rightTurn,arcPose,approachSpeed};
 export function mobility(T, scene, lanes, fleet) {
   const lights = batch(T, scene, new T.BoxGeometry(), fleet.length * 3, new T.MeshBasicMaterial());
@@ -30,7 +31,7 @@ export function mobility(T, scene, lanes, fleet) {
       v.threshold < 0.5 &&
       (v.lane.axis === 'z' ? v.p > -230 && v.p < 240 : v.p > -218 && v.p < 170);
   }
-  function step(v, dt, scale, time, density) {
+  function step(v, dt, scale, time, density, power = 1) {
     const l = v.lane,
       span = l.max - l.min;
     let target = Math.min(v.limit ?? Infinity,v.speed * scale),
@@ -82,11 +83,11 @@ export function mobility(T, scene, lanes, fleet) {
     if (l.vehicles)
       for (const lead of l.vehicles) {
         if (lead === v || lead.threshold >= density) continue;
-        const gap = (((lead.p - v.p) * l.dir + span) % span) - (lead.len + v.len) / 2 - 1.6;
+        const gap = ((((lead.p - v.p) * l.dir) % span) + span) % span - (lead.len + v.len) / 2 - 1.6;
         limit = Math.min(limit, Math.max(0, gap));
         target = Math.min(target, Math.max(0, gap * 0.95));
       }
-    const signalGap = crossingTravel(l.coord, v.p, l.dir, v.len, 32, time, l.axis, limit);
+    const signalGap = crossingTravel(l.coord, v.p, l.dir, v.len, 32, time, l.axis, limit, power);
     if (signalGap < 32) limit = Math.min(limit, signalGap);
     target = Math.min(target, Math.sqrt(8 * limit));
     const old = v.velocity;

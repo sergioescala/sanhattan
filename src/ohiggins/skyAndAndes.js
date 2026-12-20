@@ -1,4 +1,4 @@
-import {aggregate,slabs} from '../engine/paving.js?v=48.2026.12.19.13.52';
+import {aggregate,slabs} from '../engine/paving.js?v=65.2026.12.19.22.23';
 export function buildSkyAndTerrain(T, scene, uniforms) {
   const { Color: C } = T;
   const clamp = T.MathUtils.clamp;
@@ -143,7 +143,11 @@ export function buildSkyAndTerrain(T, scene, uniforms) {
         snowWorld=instanceMatrix*snowWorld;
         #endif
         poSnowPos=(modelMatrix*snowWorld).xyz;
-        poSnowUp=max(0.,normal.y);
+        vec3 snowN=normal;
+        #ifdef USE_INSTANCING
+        snowN=mat3(instanceMatrix)*snowN;
+        #endif
+        poSnowUp=max(0.,normalize(mat3(modelMatrix)*snowN).y);
       `);
       shader.fragmentShader = 'varying vec3 poSnowPos;varying float poSnowUp;uniform float poSnow,poSnowRoad,poSnowStrength;\n' + shader.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
         if(poSnow>.001&&poSnowUp>.08){

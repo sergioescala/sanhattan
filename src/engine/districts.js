@@ -26,3 +26,36 @@ export function seasonOf(value,date=new Date()){
  return value==='auto'?Math.floor((month%12)/3):Math.max(0,seasons.indexOf(value));
 }
 export const cameraPath=(T,points)=>new T.CatmullRomCurve3(points.map(p=>new T.Vector3(...p)));
+
+const METERS_PER_DEG_LAT = 111320;
+// Approximate local-tangent offsets (+X east, -Z north) between WGS84 coordinates and a district anchor.
+export function geoToLocal(lat, lon, anchor = districts.sanhattan) {
+  const cosLat = Math.cos((anchor.lat * Math.PI) / 180);
+  return {
+    x: (lon - anchor.lon) * METERS_PER_DEG_LAT * cosLat,
+    z: -(lat - anchor.lat) * METERS_PER_DEG_LAT,
+  };
+}
+export function localToGeo(x, z, anchor = districts.sanhattan) {
+  const cosLat = Math.cos((anchor.lat * Math.PI) / 180);
+  return {
+    lat: anchor.lat - z / METERS_PER_DEG_LAT,
+    lon: anchor.lon + x / (METERS_PER_DEG_LAT * cosLat),
+  };
+}
+// Recursively dispose geometries and materials when unloading a district scene/tile.
+export function disposeObject3D(root) {
+  if (!root) return;
+  const geometries = new Set();
+  const materials = new Set();
+  root.traverse((obj) => {
+    if (obj.geometry) geometries.add(obj.geometry);
+    if (obj.material) {
+      for (const m of Array.isArray(obj.material) ? obj.material : [obj.material]) {
+        materials.add(m);
+      }
+    }
+  });
+  for (const g of geometries) g.dispose?.();
+  for (const m of materials) m.dispose?.();
+}
